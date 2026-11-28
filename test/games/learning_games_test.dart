@@ -378,7 +378,7 @@ void main() {
               expect(c.r, inInclusiveRange(0, lv.size - 1));
               expect(c.c, inInclusiveRange(0, lv.size - 1));
             }
-            if (p.dc < 0 || p.dr < 0) backwards = true;
+            if (p.dc < 0 || (p.dc == 0 && p.dr < 0)) backwards = true;
           }
         }
         // Easy and Medium never run backwards; Hard and Expert do.
