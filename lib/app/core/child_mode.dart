@@ -20,16 +20,14 @@ final ValueNotifier<bool> kChildMode = ValueNotifier<bool>(false);
 
 const String kChildModePref = 'ar.childMode.v1';
 
-/// True when the child learner now chosen has a guardian-set switch for
-/// inviting a friend to an online table. Off for every child unless a parent
-/// turned it on for that child (behind the parent check).
-final ValueNotifier<bool> kChildOnlineOk = ValueNotifier<bool>(false);
+/// Online tables are open to children too: a child can invite a friend or
+/// family member, or join a table by its code. There is no chat anywhere and
+/// no public matchmaking. Kept as a notifier so older callers still work.
+final ValueNotifier<bool> kChildOnlineOk = ValueNotifier<bool>(true);
 
-/// Re-reads the guardian switch for the chosen child.
+/// Kept for callers that refresh it; online play is always on.
 void refreshChildOnline(SharedPreferences prefs) {
-  final String? id = prefs.getString('ar.family.active');
-  kChildOnlineOk.value =
-      id != null && (prefs.getBool('ar.family.online_games.$id') ?? false);
+  kChildOnlineOk.value = true;
 }
 
 /// Reads the saved state at start-up.
@@ -68,9 +66,9 @@ const List<String> kChildAllowed = <String>[
 ];
 
 /// The games a child is shown (and can open) in child mode: a short, curated
-/// list. Each runs on this device with no chat and no online table. Hifz
-/// practice, the Seerah challenges, Ludo and chess (which have online play)
-/// and the adult question banks are left for a grown-up.
+/// list. None has chat. Ludo and chess can be played with a friend or family
+/// member online. Hifz practice, the Seerah challenges and the adult question
+/// banks are left for a grown-up.
 /// Reviewed in the scholar register (child-mode games).
 const List<String> kChildGameIds = <String>[
   'arabic-words',
@@ -78,6 +76,9 @@ const List<String> kChildGameIds = <String>[
   'names99',
   'salah-wudu',
   'prophets-order',
+  // Games a child can play with a friend or family member online.
+  'ludo',
+  'chess',
 ];
 
 /// The short surahs a child can open and listen to in child mode. Each is a
@@ -96,11 +97,13 @@ bool childModeAllows(String path) {
   // The Games hub is exact: its other tables (Ludo, chess, online rooms) are not
   // for a child on their own.
   if (path == '/games') return true;
-  // Racing a friend online is for a child only when a parent has switched it
-  // on for that child (a race link carries `race=`; invites and the race
-  // table have their own addresses). No chat exists in any of them.
+  // Playing a friend or family member online is open to a child (a race
+  // link carries `race=`; invites, the race table and the Ludo and chess
+  // tables have their own addresses). No chat exists in any of them.
   if (bare == '/games/invite' ||
       bare.startsWith('/games/race') ||
+      bare == '/games/ludo' ||
+      bare == '/games/shatranj' ||
       (bare.startsWith('/games/') && path.contains('race='))) {
     return kChildOnlineOk.value;
   }

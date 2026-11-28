@@ -75,8 +75,8 @@ const List<LegalSection> kTermsSections = <LegalSection>[
         'before you sign in or send anything. We do not send your reading, '
         'progress or messages at that point, but Google can see your IP '
         'address if the software contacts its servers. Firebase is used for '
-        'accounts, Hadi answer reports, online game tables (only for '
-        'grown-ups, never for a child profile), the Majlis community '
+        'accounts, Hadi answer reports, online game tables (open to '
+        'everyone, children included, with no name or chat), the Majlis community '
         'forum, community-map submissions and beta feedback reports.',
   ),
   LegalSection(

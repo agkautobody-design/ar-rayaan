@@ -3404,7 +3404,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     avoid: <String>[
       r'\b(?:how to raise|parenting|discipline|hit|beat|spank|pray at what age|what age)\b',
     ],
-    answer: 'The For Children section has three doors: the Arabic letters (learn them one at a time), Games (play and learn), and the Stories school (stories with a lesson to talk about). On the Home screen it is the "For Children" tile. A grown-up can sit with the child.\n\nAbout privacy: the app is a general-audience app and is not directed to children under 13. In the Family Wing a parent can add child profiles that keep only a first name or nickname and the child\'s progress in the Arabic letters, and they stay on the device. No age, photo, voice, e-mail, phone number or location is asked for. Adding or removing a child sits behind a parent check. The online game tables (Ludo and Shatranj with a friend, using a six-letter code) are off for every child unless a parent switches them on. The full text is in the Privacy policy screen.\n[GO:/academy/family]',
+    answer: 'The For Children section has three doors: the Arabic letters (learn them one at a time), Games (play and learn), and the Stories school (stories with a lesson to talk about). On the Home screen it is the "For Children" tile. A grown-up can sit with the child.\n\nAbout privacy: the app is a general-audience app and is not directed to children under 13. In the Family Wing a parent can add child profiles that keep only a first name or nickname and the child\'s progress in the Arabic letters, and they stay on the device. No age, photo, voice, e-mail, phone number or location is asked for. Adding or removing a child sits behind a parent check. The online game tables (Ludo and Shatranj with a friend, using a six-letter code) are open to children and grown-ups alike; there is no chat and the seats show only Player 1 and Player 2. The full text is in the Privacy policy screen.\n[GO:/academy/family]',
     topic: 'kids',
     beforeGate: true,
     reviewNote: 'Checked against kChildrenPrivacyBody and the For Children screen by test/hadi_eval/app_help_facts_test.dart.',
@@ -3477,6 +3477,21 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'Restates the app\'s existing description of Wasia; no Islamic ruling.',
   ),
   CoreEntry(
+    id: 'online-play-open',
+    patterns: <String>[
+      r'\b(?:turn|switch|take|get|set|remove|disable|enable|allow|unlock|change)\b.*\b(?:parental|parent|guardian|child|kids?|my|restrictions?|settings?|limits?|controls?|block)\b.*\b(?:online (?:play|games?|tables?)|play(?:ing)? online|tables?|multiplayer)\b',
+      r'\b(?:parental|parent|guardian)\b.*\bonline (?:play|games?|tables?)\b',
+      r'\bonline (?:play|games?|tables?)\b.*\b(?:off|restrict\w*|blocked|disabled|locked|not working|not allowed|turn|switch|settings?|parental|parent)\b',
+      r'\b(?:why|how)\b.*\bcan.?t (?:i |we |my \w+ )?play (?:online|with (?:a |my )?(?:friend|family|daughter|son|child))\b',
+      r'\bcan (?:my )?(?:kids?|child|children|daughter|son)\b.*\b(?:play|invite)\b.*\b(?:online|friends?|family)\b',
+      r'\binvite (?:a |my )?(?:friends?|family|daughter|son|child)\b.*\b(?:play|game)\b',
+    ],
+    answer: 'There is nothing to turn off. Online play has no restrictions in Ar-Rayaan: you, your children and your family can all play online. To play your daughter or a friend on your own devices, open the game, choose "Play a friend online" (or "Invite a friend" on the game\'s page), create a table and share the six-letter code or link. The other person types the code on their device and you are in the same game.\n\nThere is no chat in any table, and the seats show only Player 1 and Player 2. Anyone who has the code can join, so share it only with people you know. The games you can play online are Ludo, Shatranj (chess) and the races in the quiz, word and memory games.\n\nIf a screen still says online tables are off, update the app to the latest version and tell me which game it was.\n[GO:/games]',
+    topic: 'games',
+    beforeGate: true,
+    reviewNote: 'Describes how online play works today (open to all, no chat, code or link). No religious content.',
+  ),
+  CoreEntry(
     id: 'academy-help',
     patterns: <String>[
       r'\bwhat is (?:the )?(?:wasia )?academy\b',
@@ -3525,7 +3540,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     avoid: <String>[
       r'\b(?:chess|shatranj|ludo|memory|trivia|timeline|names|lineage|hijrah|word|quran knowledge|stories trivia|hifz)\b',
     ],
-    answer: 'The Games screen lists every game that works today, in four groups: Islamic (such as Qur\'an Knowledge, Stories Trivia, the 99 Names, Lineage Challenge and the Hijrah Journey), Strategy (Shatranj, which is chess), Family (Ludo) and Words and puzzles. Ask me about a game by name, for example "how do I play Ludo", and I will tell you the rules and how to start.\n\nScoring: the quizzes show how many you got right out of the total, and after each answer you see the source. There is no timer in the quizzes. Hints are free: a hint hides two wrong answers, and you get three free hints in a game. Nothing is sold, and there are no ratings, coins or leaderboards. Memorising the Qur\'an in Hifz practice has no score.\n\nA game you started and did not finish is shown at the top of the Games screen under "Continue playing". Finished games appear in Game history (button at the bottom of the Games screen), which is kept on this device only; you can clear it there. Playing Ludo or Shatranj with a friend on another device uses a six-letter code and needs the internet and the online hall to be switched on; if it is not, the app tells you.\n[GO:/games]\n[GO:/games/history]',
+    answer: 'The Games screen lists every game that works today, in four groups: Islamic (such as Qur\'an Knowledge, Stories Trivia, the 99 Names, Lineage Challenge and the Hijrah Journey), Strategy (Shatranj, which is chess), Family (Ludo) and Words and puzzles. Ask me about a game by name, for example "how do I play Ludo", and I will tell you the rules and how to start.\n\nScoring: the quizzes show how many you got right out of the total, and after each answer you see the source. There is no timer in the quizzes. Hints are free: a hint hides two wrong answers, and you get three free hints in a game. Nothing is sold, and there are no ratings, coins or leaderboards. Memorising the Qur\'an in Hifz practice has no score.\n\nA game you started and did not finish is shown at the top of the Games screen under "Continue playing". Finished games appear in Game history (button at the bottom of the Games screen), which is kept on this device only; you can clear it there. Playing Ludo or Shatranj with a friend on another device uses a six-letter code and needs the internet. It is open to everyone, children included, and there is no chat.\n[GO:/games]\n[GO:/games/history]',
     topic: 'games',
     beforeGate: true,
     reviewNote: 'Checked against the Games hub, history and registry by test/hadi_eval/app_help_facts_test.dart.',

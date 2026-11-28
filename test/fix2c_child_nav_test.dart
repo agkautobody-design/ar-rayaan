@@ -12,12 +12,17 @@ void main() {
     expect(childModeAllows('/kids/surahs'), isTrue);
     expect(childModeAllows('/kids/duas'), isTrue);
     expect(childModeAllows('/games/g/memory'), isTrue);
-    expect(childModeAllows('/games/g/ludo'), isFalse);
-    // A child may use the Names cards, but never a race link.
+    expect(childModeAllows('/games/g/hifz'), isFalse);
+    // A child can play a friend or family member online: Ludo, chess,
+    // invites and race links are all open to them.
+    expect(childModeAllows('/games/g/ludo'), isTrue);
+    expect(childModeAllows('/games/ludo?room=ABC234&side=guest'), isTrue);
+    expect(childModeAllows('/games/shatranj'), isTrue);
+    expect(childModeAllows('/games/invite?game=ludo'), isTrue);
     expect(childModeAllows('/games/names99'), isTrue);
     expect(childModeAllows('/games/names99/quiz?race=ABC234&side=guest&seed=1'),
-        isFalse);
-    expect(childModeAllows('/games/g/memory/play?race=ABC234'), isFalse);
+        isTrue);
+    expect(childModeAllows('/games/g/memory/play?race=ABC234'), isTrue);
   });
 
   test('quick exit guard releases and redirects quiet screens only', () {

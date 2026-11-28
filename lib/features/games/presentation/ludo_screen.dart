@@ -945,16 +945,13 @@ class _LudoState extends State<LudoScreen> {
           ],
         ),
       ],
-      // A child is never offered the online table: it is a parent's choice.
-      if (!kChildMode.value) ...<Widget>[
-        const SizedBox(height: 10),
-        _modeCard(
-          'Play a friend online',
-          'Create a table, share the six-letter code. Two players, no names.',
-          Icons.wifi,
-          _onlineSetup,
-        ),
-      ],
+      const SizedBox(height: 10),
+      _modeCard(
+        'Play a friend online',
+        'Create a table, share the six-letter code. Two players, no names.',
+        Icons.wifi,
+        _onlineSetup,
+      ),
       const SizedBox(height: 14),
       LudoBoardView(
         seats: LudoRules.seatColours(p),
@@ -962,9 +959,7 @@ class _LudoState extends State<LudoScreen> {
       ),
       const SizedBox(height: 8),
       Text(
-        kChildMode.value
-            ? 'Local tables take two to four.'
-            : 'Online tables are for two players. Local tables take two to four.',
+        'Online tables are for two players. Local tables take two to four.',
         style: AppText.bodyMuted.copyWith(fontSize: 12),
         textAlign: TextAlign.center,
       ),

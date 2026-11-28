@@ -175,8 +175,7 @@ class GameDetailsScreen extends ConsumerWidget {
             onPressed: () =>
                 context.open(g.hasSetup ? '/games/g/${g.id}/setup' : g.route),
           ),
-          if (!kChildMode.value &&
-              (g.canRace || g.kind == GameEngineKind.board))
+          if (g.canRace || g.kind == GameEngineKind.board)
             OutlineAction(
               label: 'Invite a friend',
               icon: Icons.person_add_alt_1,
