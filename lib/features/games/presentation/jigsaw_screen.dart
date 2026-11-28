@@ -45,7 +45,7 @@ class _JigsawState extends State<JigsawScreen> {
   /// Pictures with many small pieces (36) get a wider, denser tray.
   bool get _big => _cut.pieces.length > 16;
   int get _trayCols => _big ? 9 : 4;
-  double get _looseSize => _big ? 0.6 : _looseScale;
+  double get _looseSize => _big ? 0.85 : _looseScale;
 
   /// Smaller pieces need a closer drop: the same share of a piece's size.
   double get _snap =>
