@@ -221,6 +221,7 @@ void main() {
         '/stories/read',
         '/games',
         '/games/memory',
+        '/games/ludo',
         '/quran/112',
         '/quran/1?ayah=2',
       ]) {
@@ -239,7 +240,6 @@ void main() {
         '/academy/family-life',
         '/academy/youth',
         '/community/hub',
-        '/games/ludo',
         '/games/community',
         '/quran',
         '/quran/2',
@@ -304,7 +304,6 @@ void main() {
         '/academy/family-life',
         '/academy/family',
         '/community/hub',
-        '/games/ludo',
         '/games/community',
         '/quran',
         '/quran/2',

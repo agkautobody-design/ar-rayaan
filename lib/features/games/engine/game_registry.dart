@@ -158,11 +158,10 @@ class GameDef {
   bool get canPassAndPlay => modes.contains(PlayMode.passAndPlay);
 
   /// Whether [m] is offered on screen. A child in child mode is never shown
-  /// "With a friend online": the online hall is a parent's choice, so the
-  /// label must not invite something the child cannot do.
+  /// "With a friend online" is open to everyone, children included. [child]
+  /// is kept so older callers still compile; it changes nothing.
   bool offersMode(PlayMode m, {bool child = false}) =>
-      (modes.contains(m) || (m == PlayMode.friends && canRace)) &&
-      !(child && m == PlayMode.friends);
+      modes.contains(m) || (m == PlayMode.friends && canRace);
 
   /// Quiz, ordering, word and memory games can be raced with a friend
   /// online: both get the same game (one shared seed) and see each other's
