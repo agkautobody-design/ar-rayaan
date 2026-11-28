@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:ar_rayaan/features/games/engine/jigsaw_cuts.dart';
 import 'package:ar_rayaan/features/games/presentation/jigsaw_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
