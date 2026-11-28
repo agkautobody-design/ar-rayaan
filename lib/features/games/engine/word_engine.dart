@@ -199,7 +199,7 @@ WordGrid? buildWordGrid(
         for (int i = 0; i < dirs.length; i++)
           (dirs[i].dr == 0 || dirs[i].dc == 0 ? 2.0 : 1.0) / (1 + used[i] * 2),
       ];
-      double x = rnd.nextDouble() * w.fold(0.0, (double a, double b) => a + b);
+      double x = rnd.nextDouble() * w.fold<double>(0.0, (double a, double b) => a + b);
       for (int i = 0; i < w.length; i++) {
         x -= w[i];
         if (x <= 0) return dirs[i];
