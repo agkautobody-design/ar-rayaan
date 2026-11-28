@@ -386,6 +386,24 @@ void main() {
       }
     });
 
+    test('no one direction takes over a Hard grid', () {
+      final List<WordClue> pool = LearningLoader.wordPool();
+      for (int seed = 1; seed <= 25; seed++) {
+        final WordGrid g = buildWordGrid(pool, Random(seed),
+            size: 12, count: 10, dirs: kDirsAll)!;
+        final Map<String, int> n = <String, int>{};
+        for (final PlacedWord p in g.placed) {
+          n['${p.dr},${p.dc}'] = (n['${p.dr},${p.dc}'] ?? 0) + 1;
+        }
+        final int top = n.values.reduce(max);
+        expect(top, lessThanOrEqualTo(4), reason: 'seed $seed $n');
+        final int straight = g.placed
+            .where((PlacedWord p) => p.dr == 0 || p.dc == 0)
+            .length;
+        expect(straight, greaterThanOrEqualTo(2), reason: 'seed $seed');
+      }
+    });
+
     test('the word colours are all different', () {
       expect(kWordColors.toSet().length, kWordColors.length);
       expect(kWordColors.length, greaterThanOrEqualTo(WordLevel.expert.count));

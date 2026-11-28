@@ -191,12 +191,28 @@ WordGrid? buildWordGrid(
       for (int r = 0; r < size; r++) List<String?>.filled(size, null),
     ];
     final List<PlacedWord> placed = <PlacedWord>[];
+    final List<int> used = List<int>.filled(dirs.length, 0);
+    // Straight lines are likelier than diagonals, and a way already used
+    // often is less likely, so no one direction takes over the grid.
+    WordDir pickDir() {
+      final List<double> w = <double>[
+        for (int i = 0; i < dirs.length; i++)
+          (dirs[i].dr == 0 || dirs[i].dc == 0 ? 2.0 : 1.0) / (1 + used[i] * 2),
+      ];
+      double x = rnd.nextDouble() * w.fold(0.0, (double a, double b) => a + b);
+      for (int i = 0; i < w.length; i++) {
+        x -= w[i];
+        if (x <= 0) return dirs[i];
+      }
+      return dirs.last;
+    }
+
     for (final WordClue w in picked) {
       PlacedWord? at;
       int bestShare = -1;
       for (int t = 0; t < 160; t++) {
         if (at != null && (!crossing || t >= 80)) break;
-        final WordDir d = dirs[rnd.nextInt(dirs.length)];
+        final WordDir d = pickDir();
         final int n = w.word.length;
         final int minR = d.dr < 0 ? n - 1 : 0;
         final int maxR = d.dr > 0 ? size - n : size - 1;
@@ -231,6 +247,7 @@ WordGrid? buildWordGrid(
         g[c.r][c.c] = w.word[i];
       }
       placed.add(at);
+      used[dirs.indexOf((dr: at.dr, dc: at.dc))] += 1;
     }
     if (placed.length < 3) continue;
     const String alphabet = 'abcdefghijklmnopqrstuvwxyz';
