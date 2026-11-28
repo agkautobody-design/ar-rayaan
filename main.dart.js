@@ -107862,7 +107862,7 @@ l=!1
 if(o)if(!m){k=c.r
 k===$&&A.b()
 a=k[a0].b+a/2>1
-l=a}if(l)j=c.f.e.length>16?0.6:0.68
+l=a}if(l)j=c.f.e.length>16?0.85:0.68
 else j=1
 a=A.a([],t.p)
 if(o)a.push(A.nW(0,A.kC(A.io(b,b,b,new A.aOE(r,m,b),B.aI),!0,b)))
