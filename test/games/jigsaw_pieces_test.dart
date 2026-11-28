@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:ar_rayaan/features/games/engine/jigsaw_cuts.dart';
 import 'package:ar_rayaan/features/games/presentation/jigsaw_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -324,6 +325,64 @@ void main() {
           }
         });
       }
+    }
+
+    for (final int count in <int>[16, 12, 36]) {
+      testWidgets('every one of $count pieces can be picked up on a small phone',
+          (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(const MaterialApp(home: JigsawScreen(seed: 5)));
+        await tester.pumpAndSettle();
+        if (count != 16) {
+          await tester.tap(find.text('$count'));
+          await tester.pumpAndSettle();
+        }
+        final JigsawCut cut = shown(tester);
+        expect(cut.pieces.length, count);
+        for (int i = 0; i < count; i++) {
+          final Rect r = tester.getRect(face(i));
+          // Big enough for a finger, even at the tray's small size.
+          expect(r.width, greaterThan(30), reason: 'piece $i width');
+          expect(r.height, greaterThan(30), reason: 'piece $i height');
+          final RenderObject faceBox = tester.renderObject(face(i));
+          int grabbable = 0;
+          for (int gy = 1; gy < 8; gy++) {
+            for (int gx = 1; gx < 8; gx++) {
+              final Offset pt = Offset(
+                r.left + r.width * gx / 8,
+                r.top + r.height * gy / 8,
+              );
+              final HitTestResult res = HitTestResult();
+              WidgetsBinding.instance.hitTestInView(
+                res,
+                pt,
+                tester.view.viewId,
+              );
+              bool ours = false;
+              bool listener = false;
+              for (final HitTestEntry e in res.path) {
+                final HitTestTarget t = e.target;
+                if (t is RenderPointerListener) {
+                  RenderObject? up = t;
+                  while (up != null && up != faceBox) {
+                    up = up.parent;
+                  }
+                  if (up == faceBox) {
+                    ours = true;
+                    listener = true;
+                  }
+                }
+              }
+              if (ours && listener) grabbable++;
+            }
+          }
+          // A good part of each piece is free of other pieces.
+          expect(grabbable, greaterThanOrEqualTo(3), reason: 'piece $i hidden');
+        }
+      });
     }
   });
 }
