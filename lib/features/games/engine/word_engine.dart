@@ -102,20 +102,80 @@ class WordGrid {
   }
 }
 
-/// The directions words run in: right, down, and down-right.
-const List<({int dr, int dc})> _dirs = <({int dr, int dc})>[
+/// A direction a word can run in.
+typedef WordDir = ({int dr, int dc});
+
+/// Right and down: the easiest to spot.
+const List<WordDir> kDirsEasy = <WordDir>[(dr: 0, dc: 1), (dr: 1, dc: 0)];
+
+/// Adds the two diagonals that run to the right.
+const List<WordDir> kDirsMedium = <WordDir>[
   (dr: 0, dc: 1),
   (dr: 1, dc: 0),
   (dr: 1, dc: 1),
+  (dr: -1, dc: 1),
 ];
 
-/// Makes a [size] x [size] grid with up to [count] words hidden in it.
-/// Returns null when fewer than 3 words fit.
+/// All eight: words can also run backwards, upwards and up-left.
+const List<WordDir> kDirsAll = <WordDir>[
+  (dr: 0, dc: 1),
+  (dr: 1, dc: 0),
+  (dr: 1, dc: 1),
+  (dr: -1, dc: 1),
+  (dr: 0, dc: -1),
+  (dr: -1, dc: 0),
+  (dr: -1, dc: -1),
+  (dr: 1, dc: -1),
+];
+
+/// How hard a Word Search is: grid size, how many words, which ways words
+/// run, whether words cross each other, and how tricky the filler is.
+enum WordLevel {
+  easy('Easy', 8, 5, kDirsEasy, false, false),
+  medium('Medium', 10, 7, kDirsMedium, false, false),
+  hard('Hard', 12, 10, kDirsAll, false, false),
+  expert('Expert', 12, 12, kDirsAll, true, true);
+
+  const WordLevel(
+    this.label,
+    this.size,
+    this.count,
+    this.dirs,
+    this.crossing,
+    this.decoys,
+  );
+
+  final String label;
+  final int size;
+  final int count;
+  final List<WordDir> dirs;
+
+  /// Words prefer to share letters with words already placed.
+  final bool crossing;
+
+  /// Filler letters come from the hidden words, so the grid looks busier.
+  final bool decoys;
+
+  /// What the level asks of the player, in one plain line.
+  String get summary => switch (this) {
+        WordLevel.easy => 'Across and down. $count words.',
+        WordLevel.medium => 'Adds diagonals. $count words.',
+        WordLevel.hard => 'Any direction, even backwards. $count words.',
+        WordLevel.expert =>
+          'Any direction, words cross, busy grid. $count words.',
+      };
+}
+
+/// Makes a [size] x [size] grid with up to [count] words hidden in it, each
+/// running in one of [dirs]. Returns null when fewer than 3 words fit.
 WordGrid? buildWordGrid(
   List<WordClue> pool,
   Random rnd, {
   int size = 10,
   int count = 7,
+  List<WordDir> dirs = kDirsMedium,
+  bool crossing = false,
+  bool decoys = false,
 }) {
   final List<WordClue> usable = <WordClue>[
     for (final WordClue w in pool)
@@ -131,20 +191,55 @@ WordGrid? buildWordGrid(
       for (int r = 0; r < size; r++) List<String?>.filled(size, null),
     ];
     final List<PlacedWord> placed = <PlacedWord>[];
+    final List<int> used = List<int>.filled(dirs.length, 0);
+    // Straight lines are likelier than diagonals, and a way already used
+    // often is less likely, so no one direction takes over the grid.
+    WordDir pickDir() {
+      final List<double> w = <double>[
+        for (int i = 0; i < dirs.length; i++)
+          (dirs[i].dr == 0 || dirs[i].dc == 0 ? 2.0 : 1.0) / (1 + used[i] * 2),
+      ];
+      double x = rnd.nextDouble() * w.fold<double>(0.0, (double a, double b) => a + b);
+      for (int i = 0; i < w.length; i++) {
+        x -= w[i];
+        if (x <= 0) return dirs[i];
+      }
+      return dirs.last;
+    }
+
     for (final WordClue w in picked) {
       PlacedWord? at;
-      for (int t = 0; t < 120 && at == null; t++) {
-        final ({int dr, int dc}) d = _dirs[rnd.nextInt(_dirs.length)];
-        final int maxR = size - 1 - d.dr * (w.word.length - 1);
-        final int maxC = size - 1 - d.dc * (w.word.length - 1);
-        if (maxR < 0 || maxC < 0) continue;
-        final Cell s = (r: rnd.nextInt(maxR + 1), c: rnd.nextInt(maxC + 1));
+      int bestShare = -1;
+      for (int t = 0; t < 160; t++) {
+        if (at != null && (!crossing || t >= 80)) break;
+        final WordDir d = pickDir();
+        final int n = w.word.length;
+        final int minR = d.dr < 0 ? n - 1 : 0;
+        final int maxR = d.dr > 0 ? size - n : size - 1;
+        final int minC = d.dc < 0 ? n - 1 : 0;
+        final int maxC = d.dc > 0 ? size - n : size - 1;
+        if (maxR < minR || maxC < minC) continue;
+        final Cell s = (
+          r: minR + rnd.nextInt(maxR - minR + 1),
+          c: minC + rnd.nextInt(maxC - minC + 1),
+        );
         bool fits = true;
-        for (int i = 0; i < w.word.length && fits; i++) {
+        int share = 0;
+        for (int i = 0; i < n && fits; i++) {
           final String? cur = g[s.r + d.dr * i][s.c + d.dc * i];
-          if (cur != null && cur != w.word[i]) fits = false;
+          if (cur == null) continue;
+          if (cur != w.word[i]) {
+            fits = false;
+          } else {
+            share += 1;
+          }
         }
-        if (fits) at = PlacedWord(w, s, d.dr, d.dc);
+        // A word that lies wholly on another word hides nothing.
+        if (!fits || share == n) continue;
+        if (at == null || (crossing && share > bestShare)) {
+          at = PlacedWord(w, s, d.dr, d.dc);
+          bestShare = share;
+        }
       }
       if (at == null) continue;
       for (int i = 0; i < w.word.length; i++) {
@@ -152,14 +247,20 @@ WordGrid? buildWordGrid(
         g[c.r][c.c] = w.word[i];
       }
       placed.add(at);
+      used[dirs.indexOf((dr: at.dr, dc: at.dc))] += 1;
     }
     if (placed.length < 3) continue;
     const String alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    final String hiddenLetters = placed
+        .map((PlacedWord p) => p.clue.word)
+        .join();
+    String filler() => decoys
+        ? hiddenLetters[rnd.nextInt(hiddenLetters.length)]
+        : alphabet[rnd.nextInt(alphabet.length)];
     final List<List<String>> letters = <List<String>>[
       for (int r = 0; r < size; r++)
         <String>[
-          for (int c = 0; c < size; c++)
-            g[r][c] ?? alphabet[rnd.nextInt(alphabet.length)],
+          for (int c = 0; c < size; c++) g[r][c] ?? filler(),
         ],
     ];
     return WordGrid(size, letters, placed);

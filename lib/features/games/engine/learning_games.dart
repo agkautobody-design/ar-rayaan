@@ -163,7 +163,8 @@ const List<GameDef> kLearningGames = <GameDef>[
         'of the Huda guides. No Name of Allah is hidden in a puzzle.',
     howToPlay: <String>[
       'Tap the first letter of a word, then its last letter.',
-      'Words run across, down, or diagonally down and to the right.',
+      'Pick Easy, Medium, Hard or Expert. Harder levels hide words on diagonals and even backwards.',
+      'Every word you find is coloured differently.',
       'Each word you find shows its meaning.',
       'A hint marks where a word starts. Hints are free. There is no timer.',
     ],

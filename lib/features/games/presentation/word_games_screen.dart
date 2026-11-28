@@ -92,6 +92,22 @@ String _askAbout(Iterable<WordClue> words) => HadiGameAsk.words(
 // Word Search
 // ---------------------------------------------------------------------------
 
+/// One colour per hidden word, distinct from each other on a dark board.
+const List<Color> kWordColors = <Color>[
+  Color(0xFFE5A53B), // amber
+  Color(0xFF4FB3A9), // teal
+  Color(0xFFE0698B), // rose
+  Color(0xFF6C9BE8), // blue
+  Color(0xFF9BCB5B), // green
+  Color(0xFFB27FDD), // violet
+  Color(0xFFE8794A), // orange
+  Color(0xFF52C7E0), // cyan
+  Color(0xFFD9D15A), // yellow
+  Color(0xFFC96FC0), // magenta
+  Color(0xFF8FA3B5), // slate
+  Color(0xFFB98A5E), // bronze
+];
+
 /// /games/g/wordsearch/play - find the glossary words hidden in a grid.
 /// Tap the first letter, then the last. No timer; free hints.
 class WordSearchScreen extends ConsumerStatefulWidget {
@@ -111,6 +127,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
       widget.seed != null ? Random(widget.seed) : Random();
   RaceLink? _race;
   SearchSession? _s;
+  WordLevel _level = WordLevel.medium;
   Cell? _first;
   Cell? _hint;
   String _message = 'Tap the first letter of a word, then its last letter.';
@@ -145,13 +162,19 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
     if (_s != null) return;
     // At large text the grid is smaller so each cell stays easy to tap.
     final bool large = MediaQuery.textScalerOf(context).scale(10) > 13;
-    // A race is the same grid for both players, whatever their text size.
-    final int size = large && _race == null ? 8 : 10;
+    // A race is the same grid for both players, whatever their text size
+    // or level: always Medium.
+    final bool race = _race != null;
+    final WordLevel lv = race ? WordLevel.medium : _level;
+    final bool small = large && !race;
     final WordGrid? g = buildWordGrid(
       LearningLoader.wordPool(),
       _rnd,
-      size: size,
-      count: large && _race == null ? 5 : 7,
+      size: small ? min(lv.size, 8) : lv.size,
+      count: small ? min(lv.count, 5) : lv.count,
+      dirs: lv.dirs,
+      crossing: lv.crossing,
+      decoys: lv.decoys,
     );
     if (g == null) return;
     _s = SearchSession(
@@ -214,6 +237,18 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
     });
   }
 
+  void _setLevel(WordLevel l) {
+    if (l == _level) return;
+    setState(() {
+      _level = l;
+      _s = null;
+      _first = null;
+      _hint = null;
+      _recorded = false;
+      _message = 'Tap the first letter of a word, then its last letter.';
+    });
+  }
+
   void _again() {
     setState(() {
       _s = null;
@@ -233,10 +268,17 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
     if (s == null) {
       return const _WordsFailed(title: 'Word Search');
     }
-    final Set<int> foundCells = <int>{
-      for (final PlacedWord p in s.grid.placed)
-        if (s.found.contains(p.clue.word))
-          for (final Cell c in p.cells) c.r * 100 + c.c,
+    // Each word gets its own colour, kept for the grid and the word list.
+    final Map<String, Color> wordColor = <String, Color>{
+      for (int i = 0; i < s.grid.placed.length; i++)
+        s.grid.placed[i].clue.word: kWordColors[i % kWordColors.length],
+    };
+    final Map<int, Color> foundCells = <int, Color>{
+      for (final String w in s.found)
+        for (final Cell c in s.grid.placed
+            .firstWhere((PlacedWord p) => p.clue.word == w)
+            .cells)
+          c.r * 100 + c.c: wordColor[w]!,
     };
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -251,6 +293,23 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
               myTotal: s.grid.placed.length,
               iFinished: s.finished,
             ),
+          if (_race == null) ...<Widget>[
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                for (final WordLevel l in WordLevel.values)
+                  GameChip(
+                    label: l.label,
+                    selected: l == _level,
+                    onTap: () => _setLevel(l),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(_level.summary, style: AppText.bodyMuted),
+            const SizedBox(height: 10),
+          ],
           GameStatBar(
             stats: <GameStat>[
               GameStat(Icons.search, 'Found',
@@ -298,7 +357,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
                                 row: r,
                                 col: c,
                                 palette: pal,
-                                found: foundCells.contains(r * 100 + c),
+                                foundColor: foundCells[r * 100 + c],
                                 picked: _first == (r: r, c: c),
                                 hinted: _hint == (r: r, c: c),
                                 onTap: () => _tap((r: r, c: c)),
@@ -340,7 +399,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
                               : Icons.circle_outlined,
                           size: 18,
                           color: s.found.contains(p.clue.word)
-                              ? GamesTheme.good
+                              ? wordColor[p.clue.word]
                               : AppColors.goldLight,
                         ),
                         const SizedBox(width: 8),
@@ -397,7 +456,7 @@ class _GridCell extends StatelessWidget {
     required this.row,
     required this.col,
     required this.palette,
-    required this.found,
+    required this.foundColor,
     required this.picked,
     required this.hinted,
     required this.onTap,
@@ -408,17 +467,18 @@ class _GridCell extends StatelessWidget {
   final int row;
   final int col;
   final GamePalette palette;
-  final bool found;
+  final Color? foundColor;
   final bool picked;
   final bool hinted;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final bool found = foundColor != null;
     final Color bg = picked
         ? palette.accent
         : found
-            ? palette.good.withValues(alpha: 0.35)
+            ? foundColor!.withValues(alpha: 0.55)
             : palette.fill;
     final Color fg = picked ? palette.fill : palette.text;
     return Semantics(
