@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart' hide Text;
-import 'package:flutter/semantics.dart' show SemanticsBinding;
 import 'app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -117,10 +116,11 @@ Future<void> _start() async {
   // First-run gate: fresh installs walk the onboarding flow once.
   final bool showOnboarding = await OnboardingScreen.shouldShow();
 
-  // Flutter web draws to a canvas, so screen readers (and any tool that reads
-  // the page) see nothing unless the semantics tree is on. It is normally
-  // switched on only after a hidden button is activated; keep it on.
-  if (kIsWeb) SemanticsBinding.instance.ensureSemantics();
+  // Flutter web builds its accessibility (semantics) tree only when a screen
+  // reader or the hidden "Enable accessibility" button turns it on. Forcing it
+  // on for everyone made every frame build a second tree for the whole page
+  // (a 12x12 word grid alone is 144 nodes), which is what made the web app
+  // feel sluggish. Screen-reader users still get it automatically.
 
   runApp(
     ProviderScope(
