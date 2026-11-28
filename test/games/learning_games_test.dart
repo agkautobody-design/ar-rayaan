@@ -12,6 +12,8 @@ import 'package:ar_rayaan/features/games/engine/order_engine.dart';
 import 'package:ar_rayaan/features/games/engine/quiz_engine.dart';
 import 'package:ar_rayaan/features/games/engine/word_engine.dart';
 import 'package:ar_rayaan/features/games/presentation/game_settings_screen.dart';
+import 'package:ar_rayaan/features/games/presentation/word_games_screen.dart'
+    show kWordColors;
 import 'package:ar_rayaan/features/games/ui/games_art.dart';
 import 'package:ar_rayaan/features/games/ui/learning_widgets.dart';
 import 'package:flutter/material.dart';
@@ -343,6 +345,50 @@ void main() {
         expect(s.tryLine(p.cellAt(0), p.cellAt(p.clue.word.length - 1)), isNotNull);
       }
       expect(s.finished, isTrue);
+    });
+
+    test('each level hides its words only in the ways it allows', () {
+      final List<WordClue> pool = LearningLoader.wordPool();
+      for (final WordLevel lv in WordLevel.values) {
+        bool backwards = false;
+        for (int seed = 1; seed <= 25; seed++) {
+          final WordGrid? g = buildWordGrid(
+            pool,
+            Random(seed),
+            size: lv.size,
+            count: lv.count,
+            dirs: lv.dirs,
+            crossing: lv.crossing,
+            decoys: lv.decoys,
+          );
+          expect(g, isNotNull, reason: '${lv.label} seed $seed');
+          expect(g!.size, lv.size);
+          final int usable =
+              pool.where((WordClue w) => w.word.length <= lv.size).length;
+          expect(g.placed.length, greaterThanOrEqualTo(min(lv.count, usable) - 2),
+              reason: '${lv.label} seed $seed words placed');
+          for (final PlacedWord p in g.placed) {
+            expect(lv.dirs.contains((dr: p.dr, dc: p.dc)), isTrue,
+                reason: '${lv.label} direction');
+            final String spelled = <String>[
+              for (int i = 0; i < p.clue.word.length; i++) g.at(p.cellAt(i)),
+            ].join();
+            expect(spelled, p.clue.word);
+            for (final Cell c in p.cells) {
+              expect(c.r, inInclusiveRange(0, lv.size - 1));
+              expect(c.c, inInclusiveRange(0, lv.size - 1));
+            }
+            if (p.dc < 0 || p.dr < 0) backwards = true;
+          }
+        }
+        // Easy and Medium never run backwards; Hard and Expert do.
+        expect(backwards, lv.dirs.length == 8, reason: lv.label);
+      }
+    });
+
+    test('the word colours are all different', () {
+      expect(kWordColors.toSet().length, kWordColors.length);
+      expect(kWordColors.length, greaterThanOrEqualTo(WordLevel.expert.count));
     });
 
     test('a scramble never equals the word', () {
