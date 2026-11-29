@@ -198,3 +198,41 @@ self.addEventListener('message', (event) => {
     })()
   );
 });
+
+// ── Web Push (prayer times) ────────────────────────────────────────────────
+// The community service wakes this worker at each prayer time the person
+// switched on. The payload is only a short title, a line of text and a tag
+// (the prayer name); nothing about the person or their place is sent.
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = {};
+  }
+  const title = typeof data.title === 'string' && data.title ? data.title : 'Ar-Rayaan';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: typeof data.body === 'string' ? data.body : '',
+      tag: typeof data.tag === 'string' && data.tag ? data.tag : 'ar-rayaan',
+      icon: 'icons/Icon-192.png',
+      badge: 'icons/Icon-192.png',
+      renotify: true,
+      requireInteraction: true,
+      data: { url: './' },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const c of all) {
+        if ('focus' in c) return c.focus();
+      }
+      return self.clients.openWindow('./');
+    })()
+  );
+});
