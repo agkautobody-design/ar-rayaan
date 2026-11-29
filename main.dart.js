@@ -10687,7 +10687,9 @@ a_O:function a_O(a,b){this.a=a
 this.b=b},
 avw:function avw(){},
 cCY:function cCY(){},
-cKn(){return!1},
+cKn(){var s,r
+try{s=J.b1(v.G.Notification.permission)
+return s!==0}catch(r){return!1}},
 xL(a){return A.drF(a)},
 drF(a0){var s=0,r=A.k(t.H),q,p=2,o=[],n,m,l,k,j,i,h,g,f,e,d,c,b,a
 var $async$xL=A.f(function(a1,a2){if(a1===1){o.push(a2)
@@ -10707,7 +10709,7 @@ break
 case 9:s=m!=null?11:12
 break
 case 11:l=m.endpoint
-e=A.dG("/v1/push/subscription",0,null)
+e=A.dG("https://ar-rayaan-api.onrender.com/v1/push/subscription",0,null)
 d=t.N
 c=A.a8(["content-type","application/json"],d,d)
 s=13
@@ -10720,7 +10722,7 @@ break
 case 10:s=m==null?15:16
 break
 case 15:s=17
-return A.d(A.cLW(A.dG("/v1/push/key",0,null)),$async$xL)
+return A.d(A.cLW(A.dG("https://ar-rayaan-api.onrender.com/v1/push/key",0,null)),$async$xL)
 case 17:k=a2
 if(k.b!==200){s=1
 break}e=k
@@ -10735,7 +10737,7 @@ e=t.N
 g=B.F.fq(A.a8(["subscription",i,"items",h],e,t.z),null)
 if(J.n(g,$.cKm)){s=1
 break}s=19
-return A.d(A.dDU(A.dG("/v1/push/schedule",0,null),g,A.a8(["content-type","application/json"],e,e)),$async$xL)
+return A.d(A.dDU(A.dG("https://ar-rayaan-api.onrender.com/v1/push/schedule",0,null),g,A.a8(["content-type","application/json"],e,e)),$async$xL)
 case 19:f=a2
 if(f.b===200)$.cKm=g
 p=2
