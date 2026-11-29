@@ -52,6 +52,24 @@ class OrderPlayScreen extends ConsumerStatefulWidget {
 }
 
 class _OrderPlayState extends ConsumerState<OrderPlayScreen> {
+  /// The card picked by a tap, waiting for a second tap on where it goes.
+  int? _picked;
+
+  /// Moves the card at [from] to place [to] by single steps; true if it moved.
+  bool _shift(dynamic s, int from, int to) {
+    int at = from;
+    bool moved = false;
+    while (at < to && s.moveDown(at) as bool) {
+      at++;
+      moved = true;
+    }
+    while (at > to && s.moveUp(at) as bool) {
+      at--;
+      moved = true;
+    }
+    return moved;
+  }
+
   late final Random _rnd =
       widget.seed != null ? Random(widget.seed) : Random();
   RaceLink? _race;
@@ -320,18 +338,9 @@ class _OrderPlayState extends ConsumerState<OrderPlayScreen> {
                       Material(color: Colors.transparent, child: child),
                   onReorder: (int from, int to) {
                     if (s.solved) return;
-                    int at = from;
+                    _picked = null;
                     final int target = to > from ? to - 1 : to;
-                    bool moved = false;
-                    while (at < target && s.moveDown(at)) {
-                      at++;
-                      moved = true;
-                    }
-                    while (at > target && s.moveUp(at)) {
-                      at--;
-                      moved = true;
-                    }
-                    if (moved) {
+                    if (_shift(s, from, target)) {
                       gameHaptic(ref);
                       setState(() {});
                     }
@@ -352,13 +361,29 @@ class _OrderPlayState extends ConsumerState<OrderPlayScreen> {
                       solved: s.solved,
                       rightPlace: (wrongShown || s.solved) &&
                           s.arrangement[p] == p,
+                      picked: _picked == p,
+                      onTap: () {
+                        if (s.solved || s.locked.contains(p)) return;
+                        final int? from = _picked;
+                        if (from == null) {
+                          setState(() => _picked = p);
+                        } else if (from == p) {
+                          setState(() => _picked = null);
+                        } else {
+                          final bool moved = _shift(s, from, p);
+                          if (moved) gameHaptic(ref);
+                          setState(() => _picked = null);
+                        }
+                      },
                       onUp: () {
+                        _picked = null;
                         if (s.moveUp(p)) {
                           gameHaptic(ref);
                           setState(() {});
                         }
                       },
                       onDown: () {
+                        _picked = null;
                         if (s.moveDown(p)) {
                           gameHaptic(ref);
                           setState(() {});
@@ -370,6 +395,15 @@ class _OrderPlayState extends ConsumerState<OrderPlayScreen> {
               ],
             ),
           ),
+          if (!s.solved) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              'Tap a card, then tap where it goes. Or press and hold a card '
+              'to drag it.',
+              textAlign: TextAlign.center,
+              style: AppText.bodyMuted,
+            ),
+          ],
           if (wrongShown) ...<Widget>[
             const SizedBox(height: 12),
             Semantics(
@@ -484,6 +518,8 @@ class _OrderCard extends StatelessWidget {
     required this.rightPlace,
     required this.onUp,
     required this.onDown,
+    required this.picked,
+    required this.onTap,
   });
 
   final int position;
@@ -497,6 +533,8 @@ class _OrderCard extends StatelessWidget {
   final bool rightPlace;
   final VoidCallback onUp;
   final VoidCallback onDown;
+  final bool picked;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -506,15 +544,22 @@ class _OrderCard extends StatelessWidget {
       label: 'Place ${position + 1} of $count: ${item.label}'
           '${locked ? '. Fixed by a hint' : ''}'
           '${rightPlace ? '. In the right place' : ''}',
-      child: Container(
+      child: GestureDetector(
+       behavior: HitTestBehavior.opaque,
+       onTap: canMove ? onTap : null,
+       child: _dragAnywhere(canMove, Container(
         constraints: const BoxConstraints(minHeight: GamesTheme.minTap),
         padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
         decoration: BoxDecoration(
-          color: palette.fill.withValues(alpha: 0.78),
+          color: picked
+              ? palette.accent.withValues(alpha: 0.28)
+              : palette.fill.withValues(alpha: 0.78),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: rightPlace ? palette.good : palette.border,
-            width: rightPlace ? 2 : 1,
+            color: picked
+                ? palette.accent
+                : (rightPlace ? palette.good : palette.border),
+            width: (rightPlace || picked) ? 2 : 1,
           ),
         ),
         child: Row(
@@ -626,9 +671,16 @@ class _OrderCard extends StatelessWidget {
             ],
           ],
         ),
+       )),
       ),
     );
   }
+
+  /// A press-and-hold anywhere on the card starts the drag, so the small grip
+  /// is not the only way to pick a card up.
+  Widget _dragAnywhere(bool canMove, Widget child) => canMove
+      ? ReorderableDelayedDragStartListener(index: position, child: child)
+      : child;
 }
 
 

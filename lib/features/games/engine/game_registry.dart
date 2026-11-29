@@ -420,7 +420,7 @@ const List<GameDef> kGames = <GameDef>[
     iconKey: 'route',
     kind: GameEngineKind.own,
     howToPlay: <String>[
-      'Move with the arrow buttons or your keyboard arrows.',
+      'Swipe the board, or tap the arrow buttons.',
       'Walls block you. Reach the gold square at the bottom right.',
       'Three mazes, each bigger than the last. There is no timer.',
     ],
