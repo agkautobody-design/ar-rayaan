@@ -13,6 +13,7 @@ import { registerMeRoutes } from './me.js';
 import { registerMeetupRoutes } from './meetups.js';
 import { registerModerationRoutes } from './moderation.js';
 import { registerNotificationRoutes } from './notifications.js';
+import { registerWebPushRoutes } from './webpush.js';
 import { registerReportRoutes } from './reports.js';
 import { logId } from './security.js';
 
@@ -162,5 +163,6 @@ export async function buildApp({ deps, logger }: BuildOptions): Promise<FastifyI
   await registerModerationRoutes(app, deps);
   await registerMeetupRoutes(app, deps);
   await registerNotificationRoutes(app, deps);
+  await registerWebPushRoutes(app, deps);
   return app;
 }

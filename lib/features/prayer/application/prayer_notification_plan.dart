@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/core/notifications/notification_ids.dart';
 import '../../../app/core/notifications/prayer_notification_scheduler.dart';
+import '../../../app/core/notifications/web_push.dart';
 import '../../calendar/application/hijri_settings.dart';
 import '../data/adhan_calc_prayer_repository.dart';
 import '../domain/prayer_times.dart';
@@ -106,12 +107,15 @@ final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
   final PrayerNotificationScheduler scheduler = ref.watch(
     prayerNotificationSchedulerProvider,
   );
-  if (!scheduler.supported) return;
+  // Phones schedule their own notifications; a browser (when the build has a
+  // push service) hands its times to the push service instead.
+  if (!scheduler.supported && !WebPush.available) return;
   final Set<String> enabled = ref.watch(prayerAlertsProvider);
   final PrayerLocation location = ref.watch(prayerLocationProvider);
   if (location.isPlaceholder) {
     // No location set yet: nothing is scheduled (and nothing stale stays).
     unawaited(scheduler.replaceAll(const <PlannedPrayerNotification>[]));
+    unawaited(WebPush.sync(const <PlannedPrayerNotification>[]));
     return;
   }
   final PrayerSettings settings = ref.watch(prayerSettingsProvider);
@@ -120,15 +124,13 @@ final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
   // Ramadan Isha rule), so re-plan when it changes.
   ref.watch(hijriSettingsProvider);
   ref.watch(prayerDayKeyProvider);
-  unawaited(
-    scheduler.replaceAll(
-      planPrayerNotifications(
-        location: location,
-        settings: settings,
-        enabled: enabled,
-        now: DateTime.now(),
-        leadMinutes: lead,
-      ),
-    ),
+  final List<PlannedPrayerNotification> plan = planPrayerNotifications(
+    location: location,
+    settings: settings,
+    enabled: enabled,
+    now: DateTime.now(),
+    leadMinutes: lead,
   );
+  unawaited(scheduler.replaceAll(plan));
+  unawaited(WebPush.sync(plan));
 });
