@@ -347,21 +347,22 @@ class _QuizPlayState extends ConsumerState<QuizPlayScreen> {
           ScreenHeader(title: title, close: true, showSettings: false),
           GamePanel(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Expanded(
-                  child: Text(
-                    'Question ${s.index + 1} of ${s.total}',
-                    style: AppText.titleMedium.copyWith(
-                      color: GamesTheme.champagne,
-                    ),
+                Text(
+                  'Question ${s.index + 1} of ${s.total}',
+                  style: AppText.titleMedium.copyWith(
+                    color: GamesTheme.champagne,
                   ),
                 ),
-                if (s.total <= 12)
+                if (s.total <= 12) ...<Widget>[
+                  const SizedBox(height: 8),
                   GameDots(
                     done: s.index + (answered ? 1 : 0),
                     total: s.total,
                   ),
+                ],
               ],
             ),
           ),

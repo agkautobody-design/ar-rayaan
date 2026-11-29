@@ -810,22 +810,26 @@ class _SudokuState extends State<SudokuScreen> {
           }),
         ),
         const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 6,
-          runSpacing: 6,
+        // One row of nine keys that shares the width, so the 9 never drops
+        // onto a line of its own on a phone.
+        Row(
           children: <Widget>[
             for (int v = 1; v <= 9; v++)
-              SizedBox(
-                width: 36,
-                height: 46,
-                child: GamePanel(
-                  onTap: () => _put(v),
-                  semanticsLabel: 'Put $v',
-                  padding: EdgeInsets.zero,
-                  child: Center(
-                      child: Text('$v',
-                          style: AppText.titleMedium.copyWith(fontSize: 18))),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: SizedBox(
+                    height: 46,
+                    child: GamePanel(
+                      onTap: () => _put(v),
+                      semanticsLabel: 'Put $v',
+                      padding: EdgeInsets.zero,
+                      child: Center(
+                          child: Text('$v',
+                              style:
+                                  AppText.titleMedium.copyWith(fontSize: 18))),
+                    ),
+                  ),
                 ),
               ),
           ],

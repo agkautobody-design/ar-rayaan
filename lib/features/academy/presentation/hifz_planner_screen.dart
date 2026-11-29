@@ -465,6 +465,24 @@ class _Step extends StatelessWidget {
                 onPressed: value < max ? () => onChanged(value + 1) : null),
           ],
         ),
+        // Touch: drag to any number instead of tapping the arrows over and over.
+        if (max > min)
+          SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              activeTrackColor: AppColors.gold,
+              thumbColor: AppColors.gold,
+              inactiveTrackColor: AppColors.gold.withValues(alpha: 0.25),
+            ),
+            child: Slider(
+              min: min.toDouble(),
+              max: max.toDouble(),
+              divisions: (max - min).clamp(1, 400),
+              value: value.clamp(min, max).toDouble(),
+              label: '$value',
+              semanticFormatterCallback: (double v) => '$label: ${v.round()}',
+              onChanged: (double v) => onChanged(v.round()),
+            ),
+          ),
       ],
     );
   }
