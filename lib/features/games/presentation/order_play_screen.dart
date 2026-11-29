@@ -546,7 +546,7 @@ class _OrderCard extends StatelessWidget {
           '${rightPlace ? '. In the right place' : ''}',
       child: GestureDetector(
        behavior: HitTestBehavior.opaque,
-       onTap: canMove ? onTap : null,
+       onTap: onTap,
        child: _dragAnywhere(canMove, Container(
         constraints: const BoxConstraints(minHeight: GamesTheme.minTap),
         padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
