@@ -14,13 +14,20 @@ import 'puzzle_games.dart';
 /// Matching: six Names of Allah in Arabic on one side and their meanings on
 /// the other, shuffled. Tap a Name, then the meaning that goes with it.
 class MatchingScreen extends ConsumerStatefulWidget {
-  const MatchingScreen({super.key});
+  const MatchingScreen({super.key, this.raceCode, this.raceSide, this.seed});
+
+  /// Race with a friend: the same six cards for both (see [PuzzleRace]).
+  final String? raceCode;
+  final String? raceSide;
+  final int? seed;
 
   @override
   ConsumerState<MatchingScreen> createState() => _MatchingState();
 }
 
 class _MatchingState extends ConsumerState<MatchingScreen> {
+  late final PuzzleRace _race =
+      PuzzleRace(widget.raceCode, widget.raceSide, widget.seed);
   List<Name99>? _names;
   List<Name99> _meanings = <Name99>[];
   final Set<int> _matched = <int>{};
@@ -29,7 +36,7 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
   String? _note;
 
   void _deal(List<Name99> all) {
-    final Random r = Random();
+    final Random r = _race.rnd;
     final List<Name99> pool = all
         .where((Name99 n) => n.arabic != null && n.meaning.trim().isNotEmpty)
         .toList()
@@ -52,12 +59,23 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
       if (_names![p].n == m.n) {
         _matched.add(m.n);
         _note = '${m.name}: correct';
+        final int total = _names!.length;
+        _race.report(_matched.length, total, _matched.length);
+        if (_matched.length == total) {
+          _race.finish(total, (total - _misses).clamp(0, total));
+        }
       } else {
         _misses++;
         _note = 'Not that one. Try again';
       }
       _picked = null;
     });
+  }
+
+  @override
+  void dispose() {
+    _race.dispose();
+    super.dispose();
   }
 
   @override
@@ -78,6 +96,10 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
         if (_matched.length == names.length) {
           return PuzzleFrame(
             title: 'Matching',
+            race: _race,
+            myScore: (names.length - _misses).clamp(0, names.length),
+            myTotal: names.length,
+            iFinished: true,
             children: <Widget>[
               const SizedBox(height: 12),
               puzzleDone(
@@ -88,10 +110,11 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
                     : '$_misses ${_misses == 1 ? 'miss' : 'misses'} along the way.',
               ),
               const SizedBox(height: 10),
-              OutlineAction(
-                label: 'Play again',
-                onPressed: () => setState(() => _deal(all)),
-              ),
+              if (_race.link == null)
+                OutlineAction(
+                  label: 'Play again',
+                  onPressed: () => setState(() => _deal(all)),
+                ),
             ],
           );
         }
@@ -99,6 +122,9 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
         return PuzzleFrame(
           title: 'Matching Game',
           tagline: 'Match each Name of Allah with its meaning.',
+          race: _race,
+          myScore: _matched.length,
+          myTotal: total,
           children: <Widget>[
             const SizedBox(height: 8),
             GameStatBar(

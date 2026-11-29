@@ -58,13 +58,25 @@ const List<_Rite> _rites = <_Rite>[
 /// answers with a reason for each miss. The steps follow the Hajj guide in
 /// the Huda section of the app.
 class HajjMapChallengeScreen extends StatefulWidget {
-  const HajjMapChallengeScreen({super.key});
+  const HajjMapChallengeScreen({
+    super.key,
+    this.raceCode,
+    this.raceSide,
+    this.seed,
+  });
+
+  /// Race with a friend: the same order of rites for both.
+  final String? raceCode;
+  final String? raceSide;
+  final int? seed;
 
   @override
   State<HajjMapChallengeScreen> createState() => _HajjMapState();
 }
 
 class _HajjMapState extends State<HajjMapChallengeScreen> {
+  late final PuzzleRace _race =
+      PuzzleRace(widget.raceCode, widget.raceSide, widget.seed);
   late List<_Rite> _order;
   final Map<String, _Place> _placed = <String, _Place>{};
   int _i = 0;
@@ -77,7 +89,7 @@ class _HajjMapState extends State<HajjMapChallengeScreen> {
   }
 
   void _deal() {
-    _order = List<_Rite>.of(_rites)..shuffle(Random());
+    _order = List<_Rite>.of(_rites)..shuffle(_race.rnd);
     _placed.clear();
     _i = 0;
     _clock = Stopwatch()..start();
@@ -88,8 +100,23 @@ class _HajjMapState extends State<HajjMapChallengeScreen> {
     setState(() {
       _placed[_order[_i].name] = p;
       _i++;
-      if (_i >= _order.length) _clock.stop();
+      _race.report(_i, _order.length, _i);
+      if (_i >= _order.length) {
+        _clock.stop();
+        _race.finish(_order.length, _rightCount);
+      }
     });
+  }
+
+  int get _rightCount => <_Rite>[
+        for (final _Rite r in _rites)
+          if (_placed[r.name] == r.place) r,
+      ].length;
+
+  @override
+  void dispose() {
+    _race.dispose();
+    super.dispose();
   }
 
   Widget _map({_Rite? current}) {
@@ -156,6 +183,9 @@ class _HajjMapState extends State<HajjMapChallengeScreen> {
       return PuzzleFrame(
         title: 'Hajj Map Challenge',
         tagline: 'Place each rite where it happens',
+        race: _race,
+        myScore: _i,
+        myTotal: _order.length,
         children: <Widget>[
           const SizedBox(height: 8),
           Text('Rite ${_i + 1} of ${_order.length}'.toUpperCase(),
@@ -195,6 +225,10 @@ class _HajjMapState extends State<HajjMapChallengeScreen> {
     return PuzzleFrame(
       title: 'Hajj Map Challenge',
       tagline: 'Answer review',
+      race: _race,
+      myScore: right,
+      myTotal: _rites.length,
+      iFinished: true,
       children: <Widget>[
         const SizedBox(height: 8),
         _map(),

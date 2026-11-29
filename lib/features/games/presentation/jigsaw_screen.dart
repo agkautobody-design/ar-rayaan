@@ -12,6 +12,7 @@ import '../../../app/theme/widgets/tr_text.dart';
 import '../engine/jigsaw_cuts.dart';
 import '../ui/games_theme.dart';
 import 'puzzle_games.dart';
+import 'race_banner.dart';
 
 /// How close (as a fraction of the picture) a dropped piece must be to its
 /// place for it to click in.
@@ -25,7 +26,11 @@ const double _looseScale = 0.68;
 /// start scattered in the tray under the board. Drag each one to its place;
 /// a piece that is close enough clicks in and stays.
 class JigsawScreen extends StatefulWidget {
-  const JigsawScreen({this.seed, super.key});
+  const JigsawScreen({this.seed, this.raceCode, this.raceSide, super.key});
+
+  /// Race with a friend: the same picture and tray for both.
+  final String? raceCode;
+  final String? raceSide;
 
   /// Fixes the dealing so tests can repeat it.
   final int? seed;
@@ -36,6 +41,8 @@ class JigsawScreen extends StatefulWidget {
 
 class _JigsawState extends State<JigsawScreen> {
   late final Random _rnd = Random(widget.seed);
+  late final PuzzleRace _race =
+      PuzzleRace(widget.raceCode, widget.raceSide, widget.seed);
   int _count = 16;
   late JigsawCut _cut;
 
@@ -164,16 +171,25 @@ class _JigsawState extends State<JigsawScreen> {
     _pos[i] = Offset(p.x0, p.y0);
     _placed[i] = true;
     _loose.remove(i);
+    _race.report(_placedCount, _cut.pieces.length, _placedCount);
     HapticFeedback.selectionClick();
     if (_solved) {
       _clock.stop();
       _finishedIn = _clock.elapsed;
+      _race.finish(_cut.pieces.length, _cut.pieces.length);
       SemanticsService.announce('Picture complete', TextDirection.ltr);
     }
   }
 
+  @override
+  void dispose() {
+    _race.dispose();
+    super.dispose();
+  }
+
   void _setCount(int n) {
-    if (n == _count) return;
+    // A race is one fixed picture: the piece count cannot change under it.
+    if (n == _count || _race.link != null) return;
     setState(() {
       _count = n;
       _deal();
@@ -195,6 +211,16 @@ class _JigsawState extends State<JigsawScreen> {
         children: <Widget>[
           // Just a back button and the title: the room is for the pieces.
           const ScreenHeader(title: 'Jigsaw', close: true, showSettings: false),
+          if (_race.link != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: RaceBanner(
+                link: _race.link!,
+                myScore: _placedCount,
+                myTotal: n,
+                iFinished: done,
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
             child: Wrap(
