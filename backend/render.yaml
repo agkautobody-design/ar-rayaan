@@ -41,9 +41,10 @@ services:
 
 databases:
   - name: ar-rayaan-db
-    databaseName: ar_rayaan
-    user: ar_rayaan
+    databaseName: ar_rayaan_db
+    user: ar_rayaan_db_user
     plan: basic-256mb
+    diskSizeGB: 1
     region: ohio
     postgresMajorVersion: "16"
     ipAllowList: []          # private network only; nothing on the public internet can connect
