@@ -13,7 +13,6 @@ import 'app/core/hadi_ai_wiring.dart';
 import 'app/core/restart_app.dart';
 import 'app/crashlytics_initializer.dart';
 import 'app/push_notification_service.dart';
-import 'features/prayer/data/adhan_notification_service.dart';
 import 'app/core/notifications/adhan_notification_bridge.dart';
 import 'app/core/firebase/firebase_bootstrap.dart';
 import 'app/core/providers.dart';
@@ -95,7 +94,6 @@ Future<void> _start() async {
   if (firebaseLive) {
     await _tryBoot('crashlytics', () async => CrashlyticsInitializer.initialize());
     await _tryBoot('push', PushNotificationService.initialize);
-    await _tryBoot('adhan-notifications', AdhanNotificationService.initialize);
     await _tryBoot('adhan-bridge', () async => AdhanNotificationBridge.register());
   }
   unawaited(DriftGuard().scan());
