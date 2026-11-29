@@ -317,7 +317,7 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
           GameStatBar(
             stats: <GameStat>[
               GameStat(Icons.shuffle, 'Tries', '${g.tries}'),
-              GameStat(Icons.extension, 'Pairs found',
+              GameStat(Icons.extension, 'Pairs',
                   '${g.pairsFound} / $pairs'),
               GameStat(Icons.bar_chart, 'Progress',
                   '${pairs == 0 ? 0 : (100 * g.pairsFound / pairs).round()}%'),
