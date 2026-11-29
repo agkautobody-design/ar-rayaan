@@ -4,6 +4,7 @@ import { PgDb, type Db } from './db.js';
 import { createEmailSender } from './email.js';
 import { runCommunityJobs, runCommunityRetention } from './jobs/community.js';
 import { runRetention } from './jobs/retention.js';
+import { createPushSender, runPushJobs, runPushRetention } from './webpush.js';
 import { createLogger } from './logging.js';
 import { migrate } from './migrate.js';
 import { RateLimiter } from './rateLimit.js';
@@ -24,10 +25,12 @@ async function main(): Promise<void> {
     logger.warn('no DATABASE_URL: using a throwaway in-memory database');
   }
 
+  const pushSender = createPushSender(config);
   const app = await buildApp({
     deps: {
       config,
       db,
+      pushSender,
       email: createEmailSender(config, logger),
       limiter: new RateLimiter(),
       now: () => new Date(),
@@ -58,11 +61,30 @@ async function main(): Promise<void> {
   }, 3_600_000);
   community.unref();
 
+  const push = setInterval(() => {
+    runPushJobs(db, pushSender, new Date()).then(
+      (r) => {
+        if (r.sent + r.gone + r.failed > 0) logger.info({ push: r }, 'web push run');
+      },
+      (err: unknown) => logger.error({ err: String(err) }, 'web push failed'),
+    );
+  }, 20_000);
+  push.unref();
+  const pushTidy = setInterval(() => {
+    runPushRetention(db, new Date()).then(
+      () => undefined,
+      (err: unknown) => logger.error({ err: String(err) }, 'web push retention failed'),
+    );
+  }, 3_600_000);
+  pushTidy.unref();
+
   const stop = async (signal: string) => {
     logger.info({ signal }, 'shutting down');
     clearInterval(timer);
     clearInterval(jobs);
     clearInterval(community);
+    clearInterval(push);
+    clearInterval(pushTidy);
     await app.close();
     await db.close();
     process.exit(0);

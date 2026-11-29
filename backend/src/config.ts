@@ -32,6 +32,10 @@ export interface Config {
   hadiAiModel: string;
   /** Live answers one person may use per day (server-enforced). */
   hadiAiDailyCap: number;
+  /** Web Push (VAPID). Unset = the push routes answer 503 and nothing is sent. */
+  vapidPublicKey: string | undefined;
+  vapidPrivateKey: string | undefined;
+  vapidSubject: string;
 }
 
 export class ConfigError extends Error {
@@ -66,6 +70,9 @@ const schema = z.object({
     .optional(),
   HADI_AI_API_KEY: z.string().min(1).optional(),
   HADI_AI_MODEL: z.string().min(1).default('claude-haiku-5-5'),
+  VAPID_PUBLIC_KEY: z.string().min(20).optional(),
+  VAPID_PRIVATE_KEY: z.string().min(20).optional(),
+  VAPID_SUBJECT: z.string().min(8).default('mailto:support@rhwktech.com'),
   HADI_AI_DAILY_CAP: z.coerce.number().int().min(1).max(1000).default(20),
 });
 
@@ -134,5 +141,8 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     hadiAiApiKey: e.HADI_AI_API_KEY,
     hadiAiModel: e.HADI_AI_MODEL,
     hadiAiDailyCap: e.HADI_AI_DAILY_CAP,
+    vapidPublicKey: e.VAPID_PUBLIC_KEY,
+    vapidPrivateKey: e.VAPID_PRIVATE_KEY,
+    vapidSubject: e.VAPID_SUBJECT,
   };
 }

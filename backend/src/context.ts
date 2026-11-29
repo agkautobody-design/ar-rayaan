@@ -4,6 +4,7 @@ import type { EmailSender } from './email.js';
 import type { FirebaseVerifier } from './firebaseVerifier.js';
 import type { HadiModel } from './hadi.js';
 import type { RateLimiter } from './rateLimit.js';
+import type { PushSender } from './webpush.js';
 
 export interface Deps {
   config: Config;
@@ -14,6 +15,8 @@ export interface Deps {
   firebase?: FirebaseVerifier;
   /** Hadi's live-answer model; built from config when a key is set. */
   hadiModel?: HadiModel;
+  /** Delivers a web push; built from config when VAPID keys are set. */
+  pushSender?: PushSender;
   now: () => Date;
 }
 

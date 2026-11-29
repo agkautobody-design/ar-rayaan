@@ -1208,6 +1208,47 @@ paths:
         '204': { description: Marked }
         '401': { $ref: '#/components/responses/Error' }
         '429': { $ref: '#/components/responses/Error' }
+  /v1/push/key:
+    get:
+      tags: [notifications]
+      summary: 'The public VAPID key a browser needs to subscribe to prayer-time web push.'
+      responses:
+        '200': { description: OK }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /v1/push/schedule:
+    put:
+      tags: [notifications]
+      summary: 'Replace this browser''s future web-push schedule (times and short titles only; no account, no location).'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subscription: { type: object }
+                items: { type: array, items: { type: object } }
+      responses:
+        '200': { description: Queued }
+        '400': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /v1/push/subscription:
+    delete:
+      tags: [notifications]
+      summary: 'Remove this browser''s subscription and everything queued for it.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                endpoint: { type: string }
+      responses:
+        '204': { description: Removed }
+        '429': { $ref: '#/components/responses/Error' }
 components:
   securitySchemes:
     bearer:
