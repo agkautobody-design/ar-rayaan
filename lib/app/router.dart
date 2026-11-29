@@ -951,7 +951,12 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: '/games/jigsaw',
-          pageBuilder: (context, state) => _fade(const JigsawScreen()),
+          pageBuilder: (context, state) => _fade(JigsawScreen(
+            key: ValueKey<String>(state.uri.toString()),
+            raceCode: state.uri.queryParameters['race'],
+            raceSide: state.uri.queryParameters['side'],
+            seed: int.tryParse(state.uri.queryParameters['seed'] ?? ''),
+          )),
         ),
         GoRoute(
           path: '/games/gooddeeds',
@@ -963,12 +968,21 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: '/games/hajjmapchallenge',
-          pageBuilder: (context, state) =>
-              _fade(const HajjMapChallengeScreen()),
+          pageBuilder: (context, state) => _fade(HajjMapChallengeScreen(
+            key: ValueKey<String>(state.uri.toString()),
+            raceCode: state.uri.queryParameters['race'],
+            raceSide: state.uri.queryParameters['side'],
+            seed: int.tryParse(state.uri.queryParameters['seed'] ?? ''),
+          )),
         ),
         GoRoute(
           path: '/games/matching',
-          pageBuilder: (context, state) => _fade(const MatchingScreen()),
+          pageBuilder: (context, state) => _fade(MatchingScreen(
+            key: ValueKey<String>(state.uri.toString()),
+            raceCode: state.uri.queryParameters['race'],
+            raceSide: state.uri.queryParameters['side'],
+            seed: int.tryParse(state.uri.queryParameters['seed'] ?? ''),
+          )),
         ),
         GoRoute(
           path: '/games/flashcards',

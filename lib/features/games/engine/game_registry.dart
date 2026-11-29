@@ -193,6 +193,9 @@ const Set<String> kRacePuzzleIds = <String>{
   'cluehunt',
   'sudoku',
   'shapes',
+  'matching',
+  'jigsaw',
+  'hajjmapchallenge',
 };
 
 /// The most hints a person gets in one game. Hints are free, never bought,
