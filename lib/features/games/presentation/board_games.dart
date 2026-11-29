@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../data/game_rooms_service.dart';
 import '../data/room_moves.dart';
+import 'game_invite_screen.dart' show sendGameInvite;
 import 'online_lobby.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
@@ -116,6 +117,26 @@ class _OnlineTable {
     _sub?.cancel();
     if (code != null) _rooms.leave(code!);
   }
+}
+
+/// While a table waits for the other player: Share and Copy for its code, so
+/// a child can send it to family without reading it out.
+List<Widget> _shareCodeButtons(
+    BuildContext context, _OnlineTable? t, String game) {
+  final String? code = t?.code;
+  if (t == null || code == null || t.joined || t.opponentLeft) {
+    return const <Widget>[];
+  }
+  final String text = 'Come and play $game with me on Ar-Rayaan. It is free '
+      'and needs no account.\n\nOpen the app, choose $game, then Play a '
+      'friend online, and enter the code $code.';
+  return <Widget>[
+    PlayButton(
+      label: 'Share the code $code',
+      onPressed: () => sendGameInvite(context, text),
+    ),
+    const SizedBox(height: 8),
+  ];
 }
 
 /// The first page of a board game: against the computer (with a level), or
@@ -301,6 +322,7 @@ class _ConnectFourState extends State<ConnectFourScreen> {
             }),
           ),
         const SizedBox(height: 8),
+        ..._shareCodeButtons(context, _table, 'Four in a Row'),
         OutlineAction(
           label: 'Back to Games',
           onPressed: () => context.go(AppRoutes.games),
@@ -475,6 +497,7 @@ class _DraughtsState extends State<DraughtsScreen> {
             }),
           ),
         const SizedBox(height: 8),
+        ..._shareCodeButtons(context, _table, 'Checkers'),
         OutlineAction(
           label: 'Back to Games',
           onPressed: () => context.go(AppRoutes.games),
