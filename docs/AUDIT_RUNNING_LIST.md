@@ -23,10 +23,10 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [ ] Names Memory
 - [x] Maze Escape: arrows move one cell and count, maze 1 solved by arrows, advanced to maze 2 of 24 (30 Nov). Finger-slide not tested
 - [x] Math Quest: question 1 correct shows tick and Next (30 Nov). Note: score label stays 0 until Next (same in Lineage)
-- [ ] Sliding Tile
-- [ ] Number Merge
-- [ ] Logic Grid
-- [ ] Colour Sort
+- [x] Sliding Tile: tap-next-to-gap moves tile, move counter updates (30 Nov); full solve not done
+- [x] Number Merge: arrows move and merge, new tiles spawn, totals update (30 Nov); 2048 win and game over not reached
+- [x] Logic Grid: solved from clues, "Solved" screen and Back to Games (30 Nov)
+- [x] Colour Sort: solved in 17 pours, "Sorted" screen and Back to Games (30 Nov)
 - [ ] Memory Numbers
 - [ ] Clue Hunt
 - [ ] Sudoku
