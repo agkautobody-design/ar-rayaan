@@ -11,7 +11,7 @@ import '../../../app/router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
-import '../domain/daily_hadith.dart' show dayOfYear;
+import '../domain/daily_hadith.dart' show dailyEntryIndex;
 import '../../../app/theme/widgets/focus_ring.dart';
 
 /// THE DAILY HADITH — the app's heartbeat. Every day the same hadith on
@@ -30,8 +30,10 @@ class _DailyHadithBannerState extends State<DailyHadithBanner> {
   bool _on = true;
   bool _shownToday = false;
 
-  // Shared, DST-safe day-of-year (UTC date arithmetic).
-  int get _dayOfYear => dayOfYear(DateTime.now());
+  /// Today's entry: Jumu'ah entries on Fridays only, the rest in daily turn.
+  static int _indexFor(List<dynamic> l) => dailyEntryIndex(<String>[
+        for (final dynamic e in l) (e as Map)['id'] as String? ?? '',
+      ], DateTime.now());
 
   @override
   void initState() {
@@ -57,14 +59,14 @@ class _DailyHadithBannerState extends State<DailyHadithBanner> {
           // Parse today's entry here so a drifted remote pack is rejected
           // (and the bundled one used) instead of failing in build().
           if (l.isNotEmpty) {
-            _bodyOf(Map<String, dynamic>.from(l[_dayOfYear % l.length] as Map));
+            _bodyOf(Map<String, dynamic>.from(l[_indexFor(l)] as Map));
           }
           return l;
         },
       );
       if (list.isNotEmpty && mounted) {
         setState(() => _entry =
-            Map<String, dynamic>.from(list[_dayOfYear % list.length] as Map));
+            Map<String, dynamic>.from(list[_indexFor(list)] as Map));
       }
     } catch (_) {
       // Storage or library unreachable (offline, first run, test harness) —
