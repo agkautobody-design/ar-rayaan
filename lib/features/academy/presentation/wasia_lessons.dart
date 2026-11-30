@@ -19,6 +19,8 @@ import '../application/family_service.dart';
 import '../application/wasia_controller.dart';
 import '../domain/academy_models.dart' show LessonProgress;
 import '../domain/letter_drills.dart';
+import '../domain/letters_data.dart';
+import '../application/letter_audio_provider.dart';
 import '../domain/letters_meta.dart';
 import 'widgets/active_child_banner.dart';
 import 'widgets/path_ux_widgets.dart';
@@ -471,6 +473,10 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                             style: AppText.bodyMuted.copyWith(fontSize: 12, height: 1.5)),
                       ]),
                     ),
+                    if (_letterFor(current.arabic) case final LetterEntry l) ...[
+                      const SizedBox(height: 12),
+                      _HearLetterButton(letter: l),
+                    ],
                   ]),
                 )
               else if (current.type == 'quiz')
@@ -767,4 +773,58 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
       const WasiaThread(),
     ]);
   }
+}
+
+
+/// The Hijā'ī letter a "card" step shows, or null (vowel and word cards).
+LetterEntry? _letterFor(String? arabic) {
+  if (arabic == null) return null;
+  for (final LetterEntry l in kHijaiLetters) {
+    if (l.isolated == arabic) return l;
+  }
+  return null;
+}
+
+/// "Hear it in a verse": plays the letter's example ayah (Qur'an recitation,
+/// verified text). Needs the internet the first time on the phone; on the
+/// web it streams.
+class _HearLetterButton extends StatefulWidget {
+  const _HearLetterButton({required this.letter});
+  final LetterEntry letter;
+
+  @override
+  State<_HearLetterButton> createState() => _HearLetterButtonState();
+}
+
+class _HearLetterButtonState extends State<_HearLetterButton> {
+  bool _busy = false;
+
+  Future<void> _play() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await LetterAudioProvider.instance.play(widget.letter);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('The sound needs the internet the first time. Please try again when you are online.'),
+        ));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+        key: const Key('letter-hear-it'),
+        onPressed: _busy ? null : _play,
+        icon: const Icon(Icons.volume_up_outlined, size: 20),
+        label: Text('Hear it in a verse (${widget.letter.example})'),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          foregroundColor: AppColors.gold,
+          side: BorderSide(color: AppColors.gold.withValues(alpha: 0.5)),
+        ),
+      );
 }

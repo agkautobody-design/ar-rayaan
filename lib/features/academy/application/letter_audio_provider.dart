@@ -6,6 +6,8 @@ library;
 
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:path_provider/path_provider.dart';
 
 import '../data/audioplayers_ayah_player.dart';
@@ -26,6 +28,11 @@ class LetterAudioProvider {
     }
     _busy = true;
     try {
+      // The web has no file system: stream the per-ayah recitation.
+      if (kIsWeb) {
+        await _player.play(ReciterPack.alHusary.ayahUrl(letter.exampleAyah));
+        return;
+      }
       final Directory base = await getApplicationSupportDirectory();
       final Directory dir = Directory('${base.path}/recitation/husary');
       await dir.create(recursive: true);
