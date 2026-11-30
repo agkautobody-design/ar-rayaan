@@ -99,11 +99,11 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         for (final String k in <String>[
+          'track-child',
+          'track-adult',
           'door-new',
           'door-child',
           'door-returning',
-          'track-child',
-          'track-adult',
         ]) {
           await _reveal(tester, find.byKey(Key(k)));
           final Size s = tester.getSize(find.byKey(Key(k)));
