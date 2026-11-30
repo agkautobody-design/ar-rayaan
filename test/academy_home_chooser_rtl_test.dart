@@ -39,6 +39,12 @@ void _phone(WidgetTester tester) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
+Future<void> _reveal(WidgetTester tester, Finder f) async {
+  await tester.scrollUntilVisible(f, 200,
+      scrollable: find.byType(Scrollable).first);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   group('door and level', () {
     test('first-timer doors imply the Brand new level; returning asks', () {
@@ -75,6 +81,7 @@ void main() {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(kDoorPref), 'returning');
       expect(find.byKey(const Key('door-new')), findsNothing);
+      await _reveal(tester, find.byKey(const Key('level-basics')));
       expect(find.byKey(const Key('start-here-card')), findsOneWidget);
       await tester.tap(find.byKey(const Key('level-basics')));
       await tester.pumpAndSettle();
@@ -113,6 +120,8 @@ void main() {
         await tester.pumpWidget(await _wrap(dir: dir, scale: 2.0));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await _reveal(tester, find.byKey(const Key('start-here-card')));
+        await _reveal(tester, find.byKey(const Key('start-path-check')));
         expect(find.byKey(const Key('start-here-card')), findsOneWidget);
         final Finder chevrons = find.byWidgetPredicate((Widget w) =>
             w is Icon && w.icon == Icons.chevron_right,
