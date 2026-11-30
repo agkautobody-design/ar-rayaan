@@ -12,6 +12,8 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
+import '../domain/school_quizzes.dart';
+import 'widgets/school_quiz_section.dart';
 
 class _HlLesson {
   const _HlLesson({required this.title, required this.body, required this.practice});
@@ -156,6 +158,7 @@ class HealthSchoolScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 14),
               ],
+              const SchoolQuizSection(quiz: kHealthQuiz),
             ],
           ),
         ),
