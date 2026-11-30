@@ -1,6 +1,7 @@
 import 'package:ar_rayaan/app/core/providers.dart';
 import 'package:ar_rayaan/features/academy/domain/daily_goal.dart';
 import 'package:ar_rayaan/features/academy/domain/fsrs.dart';
+import 'package:ar_rayaan/features/academy/domain/spaced_repetition.dart';
 import 'package:ar_rayaan/features/academy/presentation/widgets/daily_goal_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
