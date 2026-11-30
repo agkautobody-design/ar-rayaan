@@ -215,7 +215,10 @@ class _ChildCard extends ConsumerWidget {
       color: Colors.white.withValues(alpha: 0.05),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+      ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
           backgroundColor: AppColors.gold.withValues(alpha: 0.2),
@@ -274,6 +277,24 @@ class _ChildCard extends ConsumerWidget {
             const PopupMenuItem(value: 'remove', child: Text('Remove', style: TextStyle(color: Colors.red))),
           ],
         ),
+      ),
+      Padding(
+        padding: const EdgeInsetsDirectional.only(start: 8, end: 8, bottom: 8),
+        child: Semantics(
+          button: true,
+          label: 'Learning summary for ${child.name}',
+          onTap: () => context.push('/family/child/${child.id}/progress'),
+          excludeSemantics: true,
+          child: TextButton.icon(
+            key: Key('learning-summary-${child.id}'),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => context.push('/family/child/${child.id}/progress'),
+            icon: const Icon(Icons.auto_stories_outlined, size: 20, color: AppColors.gold),
+            label: const Text('Learning summary', style: TextStyle(color: AppColors.gold)),
+          ),
+        ),
+      ),
+        ],
       ),
     );
   }
