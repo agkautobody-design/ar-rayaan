@@ -1,0 +1,86 @@
+# Games + Wasia Academy audit: running task list
+
+Owner ask (Nov 30 2026): finish checking every game and Wasia Academy in the live browser (ease of use, icons, buttons, bugs), research and compare apps like Wasia Academy, close every gap so Wasia Academy beats them combined, never forget an item. Update this file after EVERY task: tick the box, add the date and the PR number. A scheduled run reads this file and continues with the first open item. Nothing is "done" until it is seen working live.
+
+Live site: https://ar-rayaan.onrender.com (web build deploys from main). Test at phone size (375x812) and elder mode. Reset the browser viewport to desktop afterwards.
+
+Rules for every item: branch off main, PR, CI green, squash-merge, "Build & Deploy Web" success, then look at it live. Commit trailers per the session. No half-built modules.
+
+## A. Games: hand-play every game to the end (phone size, check icons, buttons, text, back/close, sound, win/lose screens, elder mode)
+Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wrong-answer path only), Stories Trivia (one question).
+- [ ] Pattern: watch the symbol playback, win a round, win all 6 rounds, "Watch again"
+- [ ] Jigsaw: full solve at 12 / 16 / 36; investigate "Placed: 0 of 16" while a piece sits in a cell; Peek
+- [ ] Qur'an Knowledge (qk)
+- [ ] Stories Trivia: finish a full game, hints, pass-and-play
+- [ ] The 99 Names (names99)
+- [ ] Lineage Challenge
+- [ ] Hifz Planner (/academy/hifz)
+- [ ] Seerah Journey
+- [ ] Family Quiz
+- [ ] Hijrah Journey
+- [ ] Good Deeds
+- [ ] Flashcards
+- [ ] Names Memory
+- [ ] Maze Escape
+- [ ] Math Quest
+- [ ] Sliding Tile
+- [ ] Number Merge
+- [ ] Logic Grid
+- [ ] Colour Sort
+- [ ] Memory Numbers
+- [ ] Clue Hunt
+- [ ] Sudoku
+- [ ] Shape Quest
+- [ ] Chess (Shatranj): vs computer, pass-and-play
+- [ ] Ludo
+- [ ] Connect 4
+- [ ] Draughts
+- [ ] Games hub: every tile opens, icons match, back works, "Invite a friend" on every game that has it
+- [ ] Every fix found above: PR, merged, deployed, re-checked live
+
+## B. Online play with a friend (invite code for every game that is not solo)
+Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
+- [ ] Re-test create/join/race for chess, ludo, connect4, draughts, trivia/stories/qk, memory, maze, mathquest, pattern, sliding, merge, logicgrid, colorsort, tower, matching, jigsaw, hajjmapchallenge, memnum, cluehunt, sudoku, shapes
+- [ ] Seerah Journey and Family Quiz online (not built)
+- [ ] Point the app at the community backend (COMMUNITY_BACKEND=http + COMMUNITY_API_URL) when owner agrees
+
+## C. Wasia Academy: audit every screen (phone + elder mode)
+- [ ] Inventory: list every Academy route (31 under /academy plus letters, lessons, courses, player, review, kids, parent chat, teachers' corner)
+- [ ] Gate / entry (/academy/gate), Continue hero, daily verse, reminders
+- [ ] Letter school: every letter, audio, tracing/quiz, progress, parent view
+- [ ] Wasia the AI teacher: student voice, parent voice, Teachers' Corner; offline answers; wrong/unsafe answers
+- [ ] Courses: hifz, arabic-language, aqeedah, hadith, seerah, history, stories, character, family-life, youth, womens, transactions, end-of-life, dawah, health, hisn, hajj-umrah-pack, ramadan-mode, qa, dua
+- [ ] Review queue, dhikr, audio packs, player (adhan, naats, nasheeds), playlists
+- [ ] Kids corner and children's privacy
+- [ ] Every button, icon, back/close, empty state, loading state, error state
+- [ ] Fix every bug found: PR, merged, deployed, re-checked live
+
+## D. Research: apps like Wasia Academy, reviews, comparison
+- [ ] Pick the comparison set (Quran/Arabic/tajwid learning, kids Islamic learning, hifz, Islamic course apps, general learning apps that set the bar: Duolingo etc.)
+- [ ] Per app: features, pricing, content depth, what users praise, what users complain about (App Store / Play reviews, Reddit, articles), with sources
+- [ ] Feature matrix: Wasia Academy vs each app
+- [ ] Gap list ranked by impact; each gap becomes a build item in section E
+- [ ] Write findings to docs/product/wasia_competitor_research.md
+
+## E. Close the gaps so Wasia Academy beats them combined
+(Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
+- [ ] (to be filled)
+
+## F. Owner-only items (remind every run)
+- [ ] Firestore rules deploy permission (see B)
+- [ ] Natural-voice audio / nasheed keys
+- [ ] Quran translation languages
+- [ ] Scholar review of content marked "Scholar review needed"
+- [ ] Android notifications: need phone model + Android version + app or website
+- [ ] Release a new Android build (daily hadith rotation fix is on web only until then)
+
+## G. Known earlier issues still open
+- [ ] Startup speed (cold load over 25 s, 9.3 MB script, 5.3 MB CanvasKit, ~1100 requests)
+- [ ] Rating prompt appears on first open (timing)
+- [ ] Splash stall after cache clear
+- [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
+- [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
+- [ ] Broader "audit everything" pass of Ar-Rayaan
+
+## H. Log
+- 2026-11-30: list created.
