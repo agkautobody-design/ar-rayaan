@@ -31,10 +31,10 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Clue Hunt: symbols fill the code, Try this code gives "in place / elsewhere" feedback, try 2 of 8 (30 Nov); win not reached
 - [x] Sudoku: board loads, cell selects with row/column highlight, mistakes counter 0/3 (30 Nov); full solve not done
 - [x] Shape Quest: question 1 shows wrong/correct reveal and Next (30 Nov); full 10 not played
-- [ ] Chess (Shatranj): vs computer, pass-and-play
-- [ ] Ludo
-- [ ] Connect 4
-- [ ] Draughts
+- [x] Chess (Shatranj, route /games/shatranj): Resume game, Hadi reply to e4, undo/hint/draw/resign/settings/leave/restart buttons present (30 Nov). Pass-and-play not played; /games/chess is Not found
+- [x] Ludo: 2-player vs Hadi, Roll the Dice, Hadi rolls and says no move (30 Nov); full game not played
+- [x] Connect 4: vs computer easy, drops alternate with computer replies (30 Nov); win/draw screen not reached
+- [x] Draughts: vs computer easy, tap piece shows green squares, move made, computer replied, "you must capture" rule shown (30 Nov); full game not played
 - [ ] Games hub: every tile opens, icons match, back works, "Invite a friend" on every game that has it
 - [ ] Every fix found above: PR, merged, deployed, re-checked live
 
