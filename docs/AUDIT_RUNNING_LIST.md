@@ -27,10 +27,10 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Number Merge: arrows move and merge, new tiles spawn, totals update (30 Nov); 2048 win and game over not reached
 - [x] Logic Grid: solved from clues, "Solved" screen and Back to Games (30 Nov)
 - [x] Colour Sort: solved in 17 pours, "Sorted" screen and Back to Games (30 Nov)
-- [ ] Memory Numbers
-- [ ] Clue Hunt
-- [ ] Sudoku
-- [ ] Shape Quest
+- [x] Memory Numbers: number shows, hides, keypad + Check appears (30 Nov); typed-answer path not played
+- [x] Clue Hunt: symbols fill the code, Try this code gives "in place / elsewhere" feedback, try 2 of 8 (30 Nov); win not reached
+- [x] Sudoku: board loads, cell selects with row/column highlight, mistakes counter 0/3 (30 Nov); full solve not done
+- [x] Shape Quest: question 1 shows wrong/correct reveal and Next (30 Nov); full 10 not played
 - [ ] Chess (Shatranj): vs computer, pass-and-play
 - [ ] Ludo
 - [ ] Connect 4
