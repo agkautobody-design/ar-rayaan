@@ -139,7 +139,7 @@ class CharacterSchoolScreen extends StatelessWidget {
                 Text(unit.title.toUpperCase(), style: AppText.eyebrow),
                 const SizedBox(height: 6),
                 Padding(
-                  padding: const EdgeInsets.only(left: 4, bottom: 8),
+                  padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
                   child: Text(unit.frame,
                       style: AppText.bodyMuted.copyWith(fontSize: 12, height: 1.55)),
                 ),

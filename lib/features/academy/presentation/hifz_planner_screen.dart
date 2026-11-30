@@ -426,7 +426,7 @@ class _HifzPlannerScreenState extends ConsumerState<HifzPlannerScreen> {
             ],
           ),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton.icon(
               key: const Key('hifz-add'),
               onPressed: () =>

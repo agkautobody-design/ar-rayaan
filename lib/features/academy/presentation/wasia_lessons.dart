@@ -230,7 +230,7 @@ class LettersLessonsScreen extends ConsumerWidget {
                                 fontSize: 13.5, fontWeight: FontWeight.w600))),
                             if (progress[lesson.id]?.completed ?? false)
                               const Padding(
-                                padding: EdgeInsets.only(right: 6),
+                                padding: EdgeInsetsDirectional.only(end: 6),
                                 child: Icon(Icons.check_circle_outline,
                                     color: AppColors.goldLight, size: 18),
                               ),
@@ -545,7 +545,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
               const SizedBox(height: 28),
               if (!blocked)
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: Wrap(
                     alignment: WrapAlignment.end,
                     children: [
@@ -610,7 +610,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
               // question comes, and the box can be put away again.
               if (!last)
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     key: const Key('lesson-ask-wasia-toggle'),
                     onPressed: () => setState(() => _askOpen = !_askOpen),
@@ -743,6 +743,7 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
         ),
         const SizedBox(width: 8),
         CircleAvatar(
+          radius: 24,
           backgroundColor: AppColors.gold,
           child: IconButton(tooltip: 'Send to Wasia',
             icon: busy
