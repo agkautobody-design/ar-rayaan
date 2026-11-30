@@ -10,8 +10,8 @@ Rules for every item: branch off main, PR, CI green, squash-merge, "Build & Depl
 Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wrong-answer path only), Stories Trivia (one question).
 - [ ] Pattern: watch the symbol playback, win a round, win all 6 rounds, "Watch again"
 - [ ] Jigsaw: full solve at 12 / 16 / 36; investigate "Placed: 0 of 16" while a piece sits in a cell; Peek
-- [ ] Qur'an Knowledge (qk)
-- [ ] Stories Trivia: finish a full game, hints, pass-and-play
+- [x] Qur'an Knowledge (qk): full 5-question game, results, review answers work (30 Nov). Setup Start button only at bottom after scrolling; blank hero arch banner on game screens (open)
+- [x] Stories Trivia: full 10-question solo game, hints (hides two wrong answers, count drops), results work (30 Nov). Pass-and-play not yet played
 - [ ] The 99 Names (names99)
 - [ ] Lineage Challenge
 - [ ] Hifz Planner (/academy/hifz)
@@ -64,7 +64,18 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
-- [ ] (to be filled)
+- [ ] E1 Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
+- [ ] E2 Offline audio packs for letters and each course's ayat
+- [ ] E3 Letter tracing + pronunciation check (needs owner decision on voice tech)
+- [ ] E4 Parent mastery dashboard
+- [ ] E5 Kids placement test and graded path
+- [ ] E6 Quizzes for static schools; bring 23 Path lessons to v3
+- [ ] E7 Tajweed deck beyond 6 cards
+- [ ] E8 Daily goal and gentle motivation (no streak pressure)
+- [ ] E9 Elder-mode and RTL pass over Academy
+- [ ] E10 Recitation feedback (owner decision: speech tech, scholar review)
+- [ ] E11 Teacher/homeschool mode (unused teacher voice)
+Source: docs/product/wasia_competitor_research.md Part 4
 
 ## F. Owner-only items (remind every run)
 - [ ] Firestore rules deploy permission (see B)
