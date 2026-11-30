@@ -21,7 +21,7 @@ class _WasiaParentChatScreenState extends ConsumerState<WasiaParentChatScreen> {
   @override
   void initState() {
     super.initState();
-    AppAnalytics.logWasiaParentChatOpened(widget.childId);
+    AppAnalytics.logWasiaParentChatOpened();
   }
   final _ctrl = TextEditingController();
   final _scroll = ScrollController();

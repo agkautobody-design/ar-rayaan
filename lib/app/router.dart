@@ -148,6 +148,7 @@ import '../features/games/presentation/puzzle_games2.dart';
 import '../features/games/presentation/board_games.dart';
 import '../features/games/engine/puzzle_engines.dart' show buildShapeQuestions;
 import '../features/games/chess/chess_ai.dart' show ChessLevel;
+import '../features/family/presentation/child_progress_screen.dart';
 import '../features/games/presentation/shatranj_screen.dart';
 import '../features/games/presentation/ludo_screen.dart';
 import '../features/feelings/presentation/feelings_screens.dart';
@@ -1636,6 +1637,13 @@ GoRouter buildRouter({String initialLocation = '/'}) {
               GoRoute(
                 path: AppRoutes.teacherReview,
                 pageBuilder: (c, s) => _fade(const TeacherReviewScreen(), pill: false),
+              ),
+              GoRoute(
+                path: '/family/child/:childId/progress',
+                pageBuilder: (c, s) => _fade(
+                  ChildProgressScreen(childId: s.pathParameters['childId']!),
+                  pill: false,
+                ),
               ),
               GoRoute(
                 path: '/family/child/:childId/wasia',
