@@ -12,6 +12,7 @@ import '../domain/academy_entry.dart';
 import '../domain/academy_models.dart';
 import '../domain/course_manifest.dart';
 import '../domain/fsrs.dart';
+import '../domain/daily_goal.dart';
 import '../domain/learner_path.dart';
 import '../domain/mushaf_layout.dart';
 import '../domain/path_ux.dart';
@@ -109,6 +110,7 @@ class AcademyProgressNotifier
       lessonId: current.copyWith(completed: true),
     };
     ActivityLog.record(_prefs);
+    DailyGoal.recordLesson(_prefs);
     await _save();
   }
 

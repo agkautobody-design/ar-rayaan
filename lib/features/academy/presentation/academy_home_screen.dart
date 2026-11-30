@@ -23,6 +23,7 @@ import '../domain/daily_verse.dart';
 import 'wasia_lessons.dart' show Lesson, lettersLessonsProvider;
 import '../../reading/presentation/quran_snippet_views.dart';
 import 'widgets/course_browser.dart';
+import 'widgets/daily_goal_card.dart';
 import 'widgets/parent_gate.dart';
 import 'widgets/path_ux_widgets.dart';
 import 'widgets/start_here_card.dart';
@@ -441,6 +442,7 @@ class _AcademyHomeScreenState
               ],
               const SizedBox(height: 12),
               const WeeklyRhythmCard(),
+              const DailyGoalCard(),
               const SizedBox(height: 16),
               // The Child track also opens the short surahs and duas made
               // for children (the same lists child mode uses).
