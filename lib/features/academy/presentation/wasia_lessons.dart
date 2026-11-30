@@ -234,7 +234,7 @@ class LettersLessonsScreen extends ConsumerWidget {
                                 child: Icon(Icons.check_circle_outline,
                                     color: AppColors.goldLight, size: 18),
                               ),
-                            const Icon(Icons.chevron_right, matchTextDirection: true,
+                            const Icon(Icons.chevron_right,
                                 color: AppColors.gold, size: 18),
                           ],
                         ),
@@ -260,7 +260,7 @@ class LettersLessonsScreen extends ConsumerWidget {
                                 style: AppText.bodyMuted.copyWith(fontSize: 12)),
                           ],
                         )),
-                        const Icon(Icons.chevron_right, matchTextDirection: true,
+                        const Icon(Icons.chevron_right,
                             color: AppColors.gold, size: 18),
                       ]),
                     ),
@@ -568,8 +568,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                           });
                         },
                         iconAlignment: IconAlignment.end,
-                        icon: const Icon(Icons.arrow_forward_ios,
-            size: 14, matchTextDirection: true),
+                        icon: const Icon(Icons.arrow_forward_ios, size: 14),
                         label: Text(
                           last ? 'Finish' : 'Next',
                           style: const TextStyle(
@@ -583,7 +582,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                           key: const Key('finish-next-lesson'),
                           onPressed: () => _finish(lesson, nextId: nextId),
                           iconAlignment: IconAlignment.end,
-                          icon: const Icon(Icons.skip_next, matchTextDirection: true,
+                          icon: const Icon(Icons.skip_next,
                               size: 16, color: AppColors.gold),
                           label: Text('Finish and go to the next lesson',
                               style: AppText.bodyMuted),

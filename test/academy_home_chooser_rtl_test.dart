@@ -128,7 +128,7 @@ void main() {
             description: 'chevron_right icon');
         expect(chevrons, findsWidgets);
         for (final Icon i in tester.widgetList<Icon>(chevrons)) {
-          expect(i.matchTextDirection, isTrue);
+          expect(i.icon!.matchTextDirection, isTrue);
         }
         for (final String k in <String>['start-letters-check', 'start-path-check']) {
           expect(tester.getSize(find.byKey(Key(k))).height,

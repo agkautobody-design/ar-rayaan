@@ -431,7 +431,7 @@ class _AcademyHomeScreenState
                         ),
                       ),
                       const Icon(
-                        Icons.chevron_right, matchTextDirection: true,
+                        Icons.chevron_right,
                         color: AppColors.gold,
                       ),
                     ],
@@ -685,7 +685,7 @@ class _SchoolRow extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 12, color: AppColors.goldLight)),
             ),
-            const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold, size: 18),
+            const Icon(Icons.chevron_right, color: AppColors.gold, size: 18),
           ],
         ),
       ),
@@ -717,7 +717,7 @@ class _LibraryRow extends StatelessWidget {
             Expanded(
               child: Text(title, style: AppText.body.copyWith(fontSize: 13)),
             ),
-            const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold, size: 16),
+            const Icon(Icons.chevron_right, color: AppColors.gold, size: 16),
           ],
         ),
       ),
@@ -1000,7 +1000,7 @@ class _LettersHero extends ConsumerWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
+          const Icon(Icons.chevron_right, color: AppColors.gold),
         ],
       ),
     );
@@ -1038,7 +1038,7 @@ class _TeacherCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
+          const Icon(Icons.chevron_right, color: AppColors.gold),
         ],
       ),
     );
@@ -1072,7 +1072,7 @@ class _FamilyCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
+          const Icon(Icons.chevron_right, color: AppColors.gold),
         ],
       ),
     );

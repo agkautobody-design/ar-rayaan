@@ -93,7 +93,7 @@ class StartHereCard extends ConsumerWidget {
               subtitle:
                   Text(p.why, style: AppText.bodyMuted.copyWith(fontSize: 12)),
               trailing:
-                  const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
+                  const Icon(Icons.chevron_right, color: AppColors.gold),
               onTap: () => context.go(p.route),
             ),
         ],
