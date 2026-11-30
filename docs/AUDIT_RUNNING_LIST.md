@@ -17,9 +17,9 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [ ] Hifz Planner (/academy/hifz)
 - [ ] Seerah Journey
 - [ ] Family Quiz
-- [ ] Hijrah Journey
-- [ ] Good Deeds
-- [ ] Flashcards
+- [x] Hijrah Journey: 5 stops with sources and closing ayah scroll fine (30 Nov)
+- [x] Good Deeds: ticks save, "Done today" count updates, 6 deeds (30 Nov)
+- [x] Flashcards: turn over, study again, I knew this, known counter work for first cards (30 Nov); end of 10 not reached
 - [ ] Names Memory
 - [ ] Maze Escape
 - [ ] Math Quest
