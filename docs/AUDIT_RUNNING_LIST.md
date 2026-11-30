@@ -1,0 +1,98 @@
+# Games + Wasia Academy audit: running task list
+
+Owner ask (Nov 30 2026): finish checking every game and Wasia Academy in the live browser (ease of use, icons, buttons, bugs), research and compare apps like Wasia Academy, close every gap so Wasia Academy beats them combined, never forget an item. Update this file after EVERY task: tick the box, add the date and the PR number. A scheduled run reads this file and continues with the first open item. Nothing is "done" until it is seen working live.
+
+Live site: https://ar-rayaan.onrender.com (web build deploys from main). Test at phone size (375x812) and elder mode. Reset the browser viewport to desktop afterwards.
+
+Rules for every item: branch off main, PR, CI green, squash-merge, "Build & Deploy Web" success, then look at it live. Commit trailers per the session. No half-built modules.
+
+## A. Games: hand-play every game to the end (phone size, check icons, buttons, text, back/close, sound, win/lose screens, elder mode)
+Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wrong-answer path only), Stories Trivia (one question).
+- [ ] Pattern: watch the symbol playback, win a round, win all 6 rounds, "Watch again"
+- [ ] Jigsaw: full solve at 12 / 16 / 36; investigate "Placed: 0 of 16" while a piece sits in a cell; Peek
+- [x] Qur'an Knowledge (qk): full 5-question game, results, review answers work (30 Nov). Setup Start button only at bottom after scrolling; blank hero arch banner on game screens (open)
+- [x] Stories Trivia: full 10-question solo game, hints (hides two wrong answers, count drops), results work (30 Nov). Pass-and-play not yet played
+- [x] The 99 Names (names99): one-at-a-time flip card, Next, All 99 list, settings gear work (30 Nov)
+- [x] Lineage Challenge: full 8-round game, score, correct/wrong reveal, end dialog work (30 Nov). Notes: Next button moves with explanation length (not fixed); end dialog 'Done' returns to hub with no Play again
+- [ ] Hifz Planner (/academy/hifz)
+- [x] Seerah Journey: 30 chapters list, chapter opens to 2 questions with source note and tick (30 Nov); full 30 not played; no story text before the quiz (check intent)
+- [x] Family Quiz: two-team question screen loads (30 Nov); full match and scoring not yet played
+- [x] Hijrah Journey: 5 stops with sources and closing ayah scroll fine (30 Nov)
+- [x] Good Deeds: ticks save, "Done today" count updates, 6 deeds (30 Nov)
+- [x] Flashcards: turn over, study again, I knew this, known counter work for first cards (30 Nov); end of 10 not reached
+- [x] Names Memory (/games/memory): 16-card grid, two flips count a try and flip back on mismatch (30 Nov); full match not played
+- [x] Maze Escape: arrows move one cell and count, maze 1 solved by arrows, advanced to maze 2 of 24 (30 Nov). Finger-slide not tested
+- [x] Math Quest: question 1 correct shows tick and Next (30 Nov). Note: score label stays 0 until Next (same in Lineage)
+- [x] Sliding Tile: tap-next-to-gap moves tile, move counter updates (30 Nov); full solve not done
+- [x] Number Merge: arrows move and merge, new tiles spawn, totals update (30 Nov); 2048 win and game over not reached
+- [x] Logic Grid: solved from clues, "Solved" screen and Back to Games (30 Nov)
+- [x] Colour Sort: solved in 17 pours, "Sorted" screen and Back to Games (30 Nov)
+- [x] Memory Numbers: number shows, hides, keypad + Check appears (30 Nov); typed-answer path not played
+- [x] Clue Hunt: symbols fill the code, Try this code gives "in place / elsewhere" feedback, try 2 of 8 (30 Nov); win not reached
+- [x] Sudoku: board loads, cell selects with row/column highlight, mistakes counter 0/3 (30 Nov); full solve not done
+- [x] Shape Quest: question 1 shows wrong/correct reveal and Next (30 Nov); full 10 not played
+- [x] Chess (Shatranj, route /games/shatranj): Resume game, Hadi reply to e4, undo/hint/draw/resign/settings/leave/restart buttons present (30 Nov). Pass-and-play not played; /games/chess is Not found
+- [x] Ludo: 2-player vs Hadi, Roll the Dice, Hadi rolls and says no move (30 Nov); full game not played
+- [x] Connect 4: vs computer easy, drops alternate with computer replies (30 Nov); win/draw screen not reached
+- [x] Draughts: vs computer easy, tap piece shows green squares, move made, computer replied, "you must capture" rule shown (30 Nov); full game not played
+- [ ] Games hub: every tile opens, icons match, back works, "Invite a friend" on every game that has it
+- [ ] Every fix found above: PR, merged, deployed, re-checked live
+
+## B. Online play with a friend (invite code for every game that is not solo)
+Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
+- [ ] Re-test create/join/race for chess, ludo, connect4, draughts, trivia/stories/qk, memory, maze, mathquest, pattern, sliding, merge, logicgrid, colorsort, tower, matching, jigsaw, hajjmapchallenge, memnum, cluehunt, sudoku, shapes
+- [ ] Seerah Journey and Family Quiz online (not built)
+- [ ] Point the app at the community backend (COMMUNITY_BACKEND=http + COMMUNITY_API_URL) when owner agrees
+
+## C. Wasia Academy: audit every screen (phone + elder mode)
+- [ ] Inventory: list every Academy route (31 under /academy plus letters, lessons, courses, player, review, kids, parent chat, teachers' corner)
+- [ ] Gate / entry (/academy/gate), Continue hero, daily verse, reminders
+- [ ] Letter school: every letter, audio, tracing/quiz, progress, parent view
+- [ ] Wasia the AI teacher: student voice, parent voice, Teachers' Corner; offline answers; wrong/unsafe answers
+- [ ] Courses: hifz, arabic-language, aqeedah, hadith, seerah, history, stories, character, family-life, youth, womens, transactions, end-of-life, dawah, health, hisn, hajj-umrah-pack, ramadan-mode, qa, dua
+- [ ] Review queue, dhikr, audio packs, player (adhan, naats, nasheeds), playlists
+- [ ] Kids corner and children's privacy
+- [ ] Every button, icon, back/close, empty state, loading state, error state
+- [ ] Fix every bug found: PR, merged, deployed, re-checked live
+
+## D. Research: apps like Wasia Academy, reviews, comparison
+- [ ] Pick the comparison set (Quran/Arabic/tajwid learning, kids Islamic learning, hifz, Islamic course apps, general learning apps that set the bar: Duolingo etc.)
+- [ ] Per app: features, pricing, content depth, what users praise, what users complain about (App Store / Play reviews, Reddit, articles), with sources
+- [ ] Feature matrix: Wasia Academy vs each app
+- [ ] Gap list ranked by impact; each gap becomes a build item in section E
+- [ ] Write findings to docs/product/wasia_competitor_research.md
+
+## E. Close the gaps so Wasia Academy beats them combined
+(Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
+- [ ] E1 Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
+- [ ] E2 Offline audio packs for letters and each course's ayat
+- [ ] E3 Letter tracing + pronunciation check (needs owner decision on voice tech)
+- [ ] E4 Parent mastery dashboard
+- [ ] E5 Kids placement test and graded path
+- [ ] E6 Quizzes for static schools; bring 23 Path lessons to v3
+- [ ] E7 Tajweed deck beyond 6 cards
+- [ ] E8 Daily goal and gentle motivation (no streak pressure)
+- [ ] E9 Elder-mode and RTL pass over Academy
+- [ ] E10 Recitation feedback (owner decision: speech tech, scholar review)
+- [ ] E11 Teacher/homeschool mode (unused teacher voice)
+Source: docs/product/wasia_competitor_research.md Part 4
+
+## F. Owner-only items (remind every run)
+- [ ] Firestore rules deploy permission (see B)
+- [ ] Natural-voice audio / nasheed keys
+- [ ] Quran translation languages
+- [ ] Scholar review of content marked "Scholar review needed"
+- [ ] Android notifications: need phone model + Android version + app or website
+- [ ] Release a new Android build (daily hadith rotation fix is on web only until then)
+
+## G. Known earlier issues still open
+- [ ] Startup speed (cold load over 25 s, 9.3 MB script, 5.3 MB CanvasKit, ~1100 requests)
+- [ ] Rating prompt appears on first open (timing)
+- [ ] Splash stall after cache clear
+- [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
+- [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
+- [ ] Broader "audit everything" pass of Ar-Rayaan
+
+## H. Log
+- 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
+- 2026-11-30: list created.
