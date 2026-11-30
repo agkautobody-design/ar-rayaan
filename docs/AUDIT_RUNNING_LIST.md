@@ -12,8 +12,8 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [ ] Jigsaw: full solve at 12 / 16 / 36; investigate "Placed: 0 of 16" while a piece sits in a cell; Peek
 - [x] Qur'an Knowledge (qk): full 5-question game, results, review answers work (30 Nov). Setup Start button only at bottom after scrolling; blank hero arch banner on game screens (open)
 - [x] Stories Trivia: full 10-question solo game, hints (hides two wrong answers, count drops), results work (30 Nov). Pass-and-play not yet played
-- [ ] The 99 Names (names99)
-- [ ] Lineage Challenge
+- [x] The 99 Names (names99): one-at-a-time flip card, Next, All 99 list, settings gear work (30 Nov)
+- [x] Lineage Challenge: full 8-round game, score, correct/wrong reveal, end dialog work (30 Nov). Notes: Next button moves with explanation length (not fixed); end dialog 'Done' returns to hub with no Play again
 - [ ] Hifz Planner (/academy/hifz)
 - [ ] Seerah Journey
 - [ ] Family Quiz
@@ -94,4 +94,5 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] Broader "audit everything" pass of Ar-Rayaan
 
 ## H. Log
+- 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
 - 2026-11-30: list created.
