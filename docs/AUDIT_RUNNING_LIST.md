@@ -64,15 +64,15 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
-- [ ] E1 Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
+- [~] E1 (PR #430 live: progress route, greeting, analytics, letter audio live-checked; still open: Family Management email/grade owner decision, library rows, avatar clip, orphan LettersSchoolScreen) Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
 - [ ] E2 Offline audio packs for letters and each course's ayat
 - [ ] E3 Letter tracing + pronunciation check (needs owner decision on voice tech)
-- [ ] E4 Parent mastery dashboard
+- [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
-- [ ] E6 Quizzes for static schools; bring 23 Path lessons to v3
+- [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); bring 23 Path lessons to v3 STILL OPEN
 - [ ] E7 Tajweed deck beyond 6 cards
-- [ ] E8 Daily goal and gentle motivation (no streak pressure)
-- [ ] E9 Elder-mode and RTL pass over Academy
+- [x] E8 (PR #431, live-checked 30 Nov) Daily goal and gentle motivation (no streak pressure)
+- [x] E9 (PR #433, 30 Nov; verify live at phone size) Elder-mode and RTL pass over Academy
 - [ ] E10 Recitation feedback (owner decision: speech tech, scholar review)
 - [ ] E11 Teacher/homeschool mode (unused teacher voice)
 Source: docs/product/wasia_competitor_research.md Part 4
@@ -92,6 +92,8 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
 - [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
 - [ ] Broader "audit everything" pass of Ar-Rayaan
+
+- [ ] E16 Nothing calls recordProgress, so child progress (academy_progress/{childUid}/entries) is never written and the parent summary (PR #434) stays empty; wire lesson completion to write it for child profiles. Review-due is device-local, not per child.
 
 ## H. Log
 - 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
