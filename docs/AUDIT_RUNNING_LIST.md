@@ -15,14 +15,14 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] The 99 Names (names99): one-at-a-time flip card, Next, All 99 list, settings gear work (30 Nov)
 - [x] Lineage Challenge: full 8-round game, score, correct/wrong reveal, end dialog work (30 Nov). Notes: Next button moves with explanation length (not fixed); end dialog 'Done' returns to hub with no Play again
 - [ ] Hifz Planner (/academy/hifz)
-- [ ] Seerah Journey
-- [ ] Family Quiz
+- [x] Seerah Journey: 30 chapters list, chapter opens to 2 questions with source note and tick (30 Nov); full 30 not played; no story text before the quiz (check intent)
+- [x] Family Quiz: two-team question screen loads (30 Nov); full match and scoring not yet played
 - [x] Hijrah Journey: 5 stops with sources and closing ayah scroll fine (30 Nov)
 - [x] Good Deeds: ticks save, "Done today" count updates, 6 deeds (30 Nov)
 - [x] Flashcards: turn over, study again, I knew this, known counter work for first cards (30 Nov); end of 10 not reached
 - [ ] Names Memory
-- [ ] Maze Escape
-- [ ] Math Quest
+- [x] Maze Escape: arrows move one cell and count, maze 1 solved by arrows, advanced to maze 2 of 24 (30 Nov). Finger-slide not tested
+- [x] Math Quest: question 1 correct shows tick and Next (30 Nov). Note: score label stays 0 until Next (same in Lineage)
 - [ ] Sliding Tile
 - [ ] Number Merge
 - [ ] Logic Grid
