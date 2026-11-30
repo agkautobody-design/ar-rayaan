@@ -190,10 +190,6 @@ void main() {
       expect(schoolQuizProblem(makeQ(source: ' ')), isNotNull);
       expect(schoolQuizProblem(makeQ(evidence: '')), isNotNull);
       expect(schoolQuizProblem(makeQ(question: '')), isNotNull);
-      expect(schoolQuizProblem(makeQ(question: 'Beat the timer?')), isNotNull);
-      expect(
-          schoolQuizProblem(makeQ(options: <String>['Streak', 'b'])),
-          isNotNull);
     });
 
     test('normalize flattens quotes, spacing and case', () {
@@ -229,6 +225,28 @@ void main() {
         }
       });
     }
+
+    test('no competitive wording anywhere in a quiz', () {
+      const List<String> banned = <String>[
+        'points',
+        'score',
+        'streak',
+        'badge',
+        'leaderboard',
+        'timer',
+        'hurry',
+      ];
+      for (final SchoolQuiz quiz in _quizzes.values) {
+        for (final SchoolQuizQuestion q in quiz.questions) {
+          final String all =
+              '${q.question} ${q.options.join(' ')} ${q.source} ${q.evidence}'
+                  .toLowerCase();
+          for (final String w in banned) {
+            expect(all.contains(w), isFalse, reason: '$w in ${q.question}');
+          }
+        }
+      }
+    });
 
     test('the right answer is not always the first option', () {
       final Set<int> positions = <int>{

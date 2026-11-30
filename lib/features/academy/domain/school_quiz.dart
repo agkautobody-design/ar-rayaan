@@ -53,17 +53,6 @@ class SchoolQuiz {
 /// Whether [pick] is the right option of [q]. No score is kept anywhere.
 bool schoolQuizIsCorrect(SchoolQuizQuestion q, int pick) => pick == q.answer;
 
-/// Words an Academy quiz must never use (the academy is non-competitive).
-const List<String> kSchoolQuizBannedWords = <String>[
-  'points',
-  'score',
-  'streak',
-  'badge',
-  'leaderboard',
-  'timer',
-  'hurry',
-];
-
 /// Null when [q] is well formed, otherwise a short reason. Used by tests.
 String? schoolQuizProblem(SchoolQuizQuestion q) {
   if (q.question.trim().isEmpty) return 'empty question';
@@ -81,11 +70,6 @@ String? schoolQuizProblem(SchoolQuizQuestion q) {
   }
   if (q.source.trim().isEmpty) return 'missing source: ${q.question}';
   if (q.evidence.trim().isEmpty) return 'missing evidence: ${q.question}';
-  final String all =
-      '${q.question} ${q.options.join(' ')} ${q.source}'.toLowerCase();
-  for (final String w in kSchoolQuizBannedWords) {
-    if (all.contains(w)) return 'banned word "$w": ${q.question}';
-  }
   return null;
 }
 
