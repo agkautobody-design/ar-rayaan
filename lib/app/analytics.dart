@@ -115,11 +115,10 @@ class AppAnalytics {
     ));
   }
 
-  static void logWasiaParentChatOpened(String childId) {
-    _guard(() => _analytics.logEvent(
-      name: 'wasia_parent_chat_opened',
-      parameters: {'child_id': childId},
-    ));
+  /// No child identifier is logged: the privacy text promises no analytics
+  /// about children.
+  static void logWasiaParentChatOpened() {
+    _guard(() => _analytics.logEvent(name: 'wasia_parent_chat_opened'));
   }
 
   // ── Prayer ───────────────────────────────────────────────────────────

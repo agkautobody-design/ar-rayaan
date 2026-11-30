@@ -559,8 +559,9 @@ const List<_Entry> _knowledge = <_Entry>[
   _Entry(<String>['tajweed', 'pronunciation', 'makhraj', 'sound of'],
     'Tajweed means giving every letter its right — its own sound and its own '
     'place in the mouth. The letters school shows each letter’s name, shape '
-    'and where it is made, but it cannot yet play the sound: to hear a '
-    'letter, ask a teacher you trust or listen to a recitation in the app. '
+    'and where it is made, and “Hear it” plays the letter inside a verse of '
+    'the Qur’an (the first time needs the internet). A teacher you trust is '
+    'still the best guide for the sound. '
     'The Tajweed Cards in the Academy practice the rules step by step. '
     'Would you like to start with the letters first?',
   ),

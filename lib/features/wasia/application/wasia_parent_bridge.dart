@@ -36,6 +36,12 @@ class WasiaMessage {
   );
 }
 
+/// True only for a message that opens with a greeting. Matches whole words,
+/// so "this", "which" or "children" never trigger it, and "how are they
+/// doing" is left for the progress answer.
+bool isParentGreeting(String lower) =>
+    RegExp(r'^\s*(hello|hi|hey|salam|salaam|as-?salam\w*)\b').hasMatch(lower);
+
 class WasiaParentBridge {
   WasiaParentBridge({
     required this.firestore,
@@ -82,7 +88,7 @@ class WasiaParentBridge {
   Future<String> _generateWasiaResponse(String parentUid, String? childId, String parentText) async {
     final lower = parentText.toLowerCase();
 
-    if (lower.contains('hello') || lower.contains('hi') || lower.contains('salam') || lower.contains('how are')) {
+    if (isParentGreeting(lower)) {
       return "Wa alaykum as-salam! I'm Wasia, your child's learning companion. How can I help you today? You can ask about their progress, test scores, or what they're studying.";
     }
 
