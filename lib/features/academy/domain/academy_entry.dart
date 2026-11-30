@@ -6,6 +6,7 @@ library;
 
 import 'academy_models.dart';
 import 'course_manifest.dart';
+import 'learner_path.dart';
 import 'next_lesson.dart';
 
 /// The three doors on a first visit.
@@ -24,6 +25,13 @@ extension AcademyDoorX on AcademyDoor {
   String? get track => switch (this) {
         AcademyDoor.newToIslam => 'adult',
         AcademyDoor.myChild => 'child',
+        AcademyDoor.returning => null,
+      };
+
+  /// The learning level this door implies, or null to leave it unasked.
+  LearnerLevel? get level => switch (this) {
+        AcademyDoor.newToIslam => LearnerLevel.fresh,
+        AcademyDoor.myChild => LearnerLevel.fresh,
         AcademyDoor.returning => null,
       };
 

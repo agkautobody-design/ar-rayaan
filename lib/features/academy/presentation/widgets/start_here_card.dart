@@ -58,7 +58,7 @@ class StartHereCard extends ConsumerWidget {
           // a two-minute check suggests where to begin. Optional, never marked.
           if (level == LearnerLevel.basics || level == LearnerLevel.deeper)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const Key('start-letters-check'),
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
@@ -72,7 +72,7 @@ class StartHereCard extends ConsumerWidget {
             ),
           if (level == LearnerLevel.basics || level == LearnerLevel.deeper)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const Key('start-path-check'),
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
@@ -93,7 +93,7 @@ class StartHereCard extends ConsumerWidget {
               subtitle:
                   Text(p.why, style: AppText.bodyMuted.copyWith(fontSize: 12)),
               trailing:
-                  const Icon(Icons.chevron_right, color: AppColors.gold),
+                  const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
               onTap: () => context.go(p.route),
             ),
         ],

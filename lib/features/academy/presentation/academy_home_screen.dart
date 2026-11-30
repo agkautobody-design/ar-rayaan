@@ -20,6 +20,7 @@ import '../domain/academy_entry.dart';
 import '../domain/academy_models.dart';
 import '../domain/continue_hero.dart';
 import '../domain/daily_verse.dart';
+import '../domain/learner_path.dart';
 import 'wasia_lessons.dart' show Lesson, lettersLessonsProvider;
 import '../../reading/presentation/quran_snippet_views.dart';
 import 'widgets/course_browser.dart';
@@ -430,13 +431,13 @@ class _AcademyHomeScreenState
                         ),
                       ),
                       const Icon(
-                        Icons.chevron_right,
+                        Icons.chevron_right, matchTextDirection: true,
                         color: AppColors.gold,
                       ),
                     ],
                   ),
                 ),
-              if (!layout.simpleCopy) ...<Widget>[
+              if (!layout.simpleCopy && !showDoor) ...<Widget>[
                 const SizedBox(height: 12),
                 const StartHereCard(),
               ],
@@ -580,13 +581,13 @@ class _TodayStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Expanded(child: Column(
       children: <Widget>[
         Text(value, style: AppText.displayMedium.copyWith(fontSize: 22)),
         const SizedBox(height: 2),
         Text(label, style: AppText.bodyMuted, textAlign: TextAlign.center),
       ],
-    );
+    ));
   }
 }
 
@@ -684,7 +685,7 @@ class _SchoolRow extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 12, color: AppColors.goldLight)),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.gold, size: 18),
+            const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold, size: 18),
           ],
         ),
       ),
@@ -716,7 +717,7 @@ class _LibraryRow extends StatelessWidget {
             Expanded(
               child: Text(title, style: AppText.body.copyWith(fontSize: 13)),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.gold, size: 16),
+            const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold, size: 16),
           ],
         ),
       ),
@@ -846,6 +847,13 @@ class _FrontDoorCard extends ConsumerWidget {
 
   Future<void> _go(BuildContext context, WidgetRef ref, AcademyDoor d) async {
     await ref.read(academyDoorProvider.notifier).choose(d);
+    // One question, not two: a first-timer's door also records the level
+    // (never overriding one already chosen). "I'm coming back" leaves it
+    // open; the Start-here card then asks it gently.
+    final LearnerLevel? level = d.level;
+    if (level != null && ref.read(learnerLevelProvider) == null) {
+      await ref.read(learnerLevelProvider.notifier).set(level);
+    }
     final String? route = d.route;
     if (route != null && context.mounted) context.go(route);
   }
@@ -876,7 +884,7 @@ class _FrontDoorCard extends ConsumerWidget {
       );
       final ButtonStyle style = ButtonStyle(
         minimumSize: const WidgetStatePropertyAll<Size>(Size(0, 56)),
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
       );
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -992,7 +1000,7 @@ class _LettersHero extends ConsumerWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.gold),
+          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
         ],
       ),
     );
@@ -1030,7 +1038,7 @@ class _TeacherCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.gold),
+          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
         ],
       ),
     );
@@ -1064,7 +1072,7 @@ class _FamilyCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.gold),
+          const Icon(Icons.chevron_right, matchTextDirection: true, color: AppColors.gold),
         ],
       ),
     );

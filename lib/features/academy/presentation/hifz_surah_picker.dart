@@ -59,7 +59,7 @@ class HifzSurahPicker extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(48, 48),
               foregroundColor: AppColors.gold,
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
             ),
             onPressed: () => _open(context),
             child: Row(
