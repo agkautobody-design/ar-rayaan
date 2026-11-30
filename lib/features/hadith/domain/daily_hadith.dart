@@ -191,6 +191,29 @@ abstract final class DailyHadiths {
   }
 }
 
+/// Which "Hadiths for Our Times" entry is today's. Entries about Jumu'ah (id
+/// contains `jumuah`) are served on Fridays only, rotating week by week; every
+/// other day walks the rest of the library one entry per day. The old rule
+/// (day-of-year modulo the list length) put a Friday hadith on a Monday
+/// whenever the daily job added or removed an entry.
+int dailyEntryIndex(List<String> ids, DateTime now) {
+  if (ids.isEmpty) return 0;
+  final int days = DateTime.utc(now.year, now.month, now.day)
+      .difference(DateTime.utc(2024, 1, 1))
+      .inDays;
+  final List<int> friday = <int>[
+    for (int i = 0; i < ids.length; i++)
+      if (ids[i].contains('jumuah')) i,
+  ];
+  final List<int> other = <int>[
+    for (int i = 0; i < ids.length; i++)
+      if (!ids[i].contains('jumuah')) i,
+  ];
+  if (friday.isEmpty || other.isEmpty) return days % ids.length;
+  if (now.weekday == DateTime.friday) return friday[(days ~/ 7) % friday.length];
+  return other[days % other.length];
+}
+
 /// Days since Jan 1 of [d]'s year (0-based), kept dependency-free.
 int dayOfYear(DateTime d) =>
     DateTime.utc(d.year, d.month, d.day)
