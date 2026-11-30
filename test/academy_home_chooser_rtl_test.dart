@@ -1,6 +1,5 @@
 import 'package:ar_rayaan/app/core/providers.dart';
 import 'package:ar_rayaan/app/theme/app_theme.dart';
-import 'package:ar_rayaan/features/academy/application/academy_providers.dart';
 import 'package:ar_rayaan/features/academy/domain/academy_entry.dart';
 import 'package:ar_rayaan/features/academy/domain/learner_path.dart';
 import 'package:ar_rayaan/features/academy/presentation/academy_home_screen.dart';
@@ -76,6 +75,7 @@ void main() {
       await tester.pumpWidget(
           await _wrap(dir: TextDirection.ltr, scale: 1.0));
       await tester.pumpAndSettle();
+      await _reveal(tester, find.byKey(const Key('door-returning')));
       await tester.tap(find.byKey(const Key('door-returning')));
       await tester.pumpAndSettle();
       final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -105,6 +105,7 @@ void main() {
           'track-child',
           'track-adult',
         ]) {
+          await _reveal(tester, find.byKey(Key(k)));
           final Size s = tester.getSize(find.byKey(Key(k)));
           expect(s.height, greaterThanOrEqualTo(48), reason: k);
         }
@@ -131,6 +132,7 @@ void main() {
           expect(i.icon!.matchTextDirection, isTrue);
         }
         for (final String k in <String>['start-letters-check', 'start-path-check']) {
+          await _reveal(tester, find.byKey(Key(k)));
           expect(tester.getSize(find.byKey(Key(k))).height,
               greaterThanOrEqualTo(48),
               reason: k);
