@@ -418,7 +418,6 @@ class _MathQuestState extends State<MathQuestScreen> {
   }
 
   void _next() {
-    if (_picked == _qs[_i].answer) _score++;
     _race.report(_i + 1, _qs.length, _score);
     if (_i == _qs.length - 1) {
       _race.finish(_qs.length, _score);
@@ -479,7 +478,12 @@ class _MathQuestState extends State<MathQuestScreen> {
                   ? const Color(0xFF7FD1A8)
                   : (wrong ? const Color(0xFFE8A07F) : null);
               final Widget card = GamePanel(
-                onTap: answered ? null : () => setState(() => _picked = o),
+                onTap: answered
+                    ? null
+                    : () => setState(() {
+                          _picked = o;
+                          if (o == q.answer) _score++;
+                        }),
                 semanticsLabel:
                     tag == null ? null : '${q.options[o]}. $tag',
                 child: Row(children: <Widget>[

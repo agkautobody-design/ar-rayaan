@@ -63,6 +63,10 @@ class _JigsawState extends State<JigsawScreen> {
   int? _drag;
   int? _dragPointer;
   int _drops = 0;
+  // The piece last dropped on the board but not in its place, and a counter
+  // that restarts its short cue.
+  int? _cueIndex;
+  int _cueToken = 0;
   bool _peek = false;
   late Stopwatch _clock;
   Duration? _finishedIn;
@@ -107,6 +111,7 @@ class _JigsawState extends State<JigsawScreen> {
     _drag = null;
     _dragPointer = null;
     _drops = 0;
+    _cueIndex = null;
     _peek = false;
     _finishedIn = null;
     _clock = Stopwatch()..start();
@@ -153,9 +158,16 @@ class _JigsawState extends State<JigsawScreen> {
       _drag = null;
       _dragPointer = null;
       _drops++;
-      _tryClick(i);
+      if (!_tryClick(i) && _overBoard(i)) {
+        _cueIndex = i;
+        _cueToken++;
+      }
     });
   }
+
+  /// True when piece [i] rests mainly over the board, not in the tray.
+  bool _overBoard(int i) =>
+      _pos[i].dy + _cut.pieces[i].height / 2 <= 1;
 
   /// Clicks piece [i] into its place if it was dropped close enough.
   bool _tryClick(int i) {
@@ -413,6 +425,11 @@ class _JigsawState extends State<JigsawScreen> {
         ],
       ),
     );
+    final Widget cued = _Nudge(
+      token: _cueIndex == i ? _cueToken : 0,
+      clipper: _PathClipper(path, i, b),
+      child: face,
+    );
     final int row = i ~/ _cut.cols + 1;
     final int col = i % _cut.cols + 1;
     return AnimatedPositioned(
@@ -439,7 +456,7 @@ class _JigsawState extends State<JigsawScreen> {
           child: AnimatedScale(
             scale: scale,
             duration: const Duration(milliseconds: 120),
-            child: face,
+            child: cued,
           ),
         ),
       ),
@@ -568,4 +585,79 @@ class _EdgePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_EdgePainter old) => old.path != path;
+}
+
+/// A short, gentle cue for a piece dropped in the wrong place: a soft gold
+/// tint that fades, and a small sideways shake unless the system asks for
+/// reduced motion. About 300 ms, no colour of warning, no sound.
+class _Nudge extends StatefulWidget {
+  const _Nudge({
+    required this.token,
+    required this.clipper,
+    required this.child,
+  });
+
+  /// Changes each time the cue should play; 0 means none.
+  final int token;
+  final CustomClipper<Path> clipper;
+  final Widget child;
+
+  @override
+  State<_Nudge> createState() => _NudgeState();
+}
+
+class _NudgeState extends State<_Nudge> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 300),
+  );
+
+  @override
+  void didUpdateWidget(_Nudge old) {
+    super.didUpdateWidget(old);
+    if (widget.token != old.token && widget.token != 0) {
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return AnimatedBuilder(
+      animation: _c,
+      child: widget.child,
+      builder: (BuildContext context, Widget? child) {
+        final double t = _c.value;
+        final bool on = _c.isAnimating;
+        final double dx = (on && !still) ? sin(t * pi * 4) * 4 * (1 - t) : 0;
+        return Transform.translate(
+          offset: Offset(dx, 0),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              child!,
+              if (on)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ClipPath(
+                      clipper: widget.clipper,
+                      child: ColoredBox(
+                        color: AppColors.gold
+                            .withValues(alpha: 0.3 * (1 - t)),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

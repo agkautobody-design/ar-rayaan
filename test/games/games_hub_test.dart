@@ -274,6 +274,25 @@ void main() {
       });
     }
 
+    for (final String id in <String>['qk', 'stories']) {
+      testWidgets('setup of $id shows Start without scrolling at 375x812', (
+        tester,
+      ) async {
+        await pumpScreen(
+          tester,
+          GameSetupScreen(gameId: id),
+          width: 375,
+          height: 812,
+        );
+        final Finder start = find.text('Start');
+        expect(start, findsOneWidget);
+        final Rect r = tester.getRect(start);
+        expect(r.bottom, lessThanOrEqualTo(812));
+        expect(r.top, greaterThanOrEqualTo(0));
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets('the community page is honest and stays unlinked', (
       tester,
     ) async {

@@ -183,6 +183,35 @@ void main() {
       }
     });
 
+    testWidgets('a piece dropped in a wrong cell gets a brief soft cue',
+        (WidgetTester tester) async {
+      await open(tester);
+      final JigsawCut cut = shown(tester);
+      final int first = topLoose(tester, <int>{});
+      final Offset home = target(tester, cut.pieces[first]);
+      final Offset board = tester.getTopLeft(
+        find.byKey(const ValueKey<String>('jigsaw-board')),
+      );
+      final Offset mid = board + const Offset(b / 2, b / 2);
+      final Offset dest = mid + Offset(home.dx < mid.dx ? b * 0.3 : -b * 0.3, 0);
+      final Finder tint = find.descendant(
+        of: find.byKey(ValueKey<int>(first)),
+        matching: find.byType(ColoredBox),
+      );
+      final int before = tint.evaluate().length;
+
+      final TestGesture g = await tester.startGesture(tester.getCenter(face(first)));
+      await g.moveTo(dest);
+      await g.up();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Placed: 0 of ${cut.pieces.length}'), findsOneWidget);
+      expect(tint.evaluate().length, greaterThan(before));
+
+      await tester.pumpAndSettle();
+      expect(tint.evaluate().length, before);
+      expect(find.text('Placed: 0 of ${cut.pieces.length}'), findsOneWidget);
+    });
+
     testWidgets('dragging a piece home clicks it in; a wrong drop does not',
         (WidgetTester tester) async {
       await open(tester);

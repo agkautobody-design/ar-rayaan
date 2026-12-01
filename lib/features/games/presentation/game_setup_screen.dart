@@ -79,19 +79,38 @@ class _GameSetupState extends ConsumerState<GameSetupScreen> {
         ),
       );
     }
+    // The Start action is pinned under the scrolling choices so it is in
+    // view on a small phone without scrolling.
+    final List<Widget> body = _body(g);
+    final int at = body.lastIndexWhere((Widget w) => w is _StartAction);
+    final Widget? start = at < 0 ? null : body.removeAt(at);
+    final Widget list = ListView(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, start == null ? 24 : 12),
+      children: <Widget>[
+        ArchHeader(
+          title: '${g.title}: set up',
+          tagline: g.blurb,
+          band: true,
+        ),
+        ...body,
+      ],
+    );
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-        children: <Widget>[
-          ArchHeader(
-            title: '${g.title}: set up',
-            tagline: g.blurb,
-            band: true,
-          ),
-          ..._body(g),
-        ],
-      ),
+      body: start == null
+          ? list
+          : Column(
+              children: <Widget>[
+                Expanded(child: list),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                    child: start,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 
@@ -425,9 +444,8 @@ class _GameSetupState extends ConsumerState<GameSetupScreen> {
       );
     }
 
-    out.add(const SizedBox(height: 8));
     out.add(
-      Center(
+      _StartAction(
         child: PlayButton(
           label: _mode == PlayMode.friends
               ? (g.kind == GameEngineKind.board
@@ -606,4 +624,15 @@ class _Group extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The primary Start button of the setup form; the screen pins it under the
+/// scrolling choices.
+class _StartAction extends StatelessWidget {
+  const _StartAction({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(child: child);
 }
