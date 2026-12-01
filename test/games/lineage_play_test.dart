@@ -11,6 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  /// Lets the real-I/O asset read finish, then draws the result.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+
   Future<void> open(WidgetTester tester, {String? raceCode}) async {
     tester.view.physicalSize = const Size(430, 2400);
     tester.view.devicePixelRatio = 1;
@@ -26,14 +34,6 @@ void main() {
       ),
     ));
     await settle(tester);
-  }
-
-  /// Lets the real-I/O asset read finish, then draws the result.
-  Future<void> settle(WidgetTester tester) async {
-    await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 300)));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
   }
 
   Finder label(int round) => find.textContaining('ROUND $round OF');
