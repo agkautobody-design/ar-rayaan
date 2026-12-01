@@ -25,7 +25,15 @@ void main() {
         home: LineageChallengeScreen(seed: 7, raceCode: raceCode),
       ),
     ));
-    await tester.pump(const Duration(milliseconds: 200));
+    await settle(tester);
+  }
+
+  /// Lets the real-I/O asset read finish, then draws the result.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
   }
 
   Finder label(int round) => find.textContaining('ROUND $round OF');
@@ -72,8 +80,7 @@ void main() {
     expect(find.text('Done'), findsOneWidget);
 
     await tester.tap(find.text('Play again'));
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.pump(const Duration(milliseconds: 200));
+    await settle(tester);
     expect(find.text('Journey complete'), findsNothing);
     expect(label(1), findsOneWidget);
     expect(find.textContaining('SCORE 0'), findsOneWidget);
