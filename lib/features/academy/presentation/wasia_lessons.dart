@@ -23,7 +23,7 @@ import '../domain/letters_data.dart';
 import '../application/letter_audio_provider.dart';
 import '../domain/letters_meta.dart';
 import 'widgets/active_child_banner.dart';
-import 'widgets/path_ux_widgets.dart';
+import 'letters_placement_screen.dart';
 import 'widgets/wasia_thread.dart';
 
 class LessonStep {
@@ -193,7 +193,7 @@ class LettersLessonsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             const ActiveChildBanner(),
-            const PlacementQuizCard(),
+            const LettersPlacementCard(),
             const SizedBox(height: 12),
             for (final u in units)
               ...[
