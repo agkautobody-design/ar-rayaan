@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'dart:convert';
 
 import 'package:flutter/material.dart' hide Text;
@@ -15,6 +16,7 @@ import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/speak_button.dart';
 import '../application/academy_providers.dart';
 import '../application/child_age_band.dart';
+import '../application/child_progress_writer.dart';
 import '../application/family_service.dart';
 import '../application/wasia_controller.dart';
 import '../domain/academy_models.dart' show LessonProgress;
@@ -310,6 +312,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
   // True once any quiz in this run was answered wrongly (drives 'walked').
   bool _quizMissed = false;
   bool _finishing = false;
+  final DateTime _startedAt = DateTime.now();
 
   /// Record the lesson: device-level progress + review queue always, and
   /// the Family Wing (lesson done + mastery 'met', plus 'walked' when every
@@ -320,6 +323,12 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
     _finishing = true;
     await ref.read(academyProgressProvider.notifier).complete(lesson.id);
     ref.read(reviewQueueProvider.notifier).addLesson(lesson.id);
+    unawaited(ref.read(childProgressWriterProvider).record(
+      id: lesson.id,
+      title: lesson.title,
+      kind: ChildProgressKind.lettersLesson,
+      minutes: minutesBetween(_startedAt, DateTime.now()),
+    ));
     try {
       final FamilyService fam = ref.read(familyServiceProvider);
       final String? child = await fam.activeChildId();

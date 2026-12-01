@@ -21,6 +21,7 @@ import '../../kids/presentation/kids_corner_screen.dart';
 import '../../quran/application/quran_providers.dart';
 import '../../quran/domain/quran_models.dart';
 import '../application/academy_reminder_providers.dart';
+import '../application/child_progress_writer.dart';
 import '../application/family_service.dart';
 import '../application/wasia_controller.dart';
 import '../domain/academy_reminders.dart';
@@ -707,6 +708,12 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                           _picked == (q['answer'] as num).toInt();
                       if (wasCorrect) _score++;
                       if (_i + 1 >= qs.length) {
+                        unawaited(ref.read(childProgressWriterProvider).record(
+                          id: widget.examId,
+                          title: exam['title'] as String? ?? 'Exam',
+                          kind: ChildProgressKind.exam,
+                          score: percentScore(_score, qs.length),
+                        ));
                         final child =
                             await ref.read(familyServiceProvider).activeChildId();
                         if (child != null) {

@@ -23,6 +23,7 @@ import '../../share/application/share_service.dart';
 import '../../share/presentation/share_actions.dart';
 import '../application/academy_providers.dart';
 import '../application/academy_strings.dart';
+import '../application/child_progress_writer.dart';
 import '../application/lessons_v3_provider.dart';
 import '../application/recitation_player_provider.dart';
 import '../domain/academy_models.dart';
@@ -117,6 +118,7 @@ class LessonV3Screen extends ConsumerStatefulWidget {
 
 class _LessonV3ScreenState extends ConsumerState<LessonV3Screen> {
   late final LessonV3 _lesson;
+  final DateTime _startedAt = DateTime.now();
   late final PhraseResolver _r;
   late final RecitationPlayerNotifier _player;
   int _index = 0;
@@ -268,6 +270,12 @@ class _LessonV3ScreenState extends ConsumerState<LessonV3Screen> {
     final AcademyProgressNotifier notifier =
         ref.read(academyProgressProvider.notifier);
     await notifier.complete(_lesson.id);
+    unawaited(ref.read(childProgressWriterProvider).record(
+      id: _lesson.id,
+      title: _lesson.title,
+      kind: ChildProgressKind.lesson,
+      minutes: minutesBetween(_startedAt, DateTime.now()),
+    ));
     ref.read(reviewQueueProvider.notifier).addLesson(_lesson.id);
     if (!mounted) return;
     final AcademyLesson? next = nextLessonAfter(_lesson.id);

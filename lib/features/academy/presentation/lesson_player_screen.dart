@@ -14,6 +14,7 @@ import '../../habits/application/return_loop.dart';
 import '../../habits/presentation/quiet_done.dart';
 import '../application/academy_providers.dart';
 import '../application/academy_strings.dart';
+import '../application/child_progress_writer.dart';
 import '../application/recall_checks.dart';
 import '../application/wasia_controller.dart';
 import '../domain/academy_models.dart';
@@ -56,6 +57,7 @@ class _LessonPlayerScreenState
     extends ConsumerState<LessonPlayerScreen> {
   late int _index;
   late final AcademyLesson _lesson;
+  final DateTime _startedAt = DateTime.now();
 
   /// The lesson's steps plus its generated recall check (when it has one).
   late final List<AcademyStep> _steps;
@@ -109,6 +111,12 @@ class _LessonPlayerScreenState
     final notifier = ref.read(academyProgressProvider.notifier);
     if (_isLast) {
       await notifier.complete(_lesson.id);
+      unawaited(ref.read(childProgressWriterProvider).record(
+        id: _lesson.id,
+        title: AcademyStrings.get(_lesson.titleKey),
+        kind: ChildProgressKind.lesson,
+        minutes: minutesBetween(_startedAt, DateTime.now()),
+      ));
       ref.read(reviewQueueProvider.notifier).addLesson(_lesson.id);
       unawaited(noteReturn(ref, ReturnAct.lesson));
       final bool firstLesson = ref.read(lessonsDoneProvider) == 1;
