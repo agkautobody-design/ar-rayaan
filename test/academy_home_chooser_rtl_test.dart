@@ -4,6 +4,7 @@ import 'package:ar_rayaan/features/academy/domain/academy_entry.dart';
 import 'package:ar_rayaan/features/academy/domain/learner_path.dart';
 import 'package:ar_rayaan/features/academy/presentation/academy_home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -91,6 +92,20 @@ void main() {
 
   group('RTL and large text', () {
     for (final TextDirection dir in TextDirection.values) {
+      testWidgets('title is fully readable at text 2.0, $dir',
+          (WidgetTester tester) async {
+        SharedPreferences.setMockInitialValues(<String, Object>{});
+        _phone(tester);
+        await tester.pumpWidget(await _wrap(dir: dir, scale: 2.0));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final Finder t = find.text('Al-Wasia Academy of Sacred Knowledge');
+        expect(t, findsOneWidget);
+        final RenderParagraph p = tester.renderObject<RenderParagraph>(t);
+        expect(p.didExceedMaxLines, isFalse);
+        expect(p.maxLines, isNull);
+      });
+
       testWidgets('first visit, $dir, text 2.0: no overflow, 48dp doors',
           (WidgetTester tester) async {
         SharedPreferences.setMockInitialValues(<String, Object>{});

@@ -76,8 +76,10 @@ void main() {
       expect(find.text(withTl.translit!), findsOneWidget);
       expect(find.text('Meaning'), findsWidgets);
       expect(find.text(withTl.meaning), findsOneWidget);
-      // The one with no transliteration of its own says so (never invents one).
-      expect(find.byKey(const Key('arabic-block-missing')), findsWidgets);
+      // The one with no transliteration of its own shows no row at all
+      // (never invents one, never a placeholder).
+      expect(find.byKey(const Key('arabic-block-missing')), findsNothing);
+      expect(find.text('Transliteration not available yet'), findsNothing);
     });
 
     testWidgets('Show transliteration and Show meaning switch them off',
@@ -109,7 +111,7 @@ void main() {
       source: 'Bukhari & Muslim',
     );
 
-    testWidgets('Arabic, an honest note for the missing transliteration, meaning',
+    testWidgets('Arabic and meaning; no placeholder for the missing transliteration',
         (WidgetTester tester) async {
       await _pump(
         tester,
@@ -122,7 +124,7 @@ void main() {
       );
       expect(find.byKey(const ValueKey<String>('hadith-block-1')), findsOneWidget);
       expect(find.text(h.arabic), findsOneWidget);
-      expect(find.text('Transliteration not available yet'), findsOneWidget);
+      expect(find.text('Transliteration not available yet'), findsNothing);
       expect(find.text(h.english), findsOneWidget);
     });
   });
@@ -154,8 +156,8 @@ void main() {
       expect(find.text('Subhaanallah'), findsOneWidget);
       expect(find.text('Glory be to Allah.'), findsOneWidget);
       expect(find.text('Scholar review needed'), findsWidgets);
-      // The second line has no transliteration: the note, not an invented one.
-      expect(find.byKey(const Key('arabic-block-missing')), findsOneWidget);
+      // The second line has no transliteration: no row, no invented one.
+      expect(find.byKey(const Key('arabic-block-missing')), findsNothing);
     });
 
     testWidgets('the settings apply to the step too', (WidgetTester tester) async {

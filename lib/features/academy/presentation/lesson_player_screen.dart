@@ -951,6 +951,8 @@ class _LessonWasiaSheetState extends ConsumerState<_LessonWasiaSheet> {
   }
 
   Future<void> _send() async {
+    // Enter and the button share this guard: one send at a time.
+    if (ref.read(wasiaControllerProvider).isLoading) return;
     final String q = _input.text.trim();
     if (q.isEmpty) return;
     await ref

@@ -259,7 +259,7 @@ class ArabicBlock extends ConsumerStatefulWidget {
     this.mastered = false,
     this.testMode = false,
     this.meaningRtl = false,
-    this.showMissingNote = true,
+    this.showMissingNote = false,
     this.centered = false,
     super.key,
   });
@@ -294,7 +294,7 @@ class ArabicBlock extends ConsumerStatefulWidget {
 
   final bool meaningRtl;
 
-  /// Say "Transliteration not available yet" when there is none.
+  /// Say "Transliteration not available yet" when there is none. Off by default: no placeholder row is drawn when no transliteration exists.
   final bool showMissingNote;
 
   /// Centre every line (a banner), instead of starting each at its own edge.
