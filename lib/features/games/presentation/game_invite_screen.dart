@@ -73,7 +73,7 @@ class _GameInviteScreenState extends State<GameInviteScreen> {
       _error = null;
     });
     try {
-      final Map<String, dynamic>? r = await _rooms.createRoom(g.id);
+      final Map<String, dynamic>? r = await _rooms.createRoom(g.roomGame);
       if (!mounted) return;
       final Object? code = r?['code'];
       if (r == null || code is! String) {

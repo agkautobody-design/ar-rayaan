@@ -1022,11 +1022,19 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: '/games/connect4',
-          pageBuilder: (context, state) => _fade(const ConnectFourScreen()),
+          pageBuilder: (context, state) => _fade(ConnectFourScreen(
+            key: ValueKey<String>(state.uri.toString()),
+            inviteRoom: state.uri.queryParameters['room'],
+            inviteSide: state.uri.queryParameters['side'],
+          )),
         ),
         GoRoute(
           path: '/games/draughts',
-          pageBuilder: (context, state) => _fade(const DraughtsScreen()),
+          pageBuilder: (context, state) => _fade(DraughtsScreen(
+            key: ValueKey<String>(state.uri.toString()),
+            inviteRoom: state.uri.queryParameters['room'],
+            inviteSide: state.uri.queryParameters['side'],
+          )),
         ),
         GoRoute(
           path: '/games/shapes',
