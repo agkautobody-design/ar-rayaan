@@ -186,7 +186,7 @@ void main() {
       'theme_demo_screen', 'hadith_screen',
       // Test faces: the Arabic is what is being tested (answers show the layers).
       'review_session_screen', 'wasia_lessons', 'games_extra', 'games_screens',
-      'quiz_play_screen', 'v3_widgets', 'letters_school_screen', 'letters_placement_screen', 'word_deck_screen',
+      'quiz_play_screen', 'v3_widgets', 'letter_trace_canvas', 'letters_school_screen', 'letters_placement_screen', 'word_deck_screen',
       // Screens that lay the three layers out themselves.
       'adhkar_screen', 'story_reader_screen', 'huda_screens', 'surah_reader_screen',
       'mushaf_page_view', 'handout_screen',

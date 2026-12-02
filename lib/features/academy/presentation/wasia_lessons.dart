@@ -25,6 +25,7 @@ import '../domain/letters_data.dart';
 import '../application/letter_audio_provider.dart';
 import '../domain/letters_meta.dart';
 import 'widgets/active_child_banner.dart';
+import 'widgets/letter_trace_canvas.dart';
 import 'letters_placement_screen.dart';
 import 'widgets/wasia_thread.dart';
 
@@ -485,6 +486,8 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                     if (_letterFor(current.arabic) case final LetterEntry l) ...[
                       const SizedBox(height: 12),
                       _HearLetterButton(letter: l),
+                      const SizedBox(height: 8),
+                      LetterTraceSection(key: ValueKey<String>(l.isolated), letter: l),
                     ],
                   ]),
                 )
