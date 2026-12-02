@@ -93,6 +93,18 @@ class _LineageState extends ConsumerState<LineageChallengeScreen> {
     setState(() => _rounds = rounds);
   }
 
+  /// Solo only: a fresh round set from the start.
+  void _playAgain() {
+    setState(() {
+      _rounds = null;
+      _i = 0;
+      _score = 0;
+      _picked = null;
+      _finished = false;
+    });
+    unawaited(_build());
+  }
+
   /// One choice. Before an answer it is a plain card. After it, the right
   /// choice shows a tick and the words "Correct answer", and a wrong pick shows
   /// a cross and "Your answer", so the result never depends on colour alone.
@@ -107,7 +119,12 @@ class _LineageState extends ConsumerState<LineageChallengeScreen> {
         ? const Color(0xFF7FD1A8)
         : (wrong ? const Color(0xFFE8A07F) : null);
     final Widget card = GlassCard(
-      onTap: answered ? null : () => setState(() => _picked = o),
+      onTap: answered
+          ? null
+          : () => setState(() {
+                _picked = o;
+                if (o == r.answer) _score++;
+              }),
       semanticsLabel: tag == null ? null : '${r.options[o]}. $tag',
       child: Row(children: [
         if (answered && edge != null) ...[
@@ -163,7 +180,6 @@ class _LineageState extends ConsumerState<LineageChallengeScreen> {
           Align(alignment: Alignment.centerRight,
             child: TextButton.icon(
               onPressed: () {
-                if (_picked == r.answer) _score++;
                 unawaited(_race?.report(_i + 1, _rounds!.length, _score) ??
                     Future<void>.value());
                 if (!last) setState(() { _picked = null; _i++; });
@@ -177,7 +193,16 @@ class _LineageState extends ConsumerState<LineageChallengeScreen> {
                   title: Text('Journey complete', style: AppText.titleMedium),
                   content: Text('Score: $_score/${_rounds!.length}. The tree of the Prophets is becoming yours.',
                       style: AppText.bodyMuted),
-                  actions: [TextButton(onPressed: () { Navigator.pop(ctx); context.go(AppRoutes.games); },
+                  actions: [
+                    if (_race == null)
+                      TextButton(
+                          onPressed: () {
+                            Navigator.pop(ctx);
+                            _playAgain();
+                          },
+                          child: const Text('Play again',
+                              style: TextStyle(color: AppColors.goldLight))),
+                    TextButton(onPressed: () { Navigator.pop(ctx); context.go(AppRoutes.games); },
                       child: const Text('Done', style: TextStyle(color: AppColors.goldLight)))],
                 ));
                 }

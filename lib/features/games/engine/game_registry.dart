@@ -681,7 +681,7 @@ const List<GameDef> kGames = <GameDef>[
     category: GameCategory.strategy,
     modes: <PlayMode>{PlayMode.solo, PlayMode.passAndPlay},
     route: '/games/connect4',
-    iconKey: 'chess',
+    iconKey: 'connect4',
     kind: GameEngineKind.own,
     maxPlayers: 2,
     howToPlay: <String>[
@@ -697,7 +697,7 @@ const List<GameDef> kGames = <GameDef>[
     category: GameCategory.strategy,
     modes: <PlayMode>{PlayMode.solo, PlayMode.passAndPlay},
     route: '/games/draughts',
-    iconKey: 'chess',
+    iconKey: 'draughts',
     kind: GameEngineKind.own,
     maxPlayers: 2,
     howToPlay: <String>[
