@@ -102,6 +102,15 @@ Widget puzzleDone(
   required String headline,
   required String detail,
 }) {
+  // Offer a fresh round for solo play. Not in a race: both players share one
+  // seed there, so a replay would not be the same race.
+  String? again;
+  try {
+    final Uri uri = GoRouterState.of(context).uri;
+    if (!uri.queryParameters.containsKey('race')) again = uri.toString();
+  } catch (_) {
+    again = null;
+  }
   return Column(children: <Widget>[
     GamePanel(
       child: Column(children: <Widget>[
@@ -113,6 +122,12 @@ Widget puzzleDone(
       ]),
     ),
     const SizedBox(height: 12),
+    if (again != null) ...<Widget>[
+      PlayButton(
+          label: 'Play again',
+          onPressed: () => context.pushReplacement(again!)),
+      const SizedBox(height: 10),
+    ],
     PlayButton(label: 'Back to Games', onPressed: () => context.go(AppRoutes.games)),
   ]);
 }
