@@ -129,8 +129,13 @@ Widget puzzleDone(
           // keep the finished state. Step out to Games and back in instead.
           onPressed: () {
             final GoRouter router = GoRouter.of(context);
+            final String target = again!;
             router.go(AppRoutes.games);
-            router.push(again!);
+            // Pushing in the same frame as go() was dropped on the web, so
+            // wait for the Games page to settle first.
+            Future<void>.delayed(const Duration(milliseconds: 250), () {
+              router.push(target);
+            });
           }),
       const SizedBox(height: 10),
     ],
