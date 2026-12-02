@@ -166,9 +166,9 @@ class BoardOnlineTable {
     if (_gone) return;
     _gone = true;
     _outbox.clear();
-    final StreamSubscription<dynamic>? sub = _sub;
+    // Stop listening first (cancelling takes effect at once), then delete.
+    unawaited(_sub?.cancel());
     _sub = null;
-    await sub?.cancel();
     await rooms.leave(code);
   }
 
