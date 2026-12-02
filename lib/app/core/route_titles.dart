@@ -161,6 +161,7 @@ abstract final class RouteTitles {
     '/academy/dhikr': 'Dhikr Session',
     '/academy/review': 'Review',
     '/academy/letters': 'Letters School',
+    '/academy/letters/placement': 'Where Shall We Start',
     '/academy/family': 'Family Wing',
     '/academy/recitation': 'Recitation Cards',
     '/academy/quranic-arabic': 'Quranic Arabic Words',

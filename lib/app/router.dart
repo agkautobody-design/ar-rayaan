@@ -25,6 +25,7 @@ import '../features/academy/presentation/add_poem_screen.dart';
 import '../features/academy/presentation/naat_words_screen.dart';
 import '../features/academy/presentation/free_downloads_screen.dart';
 import '../features/academy/presentation/wasia_lessons.dart';
+import '../features/academy/presentation/letters_placement_screen.dart';
 import '../features/academy/presentation/academy_family.dart';
 import '../features/academy/presentation/player_screen.dart';
 import '../features/academy/presentation/playlists_screen.dart';
@@ -324,7 +325,10 @@ String parentRouteOf(String path) {
   final String p = path.length > 1 && path.endsWith('/')
       ? path.substring(0, path.length - 1)
       : path;
-  if (p.startsWith('/academy/letters/lesson/')) return '/academy/letters';
+  if (p.startsWith('/academy/letters/lesson/') ||
+      p == '/academy/letters/placement') {
+    return '/academy/letters';
+  }
   if (p.startsWith('/academy/lesson/')) {
     final List<String> parts = p.split('/');
     // /academy/lesson/<course>/<unit>/<lesson> -> its course page.
@@ -1506,6 +1510,11 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         path: '/academy/letters',
         pageBuilder: (context, state) => _fade(const LettersLessonsScreen()),
         routes: [
+          GoRoute(
+            path: 'placement',
+            pageBuilder: (context, state) =>
+                _fade(const LettersPlacementScreen(), pill: false),
+          ),
           GoRoute(
             path: 'lesson/:id',
             pageBuilder: (context, state) => _fade(
