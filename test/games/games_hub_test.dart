@@ -202,6 +202,25 @@ void main() {
       expect(find.textContaining('Hints are free'), findsOneWidget);
     });
 
+    testWidgets('details: Four in a Row and Checkers can be played online', (
+      tester,
+    ) async {
+      for (final String id in <String>['connect4', 'draughts']) {
+        await pumpScreen(tester, GameDetailsScreen(gameId: id));
+        expect(find.text('Play online with a friend'), findsOneWidget,
+            reason: id);
+        expect(find.text('Invite a friend'), findsOneWidget, reason: id);
+      }
+    });
+
+    testWidgets('details: a solo-only game has no Invite a friend', (
+      tester,
+    ) async {
+      await pumpScreen(tester, const GameDetailsScreen(gameId: 'flashcards'));
+      expect(find.text('Invite a friend'), findsNothing);
+      expect(find.text('Play online with a friend'), findsNothing);
+    });
+
     testWidgets('details of an unknown game says so', (tester) async {
       await pumpScreen(tester, const GameDetailsScreen(gameId: 'nope'));
       expect(find.textContaining('not in this version'), findsOneWidget);

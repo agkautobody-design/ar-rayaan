@@ -163,6 +163,17 @@ class GameDef {
   bool offersMode(PlayMode m, {bool child = false}) =>
       modes.contains(m) || (m == PlayMode.friends && canRace);
 
+  /// True when the game has a table of its own for two people online: the
+  /// board games (Ludo, Shatranj) and the others that list
+  /// [PlayMode.friends] themselves (Four in a Row, Checkers). Their invitation
+  /// opens that table (`/games/invite?game=<id>`), not a race.
+  bool get hasOwnTable =>
+      kind == GameEngineKind.board ||
+      (modes.contains(PlayMode.friends) && !canRace);
+
+  /// Whether the game's page offers "Invite a friend".
+  bool get canInvite => canRace || hasOwnTable;
+
   /// Quiz, ordering, word and memory games can be raced with a friend
   /// online: both get the same game (one shared seed) and see each other's
   /// progress. The explorer screens (Names, Lineage, Hijrah, Hifz) have
@@ -679,13 +690,17 @@ const List<GameDef> kGames = <GameDef>[
     title: 'Four in a Row',
     blurb: 'Drop tokens and line up four',
     category: GameCategory.strategy,
-    modes: <PlayMode>{PlayMode.solo, PlayMode.passAndPlay},
+    modes: <PlayMode>{
+      PlayMode.solo,
+      PlayMode.passAndPlay,
+      PlayMode.friends,
+    },
     route: '/games/connect4',
     iconKey: 'connect4',
     kind: GameEngineKind.own,
     maxPlayers: 2,
     howToPlay: <String>[
-      'Choose the computer (easy, medium or hard) or two players on one device.',
+      'Choose the computer (easy, medium or hard), two players on one device, or a friend online.',
       'Take turns dropping a token into a column.',
       'The first to line up four, across, down or diagonally, wins.',
     ],
@@ -695,13 +710,17 @@ const List<GameDef> kGames = <GameDef>[
     title: 'Checkers',
     blurb: 'A classic game for focus, strategy and patience',
     category: GameCategory.strategy,
-    modes: <PlayMode>{PlayMode.solo, PlayMode.passAndPlay},
+    modes: <PlayMode>{
+      PlayMode.solo,
+      PlayMode.passAndPlay,
+      PlayMode.friends,
+    },
     route: '/games/draughts',
     iconKey: 'draughts',
     kind: GameEngineKind.own,
     maxPlayers: 2,
     howToPlay: <String>[
-      'Choose the computer or two players on one device.',
+      'Choose the computer, two players on one device, or a friend online.',
       'Move a piece diagonally forward onto an empty dark square.',
       'A capture is compulsory. Reach the far row to be crowned and move both ways.',
     ],

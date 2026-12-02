@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../data/board_room_moves.dart';
+import '../data/game_invite.dart';
 import '../data/game_rooms_service.dart';
-import '../data/room_moves.dart';
-import 'game_invite_screen.dart' show sendGameInvite;
+import 'board_online_table.dart';
 import 'online_lobby.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
@@ -27,116 +27,6 @@ class _Mode {
 
   /// Two devices, joined by a table code.
   final bool online;
-}
-
-/// An online table for a two-sided board game. The host plays side 1 and the
-/// guest side 2. Moves travel as numbered entries ([RoomMoves]), so a repeat
-/// can never be dropped or doubled. The table is created as a `race` table
-/// (the moves are free-form maps), so no server rule has to change.
-class _OnlineTable {
-  _OnlineTable({required this.onMove, required this.onChange});
-
-  /// Called, in order, with each move the opponent made.
-  final void Function(Map<String, dynamic> move) onMove;
-  final VoidCallback onChange;
-
-  final GameRoomsService _rooms = GameRoomsService();
-  RoomMoves _log = RoomMoves(mySide: 'host');
-  StreamSubscription<dynamic>? _sub;
-  String? code;
-  String side = 'host';
-  bool joined = false;
-  bool opponentLeft = false;
-  bool _seen = false;
-  String? error;
-
-  /// The player number this device plays: host 1, guest 2.
-  int get me => side == 'host' ? 1 : 2;
-
-  String get note {
-    if (opponentLeft) return 'Your opponent left the table.';
-    if (error != null) return error!;
-    if (!joined) return 'Table $code: waiting for your opponent to join. Share the code.';
-    return '';
-  }
-
-  /// Opens the lobby (create or join). False when the person backed out.
-  Future<bool> start(BuildContext context) async {
-    final Map<String, String>? r =
-        await OnlineLobby.show(context, 'race', _rooms);
-    if (r == null) return false;
-    code = r['code'];
-    side = r['side']!;
-    _log = RoomMoves(mySide: side);
-    joined = side == 'guest';
-    _sub = _rooms.watch(code!)?.listen(_onRoom, onError: (Object e) {
-      error = 'The connection to the table dropped. It resumes when you are back online.';
-      onChange();
-    });
-    return true;
-  }
-
-  void _onRoom(dynamic snap) {
-    final Map<String, dynamic>? data = snap.data() as Map<String, dynamic>?;
-    if (data == null) {
-      if (_seen && !opponentLeft) {
-        opponentLeft = true;
-        onChange();
-      }
-      return;
-    }
-    _seen = true;
-    error = null;
-    if (data['status'] == 'playing') joined = true;
-    for (final Map<String, dynamic> m in _log.incoming(data['moves'])) {
-      onMove(m);
-    }
-    if (data['status'] == 'left' && !opponentLeft) opponentLeft = true;
-    onChange();
-  }
-
-  /// Sends a move, retrying a few times; says so on screen if it never lands.
-  Future<void> send(Map<String, dynamic> move) async {
-    final int seq = _log.reserve();
-    final Map<String, dynamic> m = <String, dynamic>{...move, 'by': side};
-    for (int i = 0; i < 4; i++) {
-      try {
-        await _rooms.sendMove(code!, seq, m);
-        error = null;
-        onChange();
-        return;
-      } catch (_) {
-        await Future<void>.delayed(Duration(seconds: 1 + i));
-      }
-    }
-    error = 'Your move has not reached your opponent. Check your connection.';
-    onChange();
-  }
-
-  void dispose() {
-    _sub?.cancel();
-    if (code != null) _rooms.leave(code!);
-  }
-}
-
-/// While a table waits for the other player: Share and Copy for its code, so
-/// a child can send it to family without reading it out.
-List<Widget> _shareCodeButtons(
-    BuildContext context, _OnlineTable? t, String game) {
-  final String? code = t?.code;
-  if (t == null || code == null || t.joined || t.opponentLeft) {
-    return const <Widget>[];
-  }
-  final String text = 'Come and play $game with me on Ar-Rayaan. It is free '
-      'and needs no account.\n\nOpen the app, choose $game, then Play a '
-      'friend online, and enter the code $code.';
-  return <Widget>[
-    PlayButton(
-      label: 'Share the code $code',
-      onPressed: () => sendGameInvite(context, text),
-    ),
-    const SizedBox(height: 8),
-  ];
 }
 
 /// The first page of a board game: against the computer (with a level), or
@@ -165,7 +55,7 @@ class _ModePicker extends StatelessWidget {
           ('Against the computer · Medium', 'Thinks a few moves ahead', const _Mode(true, 3)),
           ('Against the computer · Hard', 'Thinks further ahead', const _Mode(true, 5)),
           ('Two players, one device', 'Pass the device between turns', const _Mode(false, 3)),
-          ('Play a friend online', 'Share a table code, play on two devices', const _Mode(false, 3, online: true)),
+          ('Play a friend online', 'Send a link or a code, play on two devices', const _Mode(false, 3, online: true)),
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -197,7 +87,20 @@ class _ModePicker extends StatelessWidget {
 // ----------------------------------------------------------- Four in a Row
 
 class ConnectFourScreen extends StatefulWidget {
-  const ConnectFourScreen({super.key});
+  const ConnectFourScreen({
+    super.key,
+    this.inviteRoom,
+    this.inviteSide,
+    this.rooms,
+  });
+
+  /// From an invitation link: the table's code and which seat the link is
+  /// for ('host' for the person who made the table, otherwise a guest).
+  final String? inviteRoom;
+  final String? inviteSide;
+
+  /// For tests.
+  final GameRoomsService? rooms;
 
   @override
   State<ConnectFourScreen> createState() => _ConnectFourState();
@@ -209,7 +112,23 @@ class _ConnectFourState extends State<ConnectFourScreen> {
   final Random _rnd = Random();
   Timer? _timer;
   bool _thinking = false;
-  _OnlineTable? _table;
+  BoardOnlineTable? _table;
+  GameRoomsService? _rooms;
+
+  GameRoomsService get _service =>
+      _rooms ??= widget.rooms ?? GameRoomsService();
+
+  @override
+  void initState() {
+    super.initState();
+    final String? room = GameInvite.cleanCode(widget.inviteRoom);
+    if (room != null) {
+      final String side = widget.inviteSide == 'host' ? 'host' : 'guest';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_enterInvite(room, side));
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -221,40 +140,70 @@ class _ConnectFourState extends State<ConnectFourScreen> {
   bool get _online => _table != null;
 
   bool get _myTurn {
-    final _OnlineTable? t = _table;
-    if (t != null) {
-      return t.joined && !t.opponentLeft && _g.turn == t.me;
-    }
+    final BoardOnlineTable? t = _table;
+    if (t != null) return t.canPlay && _g.turn == t.me;
     return _mode == null || !_mode!.vsComputer || _g.turn == 1;
   }
 
+  Future<void> _enterInvite(String code, String side) async {
+    final Map<String, String>? r =
+        await resolveInvite(context, _service, code, side);
+    if (r == null || !mounted) return;
+    _sit(r);
+  }
+
   Future<void> _goOnline() async {
-    final _OnlineTable t = _OnlineTable(
-      onMove: (Map<String, dynamic> m) {
-        final Object? c = m['c'];
-        if (c is int && c >= 0 && c < ConnectFour.cols && _g.winner == 0) {
-          _g.drop(c);
-        }
-      },
+    final Map<String, String>? r =
+        await OnlineLobby.show(context, 'race', _service);
+    if (r == null || !mounted) return;
+    _sit(r);
+  }
+
+  /// Takes a seat at the table [r] names ({code, side}) on a fresh board.
+  void _sit(Map<String, String> r) {
+    final int me = r['side'] == 'host' ? 1 : 2;
+    final BoardOnlineTable t = BoardOnlineTable(
+      rooms: _service,
+      code: r['code']!,
+      side: r['side']!,
+      apply: (Map<String, dynamic> m) =>
+          BoardRoomMoves.applyDrop(_g, m, me: me),
       onChange: () {
         if (mounted) setState(() {});
       },
     );
-    if (!await t.start(context) || !mounted) {
-      t.dispose();
-      return;
-    }
+    _table?.dispose();
+    _timer?.cancel();
     setState(() {
       _table = t;
       _mode = const _Mode(false, 3, online: true);
       _g = ConnectFour();
+      _thinking = false;
     });
+    t.listen();
+  }
+
+  Future<void> _leaveTable() async {
+    final BoardOnlineTable? t = _table;
+    if (t == null) return;
+    setState(() {
+      _table = null;
+      _mode = null;
+      _g = ConnectFour();
+    });
+    await t.leave();
   }
 
   void _drop(int c) {
-    if (_g.winner != 0 || _thinking || !_myTurn) return;
+    if (_g.winner != 0 || _g.isFull || _thinking || !_myTurn) return;
     if (_g.drop(c) < 0) return;
-    _table?.send(<String, dynamic>{'c': c});
+    final BoardOnlineTable? t = _table;
+    if (t != null) {
+      unawaited(t.sendMove(
+        BoardRoomMoves.drop(c),
+        result: BoardRoomMoves.dropResult(_g),
+      ));
+    }
     setState(() {});
     _maybeComputer();
   }
@@ -272,7 +221,7 @@ class _ConnectFourState extends State<ConnectFourScreen> {
   }
 
   String get _status {
-    final _OnlineTable? t = _table;
+    final BoardOnlineTable? t = _table;
     if (t != null) {
       if (_g.winner != 0) return _g.winner == t.me ? 'You win' : 'Your friend wins';
       if (_g.isFull) return 'A draw';
@@ -298,6 +247,7 @@ class _ConnectFourState extends State<ConnectFourScreen> {
             m.online ? _goOnline() : setState(() => _mode = m),
       );
     }
+    final BoardOnlineTable? t = _table;
     final bool over = _g.winner != 0 || _g.isFull;
     return PuzzleFrame(
       title: 'Four in a Row',
@@ -310,6 +260,15 @@ class _ConnectFourState extends State<ConnectFourScreen> {
         const SizedBox(height: 10),
         Connect4Board(game: _g, onDrop: _drop),
         const SizedBox(height: 10),
+        if (t != null)
+          Text(
+            t.me == 1
+                ? 'You are Emerald and go first.'
+                : 'You are Ruby and go second.',
+            key: const Key('online-you'),
+            textAlign: TextAlign.center,
+            style: AppText.bodyMuted,
+          ),
         Text('Emerald goes first, ruby second. Tap a column to drop a token. Four in a line wins.',
             textAlign: TextAlign.center, style: AppText.bodyMuted),
         const SizedBox(height: 10),
@@ -322,7 +281,19 @@ class _ConnectFourState extends State<ConnectFourScreen> {
             }),
           ),
         const SizedBox(height: 8),
-        ..._shareCodeButtons(context, _table, 'Four in a Row'),
+        ...shareInviteButtons(context, t, InviteGame.connect4),
+        if (t != null && t.sendFailed && t.hasUnsent)
+          OutlineAction(
+            key: const Key('online-retry'),
+            label: 'Retry sending my move',
+            onPressed: () => unawaited(t.retry()),
+          ),
+        if (t != null)
+          OutlineAction(
+            key: const Key('online-leave'),
+            label: 'Leave the table',
+            onPressed: () => unawaited(_leaveTable()),
+          ),
         OutlineAction(
           label: 'Back to Games',
           onPressed: () => context.go(AppRoutes.games),
@@ -335,7 +306,19 @@ class _ConnectFourState extends State<ConnectFourScreen> {
 // ----------------------------------------------------------------- Draughts
 
 class DraughtsScreen extends StatefulWidget {
-  const DraughtsScreen({super.key});
+  const DraughtsScreen({
+    super.key,
+    this.inviteRoom,
+    this.inviteSide,
+    this.rooms,
+  });
+
+  /// From an invitation link: see [ConnectFourScreen.inviteRoom].
+  final String? inviteRoom;
+  final String? inviteSide;
+
+  /// For tests.
+  final GameRoomsService? rooms;
 
   @override
   State<DraughtsScreen> createState() => _DraughtsState();
@@ -348,7 +331,23 @@ class _DraughtsState extends State<DraughtsScreen> {
   Timer? _timer;
   int? _sel;
   bool _thinking = false;
-  _OnlineTable? _table;
+  BoardOnlineTable? _table;
+  GameRoomsService? _rooms;
+
+  GameRoomsService get _service =>
+      _rooms ??= widget.rooms ?? GameRoomsService();
+
+  @override
+  void initState() {
+    super.initState();
+    final String? room = GameInvite.cleanCode(widget.inviteRoom);
+    if (room != null) {
+      final String side = widget.inviteSide == 'host' ? 'host' : 'guest';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_enterInvite(room, side));
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -359,41 +358,65 @@ class _DraughtsState extends State<DraughtsScreen> {
 
   List<List<int>> get _moves => _g.moves();
 
+  Future<void> _enterInvite(String code, String side) async {
+    final Map<String, String>? r =
+        await resolveInvite(context, _service, code, side);
+    if (r == null || !mounted) return;
+    _sit(r);
+  }
+
   Future<void> _goOnline() async {
-    final _OnlineTable t = _OnlineTable(
-      onMove: (Map<String, dynamic> m) {
-        final Object? raw = m['p'];
-        if (raw is! List<dynamic> || _g.winner != 0) return;
-        final List<int> path = <int>[
-          for (final dynamic v in raw)
-            if (v is int) v,
-        ];
-        final bool legal =
-            _g.moves().any((List<int> mv) => listEquals(mv, path));
-        if (legal) _g.play(path);
+    final Map<String, String>? r =
+        await OnlineLobby.show(context, 'race', _service);
+    if (r == null || !mounted) return;
+    _sit(r);
+  }
+
+  /// Takes a seat at the table [r] names ({code, side}) on a fresh board.
+  void _sit(Map<String, String> r) {
+    final int me = r['side'] == 'host' ? 1 : 2;
+    final BoardOnlineTable t = BoardOnlineTable(
+      rooms: _service,
+      code: r['code']!,
+      side: r['side']!,
+      apply: (Map<String, dynamic> m) {
+        final bool ok = BoardRoomMoves.applyPath(_g, m, me: me);
         _sel = null;
+        return ok;
       },
       onChange: () {
         if (mounted) setState(() {});
       },
     );
-    if (!await t.start(context) || !mounted) {
-      t.dispose();
-      return;
-    }
+    _table?.dispose();
+    _timer?.cancel();
     setState(() {
       _table = t;
       _mode = const _Mode(false, 3, online: true);
       _g = Draughts();
       _sel = null;
+      _thinking = false;
     });
+    t.listen();
+  }
+
+  Future<void> _leaveTable() async {
+    final BoardOnlineTable? t = _table;
+    if (t == null) return;
+    setState(() {
+      _table = null;
+      _mode = null;
+      _g = Draughts();
+      _sel = null;
+    });
+    await t.leave();
   }
 
   void _tap(int i) {
     if (_g.winner != 0 || _thinking) return;
     if (_mode!.vsComputer && _g.turn != 1) return;
-    final _OnlineTable? t = _table;
-    if (t != null && !(t.joined && !t.opponentLeft && _g.turn == t.me)) return;
+    final BoardOnlineTable? t = _table;
+    if (t != null && !(t.canPlay && _g.turn == t.me)) return;
     final int? s = _sel;
     if (s != null) {
       // A move that starts at s and whose next stop is i.
@@ -403,8 +426,14 @@ class _DraughtsState extends State<DraughtsScreen> {
       ];
       if (hits.isNotEmpty) {
         // A capture that can end in different places is played to its end.
-        _g.play(hits.first);
-        _table?.send(<String, dynamic>{'p': hits.first});
+        final List<int> path = hits.first;
+        if (!_g.play(path)) return;
+        if (t != null) {
+          unawaited(t.sendMove(
+            BoardRoomMoves.path(path),
+            result: BoardRoomMoves.pathResult(_g),
+          ));
+        }
         setState(() => _sel = null);
         _maybeComputer();
         return;
@@ -429,7 +458,7 @@ class _DraughtsState extends State<DraughtsScreen> {
 
   String get _status {
     final int w = _g.winner;
-    final _OnlineTable? t = _table;
+    final BoardOnlineTable? t = _table;
     if (t != null) {
       if (w != 0) return w == t.me ? 'You win' : 'Your friend wins';
       if (t.note.isNotEmpty) return t.note;
@@ -457,6 +486,7 @@ class _DraughtsState extends State<DraughtsScreen> {
             m.online ? _goOnline() : setState(() => _mode = m),
       );
     }
+    final BoardOnlineTable? t = _table;
     final Set<int> targets = <int>{
       if (_sel != null)
         for (final List<int> m in _moves)
@@ -484,10 +514,19 @@ class _DraughtsState extends State<DraughtsScreen> {
               style: AppText.bodyMuted),
         ]),
         const SizedBox(height: 6),
+        if (t != null)
+          Text(
+            t.me == 1
+                ? 'You are Ruby and move first, from the bottom.'
+                : 'You are Onyx and move second, from the top.',
+            key: const Key('online-you'),
+            textAlign: TextAlign.center,
+            style: AppText.bodyMuted,
+          ),
         Text('Tap a piece, then a green square. A capture is compulsory. Reach the far row to be crowned.',
             textAlign: TextAlign.center, style: AppText.bodyMuted),
         const SizedBox(height: 10),
-        if (over && _table == null)
+        if (over && t == null)
           PlayButton(
             label: 'Play again',
             onPressed: () => setState(() {
@@ -497,7 +536,19 @@ class _DraughtsState extends State<DraughtsScreen> {
             }),
           ),
         const SizedBox(height: 8),
-        ..._shareCodeButtons(context, _table, 'Checkers'),
+        ...shareInviteButtons(context, t, InviteGame.draughts),
+        if (t != null && t.sendFailed && t.hasUnsent)
+          OutlineAction(
+            key: const Key('online-retry'),
+            label: 'Retry sending my move',
+            onPressed: () => unawaited(t.retry()),
+          ),
+        if (t != null)
+          OutlineAction(
+            key: const Key('online-leave'),
+            label: 'Leave the table',
+            onPressed: () => unawaited(_leaveTable()),
+          ),
         OutlineAction(
           label: 'Back to Games',
           onPressed: () => context.go(AppRoutes.games),

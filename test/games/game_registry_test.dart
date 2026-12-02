@@ -141,4 +141,48 @@ void main() {
     expect(router.contains('LudoScreen('), isTrue);
     expect(router.contains('ShatranjScreen('), isTrue);
   });
+
+  test('Four in a Row and Checkers offer an online table with a friend', () {
+    for (final String id in <String>['connect4', 'draughts']) {
+      final GameDef g = gameById(id)!;
+      expect(g.maxPlayers, 2, reason: id);
+      expect(g.modes, containsAll(<PlayMode>[
+        PlayMode.solo,
+        PlayMode.passAndPlay,
+        PlayMode.friends,
+      ]), reason: id);
+      expect(g.offersMode(PlayMode.friends), isTrue, reason: id);
+      expect(g.hasOwnTable, isTrue, reason: id);
+      expect(g.canRace, isFalse, reason: id);
+      expect(g.canInvite, isTrue, reason: id);
+      expect(PlayMode.friends.label, 'Play online with a friend');
+    }
+  });
+
+  test('Invite a friend is offered exactly where there is something to join',
+      () {
+    for (final GameDef g in kGames) {
+      final bool expected = g.canRace ||
+          g.kind == GameEngineKind.board ||
+          g.id == 'connect4' ||
+          g.id == 'draughts';
+      expect(g.canInvite, expected, reason: g.id);
+    }
+    // A game with only solo play has no table.
+    expect(gameById('flashcards')!.canInvite, isFalse);
+    expect(gameById('chess')!.hasOwnTable, isTrue);
+    expect(gameById('ludo')!.hasOwnTable, isTrue);
+    expect(gameById('qk')!.hasOwnTable, isFalse);
+  });
+
+  test('the Four in a Row and Checkers routes take the invitation link', () {
+    final String router = File('lib/app/router.dart').readAsStringSync();
+    for (final String screen in <String>['ConnectFourScreen', 'DraughtsScreen']) {
+      final int at = router.indexOf('$screen(');
+      expect(at, greaterThan(-1), reason: screen);
+      final String call = router.substring(at, at + 320);
+      expect(call, contains("queryParameters['room']"), reason: screen);
+      expect(call, contains("queryParameters['side']"), reason: screen);
+    }
+  });
 }

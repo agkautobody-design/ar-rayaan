@@ -3,11 +3,21 @@ import '../../share/application/share_text.dart' show kInviteUrl;
 /// A game a person can invite a friend to play online.
 enum InviteGame {
   shatranj('shatranj', 'Chess (Shatranj)'),
-  ludo('ludo', 'Ludo');
+  ludo('ludo', 'Ludo'),
+  connect4('connect4', 'Four in a Row'),
+  draughts('draughts', 'Checkers');
 
   const InviteGame(this.id, this.label);
   final String id;
   final String label;
+
+  /// The `game` a table for this game is created with. The table rules know
+  /// Ludo, Shatranj and `race` (a table whose moves are free-form maps), so
+  /// Four in a Row and Checkers sit at a `race` table.
+  String get roomGame => switch (this) {
+        InviteGame.connect4 || InviteGame.draughts => 'race',
+        _ => id,
+      };
 }
 
 /// The invite to a game table: a plain, friendly message with a link that

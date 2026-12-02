@@ -175,7 +175,7 @@ class GameDetailsScreen extends ConsumerWidget {
             onPressed: () =>
                 context.open(g.hasSetup ? '/games/g/${g.id}/setup' : g.route),
           ),
-          if (g.canRace || g.kind == GameEngineKind.board)
+          if (g.canInvite)
             OutlineAction(
               label: 'Invite a friend',
               icon: Icons.person_add_alt_1,
@@ -190,10 +190,11 @@ class GameDetailsScreen extends ConsumerWidget {
     );
   }
 
-  /// Where "Invite a friend" goes: Ludo and Chess open their table at once;
-  /// the other games take their usual settings first when they have any.
+  /// Where "Invite a friend" goes: Ludo, Chess, Four in a Row and Checkers
+  /// open their table at once; the other games take their usual settings
+  /// first when they have any.
   static String _inviteRoute(GameDef g) {
-    if (g.kind == GameEngineKind.board) {
+    if (g.hasOwnTable) {
       return '/games/invite?game=${g.id == 'chess' ? 'shatranj' : g.id}';
     }
     return g.hasSetup
