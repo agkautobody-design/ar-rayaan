@@ -125,7 +125,13 @@ Widget puzzleDone(
     if (again != null) ...<Widget>[
       PlayButton(
           label: 'Play again',
-          onPressed: () => context.pushReplacement(again!)),
+          // The game pages carry no key, so replacing one with itself would
+          // keep the finished state. Step out to Games and back in instead.
+          onPressed: () {
+            final GoRouter router = GoRouter.of(context);
+            router.go(AppRoutes.games);
+            router.push(again!);
+          }),
       const SizedBox(height: 10),
     ],
     PlayButton(label: 'Back to Games', onPressed: () => context.go(AppRoutes.games)),
