@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart' show DocumentSnapshot;
 import 'package:flutter/material.dart' hide Text;
 
 import '../../../app/theme/widgets/tr_text.dart';
@@ -100,11 +99,10 @@ class BoardOnlineTable {
 
   /// Starts listening to the table. Call once.
   void listen() {
-    final Stream<DocumentSnapshot<Map<String, dynamic>>>? s = rooms.watch(code);
+    final Stream<Map<String, dynamic>?>? s = rooms.watchData(code);
     if (s == null) return;
     _sub = s.listen(
-      (DocumentSnapshot<Map<String, dynamic>> snap) =>
-          onRoom(snap.exists ? snap.data() : null),
+      onRoom,
       onError: (Object _) {
         if (_gone) return;
         streamFailed = true;

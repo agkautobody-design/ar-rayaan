@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:ar_rayaan/features/games/data/game_rooms_service.dart';
 import 'package:ar_rayaan/features/games/data/room_moves.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// A table that is not on a server: it stores what the screen writes the way
 /// `GameRoomsService.sendMove` does (a numbered field of `moves`) and lets a
@@ -23,14 +22,11 @@ class FakeRooms extends GameRoomsService {
   /// What `joinRoom` answers; null means "a guest is let in".
   Map<String, dynamic>? joinAnswer;
 
-  final StreamController<DocumentSnapshot<Map<String, dynamic>>> _ctl =
-      StreamController<DocumentSnapshot<Map<String, dynamic>>>.broadcast(
-    sync: true,
-  );
+  final StreamController<Map<String, dynamic>?> _ctl =
+      StreamController<Map<String, dynamic>?>.broadcast(sync: true);
 
   @override
-  Stream<DocumentSnapshot<Map<String, dynamic>>>? watch(String code) =>
-      _ctl.stream;
+  Stream<Map<String, dynamic>?>? watchData(String code) => _ctl.stream;
 
   @override
   Future<void> sendMove(String code, int seq, Map<String, dynamic> move) async {
@@ -74,23 +70,7 @@ class FakeRooms extends GameRoomsService {
       };
 
   /// Delivers the room (or, with [gone], its deletion) to the listener.
-  void push({bool gone = false}) =>
-      _ctl.add(_Snap(gone ? null : document()));
+  void push({bool gone = false}) => _ctl.add(gone ? null : document());
 
   void dispose() => unawaited(_ctl.close());
-}
-
-class _Snap implements DocumentSnapshot<Map<String, dynamic>> {
-  _Snap(this._data);
-
-  final Map<String, dynamic>? _data;
-
-  @override
-  bool get exists => _data != null;
-
-  @override
-  Map<String, dynamic>? data() => _data;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

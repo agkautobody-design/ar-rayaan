@@ -139,6 +139,12 @@ class GameRoomsService {
     }
   }
 
+  /// [watch] as plain data: the room's fields, or null once the table is
+  /// gone. Screens that only read the table use this.
+  Stream<Map<String, dynamic>?>? watchData(String code) =>
+      watch(code)?.map((DocumentSnapshot<Map<String, dynamic>> s) =>
+          s.exists ? s.data() : null);
+
   /// Writes move number [seq]. Idempotent: sending the same number again
   /// (a retry after a timeout) stores the same move, never a second one.
   /// The move is a field of the `moves` map, so two different numbers never
