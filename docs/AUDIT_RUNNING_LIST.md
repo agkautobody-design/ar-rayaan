@@ -36,7 +36,7 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Connect 4: vs computer easy, drops alternate with computer replies (30 Nov); win/draw screen not reached
 - [x] Draughts: vs computer easy, tap piece shows green squares, move made, computer replied, "you must capture" rule shown (30 Nov); full game not played
 - [~] Games hub (1 Dec): hub loads; detail pages open for chess, ludo, hifz, names99, hijrah, draughts; all 29 registry routes resolve in the router. Not yet hand-tapped: every tile on the hub itself. Invite friend: absent on Checkers (draughts) and Connect 4 (modes solo+pass only) although they are 2-player; see below
-- [~] Every fix found above: PR, merged, deployed, re-checked live (PR #436 Play again open)
+- [~] Every fix found above: PR, merged, deployed, re-checked live. #436 Play again did nothing live (page reused); fixed in #443 (go to Games then push), merged 2 Dec, live re-check pending
 
 ## B. Online play with a friend (invite code for every game that is not solo)
 Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
@@ -65,8 +65,8 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
 - [~] E1 (PR #430 live: progress route, greeting, analytics, letter audio live-checked; still open: Family Management email/grade owner decision, library rows, avatar clip, orphan LettersSchoolScreen) Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
-- [ ] E2 Offline audio packs for letters and each course's ayat
-- [ ] E3 Letter tracing + pronunciation check (needs owner decision on voice tech)
+- [~] E2 Offline audio packs for letters and each course's ayat: PR #442 open (CI pending), not yet merged or live-checked
+- [~] E3 Letter tracing DONE (PR #441, 2 Dec, live-checked: Trace it on Alif card draws gold stroke, nothing saved); pronunciation check STILL OPEN (owner decision on voice tech)
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
 - [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); bring 23 Path lessons to v3 STILL OPEN
@@ -95,7 +95,13 @@ Source: docs/product/wasia_competitor_research.md Part 4
 
 - [ ] E16 Nothing calls recordProgress, so child progress (academy_progress/{childUid}/entries) is never written and the parent summary (PR #434) stays empty; wire lesson completion to write it for child profiles. Review-due is device-local, not per child.
 
+- [ ] E17 "Transliteration not available yet" placeholder shows on Recitation, Quranic Arabic and Hadith; replace with real text or hide it.
+- [ ] E18 Ask Wasia: Enter key does not send (button only).
+- [ ] E19 Elder mode: Academy title truncated.
+- [~] B1 Online for Four in a Row and Checkers: PR #444 open (invite link, same room flow as chess). Tables are created as type race because firestore.rules only allows ludo, shatranj and race. Not tried against live Firestore; board not flipped for the guest; no resign online.
+
 ## H. Log
+- 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
 - 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
 - 1 Dec: Jigsaw gives no visual cue when a piece is dropped in a wrong cell (counter simply stays); consider a brief shake/tint.
 - 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
