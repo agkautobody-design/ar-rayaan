@@ -6,6 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../../academy/application/academy_progress_providers.dart';
+import '../../academy/application/child_progress_writer.dart';
 import '../../academy/data/academy_progress_repository.dart';
 import '../application/family_providers.dart';
 import '../domain/family_models.dart';
@@ -74,7 +75,8 @@ class _Body extends ConsumerWidget {
     }
     final summary = MasterySummary.fromLessons([
       for (final e in entries)
-        MasteryLesson(lessonId: e.lessonId, completedAt: e.completedAt),
+        if (!isExamEntryId(e.lessonId))
+          MasteryLesson(lessonId: e.lessonId, completedAt: e.completedAt),
     ]);
     return ListView.separated(
       padding: const EdgeInsetsDirectional.all(16),
