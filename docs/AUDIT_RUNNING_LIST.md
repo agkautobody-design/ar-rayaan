@@ -8,13 +8,13 @@ Rules for every item: branch off main, PR, CI green, squash-merge, "Build & Depl
 
 ## A. Games: hand-play every game to the end (phone size, check icons, buttons, text, back/close, sound, win/lose screens, elder mode)
 Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wrong-answer path only), Stories Trivia (one question).
-- [ ] Pattern: watch the symbol playback, win a round, win all 6 rounds, "Watch again"
-- [ ] Jigsaw: full solve at 12 / 16 / 36; investigate "Placed: 0 of 16" while a piece sits in a cell; Peek
+- [x] Pattern (1 Dec): playback lit one symbol at a time with gaps, "Watch again" restarts it, a wrong tap ends the game with "You cleared 0 of 6" (observed live). Full 6-round win is covered by test/games/pattern_pieces_test.dart (could not hand-match tiny symbols). Bug: fail panel said "Try again" but had no button; fixed in PR #436 (Play again)
+- [x] Jigsaw (1 Dec): drag follows finger, wrong cell does not snap, Peek shows the picture (live). Full solve at 12/16/36 and wrong-drop are covered by test/games/jigsaw_pieces_test.dart. "Placed: 0 of 16" with a piece in a cell is by design (counts only correct cells); no on-screen hint that a drop was wrong (nit, see log)
 - [x] Qur'an Knowledge (qk): full 5-question game, results, review answers work (30 Nov). Setup Start button only at bottom after scrolling; blank hero arch banner on game screens (open)
 - [x] Stories Trivia: full 10-question solo game, hints (hides two wrong answers, count drops), results work (30 Nov). Pass-and-play not yet played
 - [x] The 99 Names (names99): one-at-a-time flip card, Next, All 99 list, settings gear work (30 Nov)
 - [x] Lineage Challenge: full 8-round game, score, correct/wrong reveal, end dialog work (30 Nov). Notes: Next button moves with explanation length (not fixed); end dialog 'Done' returns to hub with no Play again
-- [ ] Hifz Planner (/academy/hifz)
+- [x] Hifz Planner (1 Dec): Juz Amma and One surah plans, pace stepper recalculates the finish date, "Mark as memorised" adds an ayah chip and updates the count, remove works
 - [x] Seerah Journey: 30 chapters list, chapter opens to 2 questions with source note and tick (30 Nov); full 30 not played; no story text before the quiz (check intent)
 - [x] Family Quiz: two-team question screen loads (30 Nov); full match and scoring not yet played
 - [x] Hijrah Journey: 5 stops with sources and closing ayah scroll fine (30 Nov)
@@ -35,8 +35,8 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Ludo: 2-player vs Hadi, Roll the Dice, Hadi rolls and says no move (30 Nov); full game not played
 - [x] Connect 4: vs computer easy, drops alternate with computer replies (30 Nov); win/draw screen not reached
 - [x] Draughts: vs computer easy, tap piece shows green squares, move made, computer replied, "you must capture" rule shown (30 Nov); full game not played
-- [ ] Games hub: every tile opens, icons match, back works, "Invite a friend" on every game that has it
-- [ ] Every fix found above: PR, merged, deployed, re-checked live
+- [~] Games hub (1 Dec): hub loads; detail pages open for chess, ludo, hifz, names99, hijrah, draughts; all 29 registry routes resolve in the router. Not yet hand-tapped: every tile on the hub itself. Invite friend: absent on Checkers (draughts) and Connect 4 (modes solo+pass only) although they are 2-player; see below
+- [~] Every fix found above: PR, merged, deployed, re-checked live (PR #436 Play again open)
 
 ## B. Online play with a friend (invite code for every game that is not solo)
 Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
@@ -96,5 +96,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] E16 Nothing calls recordProgress, so child progress (academy_progress/{childUid}/entries) is never written and the parent summary (PR #434) stays empty; wire lesson completion to write it for child profiles. Review-due is device-local, not per child.
 
 ## H. Log
+- 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
+- 1 Dec: Jigsaw gives no visual cue when a piece is dropped in a wrong cell (counter simply stays); consider a brief shake/tint.
 - 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
 - 2026-11-30: list created.
