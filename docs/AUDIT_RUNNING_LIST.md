@@ -45,7 +45,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 - [ ] Point the app at the community backend (COMMUNITY_BACKEND=http + COMMUNITY_API_URL) when owner agrees
 
 ## C. Wasia Academy: audit every screen (phone + elder mode)
-- [ ] Inventory: list every Academy route (31 under /academy plus letters, lessons, courses, player, review, kids, parent chat, teachers' corner)
+- [~] Inventory: list every Academy route. Code inventory done 2 Dec in docs/product/academy_route_inventory.md (no live walk yet: run had no browser tools, live site blocked). Still to locate: Ask Wasia/Teachers' Corner, player, playlists routes.
 - [ ] Gate / entry (/academy/gate), Continue hero, daily verse, reminders
 - [ ] Letter school: every letter, audio, tracing/quiz, progress, parent view
 - [ ] Wasia the AI teacher: student voice, parent voice, Teachers' Corner; offline answers; wrong/unsafe answers
@@ -101,6 +101,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 open (invite link, same room flow as chess). Tables are created as type race because firestore.rules only allows ludo, shatranj and race. Not tried against live Firestore; board not flipped for the guest; no resign online.
 
 ## H. Log
+- 2 Dec (scheduled run): no built-in browser tools and ar-rayaan.onrender.com returned 403 from the container, so no live play possible. Wrote the Academy route inventory from code.
 - 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
 - 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
 - 1 Dec: Jigsaw gives no visual cue when a piece is dropped in a wrong cell (counter simply stays); consider a brief shake/tint.
