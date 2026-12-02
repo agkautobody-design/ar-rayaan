@@ -188,11 +188,18 @@ void main() {
       }
     });
 
-    testWidgets('a missing transliteration is said, not invented',
+    testWidgets('a missing transliteration shows no row and is not invented',
         (WidgetTester tester) async {
       await _pump(tester, const ArabicBlock(arabic: _ar, meaning: _en));
       expect(find.byKey(const Key('arabic-block-translit')), findsNothing);
-      expect(find.byKey(const Key('arabic-block-missing')), findsOneWidget);
+      expect(find.byKey(const Key('arabic-block-missing')), findsNothing);
+      expect(find.text(kTranslitMissing), findsNothing);
+    });
+
+    testWidgets('showMissingNote: true still says it (opt-in)',
+        (WidgetTester tester) async {
+      await _pump(tester,
+          const ArabicBlock(arabic: _ar, meaning: _en, showMissingNote: true));
       expect(find.text(kTranslitMissing), findsOneWidget);
     });
 

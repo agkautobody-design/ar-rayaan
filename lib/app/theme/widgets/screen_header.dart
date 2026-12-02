@@ -24,7 +24,12 @@ class ScreenHeader extends StatelessWidget {
     this.showSettings = true,
     this.actions = const <HeaderAction>[],
     this.onBack,
+    this.titleMaxLines = 2,
   });
+
+  /// Lines the title may wrap to before an ellipsis. A long title (the Academy
+  /// home) passes null so it is always fully readable.
+  final int? titleMaxLines;
 
   /// Replaces what Back / Close does (Kids Corner asks the parent check
   /// before leaving).
@@ -114,7 +119,7 @@ class ScreenHeader extends StatelessWidget {
                   title,
                   style: AppText.titleMedium,
                   textAlign: TextAlign.center,
-                  maxLines: 2,
+                  maxLines: titleMaxLines,
                 ),
               ),
             ),

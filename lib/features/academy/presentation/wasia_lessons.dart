@@ -739,6 +739,32 @@ class WasiaAskBox extends ConsumerStatefulWidget {
 
 class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
   final _input = TextEditingController();
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    // One send at a time: Enter and the button share this guard.
+    if (_sending || ref.read(wasiaControllerProvider).isLoading) return;
+    final q = _input.text.trim();
+    if (q.isEmpty) return;
+    _sending = true;
+    try {
+      await ref.read(wasiaControllerProvider.notifier).ask(q);
+      // The answer, or the reason there is none, is in the thread below.
+      // Keep the words only when Wasia could not answer, so a retry is one tap.
+      if (!mounted) return;
+      if (ref.read(wasiaControllerProvider).notice == null) {
+        _input.clear();
+      }
+    } finally {
+      _sending = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -748,8 +774,11 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
       Row(children: [
         Expanded(
           child: Semantics(label: 'Ask Wasia\u2026', child: TextField(
+            key: const Key('wasia-ask-field'),
             controller: _input,
             style: AppText.body,
+            textInputAction: TextInputAction.send,
+            onSubmitted: (_) => _send(),
             decoration: const InputDecoration(hintText: 'Ask Wasia\u2026'),
           )),
         ),
@@ -757,28 +786,15 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
         CircleAvatar(
           radius: 24,
           backgroundColor: AppColors.gold,
-          child: IconButton(tooltip: 'Send to Wasia',
+          child: IconButton(
+            key: const Key('wasia-ask-send'),
+            tooltip: 'Send to Wasia',
             icon: busy
                 ? const SizedBox(width: 14, height: 14,
                     child: CircularProgressIndicator(strokeWidth: 2,
                         color: Color(0xFF0A0F18)))
                 : const Icon(Icons.send, size: 17, color: Color(0xFF0A0F18)),
-            onPressed: busy
-                ? null
-                : () async {
-                    final q = _input.text.trim();
-                    if (q.isEmpty) return;
-                    await ref
-                        .read(wasiaControllerProvider.notifier)
-                        .ask(q);
-                    // The answer, or the reason there is none, is in the
-                    // thread below. Keep the words only when Wasia could not
-                    // answer, so a retry is one tap.
-                    if (!mounted) return;
-                    if (ref.read(wasiaControllerProvider).notice == null) {
-                      _input.clear();
-                    }
-                  },
+            onPressed: busy ? null : _send,
           ),
         ),
       ]),

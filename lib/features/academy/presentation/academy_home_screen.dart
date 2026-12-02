@@ -324,7 +324,7 @@ class _AcademyHomeScreenState
             children: <Widget>[
               // No Settings gear on the Child track: Settings holds account
               // deletion and the AI switches.
-              ScreenHeader(title: s, showSettings: !layout.simpleCopy),
+              ScreenHeader(title: s, showSettings: !layout.simpleCopy, titleMaxLines: null),
               const _TrackSwitcher(),
               const SizedBox(height: 8),
               // The words match the person: a grown-up on the Adult or Parent
