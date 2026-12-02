@@ -952,7 +952,7 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: '/games/familyquiz',
-          pageBuilder: (context, state) => _fade(const FamilyQuizScreen()),
+          pageBuilder: (context, state) => _fade(FamilyQuizScreen(key: ValueKey<String>(state.uri.toString()))),
         ),
         GoRoute(
           path: '/games/jigsaw',
@@ -991,7 +991,7 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: '/games/flashcards',
-          pageBuilder: (context, state) => _fade(const FlashcardsScreen()),
+          pageBuilder: (context, state) => _fade(FlashcardsScreen(key: ValueKey<String>(state.uri.toString()))),
         ),
         GoRoute(
           path: '/games/memnum',
