@@ -36,7 +36,7 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Connect 4: vs computer easy, drops alternate with computer replies (30 Nov); win/draw screen not reached
 - [x] Draughts: vs computer easy, tap piece shows green squares, move made, computer replied, "you must capture" rule shown (30 Nov); full game not played
 - [~] Games hub (1 Dec): hub loads; detail pages open for chess, ludo, hifz, names99, hijrah, draughts; all 29 registry routes resolve in the router. Not yet hand-tapped: every tile on the hub itself. Invite friend: absent on Checkers (draughts) and Connect 4 (modes solo+pass only) although they are 2-player; see below
-- [~] Every fix found above: PR, merged, deployed, re-checked live. #436 Play again did nothing live (page reused); fixed in #443 (go to Games then push), merged 2 Dec, live re-check pending
+- [x] Every fix found above: PR, merged, deployed, re-checked live. Pattern Play again failed live after #436, #443 and #446; fixed in #448 (replace with a fresh r= key) and verified live 3 Dec: restarts at Round 1 of 6
 
 ## B. Online play with a friend (invite code for every game that is not solo)
 Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
@@ -65,7 +65,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
 - [~] E1 (PR #430 live: progress route, greeting, analytics, letter audio live-checked; still open: Family Management email/grade owner decision, library rows, avatar clip, orphan LettersSchoolScreen) Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
-- [~] E2 Offline audio packs for letters and each course's ayat: PR #442 open (CI pending), not yet merged or live-checked
+- [~] E2 Offline audio for letters: PR #442 merged 2 Dec (kept copies, Save letter sounds for offline on Letters School); NOT yet live-checked offline; course ayat packs still open
 - [~] E3 Letter tracing DONE (PR #441, 2 Dec, live-checked: Trace it on Alif card draws gold stroke, nothing saved); pronunciation check STILL OPEN (owner decision on voice tech)
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
@@ -95,13 +95,14 @@ Source: docs/product/wasia_competitor_research.md Part 4
 
 - [ ] E16 Nothing calls recordProgress, so child progress (academy_progress/{childUid}/entries) is never written and the parent summary (PR #434) stays empty; wire lesson completion to write it for child profiles. Review-due is device-local, not per child.
 
-- [ ] E17 "Transliteration not available yet" placeholder shows on Recitation, Quranic Arabic and Hadith; replace with real text or hide it.
-- [ ] E18 Ask Wasia: Enter key does not send (button only).
-- [ ] E19 Elder mode: Academy title truncated.
-- [~] B1 Online for Four in a Row and Checkers: PR #444 open (invite link, same room flow as chess). Tables are created as type race because firestore.rules only allows ludo, shatranj and race. Not tried against live Firestore; board not flipped for the guest; no resign online.
+- [x] E17 (PR #447, verified live 3 Dec on Quranic Arabic): placeholder row hidden app-wide via ArabicBlock default; Stories, handout, adhkar still draw their own
+- [x] E18 (PR #447, verified live 3 Dec): Enter sends once in Ask Wasia, answer shown
+- [x] E19 (PR #447, verified live 3 Dec): Academy title wraps fully in elder mode
+- [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
 - 3 Dec (second scheduled run): blocked again, same cause (no built-in browser tools; ar-rayaan.onrender.com returns 403 via the container proxy). No item ticked. #448 is now merged and 'Build & Deploy Web' succeeded on 8561ef0, but it is NOT verified live: Play again (#443/#448) and the Games hub tile tap-through still need a browser run.
+- 3 Dec: Splash shows "taking longer than expected" until Try again after clearing service worker and caches (reproduced twice; G item stays open).
 - 3 Dec (scheduled run): blocked again. No built-in browser tools in the session and ar-rayaan.onrender.com returns 403 from the container proxy, so no live play or live re-check was possible. No item ticked. PR #448 (Play again keyed replacement) has green CI (Test, Analyze, Android) but is unmerged and not live-verified. Next run needs browser tools: first open item is the Games hub tile tap-through, then the #443/#448 live re-check.
 - 2 Dec (scheduled run): no built-in browser tools and ar-rayaan.onrender.com returned 403 from the container, so no live play possible. Wrote the Academy route inventory from code.
 - 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
