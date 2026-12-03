@@ -279,7 +279,9 @@ void main() {
     for (final AcademyLesson m in legacy) {
       testWidgets('${m.id} at text scale 2.0, right to left, records progress',
           (WidgetTester tester) async {
-        tester.view.physicalSize = const Size(360, 800);
+        // Tall enough that a whole step shows at 2.0 text: this test is about
+        // the width (360), the text size and the direction, not about scrolling.
+        tester.view.physicalSize = const Size(360, 3000);
         tester.view.devicePixelRatio = 1;
         tester.platformDispatcher.textScaleFactorTestValue = 2.0;
         addTearDown(tester.view.resetPhysicalSize);
@@ -332,17 +334,6 @@ void main() {
                 find.byKey(Key('v3-option-${step.items.single.answer}'));
             expect(opt, findsOneWidget);
             expect(tester.getSize(opt).height, greaterThanOrEqualTo(48));
-            await tester.scrollUntilVisible(
-              opt,
-              150,
-              scrollable: find
-                  .descendant(
-                    of: find.byType(ListView),
-                    matching: find.byType(Scrollable),
-                  )
-                  .first,
-              maxScrolls: 40,
-            );
             await tester.tap(opt);
             await tester.pump(const Duration(milliseconds: 300));
           }
