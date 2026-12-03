@@ -75,6 +75,20 @@ class _SilentAudio implements AyahAudioPlayer {
   Future<void> stop() async {}
 }
 
+/// The lesson screen stops the player when it closes. That call finishes after
+/// the test's provider scope is gone, so the test player ignores it.
+class _TestPlayer extends RecitationPlayerNotifier {
+  _TestPlayer()
+      : super(
+          audio: _SilentAudio(),
+          sourceResolver: (PlaybackEvent e) async => 'src',
+          sleeper: (int ms) async {},
+        );
+
+  @override
+  Future<void> stop() async {}
+}
+
 class _Repo implements AcademyProgressRepository {
   final List<(String, AcademyProgressEntry)> writes =
       <(String, AcademyProgressEntry)>[];
@@ -293,13 +307,7 @@ void main() {
         await tester.pumpWidget(ProviderScope(
           overrides: <Override>[
             sharedPreferencesProvider.overrideWithValue(prefs),
-            recitationPlayerProvider.overrideWith(
-              (ref) => RecitationPlayerNotifier(
-                audio: _SilentAudio(),
-                sourceResolver: (PlaybackEvent e) async => 'src',
-                sleeper: (int ms) async {},
-              ),
-            ),
+            recitationPlayerProvider.overrideWith((ref) => _TestPlayer()),
             childProgressWriterProvider.overrideWithValue(ChildProgressWriter(
               repository: repo,
               childUid: () async => 'kid1',
@@ -324,7 +332,17 @@ void main() {
                 find.byKey(Key('v3-option-${step.items.single.answer}'));
             expect(opt, findsOneWidget);
             expect(tester.getSize(opt).height, greaterThanOrEqualTo(48));
-            await tester.ensureVisible(opt);
+            await tester.scrollUntilVisible(
+              opt,
+              150,
+              scrollable: find
+                  .descendant(
+                    of: find.byType(ListView),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+              maxScrolls: 40,
+            );
             await tester.tap(opt);
             await tester.pump(const Duration(milliseconds: 300));
           }
