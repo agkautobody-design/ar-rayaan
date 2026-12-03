@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-04-19",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Charity",
+    "kicker": "HADITHS FOR OUR TIMES · CHARITY",
+    "subtitle": "A reflection on charity for December 04, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 14:31"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "قُلْ لِعِبَادِيَ الَّذِينَ آمَنُوا يُقِيمُوا الصَّلَاةَ وَيُنْفِقُوا مِمَّا رَزَقْنَاهُمْ\n\nTell My servants who believe to establish prayer and spend from what We have provided them.\n\n— Qur'an 14:31"
+      }
+    ],
+    "familyQuestion": "How can you practice charity in your life today?",
+    "date": "2026-12-04",
+    "published_at": "2026-12-03T22:31:10.307523+00:00",
+    "bank_id": 19,
+    "theme": "Charity"
   }
 ]
