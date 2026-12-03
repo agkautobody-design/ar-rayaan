@@ -27,6 +27,7 @@ import '../domain/letters_meta.dart';
 import 'widgets/active_child_banner.dart';
 import 'widgets/letter_trace_canvas.dart';
 import 'letters_placement_screen.dart';
+import 'letters_school_screen.dart' show SaveLetterSoundsRow;
 import 'widgets/wasia_thread.dart';
 
 class LessonStep {
@@ -197,6 +198,8 @@ class LettersLessonsScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             const ActiveChildBanner(),
             const LettersPlacementCard(),
+            const SizedBox(height: 12),
+            const SaveLetterSoundsRow(),
             const SizedBox(height: 12),
             for (final u in units)
               ...[
