@@ -2162,6 +2162,1831 @@
      "button": "Open Al-Fatihah"
     }
    ]
+  },
+  {
+   "id": "path.u4.l1",
+   "title": "Prayer in real life",
+   "minutes": 6,
+   "intro": "Prayer sits inside the day, not on top of it. We look at where it fits, what to do when one is missed, and how the schools differ on details while agreeing on the prayer itself.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Prayer sits inside the day, not on top of it. We look at where it fits, what to do when one is missed, and how the schools differ on details while agreeing on the prayer itself."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "doit",
+     "title": "Anchor to your day",
+     "body": "Prayer is five appointments a day. Ar-Rayaan shows their times and the qibla direction — the app is built around them, because they are the skeleton of a Muslim’s day.",
+     "route": "/prayer",
+     "button": "Open",
+     "review": "The lesson says prayer is five appointments a day and that the app is built around their times. No source is cited here. Please confirm the wording."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "When you miss one",
+     "body": [
+      "Missed prayers are made up (qada) — the Gentle Ledger in My Journey helps you track them gently, one at a time. Never let shame stop you from returning; the door is always open."
+     ],
+     "review": "Making up missed prayers (qada) and the encouragement to return without shame are stated with no source. Please confirm the wording."
+    },
+    {
+     "id": "s3",
+     "kind": "teach",
+     "title": "Different schools, one prayer",
+     "body": [
+      "Hands folded or at the sides, saying Ameen aloud or silently — the madhabs differ on details and agree on the prayer itself. Ar-Rayaan notes differences where they matter, exactly as it does with zakat. [Interpretive: madhab positions summarized; details sit with your local scholars.]"
+     ],
+     "label": "[Interpretive]",
+     "review": "Summary of how the schools differ on details such as hands folded or at the sides and saying Ameen aloud or silently. Needs a scholar to confirm."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "In this lesson, how many appointments a day is prayer?",
+       "options": [
+        {
+         "text": "Three",
+         "reteach": "Not three. The lesson says prayer is five appointments a day.",
+         "back": "s1"
+        },
+        {
+         "text": "Five"
+        },
+        {
+         "text": "Seven",
+         "reteach": "Not seven. The lesson says prayer is five appointments a day.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "Prayer is five appointments a day. They are the skeleton of a Muslim’s day."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say that prayer is five appointments a day.",
+      "Say that missed prayers are made up, and that shame should never stop me from returning.",
+      "Say that the schools differ on details such as hands and Ameen, and agree on the prayer itself."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u4.l2",
+   "title": "The Third Pillar",
+   "minutes": 6,
+   "intro": "Zakat is the third pillar. Here we read what the Qur’an says about it and what the word itself means. Take your time; the question at the end is a gentle one.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Zakat is the third pillar. Here we read what the Qur’an says about it and what the word itself means. Take your time; the question at the end is a gentle one."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "A Debt That Purifies",
+     "body": [
+      "Zakat joins salah in the Qur'an more than thirty times — 'establish prayer and give zakah' (2:43). It is not a tip; it is a pillar with a name that means growth. Your wealth does not shrink by zakat — it is purified, and the promise attached to gratitude and giving is increase itself (14:7)."
+     ],
+     "source": "Qur’an 2:43; Qur’an 14:7",
+     "review": "The statement that zakat joins salah in the Qur’an “more than thirty times” is a count with no source. Please confirm it or reword it."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Open the Zakat Guide",
+     "body": "Read how nisab, the lunar year, and the 2.5% rate work — then check whether your savings have passed the threshold.",
+     "route": "/huda/guide?id=huda-zakat",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "In your own words: what does the word zakat mean, and what does giving it purify?"
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "According to the lesson, what does zakat purify?",
+       "options": [
+        {
+         "text": "Only your prayer",
+         "reteach": "The lesson says: your wealth does not shrink by zakat, it is purified.",
+         "back": "s1"
+        },
+        {
+         "text": "Your wealth"
+        },
+        {
+         "text": "Only your food",
+         "reteach": "The lesson says: your wealth does not shrink by zakat, it is purified.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "Your wealth does not shrink by zakat; it is purified. The word zakat is tied to growth."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that the Qur’an joins prayer and zakah (2:43).",
+      "Say that zakat is a pillar, and that it purifies wealth.",
+      "Open the Zakat Guide to read about nisab, the lunar year and the 2.5% rate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u4.l3",
+   "title": "Where Zakat Goes",
+   "minutes": 6,
+   "intro": "Allah names who receives zakat in one single verse. We read it and take the categories one at a time.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Allah names who receives zakat in one single verse. We read it and take the categories one at a time."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Eight Doors, One Verse",
+     "body": [
+      "The Qur'an names zakat's recipients in a single verse (9:60): the poor, the needy, the administrators, those whose hearts are to be reconciled, freeing captives, the debt-ridden, in Allah's cause, and the stranded traveler. Your zakat is a targeted mercy, not a general donation."
+     ],
+     "source": "Qur’an 9:60",
+     "review": "List of the eight categories in 9:60 as worded by the app author. Please confirm the wording of each category."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Read: The Zakat Guide's Recipients Section",
+     "body": "See each of the eight categories explained in plain words.",
+     "route": "/huda/guide?id=huda-zakat",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Name four of the eight categories of zakat recipients."
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Which of these is one of the eight named in 9:60?",
+       "options": [
+        {
+         "text": "The wealthy",
+         "reteach": "9:60 names the poor, the needy, the administrators, those whose hearts are to be reconciled, freeing captives, the debt-ridden, in Allah’s cause, and the stranded traveler. The wealthy are not on the list.",
+         "back": "s1"
+        },
+        {
+         "text": "The stranded traveler"
+        },
+        {
+         "text": "Those with no needs at all",
+         "reteach": "9:60 names eight categories, and this is not one of them. The first is the poor.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "9:60 names eight categories, and the stranded traveler is one of them."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that 9:60 names the recipients of zakat in a single verse.",
+      "Name some of the eight categories.",
+      "Open the Zakat Guide’s recipients section to read each one in plain words."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u4.l4",
+   "title": "Sadaqah — The Voluntary River",
+   "minutes": 6,
+   "intro": "Zakat has a rate and a season. Sadaqah has neither. This lesson is about the voluntary kind of giving, and about giving quietly.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Zakat has a rate and a season. Sadaqah has neither. This lesson is about the voluntary kind of giving, and about giving quietly."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The Grain That Multiplies",
+     "body": [
+      "Allah compares the giver to a grain growing seven ears, each with a hundred grains (2:261). Voluntary charity has no rate, no season, no minimum — even a kind word is written as sadaqah. Start where the Prophet ﷺ started: small, steady, often hidden."
+     ],
+     "source": "Qur’an 2:261",
+     "review": "The statements that voluntary charity has no rate, season or minimum, and that even a kind word is written as sadaqah, are given with no source. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "One Hidden Gift This Week",
+     "body": [
+      "Give something this week that no one but Allah sees — then tell no one."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Why is a hidden sadaqah 'better for you' (2:271)? Say your answer aloud."
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 2:271"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What does the lesson say about voluntary charity?",
+       "options": [
+        {
+         "text": "It must be exactly 2.5%",
+         "reteach": "That is the zakat rate. The lesson says voluntary charity has no rate, no season, no minimum.",
+         "back": "s1"
+        },
+        {
+         "text": "It has no rate, no season and no minimum"
+        },
+        {
+         "text": "It is only for one month of the year",
+         "reteach": "The lesson says voluntary charity has no season.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "Voluntary charity has no rate, no season and no minimum. Start small, steady and often hidden."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Describe sadaqah as voluntary: no rate, no season, no minimum.",
+      "Recall the grain that grows seven ears, each with a hundred grains (2:261).",
+      "Choose one hidden gift to give this week."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u5.l1",
+   "title": "How fasting works",
+   "minutes": 6,
+   "intro": "A fast has a shape: when it begins, when it ends, and what the tongue and heart do in between. Then we look at fasting outside Ramadan.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "A fast has a shape: when it begins, when it ends, and what the tongue and heart do in between. Then we look at fasting outside Ramadan."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The shape of a fast",
+     "body": [
+      "From dawn (Fajr) to sunset (Maghrib): no food, no drink, no intimacy — and the Prophet ﷺ added: no bad speech or action (Bukhari 1903). The body fasts; the tongue and heart fast too."
+     ],
+     "label": "[Established]",
+     "source": "Bukhari 1903",
+     "review": "Description of the limits of the fast (dawn to sunset, no food, drink or intimacy) is the common teaching worded by the app author. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Begin with the voluntary",
+     "body": "Outside Ramadan, the Prophet ﷺ loved Mondays and Thursdays, and the White Days — the 13th, 14th, 15th of the lunar month (Tirmidhi 745, sahih per Darussalam; Abu Dawud 2449, sahih per al-Albani). The Ar-Rayaan calendar marks them for you — start there.",
+     "route": "/calendar",
+     "button": "Open",
+     "source": "Tirmidhi 745 (sahih per Darussalam); Abu Dawud 2449 (sahih per al-Albani)",
+     "review": "The voluntary fasting days (Mondays, Thursdays, the White Days) are cited in the lesson with their gradings. Please confirm the wording and the gradings."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "From when to when does the lesson say a fast runs?",
+       "options": [
+        {
+         "text": "From dawn (Fajr) to sunset (Maghrib)"
+        },
+        {
+         "text": "From sunrise to noon",
+         "reteach": "The lesson says a fast runs from dawn (Fajr) to sunset (Maghrib).",
+         "back": "s1"
+        },
+        {
+         "text": "From Dhuhr to Isha",
+         "reteach": "The lesson says a fast runs from dawn (Fajr) to sunset (Maghrib).",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "A fast runs from dawn (Fajr) to sunset (Maghrib). The tongue and the heart fast too."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say when a fast begins and ends.",
+      "Recall that bad speech and action are given up too (Bukhari 1903).",
+      "Name the voluntary days the lesson mentions: Mondays, Thursdays and the White Days."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u5.l2",
+   "title": "The Month of Training",
+   "minutes": 6,
+   "intro": "Fasting is something Allah prescribed, and the Qur’an tells us why. Read the verse, then open the Fasting Guide if you want the details.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Fasting is something Allah prescribed, and the Qur’an tells us why. Read the verse, then open the Fasting Guide if you want the details."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Prescribed, Not Invented",
+     "body": [
+      "'O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous' (2:183). Ramadan is not a diet month — it is a taqwa training camp: hunger teaches the body who is in charge."
+     ],
+     "source": "Qur’an 2:183",
+     "review": "Calling Ramadan a “taqwa training camp” is the app author’s image, not a quotation. Please confirm the wording."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Open the Fasting Guide",
+     "body": "Read the essentials: who fasts, who is excused, and what breaks the fast.",
+     "route": "/huda/guide?id=huda-fasting",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Complete the sentence: fasting is prescribed 'that you may attain ____.'"
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What does the lesson say fasting is for?",
+       "options": [
+        {
+         "text": "Losing weight",
+         "reteach": "The lesson says Ramadan is not a diet month. It is a taqwa training camp.",
+         "back": "s1"
+        },
+        {
+         "text": "Becoming righteous (taqwa)"
+        },
+        {
+         "text": "Having more free time",
+         "reteach": "The lesson says fasting is prescribed so that you may become righteous.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "Fasting is prescribed so that you may become righteous (2:183). It is not a diet month."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall the verse that prescribes fasting (2:183).",
+      "Say what the lesson says fasting is for: becoming righteous.",
+      "Open the Fasting Guide to read who fasts, who is excused and what breaks the fast."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u5.l3",
+   "title": "The Mercy in the Exemption",
+   "minutes": 6,
+   "intro": "Some people are excused from fasting. This lesson looks at who, and at what the Qur’an says about ease.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Some people are excused from fasting. This lesson looks at who, and at what the Qur’an says about ease."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Allah Wants Ease for You",
+     "body": [
+      "The sick and the traveler may break the fast and make up the days later (2:184) — and 'Allah intends for you ease and does not intend for you hardship' (2:185). The exemption is not a loophole; it is the ruling itself showing mercy."
+     ],
+     "source": "Qur’an 2:184; Qur’an 2:185",
+     "review": "The reading that the exemption is “the ruling itself showing mercy” is the app author’s explanation. Please confirm."
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Who does 2:184 excuse, and what do they do instead?"
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 2:184"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Who may break the fast and make up the days later, as the lesson gives 2:184?",
+       "options": [
+        {
+         "text": "The sick and the traveler"
+        },
+        {
+         "text": "Anyone who finds it tiring",
+         "reteach": "The lesson names the sick and the traveler.",
+         "back": "s1"
+        },
+        {
+         "text": "Only people who are rich",
+         "reteach": "The lesson names the sick and the traveler.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "The sick and the traveler may break the fast and make up the days later. Allah intends ease, not hardship (2:185)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say who may break the fast, and that they make up the days later (2:184).",
+      "Recall that Allah intends ease and not hardship (2:185).",
+      "Say that the exemption is mercy shown by the ruling itself."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u5.l4",
+   "title": "Beyond the Empty Stomach",
+   "minutes": 6,
+   "intro": "The fast is not only about food. Today’s lesson is about the rest of you: the tongue, the eyes and the hands.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "The fast is not only about food. Today’s lesson is about the rest of you: the tongue, the eyes and the hands."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The Fast of the Tongue",
+     "body": [
+      "The Prophet ﷺ said: “Whoever does not give up forged speech and evil actions, Allah is not in need of his leaving his food and drink” (Bukhari 1903). So Ramadan's hardest fast is not hunger; it is the tongue, the eyes and the hands. That is where taqwa is actually built."
+     ],
+     "source": "Bukhari 1903",
+     "review": "The sentence “Ramadan’s hardest fast is not hunger” is the app author’s reading of the hadith. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "The Fast of the Tongue, Tonight",
+     "body": [
+      "Choose one habit of the tongue or the eyes to fast from until Maghrib, starting now."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Besides food and drink, what must the fasting person give up (Bukhari 1903)?"
+     ],
+     "label": "[Reflection]",
+     "source": "Bukhari 1903"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "According to the lesson, what is Ramadan’s hardest fast?",
+       "options": [
+        {
+         "text": "Hunger",
+         "reteach": "The lesson says the hardest fast is not hunger. It is the tongue, the eyes and the hands.",
+         "back": "s1"
+        },
+        {
+         "text": "The fast of the tongue, the eyes and the hands"
+        },
+        {
+         "text": "Thirst",
+         "reteach": "The lesson says the hardest fast is not hunger. It is the tongue, the eyes and the hands.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "The hardest fast is not hunger. It is the tongue, the eyes and the hands. That is where taqwa is built."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall the hadith about giving up forged speech and evil actions (Bukhari 1903).",
+      "Say that the tongue, the eyes and the hands fast too.",
+      "Choose one habit to fast from until Maghrib."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u6.l1",
+   "title": "Zakat, learned by doing",
+   "minutes": 6,
+   "intro": "This lesson meets zakat by doing: the word, the eight recipients, and a calculator you can walk through.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "This lesson meets zakat by doing: the word, the eight recipients, and a calculator you can walk through."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The third pillar",
+     "body": [
+      "Zakat is a yearly giving of a small portion of saved wealth to eight categories of recipients (Qur’an 9:60) — it purifies the rest. The word itself means purification and growth."
+     ],
+     "label": "[Established]",
+     "source": "Qur’an 9:60",
+     "review": "The description of zakat as a yearly giving of a small portion of saved wealth is the common teaching worded by the app author. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Compute a real example",
+     "body": "Open the Guided Zakat Calculator and walk a full example through its seven sections — cash, gold, investments, debts. The calculator teaches nisab, hawl, and the madhab differences as you go.",
+     "route": "/zakat",
+     "button": "Open",
+     "review": "The calculator’s teaching of nisab, hawl and the madhab differences is in the app, not this lesson. Please confirm that the lesson wording matches it."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What does the lesson say the word zakat means?",
+       "options": [
+        {
+         "text": "Purification and growth"
+        },
+        {
+         "text": "Travel and rest",
+         "reteach": "The lesson says the word itself means purification and growth.",
+         "back": "s1"
+        },
+        {
+         "text": "Prayer and praise",
+         "reteach": "The lesson says the word itself means purification and growth.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "The word zakat itself means purification and growth."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say that zakat purifies the rest of the wealth.",
+      "Recall that the recipients are named in 9:60.",
+      "Open the Guided Zakat Calculator to walk through an example."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u6.l2",
+   "title": "The Journey of a Lifetime",
+   "minutes": 6,
+   "intro": "Hajj is the journey of a lifetime. We begin with the call to it, then walk through its sequence once in the mind.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Hajj is the journey of a lifetime. We begin with the call to it, then walk through its sequence once in the mind."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "An Answer to a Call",
+     "body": [
+      "'And proclaim to the people the Hajj [pilgrimage]; they will come to you on foot and on every lean camel' (22:27). Hajj is worship in motion — tawaf around the House, the walk of Hagar between Safa and Marwah, standing at Arafat where the religion was perfected (5:3)."
+     ],
+     "source": "Qur’an 22:27; Qur’an 5:3",
+     "review": "The sequence of Hajj and the statement that the religion was perfected at Arafat (5:3) are worded by the app author. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Read the Hajj Overview Guide",
+     "body": "Walk the sequence once in your mind: ihram, tawaf, sa'i, Arafat, Muzdalifah, Mina.",
+     "route": "/huda/guide?id=huda-hajj-overview",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "What are the three core stations of the Kaaba rites: tawaf, sa'i, and standing at ____?"
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Where does the lesson say the pilgrim stands, after tawaf and sa’i?",
+       "options": [
+        {
+         "text": "Safa",
+         "reteach": "Safa is where Hagar’s walk begins. The lesson names Arafat as the place of standing.",
+         "back": "s1"
+        },
+        {
+         "text": "Arafat"
+        },
+        {
+         "text": "Marwah",
+         "reteach": "Marwah is where Hagar’s walk ends. The lesson names Arafat as the place of standing.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "The pilgrim stands at Arafat, where the religion was perfected (5:3)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall the call to Hajj (22:27).",
+      "Name the sequence: ihram, tawaf, sa’i, Arafat, Muzdalifah and Mina.",
+      "Open the Hajj Overview Guide to read it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u6.l3",
+   "title": "Umrah — The Short Journey",
+   "minutes": 6,
+   "intro": "Umrah is the shorter pilgrimage. This lesson says what it is made of and when it can be done.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Umrah is the shorter pilgrimage. This lesson says what it is made of and when it can be done."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Any Time of Year",
+     "body": [
+      "Umrah is the smaller pilgrimage — tawaf, sa'i, cutting the hair — possible any time of year, completed in hours. If Hajj is the dissertation, Umrah is the visit that keeps the heart near the House."
+     ],
+     "review": "The three acts of Umrah and “any time of year” are stated with no source here. Please confirm the wording."
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Name the three acts that make up Umrah."
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Which three acts does the lesson name for Umrah?",
+       "options": [
+        {
+         "text": "Tawaf, sa’i and cutting the hair"
+        },
+        {
+         "text": "Standing at Arafat, Muzdalifah and Mina",
+         "reteach": "Those belong to the Hajj sequence. Umrah is tawaf, sa’i and cutting the hair.",
+         "back": "s1"
+        },
+        {
+         "text": "Prayer, fasting and zakat",
+         "reteach": "Umrah is tawaf, sa’i and cutting the hair.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "Umrah is tawaf, sa’i and cutting the hair. It is possible any time of year and completed in hours."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say that Umrah is the smaller pilgrimage.",
+      "Name its acts: tawaf, sa’i and cutting the hair.",
+      "Say that it is possible any time of year."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u7.l1",
+   "title": "The rhythm of a Muslim day",
+   "minutes": 6,
+   "intro": "A Muslim day has a rhythm: remembrance in the morning and evening, and small sunnahs around eating. Take it one habit at a time.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "A Muslim day has a rhythm: remembrance in the morning and evening, and small sunnahs around eating. Take it one habit at a time."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "doit",
+     "title": "Morning and evening adhkar",
+     "body": "The Prophet ﷺ taught words of protection and remembrance for morning and evening (Muslim 2723). The Dhikr & Duʿa module carries them — begin with Ayat al-Kursi after Fajr.",
+     "route": "/adhkar?set=morning",
+     "button": "Open",
+     "source": "Muslim 2723",
+     "review": "The words of protection and remembrance are cited to Muslim 2723; the habit of reciting Ayat al-Kursi after Fajr is stated here with no source. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "Eating and gathering",
+     "body": [
+      "Mention Allah’s name before eating, eat with your right hand, and say the taught supplications after — small sunnahs that fill an ordinary day with light."
+     ],
+     "review": "The eating sunnahs (mention Allah’s name, right hand, supplications after) are stated with no source in this lesson. Please add or confirm."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What does the lesson say to do before eating?",
+       "options": [
+        {
+         "text": "Mention Allah’s name"
+        },
+        {
+         "text": "Wait until everyone has finished",
+         "reteach": "The lesson says to mention Allah’s name before eating.",
+         "back": "s2"
+        },
+        {
+         "text": "Eat in silence",
+         "reteach": "The lesson says to mention Allah’s name before eating.",
+         "back": "s2"
+        }
+       ],
+       "answer": 0,
+       "explain": "Mention Allah’s name before eating, eat with your right hand, and say the taught supplications after."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Say that the Prophet ﷺ taught words of remembrance for morning and evening (Muslim 2723).",
+      "Open the morning adhkar.",
+      "Say what the lesson suggests for meals: Allah’s name before, the right hand, supplications after."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u7.l2",
+   "title": "Honest Wealth",
+   "minutes": 6,
+   "intro": "This lesson is about honest wealth: what the Qur’an says about consuming wealth unjustly, and about trade.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "This lesson is about honest wealth: what the Qur’an says about consuming wealth unjustly, and about trade."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Do Not Consume Unjustly",
+     "body": [
+      "“And do not consume one another's wealth unjustly” (2:188). The Qur'an allows trade, but only “business by mutual consent” (4:29). Your earnings are halal territory: honest work, honest measure, no riba (2:275-279 condemns it in the strongest words in the Qur'an). The barakah is in the honesty, not the amount."
+     ],
+     "source": "Qur’an 2:188; Qur’an 4:29; Qur’an 2:275-279",
+     "review": "The statement that the Qur’an condemns riba in the strongest words (2:275-279) and the sentence “the barakah is in the honesty, not the amount” are worded by the app author. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Open the Zakat Guide",
+     "body": "See the third pillar in action — nisab, the rates, and the giving that purifies wealth.",
+     "route": "/zakat",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Which kind of trade does 4:29 allow, in place of consuming one another's wealth unjustly?"
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 4:29"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Which kind of trade does 4:29 allow?",
+       "options": [
+        {
+         "text": "Business that one side is forced into",
+         "reteach": "The lesson says 4:29 allows only business by mutual consent.",
+         "back": "s1"
+        },
+        {
+         "text": "Business by mutual consent"
+        },
+        {
+         "text": "Business done in secret",
+         "reteach": "The lesson says 4:29 allows only business by mutual consent.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "4:29 allows business by mutual consent, in place of consuming one another’s wealth unjustly."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that wealth is not to be consumed unjustly (2:188).",
+      "Recall that trade is by mutual consent (4:29).",
+      "Open the Zakat Guide to see nisab, the rates and the giving that purifies wealth."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u7.l3",
+   "title": "The Halal Plate",
+   "minutes": 6,
+   "intro": "This lesson looks at what the Qur’an says about lawful and good food, and at how to begin each meal.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "This lesson looks at what the Qur’an says about lawful and good food, and at how to begin each meal."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Eat of the Good Things",
+     "body": [
+      "'O mankind, eat from whatever is on earth [that is] lawful and good' (2:168). The default of food is permissibility; the exceptions are named — carrion, blood, pork, and what is dedicated to other than Allah (2:173), with necessity excusing (5:3). When in doubt about a particular food, ask a trusted scholar before you eat, and begin every meal with bismillah."
+     ],
+     "source": "Qur’an 2:168; Qur’an 2:173; Qur’an 5:3",
+     "review": "Food rulings: the default of permissibility, the four named exceptions, necessity, and the advice to ask a scholar when in doubt. Worded by the app author and flagged in the October review. Needs a scholar."
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Name the four categories 2:173 prohibits."
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 2:173"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Which of these does the lesson say 2:173 names as prohibited?",
+       "options": [
+        {
+         "text": "Carrion, blood, pork, and what is dedicated to other than Allah"
+        },
+        {
+         "text": "Bread, rice and fruit",
+         "reteach": "The lesson says 2:173 names carrion, blood, pork, and what is dedicated to other than Allah.",
+         "back": "s1"
+        },
+        {
+         "text": "Water, milk and honey",
+         "reteach": "The lesson says 2:173 names carrion, blood, pork, and what is dedicated to other than Allah.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "2:173 names carrion, blood, pork, and what is dedicated to other than Allah. Necessity excuses (5:3).",
+       "review": false
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that the lesson gives lawful and good food as the default (2:168).",
+      "Recall the four named exceptions (2:173).",
+      "Say that the lesson advises asking a trusted scholar when in doubt, and beginning every meal with bismillah."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u7.l4",
+   "title": "The Tongue's Territory",
+   "minutes": 6,
+   "intro": "Speech has its own territory. Here are three commands from Surah 49 and one question to ask before you speak.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Speech has its own territory. Here are three commands from Surah 49 and one question to ask before you speak."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "No Mockery, No Suspicion, No Backbiting",
+     "body": [
+      "'let not a people ridicule [another] people ... And do not spy or backbite each other' (49:11-12). Three commands guarding the social world. The test: would you say it with the person standing there? That question has ended more gossip than any lecture."
+     ],
+     "source": "Qur’an 49:11-12",
+     "review": "The three commands are summarised from 49:11-12. The “standing-there test” is the app author’s practical test, not a quotation. Please confirm."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "The Standing-There Test",
+     "body": [
+      "For one day, run your speech through the test: would I say this with them here? Notice what changes."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Which three harms does Surah 49:11-12 forbid among believers?"
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 49:11-12"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What is the test the lesson gives for your speech?",
+       "options": [
+        {
+         "text": "Would it make people laugh?",
+         "reteach": "The lesson’s test is: would you say it with the person standing there?",
+         "back": "s1"
+        },
+        {
+         "text": "Would I say this with the person standing there?"
+        },
+        {
+         "text": "Would I say it if no one ever found out?",
+         "reteach": "The lesson’s test is: would you say it with the person standing there?",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "The test is whether you would say it with the person standing there."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Name the three harms of 49:11-12: mockery, suspicion and backbiting.",
+      "Say the test: would I say this with them here?",
+      "Run my speech through the test for one day."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u8.l1",
+   "title": "The six articles of faith",
+   "minutes": 6,
+   "intro": "These are the foundations of belief. We take them as a beginning, not as a test.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "These are the foundations of belief. We take them as a beginning, not as a test."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The foundations",
+     "body": [
+      "The Prophet ﷺ defined faith in the hadith of Jibreel (Muslim 8): belief in Allah, His angels, His books, His messengers, the Last Day, and the divine decree. Everything else in the deen stands on these six."
+     ],
+     "label": "[Established]",
+     "source": "Muslim 8",
+     "review": "The six articles of faith are cited to Muslim 8, the hadith of Jibreel. Please confirm the wording."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "Belief with the heart",
+     "body": [
+      "Each article will grow with you for the rest of your life — faith deepens through worship and reflection, not through a single lesson. This is the beginning, not the test."
+     ],
+     "review": "The statement that faith deepens through worship and reflection is stated with no source. Please confirm."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "How many articles of faith does the lesson list?",
+       "options": [
+        {
+         "text": "Six"
+        },
+        {
+         "text": "Four",
+         "reteach": "The lesson lists six: Allah, His angels, His books, His messengers, the Last Day, and the divine decree.",
+         "back": "s1"
+        },
+        {
+         "text": "Seven",
+         "reteach": "The lesson lists six: Allah, His angels, His books, His messengers, the Last Day, and the divine decree.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "Six: Allah, His angels, His books, His messengers, the Last Day, and the divine decree (Muslim 8)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Name the six articles: Allah, His angels, His books, His messengers, the Last Day, and the divine decree (Muslim 8).",
+      "Say that faith deepens through worship and reflection over a lifetime.",
+      "Say that this lesson is a beginning, not the test."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u8.l2",
+   "title": "The Door of Parents",
+   "minutes": 6,
+   "intro": "Worship and kindness to parents are named side by side in the Qur’an. We read the verse, then choose one small act.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Worship and kindness to parents are named side by side in the Qur’an. We read the verse, then choose one small act."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Lower the Wing",
+     "body": [
+      "'And your Lord has decreed that you not worship except Him, and to parents, good treatment ... say not to them [so much as], uff ... And lower to them the wing of humility' (17:23-24). Here worship and kindness to parents are named side by side — with the word 'uff' forbidden."
+     ],
+     "source": "Qur’an 17:23-24",
+     "review": "The quotation of 17:23-24 is abridged with ellipses and the reading that worship and kindness to parents are “named side by side” is the app author’s. Needs a scholar."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "One Act This Week",
+     "body": [
+      "Do one unasked kindness for a parent this week — and if they are gone, give sadaqah for them or make dua at their grave."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "What does 17:23 say you may not say to your parents, not even so much as this?"
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 17:23"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What word does 17:23 say you may not say to your parents?",
+       "options": [
+        {
+         "text": "“Please”",
+         "reteach": "17:23 forbids saying “uff” to parents, not “please”.",
+         "back": "s1"
+        },
+        {
+         "text": "“Uff”"
+        },
+        {
+         "text": "“Hello”",
+         "reteach": "17:23 forbids saying “uff” to parents, not “hello”.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "17:23 forbids saying even “uff” to parents.",
+       "review": false
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that worship and kindness to parents are named side by side (17:23-24).",
+      "Recall that even the word “uff” is forbidden.",
+      "Choose one unasked kindness for a parent this week, or give sadaqah or make dua for them if they are gone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u8.l3",
+   "title": "The Home as Mercy",
+   "minutes": 6,
+   "intro": "How does the Qur’an describe the bond between spouses? One verse, read slowly.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "How does the Qur’an describe the bond between spouses? One verse, read slowly."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Love Is Placed, Not Found",
+     "body": [
+      "'And of His signs is that He created for you from yourselves mates ... and He placed between you affection and mercy' (30:21). Allah did not say passion — He said affection (mawaddah) and mercy (rahmah). The home runs on mercy the way the body runs on blood."
+     ],
+     "source": "Qur’an 30:21",
+     "review": "The sentence “the home runs on mercy the way the body runs on blood” is the app author’s image, and the distinction between mawaddah and rahmah is worded by the app author. Please confirm."
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "What two things did Allah place between spouses (30:21)?"
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 30:21"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What two things did Allah place between spouses (30:21)?",
+       "options": [
+        {
+         "text": "Affection and mercy"
+        },
+        {
+         "text": "Passion and mercy",
+         "reteach": "The lesson says Allah did not say passion. He said affection (mawaddah) and mercy (rahmah).",
+         "back": "s1"
+        },
+        {
+         "text": "Wealth and status",
+         "reteach": "30:21 says affection and mercy.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "Allah placed affection (mawaddah) and mercy (rahmah) between spouses (30:21)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that Allah placed affection and mercy between spouses (30:21).",
+      "Say the two Arabic words the lesson names: mawaddah and rahmah.",
+      "Say how the lesson describes the home: it runs on mercy."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u8.l4",
+   "title": "Forgiveness Before Sleep",
+   "minutes": 6,
+   "intro": "A hadith on strength, and a practice for tonight: forgiving before you sleep.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "A hadith on strength, and a practice for tonight: forgiving before you sleep."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The Strong One Controls at Anger",
+     "body": [
+      "“The strong is not the one who overcomes the people by his strength, but the strong is the one who controls himself while in anger” (Bukhari 6114). On the hardest day he had known, the Angel of the Mountains offered to let two mountains fall on those who had rejected him, and the Prophet ﷺ said no: he hoped that Allah would bring from them children who would worship Allah alone (Bukhari 3231). Tonight's practice: let one thing go unavenged, unanswered, unreplied."
+     ],
+     "source": "Bukhari 6114; Bukhari 3231",
+     "review": "The account of the Angel of the Mountains (Bukhari 3231) is retold from the hadith in the app author’s words. Please confirm the wording and the practice drawn from it."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "Tonight's Release",
+     "body": [
+      "Before sleep, forgive one person in your heart — out loud or in silence. Then sleep on it."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Finish the hadith: 'the strong is the one who...'"
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Finish the hadith the lesson quotes: the strong one is the one who…",
+       "options": [
+        {
+         "text": "overcomes the people by his strength",
+         "reteach": "The hadith says the strong is not the one who overcomes the people by his strength.",
+         "back": "s1"
+        },
+        {
+         "text": "controls himself while in anger"
+        },
+        {
+         "text": "never feels anger",
+         "reteach": "The hadith says the strong one controls himself while in anger.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "The strong one is the one who controls himself while in anger (Bukhari 6114)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall the hadith on the strong one (Bukhari 6114).",
+      "Recall the Prophet’s answer to the Angel of the Mountains (Bukhari 3231).",
+      "Choose to forgive one person in my heart before sleep."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u9.l1",
+   "title": "The Muslim with family and strangers",
+   "minutes": 6,
+   "intro": "Faith is lived among people, including family who may not share it. Two short readings on how.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Faith is lived among people, including family who may not share it. Two short readings on how."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "When family does not understand",
+     "body": [
+      "Many converts meet resistance at home. The Prophet ﷺ was patient with those who opposed him, and the Qur'an asks a believer to keep good company with parents even when they disagree about faith (31:15) — kindness without compromise. If this weight feels heavy, the Sakina rooms are always open."
+     ],
+     "source": "Qur’an 31:15",
+     "review": "The sentence that many converts meet resistance at home, and the reading of 31:15 as “kindness without compromise”, are worded by the app author. Needs a scholar."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "The best of you",
+     "body": [
+      "The best of you are the best to their families (Tirmidhi 3895, hasan per Darussalam, sahih per al-Albani), and the most beloved to the Prophet ﷺ are those best in character (Tirmidhi 2018, hasan per Darussalam). Start with one person, today."
+     ],
+     "label": "[Established]",
+     "source": "Tirmidhi 3895 (hasan per Darussalam, sahih per al-Albani); Tirmidhi 2018 (hasan per Darussalam)",
+     "review": "The two hadith are cited in the lesson with their gradings. Please confirm the wording."
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "In the hadith the lesson cites, who are the best of you?",
+       "options": [
+        {
+         "text": "The best to their families"
+        },
+        {
+         "text": "The best at winning arguments",
+         "reteach": "The lesson says the best of you are the best to their families.",
+         "back": "s2"
+        },
+        {
+         "text": "The ones who speak the most",
+         "reteach": "The lesson says the best of you are the best to their families.",
+         "back": "s2"
+        }
+       ],
+       "answer": 0,
+       "explain": "The best of you are the best to their families (Tirmidhi 3895, hasan per Darussalam, sahih per al-Albani).",
+       "review": false
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that the Qur’an asks for good company with parents even when they disagree about faith (31:15).",
+      "Recall the hadith that the best of you are the best to their families (Tirmidhi 3895, hasan per Darussalam, sahih per al-Albani).",
+      "Choose one person to be kind to today."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u9.l2",
+   "title": "The Weight of an Atom",
+   "minutes": 6,
+   "intro": "Every deed is recorded. This lesson takes one short surah and one image from it.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Every deed is recorded. This lesson takes one short surah and one image from it."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "Nothing Is Lost",
+     "body": [
+      "'Whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it' (99:7-8). Every act is recorded and will be shown — the terrifying mercy of perfect justice. Nothing you did in secret is lost, good or bad."
+     ],
+     "source": "Qur’an 99:7-8",
+     "review": "The sentence that “nothing you did in secret is lost, good or bad” is the app author’s summary of 99:7-8. Please confirm."
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "What unit of weight does Surah 99 use for the smallest recorded deed?"
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "What unit of weight does Surah 99 use for the smallest recorded deed?",
+       "options": [
+        {
+         "text": "An atom’s weight"
+        },
+        {
+         "text": "A mountain’s weight",
+         "reteach": "99:7-8 says an atom’s weight of good and of evil.",
+         "back": "s1"
+        },
+        {
+         "text": "A date stone’s weight",
+         "reteach": "99:7-8 says an atom’s weight of good and of evil.",
+         "back": "s1"
+        }
+       ],
+       "answer": 0,
+       "explain": "Surah 99 uses an atom’s weight, so even the smallest deed is recorded."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall 99:7-8: an atom’s weight of good and of evil will be seen.",
+      "Say that nothing done in secret is lost.",
+      "Say the unit of weight Surah 99 uses."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u9.l3",
+   "title": "Gardens Prepared",
+   "minutes": 6,
+   "intro": "The Qur’an describes the reward so the heart can want it. Read a few of those verses slowly.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "The Qur’an describes the reward so the heart can want it. Read a few of those verses slowly."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "What Allah Prepared for Those Near Him",
+     "body": [
+      "'reclining therein on adorned couches ... Upon the inhabitants will be green garments of fine silk and brocade. And they will be adorned with bracelets of silver' (76:12-21). The Qur'an describes the reward so your heart can want it — wanting Jannah is half the journey to it."
+     ],
+     "source": "Qur’an 76:12-21",
+     "review": "The sentence “wanting Jannah is half the journey to it” is the app author’s. Please confirm or reword."
+    },
+    {
+     "id": "s2",
+     "kind": "doit",
+     "title": "Read a Jannah Story Tonight",
+     "body": "Open the Prophets or Tales collection and read one description of the reward before sleep.",
+     "route": "/stories",
+     "button": "Open"
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Name one detail from 76:12-21 of what the people of pleasure wear."
+     ],
+     "label": "[Reflection]",
+     "source": "Qur’an 76:12-21"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "Which of these does the lesson quote from 76:12-21 as worn by the inhabitants?",
+       "options": [
+        {
+         "text": "Plain wool",
+         "reteach": "76:12-21 speaks of green garments of fine silk and brocade, and bracelets of silver.",
+         "back": "s1"
+        },
+        {
+         "text": "Green garments of fine silk and brocade"
+        },
+        {
+         "text": "Iron armour",
+         "reteach": "76:12-21 speaks of green garments of fine silk and brocade, and bracelets of silver.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "The inhabitants wear green garments of fine silk and brocade, and bracelets of silver (76:12-21)."
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that the Qur’an describes the reward in detail (76:12-21).",
+      "Name one detail of what the inhabitants wear.",
+      "Read one description of the reward before sleep."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "path.u9.l4",
+   "title": "Every Soul Will Taste Death",
+   "minutes": 6,
+   "intro": "Every soul will taste death. The Qur’an and the Prophet ﷺ both speak of what we do before it, and this lesson closes the Hereafter unit gently.",
+   "steps": [
+    {
+     "id": "hello",
+     "kind": "why",
+     "title": "Before we begin",
+     "body": [
+      "Every soul will taste death. The Qur’an and the Prophet ﷺ both speak of what we do before it, and this lesson closes the Hereafter unit gently."
+     ]
+    },
+    {
+     "id": "s1",
+     "kind": "teach",
+     "title": "The Appointment No One Misses",
+     "body": [
+      "'And spend from what We have provided you before death approaches one of you' (63:10) — and no soul is delayed when its time comes (63:11). The Hereafter unit does not end in fear. The Prophet ﷺ taught that when a person dies their deeds stop, except three: ongoing charity (sadaqah jariyah), beneficial knowledge, and a righteous child who prays for them (Muslim 1631)."
+     ],
+     "source": "Qur’an 63:10; Qur’an 63:11; Muslim 1631",
+     "review": "Flagged in the 20 October audit as carrying unsupported or mis-cited claims; the three ongoing deeds are cited to Muslim 1631. Needs a scholar to check each citation against the text."
+    },
+    {
+     "id": "s2",
+     "kind": "teach",
+     "title": "Plant One Thing That Outlives You",
+     "body": [
+      "Name one ongoing charity you can start this month — even small: a recurring gift, a taught skill, a shared dua."
+     ]
+    },
+    {
+     "id": "reflect",
+     "kind": "teach",
+     "title": "Say it in your own words",
+     "body": [
+      "Name the three things the Prophet ﷺ said outlive a person (knowledge, ongoing charity, and a ____ child)."
+     ],
+     "label": "[Reflection]"
+    },
+    {
+     "id": "check",
+     "kind": "check",
+     "title": "One gentle question",
+     "items": [
+      {
+       "id": "q1",
+       "type": "mcq",
+       "q": "The three things that outlive a person are knowledge, ongoing charity, and a ____ child.",
+       "options": [
+        {
+         "text": "wealthy",
+         "reteach": "The lesson says a righteous child who prays for them.",
+         "back": "s1"
+        },
+        {
+         "text": "righteous"
+        },
+        {
+         "text": "famous",
+         "reteach": "The lesson says a righteous child who prays for them.",
+         "back": "s1"
+        }
+       ],
+       "answer": 1,
+       "explain": "A righteous child who prays for them (Muslim 1631).",
+       "review": false
+      }
+     ]
+    },
+    {
+     "id": "recap",
+     "kind": "recap",
+     "title": "What you can take with you",
+     "canDo": [
+      "Recall that no soul is delayed when its time comes (63:11).",
+      "Name the three things that outlive a person: ongoing charity, beneficial knowledge, and a righteous child who prays for them (Muslim 1631).",
+      "Name one ongoing charity to start this month."
+     ]
+    }
+   ]
   }
  ]
 }
