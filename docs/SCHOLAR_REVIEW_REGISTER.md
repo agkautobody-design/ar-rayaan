@@ -12,7 +12,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 
 ## Totals
 
-**6776 items.** High priority: 1377. Normal: 4355. Low: 1044.
+**6804 items.** High priority: 1377. Normal: 4383. Low: 1044.
 
 ### By area
 
@@ -22,10 +22,10 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Academy phrase registry (transliteration, meaning, word glosses) | 131 | 131 |
 | Academy word glosses (300) | 300 | 0 |
 | Academy schools, Path lessons and static course screens | 403 | 1 |
-| Arabic, tajweed, Hifz and Qur'an recitation teaching | 88 | 42 |
+| Arabic, tajweed, Hifz and Qur'an recitation teaching | 115 | 42 |
 | Huda guides and their madhhab notes | 118 | 104 |
 | Q&A bank rulings | 16 | 6 |
-| Hadi built-in answers | 780 | 22 |
+| Hadi built-in answers | 781 | 22 |
 | Hadith: Forty Nawawi, Daily Hadith, grades, Hadi grounding corpus | 745 | 141 |
 | Stories: prophets, layers and earlier accounts | 258 | 52 |
 | Stories: seerah, companions, women | 164 | 128 |
@@ -43,16 +43,16 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Noor, share cards, Home daily cards | 43 | 0 |
 | Nasheeds and audio | 5 | 2 |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 2411 | 153 |
-| **Total** | **6776** | **1377** |
+| **Total** | **6804** | **1377** |
 
 ### By reviewer type
 
 | Reviewer | Items as lead reviewer | Items where also needed |
 |---|---:|---:|
-| Hadith / aqidah scholar | 2844 | 1284 |
-| Fiqh scholar (per madhab) | 876 | 257 |
+| Hadith / aqidah scholar | 2844 | 1285 |
+| Fiqh scholar (per madhab) | 877 | 257 |
 | Women's scholar | 151 | 98 |
-| Arabic / tajweed / qira'at specialist | 526 | 196 |
+| Arabic / tajweed / qira'at specialist | 553 | 196 |
 | Clinician (Sakina and health content) | 1280 | 252 |
 | Native speaker (ar / bn / ur) | 281 | 13 |
 | Privacy lawyer | 15 | 20 |
@@ -69,10 +69,10 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 | Academy phrase registry (transliteration, meaning, word glosses) |  |  |  | 131 |  |  |  |  |  |
 | Academy word glosses (300) |  |  |  | 300 |  |  |  |  |  |
 | Academy schools, Path lessons and static course screens | 303 | 61 | 25 | 1 | 13 |  |  |  |  |
-| Arabic, tajweed, Hifz and Qur'an recitation teaching |  |  |  | 88 |  |  |  |  |  |
+| Arabic, tajweed, Hifz and Qur'an recitation teaching |  |  |  | 115 |  |  |  |  |  |
 | Huda guides and their madhhab notes | 16 | 102 |  |  |  |  |  |  |  |
 | Q&A bank rulings | 3 | 13 |  |  |  |  |  |  |  |
-| Hadi built-in answers | 350 | 430 |  |  |  |  |  |  |  |
+| Hadi built-in answers | 350 | 431 |  |  |  |  |  |  |  |
 | Hadith: Forty Nawawi, Daily Hadith, grades, Hadi grounding corpus | 745 |  |  |  |  |  |  |  |  |
 | Stories: prophets, layers and earlier accounts | 256 | 2 |  |  |  |  |  |  |  |
 | Stories: seerah, companions, women | 118 |  | 46 |  |  |  |  |  |  |
@@ -93,7 +93,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 
 ## By reviewer type: what each one is asked to look at
 
-### Hadith / aqidah scholar (2844 lead, 1284 also)
+### Hadith / aqidah scholar (2844 lead, 1285 also)
 
 - Academy v3 lessons and steps: 199 items (100 high). Ids start with `lesson.aqid`, `lesson.char`, `lesson.daw`, `lesson.path`, `lesson.und`, `lesson.wasia-claim`.
 - Academy schools, Path lessons and static course screens: 303 items (0 high). Ids start with `lesson-v1.path`, `school.aqeedah`, `school.character`, `school.dawah`, `school.hadith-school`, `school.history`.
@@ -113,13 +113,13 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.lyrics`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 368 items (0 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
 
-### Fiqh scholar (per madhab) (876 lead, 257 also)
+### Fiqh scholar (per madhab) (877 lead, 257 also)
 
 - Academy v3 lessons and steps: 139 items (68 high). Ids start with `lesson.aqid`, `lesson.eol`, `lesson.fam`, `lesson.hlth`, `lesson.path-established`, `lesson.path`.
 - Academy schools, Path lessons and static course screens: 61 items (1 high). Ids start with `eol.janazah`, `school.end-of-life`, `school.family-life`, `school.hajj-umrah`, `school.ramadan-mode`, `school.transactions`.
 - Huda guides and their madhhab notes: 102 items (101 high). Ids start with `huda.guide`, `huda.madhhab`.
 - Q&A bank rulings: 13 items (6 high). Ids start with `qa.01`, `qa.02`, `qa.03`, `qa.04`, `qa.05`, `qa.06`.
-- Hadi built-in answers: 430 items (14 high). Ids start with `hadi.core`, `hadi.shelf`.
+- Hadi built-in answers: 431 items (14 high). Ids start with `hadi.core`, `hadi.shelf`.
 - Stories: prophets, layers and earlier accounts: 2 items (1 high). Ids start with `kids.child-mode-stories`, `kids.child-stories`.
 - Dua, dhikr, Hisn, adhkar, Ramadan duas, daily duas: 1 items (1 high). Ids start with `kids.child-duas`.
 - New Muslim 30-day path: 30 items (13 high). Ids start with `new-muslim.newmuslim-01`, `new-muslim.newmuslim-02`, `new-muslim.newmuslim-03`, `new-muslim.newmuslim-04`, `new-muslim.newmuslim-05`, `new-muslim.newmuslim-06`.
@@ -137,12 +137,12 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Academy schools, Path lessons and static course screens: 25 items (0 high). Ids start with `school.womens`.
 - Stories: seerah, companions, women: 46 items (29 high). Ids start with `story.women`.
 
-### Arabic / tajweed / qira'at specialist (526 lead, 196 also)
+### Arabic / tajweed / qira'at specialist (553 lead, 196 also)
 
 - Academy phrase registry (transliteration, meaning, word glosses): 131 items (131 high). Ids start with `phrase.aqid-und-daw`, `phrase.arabic_hfz`, `phrase.eol_hlth_wmns_char`, `phrase.fam-yth-trx`, `phrase.foundation`.
 - Academy word glosses (300): 300 items (0 high). Ids start with `gloss.001`, `gloss.002`, `gloss.003`, `gloss.004`, `gloss.005`, `gloss.006`.
 - Academy schools, Path lessons and static course screens: 1 items (0 high). Ids start with `kids.alif-wording`.
-- Arabic, tajweed, Hifz and Qur'an recitation teaching: 88 items (42 high). Ids start with `arabic.arabic-script-lessons`, `arabic.colored-examples`, `arabic.hifz-method`, `arabic.sun-moon-letters`, `arabic.tajweed-jali-khafi`, `arabic.tarteel-definition`.
+- Arabic, tajweed, Hifz and Qur'an recitation teaching: 115 items (42 high). Ids start with `arabic.arabic-script-lessons`, `arabic.colored-examples`, `arabic.hifz-method`, `arabic.sun-moon-letters`, `arabic.tajweed-jali-khafi`, `arabic.tarteel-definition`.
 - Qur'an text, translation, transliteration, licences: 5 items (4 high). Ids start with `quran.arabic-diacritics`, `quran.riwaya`, `quran.translit-accuracy`, `quran.translit-generated`, `translit.program-made-gap-fill`.
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.audio-stubs`.
 
@@ -1500,7 +1500,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 
 ### Arabic, tajweed, Hifz and Qur'an recitation teaching
 
-88 items, 42 high priority. Area key `arabic-tajweed`.
+115 items, 42 high priority. Area key `arabic-tajweed`.
 
 | Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
 |---|---|---|---|---|---|---|
@@ -1579,13 +1579,40 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `school.arabic-language.20` | Arabic Language school > "The Idaafa: Possession in Two Words" | Card or section "The Idaafa: Possession in Two Words" in the Arabic Language school. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.arabic-language.21` | Arabic Language school > "Names Are Already Definite" | Card or section "Names Are Already Definite" in the Arabic Language school. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.arabic-language.22` | Arabic Language school > "Putting It Together: One Verse, Fully" | Card or section "Putting It Together: One Verse, Fully" in the Arabic Language school. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
-| `school.tajweed-cards` | Tajweed cards screen (/academy/recitation) | The whole Tajweed cards screen: 6 lesson/section cards of religious teaching written as in-app text. | Static in-app teaching text written for this app; no named scholar has reviewed it. Some of these screens predate the v3 courses and still carry older wording (see story_audit and S2 reports). | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record); docs/OWNER_ACTIONS.md item 4 |
+| `school.tajweed-cards` | Tajweed cards screen (/academy/recitation) | The whole Tajweed cards screen: 33 lesson/section cards of religious teaching written as in-app text. | Static in-app teaching text written for this app; no named scholar has reviewed it. Some of these screens predate the v3 courses and still carry older wording (see story_audit and S2 reports). | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record); docs/OWNER_ACTIONS.md item 4 |
 | `school.tajweed-cards.01` | Tajweed cards > "Noon Sakinah & Tanween — Ikhfa" | Card or section "Noon Sakinah & Tanween — Ikhfa" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.tajweed-cards.02` | Tajweed cards > "Meem Sakinah — Ikhfa Shafawi" | Card or section "Meem Sakinah — Ikhfa Shafawi" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.tajweed-cards.03` | Tajweed cards > "Qalqalah" | Card or section "Qalqalah" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.tajweed-cards.04` | Tajweed cards > "Madd — Natural Elongation" | Card or section "Madd — Natural Elongation" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.tajweed-cards.05` | Tajweed cards > "Ghunnah" | Card or section "Ghunnah" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `school.tajweed-cards.06` | Tajweed cards > "Heavy & Light Letters (Tafkheem/Tarqeeq)" | Card or section "Heavy & Light Letters (Tafkheem/Tarqeeq)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.07` | Tajweed cards > "Makharij — The Five Areas" | Card or section "Makharij — The Five Areas" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.08` | Tajweed cards > "Makharij — The Throat Letters" | Card or section "Makharij — The Throat Letters" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.09` | Tajweed cards > "Makharij — The Lip Letters" | Card or section "Makharij — The Lip Letters" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.10` | Tajweed cards > "Makharij — Tongue and Teeth Letters" | Card or section "Makharij — Tongue and Teeth Letters" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.11` | Tajweed cards > "Sifat — How a Letter Sounds" | Card or section "Sifat — How a Letter Sounds" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.12` | Tajweed cards > "Sifat — Whispered and Voiced" | Card or section "Sifat — Whispered and Voiced" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.13` | Tajweed cards > "Sifat — Strong, Between, and Flowing" | Card or section "Sifat — Strong, Between, and Flowing" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.14` | Tajweed cards > "Noon Sakinah & Tanween — The Four Rules" | Card or section "Noon Sakinah & Tanween — The Four Rules" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.15` | Tajweed cards > "Noon Sakinah & Tanween — Izhar" | Card or section "Noon Sakinah & Tanween — Izhar" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.16` | Tajweed cards > "Noon Sakinah & Tanween — Idgham With Ghunnah" | Card or section "Noon Sakinah & Tanween — Idgham With Ghunnah" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.17` | Tajweed cards > "Noon Sakinah & Tanween — Idgham Without Ghunnah" | Card or section "Noon Sakinah & Tanween — Idgham Without Ghunnah" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.18` | Tajweed cards > "Noon Sakinah & Tanween — Iqlab" | Card or section "Noon Sakinah & Tanween — Iqlab" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.19` | Tajweed cards > "Meem Sakinah — The Three Rules" | Card or section "Meem Sakinah — The Three Rules" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.20` | Tajweed cards > "Meem Sakinah — Idgham Shafawi" | Card or section "Meem Sakinah — Idgham Shafawi" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.21` | Tajweed cards > "Meem Sakinah — Izhar Shafawi" | Card or section "Meem Sakinah — Izhar Shafawi" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.22` | Tajweed cards > "Ghunnah — Noon and Meem With Shaddah" | Card or section "Ghunnah — Noon and Meem With Shaddah" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.23` | Tajweed cards > "Madd — Connected (Muttasil)" | Card or section "Madd — Connected (Muttasil)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.24` | Tajweed cards > "Madd — Separated (Munfasil)" | Card or section "Madd — Separated (Munfasil)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.25` | Tajweed cards > "Madd — Necessary (Lazim)" | Card or section "Madd — Necessary (Lazim)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.26` | Tajweed cards > "Madd — Temporary (ʿArid lil-Sukun)" | Card or section "Madd — Temporary (ʿArid lil-Sukun)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.27` | Tajweed cards > "Madd — Softness (Leen)" | Card or section "Madd — Softness (Leen)" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.28` | Tajweed cards > "Qalqalah — Small and Big" | Card or section "Qalqalah — Small and Big" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.29` | Tajweed cards > "Laam of Allah — Heavy or Light" | Card or section "Laam of Allah — Heavy or Light" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.30` | Tajweed cards > "The Laam of ال — Sun and Moon Letters" | Card or section "The Laam of ال — Sun and Moon Letters" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.31` | Tajweed cards > "Stopping Marks — Stop and Do Not Stop" | Card or section "Stopping Marks — Stop and Do Not Stop" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.32` | Tajweed cards > "Stopping Marks — Either Is Allowed" | Card or section "Stopping Marks — Either Is Allowed" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
+| `school.tajweed-cards.33` | Tajweed cards > "How to Stop on a Word" | Card or section "How to Stop on a Word" in the Tajweed cards. | Static teaching text in a school screen; not reviewed by a named scholar. | Arabic / tajweed / qira'at specialist | normal | Screen source (no review on record) |
 | `arabic.tarteel-definition` | Academy > Arabic / Hifz / Tajweed | Ali's definition of tarteel | Quoted from works on tajweed; chain not checked. | Arabic / tajweed / qira'at specialist + Hadith / aqidah scholar | high | S2_arabic_hfz |
 | `arabic.tajweed-jali-khafi` | Academy > Arabic / Hifz / Tajweed | Jali / Khafi labels for ikhfa and ghunnah on tajweed cards | The app's own claim (unverified); marked pending scholar review. | Arabic / tajweed / qira'at specialist + Hadith / aqidah scholar | high | A_academy audit D24 |
 | `arabic.sun-moon-letters` | Academy > Arabic / Hifz / Tajweed | Sun and moon letters (lesson arabic.u1.l3 and cards) | Letter grouping and the assimilation rule are taught from general knowledge. | Arabic / tajweed / qira'at specialist + Hadith / aqidah scholar | normal | Arabic course |
@@ -1743,7 +1770,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 
 ### Hadi built-in answers
 
-780 items, 22 high priority. Area key `hadi`.
+781 items, 22 high priority. Area key `hadi`.
 
 | Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
 |---|---|---|---|---|---|---|
@@ -1923,6 +1950,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `hadi.core.school-setting` | Hadi chat > built-in answer "school-setting" | Built-in answer "school-setting": Open the Hadi screen, tap the menu in the corner and choose "Your school of law". You can pick Not sure, Hanafi, Shafi'i, Maliki or Hanbali. It is kept on your devic… | Checked against the Hadi screen sheet and kHadiScopeNote by test/hadi_eval/app_help_facts_test.dart. | Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
 | `hadi.core.privacy-free-ads` | Hadi chat > built-in answer "privacy-free-ads" | Built-in answer "privacy-free-ads": What I can tell you, from the app's own Privacy policy screen: - Your settings, bookmarks, progress, reflections and saved conversations with me are stored on your… | Quotes and paraphrases the Privacy policy screen; checked by test/hadi_eval/app_help_facts_test.dart. | Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
 | `hadi.core.wasia-who` | Hadi chat > built-in answer "wasia-who" | Built-in answer "wasia-who": Wasia is the AI teacher of the Wasia Academy, the letter school built with love. She teaches the Arabic alphabet, reads with the child, and speaks in three voices: studen… | Restates the app's existing description of Wasia; no Islamic ruling. | Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
+| `hadi.core.online-play-open` | Hadi chat > built-in answer "online-play-open" | Built-in answer "online-play-open": There is nothing to turn off. Online play has no restrictions in Ar-Rayaan: you, your children and your family can all play online. To play your daughter or a frie… | Describes how online play works today (open to all, no chat, code or link). No religious content. | Fiqh scholar + Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
 | `hadi.core.academy-help` | Hadi chat > built-in answer "academy-help" | Built-in answer "academy-help": The Wasia Academy is the learning part of the app. It is on the Home screen as "Wasia Academy: learn with your teacher". It opens the school of Arabic letters, with Wa… | Describes the Academy entry point only; Academy lesson content is not summarised here. | Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
 | `hadi.core.games-general` | Hadi chat > built-in answer "games-general" | Built-in answer "games-general": The Games screen lists every game that works today, in four groups: Islamic (such as Qur'an Knowledge, Stories Trivia, the 99 Names, Lineage Challenge and the Hijrah… | Checked against the Games hub, history and registry by test/hadi_eval/app_help_facts_test.dart. | Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
 | `hadi.core.hadith-grade-ask` | Hadi chat > built-in answer "hadith-grade-ask" | Built-in answer "hadith-grade-ask": I do not grade hadith myself, and I will not give a grade from memory. A grade is a scholar's judgment on the chain and the text, and it can differ from one schola… | Describes how grades are shown in the app and how to check one. The statement that the Bukhari and Muslim reports need no separate grade is the standard view. No grade is given from memory. | Fiqh scholar + Hadith / aqidah scholar | normal | hadi_core_data.dart reviewNote (kept for the review list) |
