@@ -101,6 +101,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 open (invite link, same room flow as chess). Tables are created as type race because firestore.rules only allows ludo, shatranj and race. Not tried against live Firestore; board not flipped for the guest; no resign online.
 
 ## H. Log
+- 3 Dec (scheduled run): blocked again. No built-in browser tools in the session and ar-rayaan.onrender.com returns 403 from the container proxy, so no live play or live re-check was possible. No item ticked. PR #448 (Play again keyed replacement) has green CI (Test, Analyze, Android) but is unmerged and not live-verified. Next run needs browser tools: first open item is the Games hub tile tap-through, then the #443/#448 live re-check.
 - 2 Dec (scheduled run): no built-in browser tools and ar-rayaan.onrender.com returned 403 from the container, so no live play possible. Wrote the Academy route inventory from code.
 - 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
 - 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
