@@ -69,8 +69,8 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 - [~] E3 Letter tracing DONE (PR #441, 2 Dec, live-checked: Trace it on Alif card draws gold stroke, nothing saved); pronunciation check STILL OPEN (owner decision on voice tech)
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
-- [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); 23 Path lessons (units 4-9) converted to v3 (text unchanged, one gentle question each, all under Scholar review needed); NOT yet live-checked
-- [~] E7 Tajweed deck: 6 cards expanded to 33 (PR open, CI pending; all flagged Scholar review needed, none reviewed)
+- [x] E6 (PRs #432 and #454; verified live 3 Dec): 12 school quizzes, and the 23 Path lessons (units 4-9) in v3. Checked path.u4.l2: teacher intro with Scholar review flag, 'do it' step opens the Zakat Guide. Two lessons (path.u4.l1, path.u6.l3) have no sources in the old text; none invented. All still need scholar review.
+- [x] E7 (PR #453; verified live 3 Dec): tajweed deck 6 to 33 cards, each with source and Scholar review flag (Ikhfa, Meem Sakinah, Qalqalah seen live; count 33 by test). None reviewed by a scholar.
 - [x] E8 (PR #431, live-checked 30 Nov) Daily goal and gentle motivation (no streak pressure)
 - [x] E9 (PR #433, 30 Nov; verify live at phone size) Elder-mode and RTL pass over Academy
 - [ ] E10 Recitation feedback (owner decision: speech tech, scholar review)
@@ -86,9 +86,9 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] Release a new Android build (daily hadith rotation fix is on web only until then)
 
 ## G. Known earlier issues still open
-- [ ] Startup speed (cold load over 25 s, 9.3 MB script, 5.3 MB CanvasKit, ~1100 requests)
+- [ ] Startup speed (cold load): live check 3 Dec shows brotli on main.dart.js (2.7 MB, ~2.2 s warm) and CanvasKit (2 MB), cache-control max-age=0 on all assets (every load revalidates). Fix needs hosting cache headers or deferred loading; owner decision before changing.
 - [ ] Rating prompt appears on first open (timing)
-- [ ] Splash stall after cache clear
+- [~] Splash stall after cache clear: the 'taking longer than expected' message fired at 12 s on normal cold loads; now 20 s (PR #455, 3 Dec, cold load of a lesson route showed no message). Real startup time still open (see Startup speed).
 - [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
 - [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
 - [ ] Broader "audit everything" pass of Ar-Rayaan
