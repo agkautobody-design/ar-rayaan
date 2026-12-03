@@ -125,17 +125,16 @@ Widget puzzleDone(
     if (again != null) ...<Widget>[
       PlayButton(
           label: 'Play again',
-          // The game pages carry no key, so replacing one with itself would
-          // keep the finished state. Step out to Games and back in instead.
+          // The game screens are keyed by their address, so replaying the
+          // same address would keep the finished state. A throwaway query
+          // value gives the replacement a new key and so a fresh game.
           onPressed: () {
-            final GoRouter router = GoRouter.of(context);
-            final String target = again!;
-            router.go(AppRoutes.games);
-            // Pushing in the same frame as go() was dropped on the web, so
-            // wait for the Games page to settle first.
-            Future<void>.delayed(const Duration(milliseconds: 250), () {
-              router.push(target);
-            });
+            final Uri u = Uri.parse(again!);
+            final Map<String, String> q = <String, String>{
+              ...u.queryParameters,
+              'r': DateTime.now().millisecondsSinceEpoch.toString(),
+            };
+            context.pushReplacement(u.replace(queryParameters: q).toString());
           }),
       const SizedBox(height: 10),
     ],
