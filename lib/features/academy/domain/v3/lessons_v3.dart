@@ -24,6 +24,14 @@ bool isDoItRoute(String route) {
     '/calendar',
     '/adhkar',
     '/academy/hifz',
+    // Screens the older Path lessons already opened; kept when those lessons
+    // moved to v3.
+    '/zakat',
+    '/stories',
+    '/adhkar?set=morning',
+    '/huda/guide?id=huda-zakat',
+    '/huda/guide?id=huda-fasting',
+    '/huda/guide?id=huda-hajj-overview',
   };
   if (fixed.contains(route)) return true;
   final RegExpMatch? m = RegExp(r'^/quran/(\d{1,3})$').firstMatch(route);

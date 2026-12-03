@@ -381,6 +381,9 @@ class DoItStep extends V3Step {
     required this.body,
     required this.route,
     this.button = 'Open',
+    super.label,
+    super.source,
+    super.review,
   });
 
   final String title;
@@ -657,6 +660,9 @@ V3Step parseStep(Map<String, dynamic> m, String path) {
         body: _str(m['body'], '$path.body'),
         route: _str(m['route'], '$path.route'),
         button: _optStr(m['button']) ?? 'Open',
+        label: label,
+        source: source,
+        review: review,
       );
   }
   throw LessonFormatException('$path.kind', 'unknown step kind "$kind"');

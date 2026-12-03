@@ -69,7 +69,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 - [~] E3 Letter tracing DONE (PR #441, 2 Dec, live-checked: Trace it on Alif card draws gold stroke, nothing saved); pronunciation check STILL OPEN (owner decision on voice tech)
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
-- [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); bring 23 Path lessons to v3 STILL OPEN
+- [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); 23 Path lessons (units 4-9) converted to v3 (text unchanged, one gentle question each, all under Scholar review needed); NOT yet live-checked
 - [~] E7 Tajweed deck: 6 cards expanded to 33 (PR open, CI pending; all flagged Scholar review needed, none reviewed)
 - [x] E8 (PR #431, live-checked 30 Nov) Daily goal and gentle motivation (no streak pressure)
 - [x] E9 (PR #433, 30 Nov; verify live at phone size) Elder-mode and RTL pass over Academy
