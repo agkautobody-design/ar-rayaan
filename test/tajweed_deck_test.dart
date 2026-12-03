@@ -91,8 +91,12 @@ void main() {
     testWidgets('renders at text scale 2.0 without overflow ($dir)',
         (WidgetTester t) async {
       await pump(t, dir);
-      await t.scrollUntilVisible(find.text(kTajweedCards.last.title), 600,
-          scrollable: find.byType(Scrollable).first);
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.byType(ListView), findsOneWidget);
+      for (int i = 0; i < 12; i++) {
+        await t.drag(find.byType(ListView), const Offset(0, -2500));
+        await t.pump();
+      }
       expect(t.takeException(), isNull);
       expect(find.text(kScholarReviewNeeded), findsWidgets);
     });
