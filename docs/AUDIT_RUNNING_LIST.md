@@ -65,7 +65,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
 - [~] E1 (PR #430 live: progress route, greeting, analytics, letter audio live-checked; still open: Family Management email/grade owner decision, library rows, avatar clip, orphan LettersSchoolScreen) Bugs: `/family/child/:id/progress` has no route; parent chat greeting matches "hi" inside words; parent chat logs child_id to analytics vs privacy text; Family Management shows child email/grade vs privacy text; Wasia says letters cannot play sound (it can); four library rows go to same Stories page; LettersSchoolScreen unreachable; avatar clip stub
-- [~] E2 Offline audio for letters: PR #442 merged 2 Dec (kept copies, Save letter sounds for offline on Letters School); NOT yet live-checked offline; course ayat packs still open
+- [~] E2 Offline audio for letters: PR #442 merged 2 Dec (kept copies, Save letter sounds for offline on Letters School); live: button was unreachable (orphan screen), moved to real School of Letters in #457 (3 Dec); confirm dialog + 'All 14 letter sounds are saved on this device' seen live; true offline playback not tested; course ayat packs still open
 - [~] E3 Letter tracing DONE (PR #441, 2 Dec, live-checked: Trace it on Alif card draws gold stroke, nothing saved); pronunciation check STILL OPEN (owner decision on voice tech)
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
@@ -87,7 +87,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 
 ## G. Known earlier issues still open
 - [ ] Startup speed (cold load): live check 3 Dec shows brotli on main.dart.js (2.7 MB, ~2.2 s warm) and CanvasKit (2 MB), cache-control max-age=0 on all assets (every load revalidates). Fix needs hosting cache headers or deferred loading; owner decision before changing.
-- [ ] Rating prompt appears on first open (timing)
+- [x] Rating prompt appears on first open (timing): already guarded (once per session, waits for onboarding, needs 5 launches, 90-day cooldown); read in code 3 Dec
 - [~] Splash stall after cache clear: the 'taking longer than expected' message fired at 12 s on normal cold loads; now 20 s (PR #455, 3 Dec, cold load of a lesson route showed no message). Real startup time still open (see Startup speed).
 - [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
 - [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
@@ -105,6 +105,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - 3 Dec: Splash shows "taking longer than expected" until Try again after clearing service worker and caches (reproduced twice; G item stays open).
 - 3 Dec (scheduled run): blocked again. No built-in browser tools in the session and ar-rayaan.onrender.com returns 403 from the container proxy, so no live play or live re-check was possible. No item ticked. PR #448 (Play again keyed replacement) has green CI (Test, Analyze, Android) but is unmerged and not live-verified. Next run needs browser tools: first open item is the Games hub tile tap-through, then the #443/#448 live re-check.
 - 2 Dec (scheduled run): no built-in browser tools and ar-rayaan.onrender.com returned 403 from the container, so no live play possible. Wrote the Academy route inventory from code.
+- 3 Dec: #457 fixed offline letter sounds being unreachable (button only on orphan LettersSchoolScreen); verified live at 375x812.
 - 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
 - 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
 - 1 Dec: Jigsaw gives no visual cue when a piece is dropped in a wrong cell (counter simply stays); consider a brief shake/tint.
