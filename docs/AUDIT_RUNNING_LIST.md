@@ -70,7 +70,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 - [x] E4 Parent mastery dashboard (PR #434, 30 Nov: summary header on child progress screen; see E16)
 - [ ] E5 Kids placement test and graded path
 - [~] E6 Quizzes for static schools DONE (PR #432, 12 schools, live-checked on History); bring 23 Path lessons to v3 STILL OPEN
-- [ ] E7 Tajweed deck beyond 6 cards
+- [~] E7 Tajweed deck: 6 cards expanded to 33 (PR open, CI pending; all flagged Scholar review needed, none reviewed)
 - [x] E8 (PR #431, live-checked 30 Nov) Daily goal and gentle motivation (no streak pressure)
 - [x] E9 (PR #433, 30 Nov; verify live at phone size) Elder-mode and RTL pass over Academy
 - [ ] E10 Recitation feedback (owner decision: speech tech, scholar review)

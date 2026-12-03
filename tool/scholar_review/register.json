@@ -1,7 +1,7 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6776,
+ "total": 6804,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
@@ -25,7 +25,7 @@
   },
   "arabic-tajweed": {
    "title": "Arabic, tajweed, Hifz and Qur'an recitation teaching",
-   "items": 88,
+   "items": 115,
    "high_priority": 42
   },
   "huda": {
@@ -40,7 +40,7 @@
   },
   "hadi": {
    "title": "Hadi built-in answers",
-   "items": 780,
+   "items": 781,
    "high_priority": 22
   },
   "hadith": {
@@ -131,9 +131,9 @@
  },
  "totals_by_reviewer_type": {
   "Hadith / aqidah scholar": 2844,
-  "Fiqh scholar (per madhab)": 876,
+  "Fiqh scholar (per madhab)": 877,
   "Women's scholar": 151,
-  "Arabic / tajweed / qira'at specialist": 526,
+  "Arabic / tajweed / qira'at specialist": 553,
   "Clinician (Sakina and health content)": 1280,
   "Native speaker (ar / bn / ur)": 281,
   "Privacy lawyer": 15,
@@ -142,7 +142,7 @@
  },
  "totals_by_priority": {
   "high": 1377,
-  "normal": 4355,
+  "normal": 4383,
   "low": 1044
  },
  "items": [
@@ -28686,7 +28686,7 @@
    "where_in_app": "Tajweed cards screen (/academy/recitation)",
    "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
    "key": "screen",
-   "what_to_review": "The whole Tajweed cards screen: 6 lesson/section cards of religious teaching written as in-app text.",
+   "what_to_review": "The whole Tajweed cards screen: 33 lesson/section cards of religious teaching written as in-app text.",
    "why_flagged": "Static in-app teaching text written for this app; no named scholar has reviewed it. Some of these screens predate the v3 courses and still carry older wording (see story_audit and S2 reports).",
    "reviewer_type": "Arabic / tajweed / qira'at specialist",
    "also_reviewers": [],
@@ -28802,6 +28802,519 @@
    "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
    "key": "title: Heavy & Light Letters (Tafkheem/Tarqeeq)",
    "what_to_review": "Card or section \"Heavy & Light Letters (Tafkheem/Tarqeeq)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.07",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Makharij — The Five Areas\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Makharij — The Five Areas",
+   "what_to_review": "Card or section \"Makharij — The Five Areas\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.08",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Makharij — The Throat Letters\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Makharij — The Throat Letters",
+   "what_to_review": "Card or section \"Makharij — The Throat Letters\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.09",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Makharij — The Lip Letters\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Makharij — The Lip Letters",
+   "what_to_review": "Card or section \"Makharij — The Lip Letters\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.10",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Makharij — Tongue and Teeth Letters\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Makharij — Tongue and Teeth Letters",
+   "what_to_review": "Card or section \"Makharij — Tongue and Teeth Letters\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.11",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Sifat — How a Letter Sounds\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Sifat — How a Letter Sounds",
+   "what_to_review": "Card or section \"Sifat — How a Letter Sounds\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.12",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Sifat — Whispered and Voiced\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Sifat — Whispered and Voiced",
+   "what_to_review": "Card or section \"Sifat — Whispered and Voiced\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.13",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Sifat — Strong, Between, and Flowing\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Sifat — Strong, Between, and Flowing",
+   "what_to_review": "Card or section \"Sifat — Strong, Between, and Flowing\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.14",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Noon Sakinah & Tanween — The Four Rules\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Noon Sakinah & Tanween — The Four Rules",
+   "what_to_review": "Card or section \"Noon Sakinah & Tanween — The Four Rules\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.15",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Noon Sakinah & Tanween — Izhar\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Noon Sakinah & Tanween — Izhar",
+   "what_to_review": "Card or section \"Noon Sakinah & Tanween — Izhar\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.16",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Noon Sakinah & Tanween — Idgham With Ghunnah\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Noon Sakinah & Tanween — Idgham With Ghunnah",
+   "what_to_review": "Card or section \"Noon Sakinah & Tanween — Idgham With Ghunnah\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.17",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Noon Sakinah & Tanween — Idgham Without Ghunnah\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Noon Sakinah & Tanween — Idgham Without Ghunnah",
+   "what_to_review": "Card or section \"Noon Sakinah & Tanween — Idgham Without Ghunnah\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.18",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Noon Sakinah & Tanween — Iqlab\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Noon Sakinah & Tanween — Iqlab",
+   "what_to_review": "Card or section \"Noon Sakinah & Tanween — Iqlab\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.19",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Meem Sakinah — The Three Rules\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Meem Sakinah — The Three Rules",
+   "what_to_review": "Card or section \"Meem Sakinah — The Three Rules\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.20",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Meem Sakinah — Idgham Shafawi\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Meem Sakinah — Idgham Shafawi",
+   "what_to_review": "Card or section \"Meem Sakinah — Idgham Shafawi\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.21",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Meem Sakinah — Izhar Shafawi\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Meem Sakinah — Izhar Shafawi",
+   "what_to_review": "Card or section \"Meem Sakinah — Izhar Shafawi\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.22",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Ghunnah — Noon and Meem With Shaddah\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Ghunnah — Noon and Meem With Shaddah",
+   "what_to_review": "Card or section \"Ghunnah — Noon and Meem With Shaddah\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.23",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Madd — Connected (Muttasil)\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Madd — Connected (Muttasil)",
+   "what_to_review": "Card or section \"Madd — Connected (Muttasil)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.24",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Madd — Separated (Munfasil)\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Madd — Separated (Munfasil)",
+   "what_to_review": "Card or section \"Madd — Separated (Munfasil)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.25",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Madd — Necessary (Lazim)\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Madd — Necessary (Lazim)",
+   "what_to_review": "Card or section \"Madd — Necessary (Lazim)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.26",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Madd — Temporary (ʿArid lil-Sukun)\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Madd — Temporary (ʿArid lil-Sukun)",
+   "what_to_review": "Card or section \"Madd — Temporary (ʿArid lil-Sukun)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.27",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Madd — Softness (Leen)\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Madd — Softness (Leen)",
+   "what_to_review": "Card or section \"Madd — Softness (Leen)\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.28",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Qalqalah — Small and Big\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Qalqalah — Small and Big",
+   "what_to_review": "Card or section \"Qalqalah — Small and Big\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.29",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Laam of Allah — Heavy or Light\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Laam of Allah — Heavy or Light",
+   "what_to_review": "Card or section \"Laam of Allah — Heavy or Light\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.30",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"The Laam of ال — Sun and Moon Letters\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: The Laam of ال — Sun and Moon Letters",
+   "what_to_review": "Card or section \"The Laam of ال — Sun and Moon Letters\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.31",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Stopping Marks — Stop and Do Not Stop\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Stopping Marks — Stop and Do Not Stop",
+   "what_to_review": "Card or section \"Stopping Marks — Stop and Do Not Stop\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.32",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"Stopping Marks — Either Is Allowed\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: Stopping Marks — Either Is Allowed",
+   "what_to_review": "Card or section \"Stopping Marks — Either Is Allowed\" in the Tajweed cards.",
+   "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
+   "reviewer_type": "Arabic / tajweed / qira'at specialist",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "Screen source (no review on record)"
+   ],
+   "label_surface": "Tajweed cards header",
+   "status": "open"
+  },
+  {
+   "id": "school.tajweed-cards.33",
+   "area": "arabic-tajweed",
+   "subarea": "static-screen",
+   "where_in_app": "Tajweed cards > \"How to Stop on a Word\"",
+   "file": "lib/features/academy/presentation/tajweed_cards_screen.dart",
+   "key": "title: How to Stop on a Word",
+   "what_to_review": "Card or section \"How to Stop on a Word\" in the Tajweed cards.",
    "why_flagged": "Static teaching text in a school screen; not reviewed by a named scholar.",
    "reviewer_type": "Arabic / tajweed / qira'at specialist",
    "also_reviewers": [],
@@ -37874,6 +38387,32 @@
    "reviewer_type": "Hadith / aqidah scholar",
    "also_reviewers": [],
    "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "hadi_core_data.dart reviewNote (kept for the review list)"
+   ],
+   "label_surface": "Hadi answer bubble (built-in library)",
+   "status": "open"
+  },
+  {
+   "id": "hadi.core.online-play-open",
+   "area": "hadi",
+   "subarea": "core-answer",
+   "where_in_app": "Hadi chat > built-in answer \"online-play-open\"",
+   "file": "lib/features/hadi/data/hadi_core_data.dart (generated from tool/hadi_core/)",
+   "key": "CoreEntry id='online-play-open'",
+   "what_to_review": "Built-in answer \"online-play-open\": There is nothing to turn off. Online play has no restrictions in Ar-Rayaan: you, your children and your family can all play online. To play your daughter or a friend on your own devices, open the game, choose \"Play a friend online\" (or \"Invite a friend\" on th…",
+   "why_flagged": "Describes how online play works today (open to all, no chat, code or link). No religious content.",
+   "reviewer_type": "Fiqh scholar (per madhab)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
    "priority": "normal",
    "source_of_flag": [
     "hadi_core_data.dart reviewNote (kept for the review list)"
