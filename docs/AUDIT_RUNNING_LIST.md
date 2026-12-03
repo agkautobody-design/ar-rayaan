@@ -105,6 +105,8 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - 3 Dec: Splash shows "taking longer than expected" until Try again after clearing service worker and caches (reproduced twice; G item stays open).
 - 3 Dec (scheduled run): blocked again. No built-in browser tools in the session and ar-rayaan.onrender.com returns 403 from the container proxy, so no live play or live re-check was possible. No item ticked. PR #448 (Play again keyed replacement) has green CI (Test, Analyze, Android) but is unmerged and not live-verified. Next run needs browser tools: first open item is the Games hub tile tap-through, then the #443/#448 live re-check.
 - 2 Dec (scheduled run): no built-in browser tools and ar-rayaan.onrender.com returned 403 from the container, so no live play possible. Wrote the Academy route inventory from code.
+- 3 Dec: elder mode at 375x812 checked live on Academy home, Recitation (tajweed cards) and Q&A: text wraps, nothing clipped. Path lesson, Wasia shelf, Family Wing elder pass still open.
+- 3 Dec: two-player join for Four in a Row/Checkers cannot be verified with one browser profile (same anonymous identity); owner to verify on two devices.
 - 3 Dec: #457 fixed offline letter sounds being unreachable (button only on orphan LettersSchoolScreen); verified live at 375x812.
 - 2 Dec: Jigsaw wrong-drop cue shipped in #439 (tint + shake). Lineage Play again and score labels, pinned Start on setup screens also in #439. Games hub tiles still not all hand-tapped.
 - 1 Dec: Checkers (draughts) and Connect 4 are 2-player but have no "Invite a friend" and no online mode (modes solo+passAndPlay); both use the chess icon (iconKey chess). Needs a build item under B.
