@@ -70,7 +70,9 @@ class _ReviewSessionScreenState
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             children: <Widget>[
-              ScreenHeader(title: AcademyStrings.get('academy.title')),
+              ScreenHeader(
+                  title: AcademyStrings.get('academy.title'),
+                  titleMaxLines: null),
               const SizedBox(height: 4),
               Text(
                 '${AcademyStrings.get('academy.lessonReviews')} · '
@@ -99,6 +101,7 @@ class _ReviewSessionScreenState
                 children: <Widget>[
                   ScreenHeader(
                     title: AcademyStrings.get('academy.title'),
+                    titleMaxLines: null,
                   ),
                   const SizedBox(height: 4),
                   Text(
