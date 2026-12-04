@@ -45,7 +45,7 @@ Rules check (4 Dec): the live Firestore rules in the Firebase console (project a
 - [ ] Point the app at the community backend (COMMUNITY_BACKEND=http + COMMUNITY_API_URL) when owner agrees
 
 ## C. Wasia Academy: audit every screen (phone + elder mode)
-- [~] Inventory: list every Academy route. Code inventory done 2 Dec in docs/product/academy_route_inventory.md (no live walk yet: run had no browser tools, live site blocked). Still to locate: Ask Wasia/Teachers' Corner, player, playlists routes.
+- [~] Inventory (4 Dec): every Academy route in docs/product/academy_route_inventory.md now loaded live at 375x812 (36 routes incl. /support/teachers, /teacher/review, /player, /kids/*): all open with content, no Not Found. Ask Wasia lives behind the Hadi button and /family/child/:id/wasia, not a /academy route. Still open: elder-mode pass, taps inside each screen, empty/error/loading states.
 - [ ] Gate / entry (/academy/gate), Continue hero, daily verse, reminders
 - [ ] Letter school: every letter, audio, tracing/quiz, progress, parent view
 - [ ] Wasia the AI teacher: student voice, parent voice, Teachers' Corner; offline answers; wrong/unsafe answers
@@ -101,6 +101,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 4 Dec (C route walk): opened all 36 Academy and kids routes live at 375x812 in the built-in browser. All load; no bug found at this depth. Not done yet: elder mode, in-screen taps (lessons, quizzes, audio playback), Wasia chat answers, kids privacy, empty/error states. C stays open.
 - 4 Dec (rules check): compared the live Firestore rules (read from the console editor, 800 lines) with firestore.rules on main (804 lines) line by line. Same ruleset; no publish made, nothing changed in the console. B is open for re-testing create/join/race; two-player join needs two devices.
 - 4 Dec (12th run, built-in browser at 375x812, elder mode on then off): Games hub tap-through done and ticked (A). One bug, Maze Escape copy "three mazes" vs 24 boards, fixed in #471 and seen live. Viewport reset to desktop. Next open item: C (Wasia Academy), then D, E, B, G. Notes for later: detail pages show "Invite a friend" on names99, lineage, qk, stories, memory, maze and other race games, but not on flashcards, hijrah, hifz, seerah, gooddeeds, familyquiz; consistent with canRace but worth confirming against B once Firestore rules deploy.
 - 4 Dec (eleventh scheduled run): blocked, same cause. ToolSearch finds no built-in browser tools and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still the Games hub tile tap-through (A). Needs a run with the built-in browser and the site allowed.
