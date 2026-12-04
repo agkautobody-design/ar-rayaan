@@ -39,7 +39,7 @@ Done and seen working live: Tower (won), Matching, Hajj Map (5/5), Pattern (wron
 - [x] Every fix found above: PR, merged, deployed, re-checked live. Pattern Play again failed live after #436, #443 and #446; fixed in #448 (replace with a fresh r= key) and verified live 3 Dec: restarts at Round 1 of 6
 
 ## B. Online play with a friend (invite code for every game that is not solo)
-Blocked by owner: Firestore rules deploy (service account needs the "Firebase Rules Admin" role, or paste firestore.rules into the Firebase console).
+Rules check (4 Dec): the live Firestore rules in the Firebase console (project ar-rayaan) already equal firestore.rules on main (only a space on line 276 and the position of the jumuah_times block differ; "race" is allowed), so nothing needs deploying and this is no longer blocked by rules. Still true: online join needs two devices or two browser identities (one browser profile is one anonymous user).
 - [ ] Re-test create/join/race for chess, ludo, connect4, draughts, trivia/stories/qk, memory, maze, mathquest, pattern, sliding, merge, logicgrid, colorsort, tower, matching, jigsaw, hajjmapchallenge, memnum, cluehunt, sudoku, shapes
 - [ ] Seerah Journey and Family Quiz online (not built)
 - [ ] Point the app at the community backend (COMMUNITY_BACKEND=http + COMMUNITY_API_URL) when owner agrees
@@ -78,7 +78,7 @@ Blocked by owner: Firestore rules deploy (service account needs the "Firebase Ru
 Source: docs/product/wasia_competitor_research.md Part 4
 
 ## F. Owner-only items (remind every run)
-- [ ] Firestore rules deploy permission (see B)
+- [x] Firestore rules deploy permission: not needed, live rules already match main (4 Dec, see B). Optional later: give the CI service account the "Firebase Rules Admin" role so future rule changes deploy by themselves
 - [ ] Natural-voice audio / nasheed keys
 - [ ] Quran translation languages
 - [ ] Scholar review of content marked "Scholar review needed"
@@ -101,6 +101,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 4 Dec (rules check): compared the live Firestore rules (read from the console editor, 800 lines) with firestore.rules on main (804 lines) line by line. Same ruleset; no publish made, nothing changed in the console. B is open for re-testing create/join/race; two-player join needs two devices.
 - 4 Dec (12th run, built-in browser at 375x812, elder mode on then off): Games hub tap-through done and ticked (A). One bug, Maze Escape copy "three mazes" vs 24 boards, fixed in #471 and seen live. Viewport reset to desktop. Next open item: C (Wasia Academy), then D, E, B, G. Notes for later: detail pages show "Invite a friend" on names99, lineage, qk, stories, memory, maze and other race games, but not on flashcards, hijrah, hifz, seerah, gooddeeds, familyquiz; consistent with canRace but worth confirming against B once Firestore rules deploy.
 - 4 Dec (eleventh scheduled run): blocked, same cause. ToolSearch finds no built-in browser tools and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still the Games hub tile tap-through (A). Needs a run with the built-in browser and the site allowed.
 - 4 Dec (tenth scheduled run): blocked, same cause. ToolSearch finds no built-in browser tools and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still the Games hub tile tap-through (A). Needs a run with the built-in browser and the site allowed.
