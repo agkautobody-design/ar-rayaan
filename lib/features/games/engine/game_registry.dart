@@ -427,7 +427,7 @@ const List<GameDef> kGames = <GameDef>[
   GameDef(
     id: 'maze',
     title: 'Maze Escape',
-    blurb: 'Find the way out, three mazes, each bigger',
+    blurb: 'Find the way out, 24 mazes, each bigger',
     category: GameCategory.words,
     modes: <PlayMode>{PlayMode.solo},
     route: '/games/maze',
@@ -436,7 +436,7 @@ const List<GameDef> kGames = <GameDef>[
     howToPlay: <String>[
       'Swipe the board, or tap the arrow buttons.',
       'Walls block you. Reach the gold square at the bottom right.',
-      'Three mazes, each bigger than the last. There is no timer.',
+      '24 mazes, each bigger than the last. There is no timer.',
     ],
   ),
   GameDef(
