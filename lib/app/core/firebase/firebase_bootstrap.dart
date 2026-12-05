@@ -31,6 +31,10 @@ abstract final class FirebaseBootstrap {
     'FIREBASE_STORAGE_BUCKET',
   );
 
+  static const String _measurementId = String.fromEnvironment(
+    'FIREBASE_MEASUREMENT_ID',
+  );
+
   /// True when the build carries a complete-enough config to initialize.
   static bool get configured =>
       _apiKey.isNotEmpty && _appId.isNotEmpty && _projectId.isNotEmpty;
@@ -43,6 +47,7 @@ abstract final class FirebaseBootstrap {
           messagingSenderId: _senderId,
           authDomain: _authDomain,
           storageBucket: _storageBucket,
+          measurementId: _measurementId,
         )
       : null;
 
