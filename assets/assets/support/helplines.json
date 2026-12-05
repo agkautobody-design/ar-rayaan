@@ -838,7 +838,7 @@
    "id": "ie-112",
    "country": "IE",
    "service": "Emergency services",
-   "number": "112 or 999",
+   "number": "112",
    "text": null,
    "url": null,
    "hours": null,
@@ -852,7 +852,7 @@
    "verifiedOn": "2026-10-27",
    "source": "https://www.gov.ie/en/department-of-the-taoiseach/services/how-to-contact-emergency-services-in-ireland/",
    "status": "verified",
-   "notes": "Both free; hours not stated on the page."
+   "notes": "999 also works in Ireland. Both free; hours not stated on the page."
   },
   {
    "id": "au-lifeline",
@@ -1371,7 +1371,7 @@
    "id": "qa-mh",
    "country": "QA",
    "service": "National Mental Health Helpline (HMC)",
-   "number": "16000 then option 4",
+   "number": "16000",
    "text": null,
    "url": null,
    "hours": null,
@@ -1391,7 +1391,7 @@
    "verifiedOn": "2026-10-27",
    "source": "https://www.hamad.qa/EN/news/2025/April/Pages/National-Mental-Health-Helpline-Celebrates-Milestone-in-Providing-Specialized-Support-Across-Qatar.aspx",
    "status": "verified",
-   "notes": "Hours not stated on the page."
+   "notes": "After the greeting, choose option 4. Hours not stated on the page."
   },
   {
    "id": "qa-aman",
@@ -1502,7 +1502,7 @@
    "id": "id-healing119",
    "country": "ID",
    "service": "Healing119.id (Ministry of Health)",
-   "number": "119 then extension 8",
+   "number": "119",
    "text": null,
    "url": null,
    "hours": "Morning to night (exact hours not stated)",
@@ -1517,7 +1517,7 @@
    "verifiedOn": "2026-10-27",
    "source": "https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id",
    "status": "verified",
-   "notes": "Free; WhatsApp chat via the website."
+   "notes": "Free. After the greeting, press extension 8. WhatsApp chat via the website."
   },
   {
    "id": "id-129",

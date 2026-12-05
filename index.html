@@ -44,31 +44,16 @@
   <link rel="manifest" href="manifest.json">
 
   <!--
-    CONTENT-SECURITY-POLICY REVIEW (not enforced here on purpose: a wrong CSP
-    breaks the live site and cannot be tested from CI). To enforce, send it as
-    a response header from Render, in Report-Only mode first. What the app
-    genuinely needs, as of this review:
-      script-src   'self' 'wasm-unsafe-eval'   (CanvasKit is bundled under canvaskit/,
-                   built with --no-web-resources-cdn; no gstatic script needed)
-      connect-src  'self' https://*.googleapis.com https://*.firebaseio.com
-                   https://*.firebaseapp.com https://firebaseinstallations.googleapis.com
-                   https://api.aladhan.com https://api.met.no https://api.gold-api.com
-                   https://cdn.jsdelivr.net https://latest.currency-api.pages.dev
-                   https://overpass-api.de https://nominatim.openstreetmap.org
-                   https://raw.githubusercontent.com https://fonts.gstatic.com
-                   https://api.groq.com https://api.x.ai https://openrouter.ai
-                   https://everyayah.com https://cdn.islamic.network
-                   https://server13.mp3quran.net
-      img-src      'self' data: blob: https://*.tile.openstreetmap.org
-                   https://cdn.islamic.network
-      media-src    'self' blob: https://everyayah.com https://cdn.islamic.network
-                   https://server13.mp3quran.net
-      font-src     'self' https://fonts.gstatic.com
-      style-src    'self' 'unsafe-inline'      (boot splash + Flutter inline styles)
-      worker-src   'self' blob:
-      frame-src    https://*.firebaseapp.com   (Firebase Auth popup/iframe)
-      object-src   'none'; base-uri 'self'; frame-ancestors 'self'
-    Re-check this list whenever a new host is added to the app.
+    CONTENT-SECURITY-POLICY: enforced as a response header set in the Render
+    dashboard (Static Site > Headers), not here. Allowed on purpose: scripts from
+    'self' + inline boot scripts + www.gstatic.com (Firebase JS); connect-src to the
+    hosts the app calls (Firebase, Aladhan, MET, gold/currency, OSM/Overpass mirrors
+    and tiles, Groq/xAI/OpenRouter, everyayah, islamic.network, mp3quran, tanzil,
+    GitHub raw); frames only from firebaseapp, youtube-nocookie and open.spotify.
+    Whenever the app starts calling a NEW host, add it there too, or that call is
+    blocked (check the browser console for "violates the following Content
+    Security Policy"). Also set there: X-Frame-Options, Referrer-Policy,
+    X-Content-Type-Options, Permissions-Policy.
   -->
 </head>
 <body style="margin:0;background:#05090F;">
