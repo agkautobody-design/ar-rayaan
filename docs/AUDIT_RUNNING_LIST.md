@@ -56,11 +56,12 @@ Rules check (4 Dec): the live Firestore rules in the Firebase console (project a
 - [ ] Fix every bug found: PR, merged, deployed, re-checked live
 
 ## D. Research: apps like Wasia Academy, reviews, comparison
-- [ ] Pick the comparison set (Quran/Arabic/tajwid learning, kids Islamic learning, hifz, Islamic course apps, general learning apps that set the bar: Duolingo etc.)
-- [ ] Per app: features, pricing, content depth, what users praise, what users complain about (App Store / Play reviews, Reddit, articles), with sources
-- [ ] Feature matrix: Wasia Academy vs each app
-- [ ] Gap list ranked by impact; each gap becomes a build item in section E
-- [ ] Write findings to docs/product/wasia_competitor_research.md
+- [x] Pick the comparison set (Quran/Arabic/tajwid learning, kids Islamic learning, hifz, Islamic course apps, general learning apps that set the bar: Duolingo etc.)
+- [x] Per app: features, pricing, content depth, what users praise, what users complain about (App Store / Play reviews, Reddit, articles), with sources
+- [x] Feature matrix: Wasia Academy vs each app
+- [x] Gap list ranked by impact; each gap becomes a build item in section E
+- [x] Write findings to docs/product/wasia_competitor_research.md
+(Ticked 4 Dec: docs/product/wasia_competitor_research.md has Parts 1-4 from 30 Nov: comparison set, per-app praise and complaints with sources, matrix, ranked gap list. Play Store and Reddit were not readable; refresh when E5/E11 are designed.)
 
 ## E. Close the gaps so Wasia Academy beats them combined
 (Filled from D.) Each item: build, test, PR, merge, deploy, seen working live.
