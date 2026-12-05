@@ -1,0 +1,106 @@
+{
+ "bukhari:1117": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Imran ibn Husayn: pray standing, else sitting, else on the side. Used in the movement card.",
+  "verdict": "ok"
+ },
+ "bukhari:201": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Anas: the Prophet bathed with a sa' up to five mudds and made wudu with a mudd. Used in the wudu and ghusl cards.",
+  "verdict": "ok"
+ },
+ "bukhari:2236": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Jabir: Allah and His Messenger made unlawful the trade in alcohol, dead animals, pigs and idols. Used in the pork card.",
+  "verdict": "ok"
+ },
+ "bukhari:5417": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Aisha: talbina cooked for the bereaved women; the Prophet said it soothes the heart of the patient and relieves some sadness. Used in the barley/talbina card.",
+  "verdict": "ok"
+ },
+ "bukhari:5445": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Sa'd: seven ajwa dates in the morning, no poison or magic that day. Used in the dates card as a report only.",
+  "verdict": "ok"
+ },
+ "bukhari:568": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Barza: disliked sleeping before Isha and talking after it. Used in the sleep card.",
+  "verdict": "ok"
+ },
+ "bukhari:5681": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Ibn Abbas: a remedy in three things, cupping, a gulp of honey, cauterisation; he forbade cauterisation. Used in the cupping card.",
+  "verdict": "ok"
+ },
+ "bukhari:5684": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Sa'id: honey advised for a brother's stomach complaint. Used in the honey card.",
+  "verdict": "ok"
+ },
+ "bukhari:5696": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Anas: the Prophet was cupped, paid the cupper; cupping and sea incense among the best remedies. Used in the cupping card.",
+  "verdict": "ok"
+ },
+ "bukhari:5716": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Sa'id: brother with diarrhoea; Allah spoke the truth and your brother's stomach lied. Used in the honey card.",
+  "verdict": "ok"
+ },
+ "bukhari:757": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Hurayrah: the man who prayed badly; bow, rise, prostrate and sit until settled. Used in the movement card.",
+  "verdict": "ok"
+ },
+ "muslim:2047": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Sa'd: seven dates from between the two lava plains each morning, no poison until evening. Used in the dates card.",
+  "verdict": "ok"
+ },
+ "muslim:258": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Anas: time limit of forty nights for trimming moustache, clipping nails, plucking armpit hair, shaving pubic hair. Used in the nails card.",
+  "verdict": "ok"
+ }
+}
