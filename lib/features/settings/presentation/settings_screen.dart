@@ -611,6 +611,22 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       Semantics(
                         button: true,
+                        label: 'Open the open-source licences',
+                        child: FocusableTap(
+                          onTap: () => showLicensePage(
+                            context: context,
+                            applicationName: 'Ar-Rayaan',
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 4, top: 15, bottom: 15),
+                            child: Text('Open-source licences →',
+                                style: AppText.bodyMuted.copyWith(
+                                    color: AppColors.gold, fontSize: 13)),
+                          ),
+                        ),
+                      ),
+                      Semantics(
+                        button: true,
                         label: 'Delete my account and data',
                         child: FocusableTap(
                           onTap: () => context.open(LegalRoutes.deleteAccount),
