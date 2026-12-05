@@ -29,6 +29,7 @@ import '../../noor/application/noor_providers.dart';
 import '../../noor/domain/noor_entry.dart';
 import '../../quran/application/quran_translit.dart';
 import '../../reading/presentation/arabic_block.dart';
+import '../../body_mind_soul/presentation/bms_home_card.dart';
 import '../../hadith/presentation/daily_hadith_banner.dart';
 import '../../tracking/presentation/tracking_card.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
@@ -682,6 +683,8 @@ class HomeScreen extends ConsumerWidget {
                         const SizedBox(height: 16),
                         _LamhaCard(moment: LamhaEngine.forDate(DateTime.now())!),
                       ],
+                      const SizedBox(height: 16),
+                      const BmsHomeCard(),
                     ],
                   ),
                   ),

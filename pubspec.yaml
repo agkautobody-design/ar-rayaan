@@ -81,6 +81,7 @@ flutter:
     - assets/story_art/
     - assets/family/
     - assets/guides/
+    - assets/health/
     - assets/games/
     - assets/games/ludo/
     - assets/games/connect4/

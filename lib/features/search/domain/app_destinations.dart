@@ -578,6 +578,18 @@ const List<AppDestination> kAppDestinations = <AppDestination>[
     route: '/settings/language',
     keywords: <String>['language', 'change language', 'voice'],
   ),
+  AppDestination(
+    id: 'body-mind-soul',
+    title: 'Body, Mind and Soul',
+    subtitle: 'How worship and living by Islam relate to health: what the faith teaches, what research found, and cautions',
+    route: '/body-mind-soul',
+    keywords: <String>[
+      'body mind and soul', 'healthy living in islam', 'islam and health',
+      'faith and health', 'health benefits of wudu', 'health benefits of prayer',
+      'health benefits of fasting', 'health myth check', 'healthy habits',
+      'is wudu good for health', 'does fasting help health',
+    ],
+  ),
 ];
 
 /// Destinations that answer [query], best first (an exact keyword beats a
