@@ -93672,7 +93672,7 @@
    "where_in_app": "Body, Mind and Soul > Wudu and clean hands (/body-mind-soul/topic?id=wudu-handwashing)",
    "file": "assets/health/topics.json",
    "key": "topics[id='wudu-handwashing']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:6; Muslim 223), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:222; Muslim 223; Bukhari 162; Bukhari 201; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93700,7 +93700,7 @@
    "where_in_app": "Body, Mind and Soul > Salah and the body (/body-mind-soul/topic?id=salah-movement)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-movement']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:238; Bukhari 757; Bukhari 1117; Qur'an 2:286; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93728,7 +93728,7 @@
    "where_in_app": "Body, Mind and Soul > Miswak and clean teeth (/body-mind-soul/topic?id=miswak)",
    "file": "assets/health/topics.json",
    "key": "topics[id='miswak']",
-   "what_to_review": "Teaching in plain words (Bukhari 887), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 887; Muslim 252; Bukhari 245; What scholars say; Older than Islam), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93756,7 +93756,7 @@
    "where_in_app": "Body, Mind and Soul > Nails and fitrah grooming (/body-mind-soul/topic?id=nails-grooming)",
    "file": "assets/health/topics.json",
    "key": "topics[id='nails-grooming']",
-   "what_to_review": "Teaching in plain words (Bukhari 5889; Muslim 257), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 5889; Muslim 257; Muslim 258; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93784,7 +93784,7 @@
    "where_in_app": "Body, Mind and Soul > Ghusl and cold water (/body-mind-soul/topic?id=cold-water-ghusl)",
    "file": "assets/health/topics.json",
    "key": "topics[id='cold-water-ghusl']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:222), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:222; Bukhari 201; Muslim 330; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93812,7 +93812,7 @@
    "where_in_app": "Body, Mind and Soul > Fasting in Ramadan (/body-mind-soul/topic?id=fasting-ramadan)",
    "file": "assets/health/topics.json",
    "key": "topics[id='fasting-ramadan']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:183-185; Bukhari 1894), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:183; Qur'an 2:184-185; Bukhari 1894; Bukhari 38; Muslim 1095; Bukhari 1153; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93840,7 +93840,7 @@
    "where_in_app": "Body, Mind and Soul > Intoxicants and alcohol (/body-mind-soul/topic?id=alcohol)",
    "file": "assets/health/topics.json",
    "key": "topics[id='alcohol']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:90-91; Qur'an 2:219), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:219; Qur'an 4:43; Qur'an 5:90-91; Muslim 2003; Bukhari 2236; What scholars say; Hard cases), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93868,7 +93868,7 @@
    "where_in_app": "Body, Mind and Soul > Pork (/body-mind-soul/topic?id=pork)",
    "file": "assets/health/topics.json",
    "key": "topics[id='pork']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:173; Qur'an 5:3), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:173; Qur'an 5:3; Qur'an 6:145; Bukhari 2236; What scholars say; Why it is forbidden; Hard cases), 4 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93896,7 +93896,7 @@
    "where_in_app": "Body, Mind and Soul > Honey (/body-mind-soul/topic?id=honey)",
    "file": "assets/health/topics.json",
    "key": "topics[id='honey']",
-   "what_to_review": "Teaching in plain words (Qur'an 16:68-69), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 16:68-69; Bukhari 5684; Bukhari 5716; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93918,7 +93918,7 @@
    "where_in_app": "Body, Mind and Soul > Black seed (Nigella sativa) (/body-mind-soul/topic?id=black-seed)",
    "file": "assets/health/topics.json",
    "key": "topics[id='black-seed']",
-   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 5688; What scholars say; Why it matters), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93940,7 +93940,7 @@
    "where_in_app": "Body, Mind and Soul > Barley and talbina (/body-mind-soul/topic?id=barley-talbina)",
    "file": "assets/health/topics.json",
    "key": "topics[id='barley-talbina']",
-   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 5417; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93962,7 +93962,7 @@
    "where_in_app": "Body, Mind and Soul > Dates (/body-mind-soul/topic?id=dates)",
    "file": "assets/health/topics.json",
    "key": "topics[id='dates']",
-   "what_to_review": "Teaching in plain words (Qur'an 19:25-26; Muslim, Book of Drinks), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 19:23-26; Bukhari 953; Bukhari 5445; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -93984,7 +93984,7 @@
    "where_in_app": "Body, Mind and Soul > Eating in thirds (/body-mind-soul/topic?id=eating-thirds)",
    "file": "assets/health/topics.json",
    "key": "topics[id='eating-thirds']",
-   "what_to_review": "Teaching in plain words (Tirmidhi 2380, graded hasan by al-Tirmidhi), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Tirmidhi 2380, graded hasan by al-Tirmidhi; Qur'an 7:31; What scholars say), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94006,7 +94006,7 @@
    "where_in_app": "Body, Mind and Soul > Sleep and Fajr (/body-mind-soul/topic?id=sleep-fajr)",
    "file": "assets/health/topics.json",
    "key": "topics[id='sleep-fajr']",
-   "what_to_review": "Teaching in plain words (Qur'an 78:9; Qur'an 25:47), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 78:9; Qur'an 25:47; Bukhari 568; Muslim 681; Bukhari 1153; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94028,7 +94028,7 @@
    "where_in_app": "Body, Mind and Soul > Breastfeeding (/body-mind-soul/topic?id=breastfeeding)",
    "file": "assets/health/topics.json",
    "key": "topics[id='breastfeeding']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:233), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:233; Qur'an 31:14; Qur'an 46:15; Qur'an 65:6; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94056,7 +94056,7 @@
    "where_in_app": "Body, Mind and Soul > Cupping (hijama) (/body-mind-soul/topic?id=cupping)",
    "file": "assets/health/topics.json",
    "key": "topics[id='cupping']",
-   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 5696; Bukhari 5681; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94084,7 +94084,7 @@
    "where_in_app": "Body, Mind and Soul > Listening to Qur'an (/body-mind-soul/topic?id=quran-listening)",
    "file": "assets/health/topics.json",
    "key": "topics[id='quran-listening']",
-   "what_to_review": "Teaching in plain words (Qur'an 13:28; Qur'an 7:204), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 13:28; Qur'an 7:204; Qur'an 17:82; Bukhari 5011; Bukhari 5049; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94106,7 +94106,7 @@
    "where_in_app": "Body, Mind and Soul > Dhikr and remembrance (/body-mind-soul/topic?id=dhikr)",
    "file": "assets/health/topics.json",
    "key": "topics[id='dhikr']",
-   "what_to_review": "Teaching in plain words (Qur'an 33:41; Qur'an 13:28), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 33:41-42; Qur'an 13:28; Qur'an 2:152; Bukhari 6407; Bukhari 6405; Bukhari 7405; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94128,7 +94128,7 @@
    "where_in_app": "Body, Mind and Soul > Gratitude (shukr) (/body-mind-soul/topic?id=gratitude)",
    "file": "assets/health/topics.json",
    "key": "topics[id='gratitude']",
-   "what_to_review": "Teaching in plain words (Qur'an 14:7), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 14:7; Muslim 2999; Bukhari 1130; Abu Dawud 4811 (al-Albani: sahih); What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94150,7 +94150,7 @@
    "where_in_app": "Body, Mind and Soul > Forgiveness (afw) (/body-mind-soul/topic?id=forgiveness)",
    "file": "assets/health/topics.json",
    "key": "topics[id='forgiveness']",
-   "what_to_review": "Teaching in plain words (Qur'an 42:40; Qur'an 24:22), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 42:40; Qur'an 24:22; Qur'an 3:134; Muslim 2588; Bukhari 2449; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94172,7 +94172,7 @@
    "where_in_app": "Body, Mind and Soul > Faith and mood (/body-mind-soul/topic?id=faith-and-mood)",
    "file": "assets/health/topics.json",
    "key": "topics[id='faith-and-mood']",
-   "what_to_review": "Teaching in plain words (Qur'an 94:5-6; Qur'an 2:286), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 94:5-6; Qur'an 2:286; Qur'an 13:28; Muslim 2999; Bukhari 5269; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94194,7 +94194,7 @@
    "where_in_app": "Body, Mind and Soul > Screens and lowering the gaze (/body-mind-soul/topic?id=screens-gaze)",
    "file": "assets/health/topics.json",
    "key": "topics[id='screens-gaze']",
-   "what_to_review": "Teaching in plain words (Qur'an 24:30-31), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 24:30-31; Qur'an 17:36; Bukhari 6412; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94216,7 +94216,7 @@
    "where_in_app": "Body, Mind and Soul > Praying together and the masjid (/body-mind-soul/topic?id=congregation)",
    "file": "assets/health/topics.json",
    "key": "topics[id='congregation']",
-   "what_to_review": "Teaching in plain words (Bukhari 645; Qur'an 62:9), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 62:9; Bukhari 645; Muslim 656; Bukhari 660; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94244,7 +94244,7 @@
    "where_in_app": "Body, Mind and Soul > Family ties and friends (/body-mind-soul/topic?id=social-connection)",
    "file": "assets/health/topics.json",
    "key": "topics[id='social-connection']",
-   "what_to_review": "Teaching in plain words (Qur'an 49:10; Bukhari and Muslim, Book of Manners), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 49:10-13; Bukhari 6011; Bukhari 5985; Muslim 2565; What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94266,7 +94266,7 @@
    "where_in_app": "Body, Mind and Soul > Giving and serving (/body-mind-soul/topic?id=charity-giving)",
    "file": "assets/health/topics.json",
    "key": "topics[id='charity-giving']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:261), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:261; Qur'an 2:271; Muslim 2588; Bukhari 1410; Muslim 1031; Tirmidhi 1956 (al-Albani: sahih); What scholars say), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94288,7 +94288,7 @@
    "where_in_app": "Body, Mind and Soul > The soul: what the faith teaches (/body-mind-soul/topic?id=soul-teaching)",
    "file": "assets/health/topics.json",
    "key": "topics[id='soul-teaching']",
-   "what_to_review": "Teaching in plain words (Qur'an 91:9-10; Qur'an 13:28; Qur'an 89:27-28), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 91:9-10; Qur'an 13:28; Qur'an 89:27-28; Bukhari 52; What scholars say), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94310,7 +94310,7 @@
    "where_in_app": "Body, Mind and Soul > Wudu and the nose (/body-mind-soul/topic?id=wudu-nose)",
    "file": "assets/health/topics.json",
    "key": "topics[id='wudu-nose']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:6; Bukhari 162; Abu Dawud 142 (al-Albani: sahih)), 6 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Bukhari 162; Abu Dawud 142 (al-Albani: sahih); What scholars say; What the teaching does not say), 6 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94338,7 +94338,7 @@
    "where_in_app": "Body, Mind and Soul > Wudu, water and your skin (/body-mind-soul/topic?id=wudu-skin-water)",
    "file": "assets/health/topics.json",
    "key": "topics[id='wudu-skin-water']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:185), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:185; Bukhari 201; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94366,7 +94366,7 @@
    "where_in_app": "Body, Mind and Soul > Washing the feet (/body-mind-soul/topic?id=wudu-feet)",
    "file": "assets/health/topics.json",
    "key": "topics[id='wudu-feet']",
-   "what_to_review": "Teaching in plain words (Qur'an 5:6; Muslim 223), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Bukhari 165; Muslim 243; What scholars say), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94394,7 +94394,7 @@
    "where_in_app": "Body, Mind and Soul > Sujood (prostration) (/body-mind-soul/topic?id=sujood)",
    "file": "assets/health/topics.json",
    "key": "topics[id='sujood']",
-   "what_to_review": "Teaching in plain words (Muslim 482; Muslim 488; Bukhari 812; Qur'an 96:19), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Muslim 482; Muslim 488; Bukhari 812; Qur'an 96:19; Muslim 772; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94422,7 +94422,7 @@
    "where_in_app": "Body, Mind and Soul > Prayer and the heart (/body-mind-soul/topic?id=salah-heart)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-heart']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 13:28), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 13:28; Qur'an 20:14; What scholars say), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94450,7 +94450,7 @@
    "where_in_app": "Body, Mind and Soul > Prayer, knees and back (/body-mind-soul/topic?id=salah-joints)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-joints']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:286; Qur'an 22:78), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:286; Qur'an 22:78; Bukhari 1117; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94478,7 +94478,7 @@
    "where_in_app": "Body, Mind and Soul > Prayer and a settled mind (/body-mind-soul/topic?id=salah-mind)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-mind']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
