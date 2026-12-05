@@ -1276,6 +1276,59 @@ def build_support_packs():
                 priority=pri, label_surface='Hadi / Wasia reply (support, conversation or knowledge pack)')
 
 
+
+def build_bms():
+    """Body, Mind and Soul: one item per topic card, plus the course, the
+    myth check and the children's set. Keys match lib/features/body_mind_soul
+    (BmsTopic.reviewKey is 'bms.<id>')."""
+    data = rj('assets/health/topics.json')
+    fiqh_topics = {
+        'wudu-handwashing', 'salah-movement', 'miswak', 'nails-grooming',
+        'cold-water-ghusl', 'fasting-ramadan', 'alcohol', 'pork', 'cupping',
+        'congregation', 'breastfeeding',
+    }
+    for t in data['topics']:
+        also = [HADITH] + ([FIQH] if t['id'] in fiqh_topics else [])
+        refs = '; '.join(x['ref'] for x in t['teaching'])
+        R.add(
+            id='bms.%s' % t['id'], area='body-mind-soul', subarea=t['pillar'],
+            where_app='Body, Mind and Soul > %s (/body-mind-soul/topic?id=%s)' % (t['title'], t['id']),
+            file='assets/health/topics.json', key="topics[id='%s']" % t['id'],
+            what='Teaching in plain words (%s), %d research findings with sources, the caution, '
+                 'what research does not show, the try-today line and the 3-question quiz.' % (refs, len(t['findings'])),
+            why='Health information next to worship. Every finding carries a source link and one of five evidence '
+                'labels, but no named clinician has checked the wording and no named scholar has checked the teaching '
+                'paraphrase. Worship comes first and health is never given as the reason for a ruling.',
+            reviewer=CLIN, also=also,
+            source=['assets/health/topics.json', 'Healthy_Living_Module_Research_and_Design'],
+            priority='high', label_surface='Body, Mind and Soul topic screen')
+    R.add(
+        id='bms.course', area='body-mind-soul', subarea='course',
+        where_app='Body, Mind and Soul > 7-day course (/body-mind-soul/course)',
+        file='assets/health/topics.json', key='course[]',
+        what='The seven day titles, the one thing to try each day and the reflection questions.',
+        why='Daily actions include a voluntary fast and a night routine; a clinician should confirm the wording is safe '
+            'for older readers and people on medicine, and a scholar should check the framing.',
+        reviewer=CLIN, also=[HADITH], source=['assets/health/topics.json'], priority='normal',
+        label_surface='7-day course screen')
+    R.add(
+        id='bms.myths', area='body-mind-soul', subarea='myth-check',
+        where_app='Body, Mind and Soul > Myth check (/body-mind-soul/myths)',
+        file='assets/health/topics.json', key='myths[]',
+        what='Twelve claims people repeat, each with what the research and the faith say.',
+        why='The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm '
+            'it says no more than the sources do.',
+        reviewer=CLIN, also=[HADITH], source=['assets/health/topics.json'], priority='normal',
+        label_surface='Myth check screen')
+    R.add(
+        id='bms.kids', area='body-mind-soul', subarea='children',
+        where_app='Body, Mind and Soul > For children (/body-mind-soul/kids)',
+        file='assets/health/topics.json', key='topics[kids=true].kidsLine / kidsTry',
+        what='The short lines and "try this" prompts for children (washing, teeth, nails, thanks, kindness).',
+        why='Content for children: no illness claims, no alcohol. A child-safety reviewer and a scholar should read it.',
+        reviewer=CLIN, also=[HADITH], source=['assets/health/topics.json'], priority='normal',
+        label_surface='For children screen')
+
 def build_all():
     build_lessons()
     build_phrases()
@@ -1294,6 +1347,7 @@ def build_all():
     build_prayer()
     build_languages()
     build_games_noor()
+    build_bms()
     import manual_items
     manual_items.add_all(R)
     import enrich

@@ -1,12 +1,12 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6804,
+ "total": 6880,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
-   "items": 457,
-   "high_priority": 240
+   "items": 527,
+   "high_priority": 270
   },
   "academy-phrases": {
    "title": "Academy phrase registry (transliteration, meaning, word glosses)",
@@ -20,7 +20,7 @@
   },
   "academy-schools": {
    "title": "Academy schools, Path lessons and static course screens",
-   "items": 403,
+   "items": 380,
    "high_priority": 1
   },
   "arabic-tajweed": {
@@ -127,23 +127,28 @@
    "title": "Hadi and Wasia support, conversation and knowledge packs (assets/support/packs)",
    "items": 2411,
    "high_priority": 153
+  },
+  "body-mind-soul": {
+   "title": "Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)",
+   "items": 29,
+   "high_priority": 26
   }
  },
  "totals_by_reviewer_type": {
-  "Hadith / aqidah scholar": 2844,
+  "Hadith / aqidah scholar": 2891,
   "Fiqh scholar (per madhab)": 877,
   "Women's scholar": 151,
   "Arabic / tajweed / qira'at specialist": 553,
-  "Clinician (Sakina and health content)": 1280,
+  "Clinician (Sakina and health content)": 1309,
   "Native speaker (ar / bn / ur)": 281,
   "Privacy lawyer": 15,
   "Rights holder / licensing (not a scholar)": 6,
   "App owner (product wording and voice, not a scholar)": 797
  },
  "totals_by_priority": {
-  "high": 1377,
-  "normal": 4383,
-  "low": 1044
+  "high": 1433,
+  "normal": 4386,
+  "low": 1061
  },
  "items": [
   {
@@ -539,6 +544,1849 @@
    "source_of_flag": [
     "assets/academy/lessons_v3 (step review flag)",
     "docs/academy/lesson_format_v3.md (every contrast step needs a scholar)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Prayer in real life (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u4.l1]",
+   "what_to_review": "The whole lesson \"Prayer in real life\": 6 steps (teaching text, say/howto, 1 check items with explanations), 3 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Prayer in real life > step \"Anchor to your day\" (doit)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l1].steps[s1]",
+   "what_to_review": "Step \"Anchor to your day\" (doit)",
+   "why_flagged": "The lesson says prayer is five appointments a day and that the app is built around their times. No source is cited here. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Prayer in real life > step \"When you miss one\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l1].steps[s2]",
+   "what_to_review": "Step \"When you miss one\" (teach)",
+   "why_flagged": "Making up missed prayers (qada) and the encouragement to return without shame are stated with no source. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l1.s3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Prayer in real life > step \"Different schools, one prayer\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l1].steps[s3]",
+   "what_to_review": "Step \"Different schools, one prayer\" (teach, [Interpretive])",
+   "why_flagged": "Summary of how the schools differ on details such as hands folded or at the sides and saying Ameen aloud or silently. Needs a scholar to confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Third Pillar (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u4.l2]",
+   "what_to_review": "The whole lesson \"The Third Pillar\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Third Pillar > step \"A Debt That Purifies\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l2].steps[s1]",
+   "what_to_review": "Step \"A Debt That Purifies\" (teach); source line: Qur’an 2:43; Qur’an 14:7",
+   "why_flagged": "The statement that zakat joins salah in the Qur’an “more than thirty times” is a count with no source. Please confirm it or reword it.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Third Pillar > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Where Zakat Goes (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u4.l3]",
+   "what_to_review": "The whole lesson \"Where Zakat Goes\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Where Zakat Goes > step \"Eight Doors, One Verse\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l3].steps[s1]",
+   "what_to_review": "Step \"Eight Doors, One Verse\" (teach); source line: Qur’an 9:60",
+   "why_flagged": "List of the eight categories in 9:60 as worded by the app author. Please confirm the wording of each category.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Where Zakat Goes > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l4",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Sadaqah — The Voluntary River (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u4.l4]",
+   "what_to_review": "The whole lesson \"Sadaqah — The Voluntary River\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l4.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Sadaqah — The Voluntary River > step \"The Grain That Multiplies\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l4].steps[s1]",
+   "what_to_review": "Step \"The Grain That Multiplies\" (teach); source line: Qur’an 2:261",
+   "why_flagged": "The statements that voluntary charity has no rate, season or minimum, and that even a kind word is written as sadaqah, are given with no source. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u4.l4.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Sadaqah — The Voluntary River > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u4.l4].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 2:271",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > How fasting works (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u5.l1]",
+   "what_to_review": "The whole lesson \"How fasting works\": 5 steps (teaching text, say/howto, 1 check items with explanations), 2 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > How fasting works > step \"The shape of a fast\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l1].steps[s1]",
+   "what_to_review": "Step \"The shape of a fast\" (teach, [Established]); source line: Bukhari 1903",
+   "why_flagged": "Description of the limits of the fast (dawn to sunset, no food, drink or intimacy) is the common teaching worded by the app author. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > How fasting works > step \"Begin with the voluntary\" (doit)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l1].steps[s2]",
+   "what_to_review": "Step \"Begin with the voluntary\" (doit); source line: Tirmidhi 745 (sahih per Darussalam); Abu Dawud 2449 (sahih per al-Albani)",
+   "why_flagged": "The voluntary fasting days (Mondays, Thursdays, the White Days) are cited in the lesson with their gradings. Please confirm the wording and the gradings.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Month of Training (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u5.l2]",
+   "what_to_review": "The whole lesson \"The Month of Training\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Month of Training > step \"Prescribed, Not Invented\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l2].steps[s1]",
+   "what_to_review": "Step \"Prescribed, Not Invented\" (teach); source line: Qur’an 2:183",
+   "why_flagged": "Calling Ramadan a “taqwa training camp” is the app author’s image, not a quotation. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Month of Training > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Mercy in the Exemption (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u5.l3]",
+   "what_to_review": "The whole lesson \"The Mercy in the Exemption\": 5 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Mercy in the Exemption > step \"Allah Wants Ease for You\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l3].steps[s1]",
+   "what_to_review": "Step \"Allah Wants Ease for You\" (teach); source line: Qur’an 2:184; Qur’an 2:185",
+   "why_flagged": "The reading that the exemption is “the ruling itself showing mercy” is the app author’s explanation. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Mercy in the Exemption > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 2:184",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l4",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Beyond the Empty Stomach (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u5.l4]",
+   "what_to_review": "The whole lesson \"Beyond the Empty Stomach\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l4.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Beyond the Empty Stomach > step \"The Fast of the Tongue\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l4].steps[s1]",
+   "what_to_review": "Step \"The Fast of the Tongue\" (teach); source line: Bukhari 1903",
+   "why_flagged": "The sentence “Ramadan’s hardest fast is not hunger” is the app author’s reading of the hadith. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u5.l4.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Beyond the Empty Stomach > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u5.l4].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Bukhari 1903",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Zakat, learned by doing (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u6.l1]",
+   "what_to_review": "The whole lesson \"Zakat, learned by doing\": 5 steps (teaching text, say/howto, 1 check items with explanations), 2 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Zakat, learned by doing > step \"The third pillar\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l1].steps[s1]",
+   "what_to_review": "Step \"The third pillar\" (teach, [Established]); source line: Qur’an 9:60",
+   "why_flagged": "The description of zakat as a yearly giving of a small portion of saved wealth is the common teaching worded by the app author. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Zakat, learned by doing > step \"Compute a real example\" (doit)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l1].steps[s2]",
+   "what_to_review": "Step \"Compute a real example\" (doit)",
+   "why_flagged": "The calculator’s teaching of nisab, hawl and the madhab differences is in the app, not this lesson. Please confirm that the lesson wording matches it.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Journey of a Lifetime (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u6.l2]",
+   "what_to_review": "The whole lesson \"The Journey of a Lifetime\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Journey of a Lifetime > step \"An Answer to a Call\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l2].steps[s1]",
+   "what_to_review": "Step \"An Answer to a Call\" (teach); source line: Qur’an 22:27; Qur’an 5:3",
+   "why_flagged": "The sequence of Hajj and the statement that the religion was perfected at Arafat (5:3) are worded by the app author. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Journey of a Lifetime > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Umrah — The Short Journey (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u6.l3]",
+   "what_to_review": "The whole lesson \"Umrah — The Short Journey\": 5 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Umrah — The Short Journey > step \"Any Time of Year\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l3].steps[s1]",
+   "what_to_review": "Step \"Any Time of Year\" (teach)",
+   "why_flagged": "The three acts of Umrah and “any time of year” are stated with no source here. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u6.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Umrah — The Short Journey > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u6.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The rhythm of a Muslim day (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u7.l1]",
+   "what_to_review": "The whole lesson \"The rhythm of a Muslim day\": 5 steps (teaching text, say/howto, 1 check items with explanations), 2 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The rhythm of a Muslim day > step \"Morning and evening adhkar\" (doit)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l1].steps[s1]",
+   "what_to_review": "Step \"Morning and evening adhkar\" (doit); source line: Muslim 2723",
+   "why_flagged": "The words of protection and remembrance are cited to Muslim 2723; the habit of reciting Ayat al-Kursi after Fajr is stated here with no source. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The rhythm of a Muslim day > step \"Eating and gathering\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l1].steps[s2]",
+   "what_to_review": "Step \"Eating and gathering\" (teach)",
+   "why_flagged": "The eating sunnahs (mention Allah’s name, right hand, supplications after) are stated with no source in this lesson. Please add or confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Honest Wealth (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u7.l2]",
+   "what_to_review": "The whole lesson \"Honest Wealth\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Honest Wealth > step \"Do Not Consume Unjustly\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l2].steps[s1]",
+   "what_to_review": "Step \"Do Not Consume Unjustly\" (teach); source line: Qur’an 2:188; Qur’an 4:29; Qur’an 2:275-279",
+   "why_flagged": "The statement that the Qur’an condemns riba in the strongest words (2:275-279) and the sentence “the barakah is in the honesty, not the amount” are worded by the app author. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Honest Wealth > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 4:29",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Halal Plate (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u7.l3]",
+   "what_to_review": "The whole lesson \"The Halal Plate\": 5 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Halal Plate > step \"Eat of the Good Things\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l3].steps[s1]",
+   "what_to_review": "Step \"Eat of the Good Things\" (teach); source line: Qur’an 2:168; Qur’an 2:173; Qur’an 5:3",
+   "why_flagged": "Food rulings: the default of permissibility, the four named exceptions, necessity, and the advice to ask a scholar when in doubt. Worded by the app author and flagged in the October review. Needs a scholar.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Halal Plate > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 2:173",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l4",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Tongue's Territory (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u7.l4]",
+   "what_to_review": "The whole lesson \"The Tongue's Territory\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l4.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Tongue's Territory > step \"No Mockery, No Suspicion, No Backbiting\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l4].steps[s1]",
+   "what_to_review": "Step \"No Mockery, No Suspicion, No Backbiting\" (teach); source line: Qur’an 49:11-12",
+   "why_flagged": "The three commands are summarised from 49:11-12. The “standing-there test” is the app author’s practical test, not a quotation. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u7.l4.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Tongue's Territory > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u7.l4].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 49:11-12",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The six articles of faith (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u8.l1]",
+   "what_to_review": "The whole lesson \"The six articles of faith\": 5 steps (teaching text, say/howto, 1 check items with explanations), 2 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The six articles of faith > step \"The foundations\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l1].steps[s1]",
+   "what_to_review": "Step \"The foundations\" (teach, [Established]); source line: Muslim 8",
+   "why_flagged": "The six articles of faith are cited to Muslim 8, the hadith of Jibreel. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The six articles of faith > step \"Belief with the heart\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l1].steps[s2]",
+   "what_to_review": "Step \"Belief with the heart\" (teach)",
+   "why_flagged": "The statement that faith deepens through worship and reflection is stated with no source. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Door of Parents (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u8.l2]",
+   "what_to_review": "The whole lesson \"The Door of Parents\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Door of Parents > step \"Lower the Wing\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l2].steps[s1]",
+   "what_to_review": "Step \"Lower the Wing\" (teach); source line: Qur’an 17:23-24",
+   "why_flagged": "The quotation of 17:23-24 is abridged with ellipses and the reading that worship and kindness to parents are “named side by side” is the app author’s. Needs a scholar.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Door of Parents > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 17:23",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Home as Mercy (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u8.l3]",
+   "what_to_review": "The whole lesson \"The Home as Mercy\": 5 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Home as Mercy > step \"Love Is Placed, Not Found\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l3].steps[s1]",
+   "what_to_review": "Step \"Love Is Placed, Not Found\" (teach); source line: Qur’an 30:21",
+   "why_flagged": "The sentence “the home runs on mercy the way the body runs on blood” is the app author’s image, and the distinction between mawaddah and rahmah is worded by the app author. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Home as Mercy > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 30:21",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l4",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Forgiveness Before Sleep (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u8.l4]",
+   "what_to_review": "The whole lesson \"Forgiveness Before Sleep\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l4.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Forgiveness Before Sleep > step \"The Strong One Controls at Anger\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l4].steps[s1]",
+   "what_to_review": "Step \"The Strong One Controls at Anger\" (teach); source line: Bukhari 6114; Bukhari 3231",
+   "why_flagged": "The account of the Angel of the Mountains (Bukhari 3231) is retold from the hadith in the app author’s words. Please confirm the wording and the practice drawn from it.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u8.l4.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Forgiveness Before Sleep > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u8.l4].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Muslim with family and strangers (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u9.l1]",
+   "what_to_review": "The whole lesson \"The Muslim with family and strangers\": 5 steps (teaching text, say/howto, 1 check items with explanations), 2 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l1.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Muslim with family and strangers > step \"When family does not understand\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l1].steps[s1]",
+   "what_to_review": "Step \"When family does not understand\" (teach); source line: Qur’an 31:15",
+   "why_flagged": "The sentence that many converts meet resistance at home, and the reading of 31:15 as “kindness without compromise”, are worded by the app author. Needs a scholar.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l1.s2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Muslim with family and strangers > step \"The best of you\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l1].steps[s2]",
+   "what_to_review": "Step \"The best of you\" (teach, [Established]); source line: Tirmidhi 3895 (hasan per Darussalam, sahih per al-Albani); Tirmidhi 2018 (hasan per Darussalam)",
+   "why_flagged": "The two hadith are cited in the lesson with their gradings. Please confirm the wording.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l2",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Weight of an Atom (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u9.l2]",
+   "what_to_review": "The whole lesson \"The Weight of an Atom\": 5 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l2.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Weight of an Atom > step \"Nothing Is Lost\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l2].steps[s1]",
+   "what_to_review": "Step \"Nothing Is Lost\" (teach); source line: Qur’an 99:7-8",
+   "why_flagged": "The sentence that “nothing you did in secret is lost, good or bad” is the app author’s summary of 99:7-8. Please confirm.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l2.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > The Weight of an Atom > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l2].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l3",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Gardens Prepared (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u9.l3]",
+   "what_to_review": "The whole lesson \"Gardens Prepared\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l3.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Gardens Prepared > step \"What Allah Prepared for Those Near Him\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l3].steps[s1]",
+   "what_to_review": "Step \"What Allah Prepared for Those Near Him\" (teach); source line: Qur’an 76:12-21",
+   "why_flagged": "The sentence “wanting Jannah is half the journey to it” is the app author’s. Please confirm or reword.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l3.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Gardens Prepared > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l3].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection]); source line: Qur’an 76:12-21",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l4",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Every Soul Will Taste Death (lesson player)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[id=path.u9.l4]",
+   "what_to_review": "The whole lesson \"Every Soul Will Taste Death\": 6 steps (teaching text, say/howto, 1 check items with explanations), 1 step(s) flagged by the author, 0 madhab contrast step(s).",
+   "why_flagged": "Written for this app; no named scholar has reviewed it. Every lesson shows \"Scholar review needed\" until a named reviewer and date are recorded.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (lesson text)",
+    "lesson_provenance.dart (no reviewer on record)"
+   ],
+   "label_surface": "Lesson player header and Sources sheet",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l4.s1",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Every Soul Will Taste Death > step \"The Appointment No One Misses\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l4].steps[s1]",
+   "what_to_review": "Step \"The Appointment No One Misses\" (teach); source line: Qur’an 63:10; Qur’an 63:11; Muslim 1631",
+   "why_flagged": "Flagged in the 20 October audit as carrying unsupported or mis-cited claims; the three ongoing deeds are cited to Muslim 1631. Needs a scholar to check each citation against the text.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step review flag)"
+   ],
+   "label_surface": "Lesson player step",
+   "status": "open"
+  },
+  {
+   "id": "lesson.path.u9.l4.reflect",
+   "area": "academy-lessons",
+   "subarea": "the-path",
+   "where_in_app": "Academy > The Path > Every Soul Will Taste Death > step \"Say it in your own words\" (teach)",
+   "file": "assets/academy/lessons_v3/the-path.json",
+   "key": "lessons[path.u9.l4].steps[reflect]",
+   "what_to_review": "Step \"Say it in your own words\" (teach, [Reflection])",
+   "why_flagged": "Labelled [Reflection]: the author's own reflection or application; confirm it does not overstate the teaching.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "low",
+   "source_of_flag": [
+    "assets/academy/lessons_v3 (step label [Reflection])"
    ],
    "label_surface": "Lesson player step",
    "status": "open"
@@ -30011,604 +31859,6 @@
     "Screen source (no review on record)"
    ],
    "label_surface": "Ramadan mode header",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u4.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Prayer in real life\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u4.l1",
-   "what_to_review": "Legacy manifest lesson \"Prayer in real life\" (text in academy_strings.dart keys path.u4.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u4.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Third Pillar\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u4.l2",
-   "what_to_review": "Legacy manifest lesson \"The Third Pillar\" (text in academy_strings.dart keys path.u4.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u4.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Where Zakat Goes\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u4.l3",
-   "what_to_review": "Legacy manifest lesson \"Where Zakat Goes\" (text in academy_strings.dart keys path.u4.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u4.l4",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Sadaqah — The Voluntary River\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u4.l4",
-   "what_to_review": "Legacy manifest lesson \"Sadaqah — The Voluntary River\" (text in academy_strings.dart keys path.u4.l4.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u5.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"How fasting works\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u5.l1",
-   "what_to_review": "Legacy manifest lesson \"How fasting works\" (text in academy_strings.dart keys path.u5.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u5.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Month of Training\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u5.l2",
-   "what_to_review": "Legacy manifest lesson \"The Month of Training\" (text in academy_strings.dart keys path.u5.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u5.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Mercy in the Exemption\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u5.l3",
-   "what_to_review": "Legacy manifest lesson \"The Mercy in the Exemption\" (text in academy_strings.dart keys path.u5.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u5.l4",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Beyond the Empty Stomach\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u5.l4",
-   "what_to_review": "Legacy manifest lesson \"Beyond the Empty Stomach\" (text in academy_strings.dart keys path.u5.l4.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u6.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Zakat, learned by doing\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u6.l1",
-   "what_to_review": "Legacy manifest lesson \"Zakat, learned by doing\" (text in academy_strings.dart keys path.u6.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u6.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Journey of a Lifetime\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u6.l2",
-   "what_to_review": "Legacy manifest lesson \"The Journey of a Lifetime\" (text in academy_strings.dart keys path.u6.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u6.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Umrah — The Short Journey\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u6.l3",
-   "what_to_review": "Legacy manifest lesson \"Umrah — The Short Journey\" (text in academy_strings.dart keys path.u6.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u7.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The rhythm of a Muslim day\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u7.l1",
-   "what_to_review": "Legacy manifest lesson \"The rhythm of a Muslim day\" (text in academy_strings.dart keys path.u7.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u7.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Honest Wealth\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u7.l2",
-   "what_to_review": "Legacy manifest lesson \"Honest Wealth\" (text in academy_strings.dart keys path.u7.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u7.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Halal Plate\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u7.l3",
-   "what_to_review": "Legacy manifest lesson \"The Halal Plate\" (text in academy_strings.dart keys path.u7.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u7.l4",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Tongue's Territory\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u7.l4",
-   "what_to_review": "Legacy manifest lesson \"The Tongue's Territory\" (text in academy_strings.dart keys path.u7.l4.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u8.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The six articles of faith\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u8.l1",
-   "what_to_review": "Legacy manifest lesson \"The six articles of faith\" (text in academy_strings.dart keys path.u8.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u8.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Door of Parents\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u8.l2",
-   "what_to_review": "Legacy manifest lesson \"The Door of Parents\" (text in academy_strings.dart keys path.u8.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u8.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Home as Mercy\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u8.l3",
-   "what_to_review": "Legacy manifest lesson \"The Home as Mercy\" (text in academy_strings.dart keys path.u8.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u8.l4",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Forgiveness Before Sleep\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u8.l4",
-   "what_to_review": "Legacy manifest lesson \"Forgiveness Before Sleep\" (text in academy_strings.dart keys path.u8.l4.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u9.l1",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Muslim with family and strangers\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u9.l1",
-   "what_to_review": "Legacy manifest lesson \"The Muslim with family and strangers\" (text in academy_strings.dart keys path.u9.l1.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u9.l2",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"The Weight of an Atom\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u9.l2",
-   "what_to_review": "Legacy manifest lesson \"The Weight of an Atom\" (text in academy_strings.dart keys path.u9.l2.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u9.l3",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Gardens Prepared\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u9.l3",
-   "what_to_review": "Legacy manifest lesson \"Gardens Prepared\" (text in academy_strings.dart keys path.u9.l3.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
-   "status": "open"
-  },
-  {
-   "id": "lesson-v1.path.u9.l4",
-   "area": "academy-schools",
-   "subarea": "legacy-manifest-lesson",
-   "where_in_app": "Academy > lesson \"Every Soul Will Taste Death\" (v1 lesson player)",
-   "file": "lib/features/academy/domain/course_manifest.dart",
-   "key": "path.u9.l4",
-   "what_to_review": "Legacy manifest lesson \"Every Soul Will Taste Death\" (text in academy_strings.dart keys path.u9.l4.*).",
-   "why_flagged": "A v1 lesson that has no v3 replacement yet; authored text with no named reviewer.",
-   "reviewer_type": "Hadith / aqidah scholar",
-   "also_reviewers": [
-    "Fiqh scholar (per madhab)"
-   ],
-   "madhabs": [
-    "Hanafi",
-    "Maliki",
-    "Shafi'i",
-    "Hanbali"
-   ],
-   "priority": "normal",
-   "source_of_flag": [
-    "course_manifest.dart + lesson_provenance.dart"
-   ],
-   "label_surface": "Lesson player header and Sources sheet",
    "status": "open"
   },
   {
@@ -92413,6 +93663,707 @@
     "FACT_S4_modern_qa_feelings (app_toc)"
    ],
    "label_surface": "Home",
+   "status": "open"
+  },
+  {
+   "id": "bms.wudu-handwashing",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Wudu and clean hands (/body-mind-soul/topic?id=wudu-handwashing)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='wudu-handwashing']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Muslim 223), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.salah-movement",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Salah and the body (/body-mind-soul/topic?id=salah-movement)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='salah-movement']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.miswak",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Miswak and clean teeth (/body-mind-soul/topic?id=miswak)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='miswak']",
+   "what_to_review": "Teaching in plain words (Bukhari 887), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.nails-grooming",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Nails and fitrah grooming (/body-mind-soul/topic?id=nails-grooming)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='nails-grooming']",
+   "what_to_review": "Teaching in plain words (Bukhari 5889; Muslim 257), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.cold-water-ghusl",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Ghusl and cold water (/body-mind-soul/topic?id=cold-water-ghusl)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='cold-water-ghusl']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:222), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.fasting-ramadan",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Fasting in Ramadan (/body-mind-soul/topic?id=fasting-ramadan)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='fasting-ramadan']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:183-185; Bukhari 1894), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.alcohol",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Intoxicants and alcohol (/body-mind-soul/topic?id=alcohol)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='alcohol']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:90-91; Qur'an 2:219), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.pork",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Pork (/body-mind-soul/topic?id=pork)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='pork']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:173; Qur'an 5:3), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.honey",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Honey (/body-mind-soul/topic?id=honey)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='honey']",
+   "what_to_review": "Teaching in plain words (Qur'an 16:68-69), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.black-seed",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Black seed (Nigella sativa) (/body-mind-soul/topic?id=black-seed)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='black-seed']",
+   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.barley-talbina",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Barley and talbina (/body-mind-soul/topic?id=barley-talbina)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='barley-talbina']",
+   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.dates",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Dates (/body-mind-soul/topic?id=dates)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='dates']",
+   "what_to_review": "Teaching in plain words (Qur'an 19:25-26; Muslim, Book of Drinks), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.eating-thirds",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Eating in thirds (/body-mind-soul/topic?id=eating-thirds)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='eating-thirds']",
+   "what_to_review": "Teaching in plain words (Tirmidhi 2380), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.sleep-fajr",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Sleep and Fajr (/body-mind-soul/topic?id=sleep-fajr)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='sleep-fajr']",
+   "what_to_review": "Teaching in plain words (Qur'an 78:9; Qur'an 25:47), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.breastfeeding",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Breastfeeding (/body-mind-soul/topic?id=breastfeeding)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='breastfeeding']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:233), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.cupping",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Cupping (hijama) (/body-mind-soul/topic?id=cupping)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='cupping']",
+   "what_to_review": "Teaching in plain words (Bukhari and Muslim, Book of Medicine), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.quran-listening",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Listening to Qur'an (/body-mind-soul/topic?id=quran-listening)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='quran-listening']",
+   "what_to_review": "Teaching in plain words (Qur'an 13:28; Qur'an 7:204), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.dhikr",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Dhikr and remembrance (/body-mind-soul/topic?id=dhikr)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='dhikr']",
+   "what_to_review": "Teaching in plain words (Qur'an 33:41; Qur'an 13:28), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.gratitude",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Gratitude (shukr) (/body-mind-soul/topic?id=gratitude)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='gratitude']",
+   "what_to_review": "Teaching in plain words (Qur'an 14:7), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.forgiveness",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Forgiveness (afw) (/body-mind-soul/topic?id=forgiveness)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='forgiveness']",
+   "what_to_review": "Teaching in plain words (Qur'an 42:40; Qur'an 24:22), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.faith-and-mood",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Faith and mood (/body-mind-soul/topic?id=faith-and-mood)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='faith-and-mood']",
+   "what_to_review": "Teaching in plain words (Qur'an 94:5-6; Qur'an 2:286), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.screens-gaze",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Screens and lowering the gaze (/body-mind-soul/topic?id=screens-gaze)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='screens-gaze']",
+   "what_to_review": "Teaching in plain words (Qur'an 24:30-31), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.congregation",
+   "area": "body-mind-soul",
+   "subarea": "soul",
+   "where_in_app": "Body, Mind and Soul > Praying together and the masjid (/body-mind-soul/topic?id=congregation)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='congregation']",
+   "what_to_review": "Teaching in plain words (Bukhari 645; Qur'an 62:9), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.social-connection",
+   "area": "body-mind-soul",
+   "subarea": "soul",
+   "where_in_app": "Body, Mind and Soul > Family ties and friends (/body-mind-soul/topic?id=social-connection)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='social-connection']",
+   "what_to_review": "Teaching in plain words (Qur'an 49:10; Bukhari and Muslim, Book of Manners), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.charity-giving",
+   "area": "body-mind-soul",
+   "subarea": "soul",
+   "where_in_app": "Body, Mind and Soul > Giving and serving (/body-mind-soul/topic?id=charity-giving)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='charity-giving']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:261), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.soul-teaching",
+   "area": "body-mind-soul",
+   "subarea": "soul",
+   "where_in_app": "Body, Mind and Soul > The soul: what the faith teaches (/body-mind-soul/topic?id=soul-teaching)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='soul-teaching']",
+   "what_to_review": "Teaching in plain words (Qur'an 91:9-10; Qur'an 13:28; Qur'an 89:27-28), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.course",
+   "area": "body-mind-soul",
+   "subarea": "course",
+   "where_in_app": "Body, Mind and Soul > 7-day course (/body-mind-soul/course)",
+   "file": "assets/health/topics.json",
+   "key": "course[]",
+   "what_to_review": "The seven day titles, the one thing to try each day and the reflection questions.",
+   "why_flagged": "Daily actions include a voluntary fast and a night routine; a clinician should confirm the wording is safe for older readers and people on medicine, and a scholar should check the framing.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/health/topics.json"
+   ],
+   "label_surface": "7-day course screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.myths",
+   "area": "body-mind-soul",
+   "subarea": "myth-check",
+   "where_in_app": "Body, Mind and Soul > Myth check (/body-mind-soul/myths)",
+   "file": "assets/health/topics.json",
+   "key": "myths[]",
+   "what_to_review": "Twelve claims people repeat, each with what the research and the faith say.",
+   "why_flagged": "The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm it says no more than the sources do.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/health/topics.json"
+   ],
+   "label_surface": "Myth check screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.kids",
+   "area": "body-mind-soul",
+   "subarea": "children",
+   "where_in_app": "Body, Mind and Soul > For children (/body-mind-soul/kids)",
+   "file": "assets/health/topics.json",
+   "key": "topics[kids=true].kidsLine / kidsTry",
+   "what_to_review": "The short lines and \"try this\" prompts for children (washing, teeth, nails, thanks, kindness).",
+   "why_flagged": "Content for children: no illness claims, no alcohol. A child-safety reviewer and a scholar should read it.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "assets/health/topics.json"
+   ],
+   "label_surface": "For children screen",
    "status": "open"
   },
   {

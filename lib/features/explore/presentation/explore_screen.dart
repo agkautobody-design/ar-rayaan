@@ -84,6 +84,11 @@ class ExploreScreen extends ConsumerWidget {
           'Sakina · Healing for the Heart',
           AppRoutes.sakina,
         ),
+        (
+          Icons.health_and_safety_outlined,
+          'Body, Mind and Soul \u00b7 faith and health',
+          AppRoutes.bms,
+        ),
       ],
     ),
     (

@@ -48,6 +48,15 @@ import '../features/academy/presentation/transactions_school_screen.dart';
 import '../features/academy/presentation/end_of_life_school_screen.dart';
 import '../features/academy/presentation/dawah_school_screen.dart';
 import '../features/academy/presentation/health_school_screen.dart';
+import '../features/body_mind_soul/presentation/bms_ask_screen.dart';
+import '../features/body_mind_soul/presentation/bms_course_screen.dart';
+import '../features/body_mind_soul/presentation/bms_habits_screen.dart';
+import '../features/body_mind_soul/presentation/bms_hub_screen.dart';
+import '../features/body_mind_soul/presentation/bms_kids_screen.dart';
+import '../features/body_mind_soul/presentation/bms_list_screen.dart';
+import '../features/body_mind_soul/presentation/bms_myth_screen.dart';
+import '../features/body_mind_soul/presentation/bms_review_screen.dart';
+import '../features/body_mind_soul/presentation/bms_topic_screen.dart';
 import '../features/academy/presentation/hisn_al_muslim_screen.dart';
 import '../features/academy/presentation/hajj_umrah_pack_screen.dart';
 import '../features/academy/presentation/ramadan_mode_screen.dart';
@@ -280,6 +289,17 @@ abstract final class AppRoutes {
   static const String sakina = '/sakina';
   /// "I need help": being heard by Hādi first, help lines one tap away.
   static const String needHelp = '/i-need-help';
+  /// Body, Mind and Soul: how worship and living by Islam relate to the body,
+  /// the mind and the soul (what the faith teaches, what research found).
+  static const String bms = '/body-mind-soul';
+  static const String bmsTopics = '/body-mind-soul/topics';
+  static const String bmsTopic = '/body-mind-soul/topic';
+  static const String bmsAsk = '/body-mind-soul/ask';
+  static const String bmsCourse = '/body-mind-soul/course';
+  static const String bmsMyths = '/body-mind-soul/myths';
+  static const String bmsHabits = '/body-mind-soul/habits';
+  static const String bmsReview = '/body-mind-soul/review';
+  static const String bmsKids = '/body-mind-soul/kids';
   static const String support = '/support';
   static const String supportSettings = '/settings/support';
   static const String parentListening = '/support/listening-to-your-child';
@@ -337,6 +357,8 @@ String parentRouteOf(String path) {
     }
     return AppRoutes.academy;
   }
+  if (p == AppRoutes.bms) return AppRoutes.explore;
+  if (p.startsWith('${AppRoutes.bms}/')) return AppRoutes.bms;
   if (p.startsWith('/kids/')) return AppRoutes.kids;
   if (p.startsWith('/academy/')) return AppRoutes.academy;
   if (p.startsWith(AppRoutes.storyReader)) return AppRoutes.stories;
@@ -1298,6 +1320,63 @@ GoRouter buildRouter({String initialLocation = '/'}) {
       GoRoute(
         path: AppRoutes.sakina,
         pageBuilder: (c, s) => _fade(const SakinaScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bms,
+        pageBuilder: (c, s) => _fade(const BmsHubScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsTopics,
+        pageBuilder: (c, s) => _fade(
+          BmsListScreen(
+            pillar: s.uri.queryParameters['pillar'],
+            evidence: s.uri.queryParameters['evidence'],
+            elderOnly: s.uri.queryParameters['elder'] == '1',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsTopic,
+        pageBuilder: (c, s) => _fade(
+          BmsTopicScreen(
+            key: ValueKey<String>('bms-topic-${s.uri.queryParameters['id']}'),
+            topicId: s.uri.queryParameters['id'] ?? '',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsAsk,
+        pageBuilder: (c, s) => _fade(
+          BmsAskScreen(
+            key: ValueKey<String>('bms-ask-${s.uri.queryParameters['q']}'),
+            initialQuery: s.uri.queryParameters['q'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsCourse,
+        pageBuilder: (c, s) => _fade(
+          BmsCourseScreen(
+            key: ValueKey<String>('bms-course-${s.uri.queryParameters['day']}'),
+            day: int.tryParse(s.uri.queryParameters['day'] ?? ''),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsMyths,
+        pageBuilder: (c, s) => _fade(const BmsMythScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsHabits,
+        pageBuilder: (c, s) => _fade(const BmsHabitsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsReview,
+        pageBuilder: (c, s) => _fade(const BmsReviewScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsKids,
+        pageBuilder: (c, s) => _fade(const BmsKidsScreen()),
       ),
       GoRoute(
         path: AppRoutes.needHelp,

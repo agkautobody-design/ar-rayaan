@@ -22,16 +22,16 @@ class ScholarReviewerCount {
 }
 
 /// Total items in the register. All are open until a named reviewer signs off.
-const int kScholarReviewTotal = 6804;
+const int kScholarReviewTotal = 6880;
 
 /// Items marked high priority.
-const int kScholarReviewHighPriority = 1377;
+const int kScholarReviewHighPriority = 1433;
 
 const List<ScholarReviewArea> kScholarReviewAreas = <ScholarReviewArea>[
-    ScholarReviewArea('academy-lessons', 'Academy v3 lessons and steps', 457, 240),
+    ScholarReviewArea('academy-lessons', 'Academy v3 lessons and steps', 527, 270),
     ScholarReviewArea('academy-phrases', 'Academy phrase registry (transliteration, meaning, word glosses)', 131, 131),
     ScholarReviewArea('academy-glosses', 'Academy word glosses (300)', 300, 0),
-    ScholarReviewArea('academy-schools', 'Academy schools, Path lessons and static course screens', 403, 1),
+    ScholarReviewArea('academy-schools', 'Academy schools, Path lessons and static course screens', 380, 1),
     ScholarReviewArea('arabic-tajweed', 'Arabic, tajweed, Hifz and Qur\'an recitation teaching', 115, 42),
     ScholarReviewArea('huda', 'Huda guides and their madhhab notes', 118, 104),
     ScholarReviewArea('qa', 'Q&A bank rulings', 16, 6),
@@ -53,14 +53,15 @@ const List<ScholarReviewArea> kScholarReviewAreas = <ScholarReviewArea>[
     ScholarReviewArea('noor-cards', 'Noor, share cards, Home daily cards', 43, 0),
     ScholarReviewArea('nasheeds', 'Nasheeds and audio', 5, 2),
     ScholarReviewArea('support-packs', 'Hadi and Wasia support, conversation and knowledge packs (assets/support/packs)', 2411, 153),
+    ScholarReviewArea('body-mind-soul', 'Body, Mind and Soul: topic cards, myth check, 7-day course and the children\'s set (assets/health/topics.json)', 29, 26),
 ];
 
 const List<ScholarReviewerCount> kScholarReviewers = <ScholarReviewerCount>[
-    ScholarReviewerCount('Hadith / aqidah scholar', 2844),
+    ScholarReviewerCount('Hadith / aqidah scholar', 2891),
     ScholarReviewerCount('Fiqh scholar (per madhab)', 877),
     ScholarReviewerCount('Women\'s scholar', 151),
     ScholarReviewerCount('Arabic / tajweed / qira\'at specialist', 553),
-    ScholarReviewerCount('Clinician (Sakina and health content)', 1280),
+    ScholarReviewerCount('Clinician (Sakina and health content)', 1309),
     ScholarReviewerCount('Native speaker (ar / bn / ur)', 281),
     ScholarReviewerCount('Privacy lawyer', 15),
     ScholarReviewerCount('Rights holder / licensing (not a scholar)', 6),
