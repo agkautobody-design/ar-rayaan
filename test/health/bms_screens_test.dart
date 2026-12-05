@@ -126,6 +126,8 @@ void main() {
     await open(tester, BmsRoutes.topicsOf(pillar: 'soul'));
     expect(find.text('Praying together and the masjid'), findsOneWidget);
     expect(find.text('Dates'), findsNothing);
+    await tester.tap(find.text('Filters'));
+    await AppHarness.settle(tester);
     await tester.tap(find.text('Strong').first);
     await AppHarness.settle(tester);
     expect(find.text('Family ties and friends'), findsOneWidget);

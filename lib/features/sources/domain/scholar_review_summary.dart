@@ -22,10 +22,10 @@ class ScholarReviewerCount {
 }
 
 /// Total items in the register. All are open until a named reviewer signs off.
-const int kScholarReviewTotal = 6880;
+const int kScholarReviewTotal = 6889;
 
 /// Items marked high priority.
-const int kScholarReviewHighPriority = 1433;
+const int kScholarReviewHighPriority = 1442;
 
 const List<ScholarReviewArea> kScholarReviewAreas = <ScholarReviewArea>[
     ScholarReviewArea('academy-lessons', 'Academy v3 lessons and steps', 527, 270),
@@ -53,7 +53,7 @@ const List<ScholarReviewArea> kScholarReviewAreas = <ScholarReviewArea>[
     ScholarReviewArea('noor-cards', 'Noor, share cards, Home daily cards', 43, 0),
     ScholarReviewArea('nasheeds', 'Nasheeds and audio', 5, 2),
     ScholarReviewArea('support-packs', 'Hadi and Wasia support, conversation and knowledge packs (assets/support/packs)', 2411, 153),
-    ScholarReviewArea('body-mind-soul', 'Body, Mind and Soul: topic cards, myth check, 7-day course and the children\'s set (assets/health/topics.json)', 29, 26),
+    ScholarReviewArea('body-mind-soul', 'Body, Mind and Soul: topic cards, myth check, 7-day course and the children\'s set (assets/health/topics.json)', 38, 35),
 ];
 
 const List<ScholarReviewerCount> kScholarReviewers = <ScholarReviewerCount>[
@@ -61,7 +61,7 @@ const List<ScholarReviewerCount> kScholarReviewers = <ScholarReviewerCount>[
     ScholarReviewerCount('Fiqh scholar (per madhab)', 877),
     ScholarReviewerCount('Women\'s scholar', 151),
     ScholarReviewerCount('Arabic / tajweed / qira\'at specialist', 553),
-    ScholarReviewerCount('Clinician (Sakina and health content)', 1309),
+    ScholarReviewerCount('Clinician (Sakina and health content)', 1318),
     ScholarReviewerCount('Native speaker (ar / bn / ur)', 281),
     ScholarReviewerCount('Privacy lawyer', 15),
     ScholarReviewerCount('Rights holder / licensing (not a scholar)', 6),

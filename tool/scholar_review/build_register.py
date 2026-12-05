@@ -1285,7 +1285,8 @@ def build_bms():
     fiqh_topics = {
         'wudu-handwashing', 'salah-movement', 'miswak', 'nails-grooming',
         'cold-water-ghusl', 'fasting-ramadan', 'alcohol', 'pork', 'cupping',
-        'congregation', 'breastfeeding',
+        'congregation', 'breastfeeding', 'wudu-nose', 'wudu-skin-water', 'wudu-feet',
+        'sujood', 'salah-heart', 'salah-joints', 'salah-mind',
     }
     for t in data['topics']:
         also = [HADITH] + ([FIQH] if t['id'] in fiqh_topics else [])
@@ -1315,7 +1316,7 @@ def build_bms():
         id='bms.myths', area='body-mind-soul', subarea='myth-check',
         where_app='Body, Mind and Soul > Myth check (/body-mind-soul/myths)',
         file='assets/health/topics.json', key='myths[]',
-        what='Twelve claims people repeat, each with what the research and the faith say.',
+        what='Fifteen claims people repeat, each with what the research and the faith say.',
         why='The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm '
             'it says no more than the sources do.',
         reviewer=CLIN, also=[HADITH], source=['assets/health/topics.json'], priority='normal',
@@ -1328,6 +1329,26 @@ def build_bms():
         why='Content for children: no illness claims, no alcohol. A child-safety reviewer and a scholar should read it.',
         reviewer=CLIN, also=[HADITH], source=['assets/health/topics.json'], priority='normal',
         label_surface='For children screen')
+    R.add(
+        id='bms.khutbahs', area='body-mind-soul', subarea='khutbahs',
+        where_app='Body, Mind and Soul > Khutbah outlines (/body-mind-soul/khutbahs)',
+        file='assets/health/khutbahs.json', key='khutbahs[]',
+        what='Five original khutbah outlines (wudu, sujood, cleanliness, calm in prayer, ease in worship), each with '
+             'references in plain words, a labelled research box and a closing action and dua.',
+        why='Written by the app as drafts, not copied from any khutbah. A scholar must check every outline, its '
+            'references and its framing before anyone delivers it; the research boxes need a clinician.',
+        reviewer=CLIN, also=[HADITH, FIQH], source=['assets/health/khutbahs.json', 'assets/health/topics.json'],
+        priority='high', label_surface='Khutbah outlines screens')
+    R.add(
+        id='bms.timeline', area='body-mind-soul', subarea='timeline',
+        where_app='Body, Mind and Soul > Taught then, studied now (/body-mind-soul/timeline)',
+        file='assets/health/then_now.json', key='entries[]',
+        what='Eleven dated pairs: what Islam taught, and when research later looked at the same thing. Includes one '
+             'practice older than Islam (the miswak) and two findings the teaching never claimed.',
+        why='Dates only, never proof. A scholar should confirm the framing does not claim more than the sources, and '
+            'a historian or clinician should check the dates, years and source titles.',
+        reviewer=CLIN, also=[HADITH], source=['assets/health/then_now.json'], priority='high',
+        label_surface='Taught then, studied now screen')
 
 def build_all():
     build_lessons()

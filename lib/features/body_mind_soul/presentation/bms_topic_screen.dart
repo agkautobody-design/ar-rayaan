@@ -21,6 +21,7 @@ import '../application/bms_providers.dart';
 import '../domain/bms_models.dart';
 import 'bms_evidence_sheet.dart';
 import 'bms_routes.dart';
+import 'bms_then_now_widgets.dart';
 import 'bms_widgets.dart';
 
 const List<String> kBmsStepNames = <String>[
@@ -211,6 +212,7 @@ class _BmsTopicScreenState extends ConsumerState<BmsTopicScreen> {
               ),
             ),
           for (final BmsFinding f in t.findings) _FindingCard(f),
+          BmsTopicThenNow(topicId: t.id),
         ];
       case 2:
         return <Widget>[

@@ -12,13 +12,20 @@ abstract final class BmsRoutes {
   static const String habits = '/body-mind-soul/habits';
   static const String review = '/body-mind-soul/review';
   static const String kids = '/body-mind-soul/kids';
+  static const String timeline = '/body-mind-soul/timeline';
+  static const String khutbahs = '/body-mind-soul/khutbahs';
+  static const String khutbah = '/body-mind-soul/khutbah';
 
   /// Every address with no query, for the router and the tests.
   static const List<String> all = <String>[
-    hub, topics, topic, ask, course, myths, habits, review, kids,
+    hub, topics, topic, ask, course, myths, habits, review, kids, timeline,
+    khutbahs, khutbah,
   ];
 
   static String topicOf(String id) => '$topic?id=${Uri.encodeQueryComponent(id)}';
+
+  static String khutbahOf(String id) =>
+      '$khutbah?id=${Uri.encodeQueryComponent(id)}';
 
   static String askOf(String query) =>
       '$ask?q=${Uri.encodeQueryComponent(query)}';

@@ -53,8 +53,8 @@ void main() {
 
   group('the data file', () {
     test('parses, and the counts are what the screens say', () {
-      expect(data.topics.length, 26);
-      expect(data.myths.length, 12);
+      expect(data.topics.length, 33);
+      expect(data.myths.length, 15);
       expect(data.course.length, 7);
       expect(rawJson['version'], 1);
     });

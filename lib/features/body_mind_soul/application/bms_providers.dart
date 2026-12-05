@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../app/core/providers.dart';
 import '../../academy/domain/fsrs.dart';
 import '../../academy/domain/spaced_repetition.dart';
+import '../domain/bms_extra_models.dart';
 import '../domain/bms_models.dart';
 
 /// The topic cards, read once from the app bundle. A bad record throws, so
@@ -15,6 +16,20 @@ final FutureProvider<BmsData> bmsDataProvider =
     FutureProvider<BmsData>((Ref ref) async {
   final String raw = await rootBundle.loadString('assets/health/topics.json');
   return BmsData.parse(raw);
+});
+
+/// The "Taught then, studied now" timeline, read once from the app bundle.
+final FutureProvider<BmsTimeline> bmsTimelineProvider =
+    FutureProvider<BmsTimeline>((Ref ref) async {
+  final String raw = await rootBundle.loadString('assets/health/then_now.json');
+  return BmsTimeline.parse(raw);
+});
+
+/// The khutbah outlines, read once from the app bundle.
+final FutureProvider<BmsKhutbahs> bmsKhutbahsProvider =
+    FutureProvider<BmsKhutbahs>((Ref ref) async {
+  final String raw = await rootBundle.loadString('assets/health/khutbahs.json');
+  return BmsKhutbahs.parse(raw);
 });
 
 /// Everything the module remembers on this device. Nothing leaves it.

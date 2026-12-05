@@ -52,10 +52,12 @@ import '../features/body_mind_soul/presentation/bms_ask_screen.dart';
 import '../features/body_mind_soul/presentation/bms_course_screen.dart';
 import '../features/body_mind_soul/presentation/bms_habits_screen.dart';
 import '../features/body_mind_soul/presentation/bms_hub_screen.dart';
+import '../features/body_mind_soul/presentation/bms_khutbah_screens.dart';
 import '../features/body_mind_soul/presentation/bms_kids_screen.dart';
 import '../features/body_mind_soul/presentation/bms_list_screen.dart';
 import '../features/body_mind_soul/presentation/bms_myth_screen.dart';
 import '../features/body_mind_soul/presentation/bms_review_screen.dart';
+import '../features/body_mind_soul/presentation/bms_timeline_screen.dart';
 import '../features/body_mind_soul/presentation/bms_topic_screen.dart';
 import '../features/academy/presentation/hisn_al_muslim_screen.dart';
 import '../features/academy/presentation/hajj_umrah_pack_screen.dart';
@@ -300,6 +302,9 @@ abstract final class AppRoutes {
   static const String bmsHabits = '/body-mind-soul/habits';
   static const String bmsReview = '/body-mind-soul/review';
   static const String bmsKids = '/body-mind-soul/kids';
+  static const String bmsTimeline = '/body-mind-soul/timeline';
+  static const String bmsKhutbahs = '/body-mind-soul/khutbahs';
+  static const String bmsKhutbah = '/body-mind-soul/khutbah';
   static const String support = '/support';
   static const String supportSettings = '/settings/support';
   static const String parentListening = '/support/listening-to-your-child';
@@ -1377,6 +1382,23 @@ GoRouter buildRouter({String initialLocation = '/'}) {
       GoRoute(
         path: AppRoutes.bmsKids,
         pageBuilder: (c, s) => _fade(const BmsKidsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsTimeline,
+        pageBuilder: (c, s) => _fade(const BmsTimelineScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsKhutbahs,
+        pageBuilder: (c, s) => _fade(const BmsKhutbahListScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bmsKhutbah,
+        pageBuilder: (c, s) => _fade(
+          BmsKhutbahScreen(
+            key: ValueKey<String>('bms-khutbah-${s.uri.queryParameters['id']}'),
+            khutbahId: s.uri.queryParameters['id'] ?? '',
+          ),
+        ),
       ),
       GoRoute(
         path: AppRoutes.needHelp,

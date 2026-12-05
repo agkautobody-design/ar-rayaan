@@ -1,7 +1,7 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6880,
+ "total": 6889,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
@@ -130,8 +130,8 @@
   },
   "body-mind-soul": {
    "title": "Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)",
-   "items": 29,
-   "high_priority": 26
+   "items": 38,
+   "high_priority": 35
   }
  },
  "totals_by_reviewer_type": {
@@ -139,14 +139,14 @@
   "Fiqh scholar (per madhab)": 877,
   "Women's scholar": 151,
   "Arabic / tajweed / qira'at specialist": 553,
-  "Clinician (Sakina and health content)": 1309,
+  "Clinician (Sakina and health content)": 1318,
   "Native speaker (ar / bn / ur)": 281,
   "Privacy lawyer": 15,
   "Rights holder / licensing (not a scholar)": 6,
   "App owner (product wording and voice, not a scholar)": 797
  },
  "totals_by_priority": {
-  "high": 1433,
+  "high": 1442,
   "normal": 4386,
   "low": 1061
  },
@@ -94304,6 +94304,202 @@
    "status": "open"
   },
   {
+   "id": "bms.wudu-nose",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Wudu and the nose (/body-mind-soul/topic?id=wudu-nose)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='wudu-nose']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Bukhari 162; Abu Dawud 142 (al-Albani: sahih)), 6 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.wudu-skin-water",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Wudu, water and your skin (/body-mind-soul/topic?id=wudu-skin-water)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='wudu-skin-water']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Qur'an 2:185), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.wudu-feet",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Washing the feet (/body-mind-soul/topic?id=wudu-feet)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='wudu-feet']",
+   "what_to_review": "Teaching in plain words (Qur'an 5:6; Muslim 223), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.sujood",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Sujood (prostration) (/body-mind-soul/topic?id=sujood)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='sujood']",
+   "what_to_review": "Teaching in plain words (Muslim 482; Muslim 488; Bukhari 812; Qur'an 96:19), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.salah-heart",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Prayer and the heart (/body-mind-soul/topic?id=salah-heart)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='salah-heart']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 13:28), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.salah-joints",
+   "area": "body-mind-soul",
+   "subarea": "body",
+   "where_in_app": "Body, Mind and Soul > Prayer, knees and back (/body-mind-soul/topic?id=salah-joints)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='salah-joints']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:286; Qur'an 22:78), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.salah-mind",
+   "area": "body-mind-soul",
+   "subarea": "mind",
+   "where_in_app": "Body, Mind and Soul > Prayer and a settled mind (/body-mind-soul/topic?id=salah-mind)",
+   "file": "assets/health/topics.json",
+   "key": "topics[id='salah-mind']",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/topics.json",
+    "Healthy_Living_Module_Research_and_Design"
+   ],
+   "label_surface": "Body, Mind and Soul topic screen",
+   "status": "open"
+  },
+  {
    "id": "bms.course",
    "area": "body-mind-soul",
    "subarea": "course",
@@ -94331,7 +94527,7 @@
    "where_in_app": "Body, Mind and Soul > Myth check (/body-mind-soul/myths)",
    "file": "assets/health/topics.json",
    "key": "myths[]",
-   "what_to_review": "Twelve claims people repeat, each with what the research and the faith say.",
+   "what_to_review": "Fifteen claims people repeat, each with what the research and the faith say.",
    "why_flagged": "The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm it says no more than the sources do.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94364,6 +94560,55 @@
     "assets/health/topics.json"
    ],
    "label_surface": "For children screen",
+   "status": "open"
+  },
+  {
+   "id": "bms.khutbahs",
+   "area": "body-mind-soul",
+   "subarea": "khutbahs",
+   "where_in_app": "Body, Mind and Soul > Khutbah outlines (/body-mind-soul/khutbahs)",
+   "file": "assets/health/khutbahs.json",
+   "key": "khutbahs[]",
+   "what_to_review": "Five original khutbah outlines (wudu, sujood, cleanliness, calm in prayer, ease in worship), each with references in plain words, a labelled research box and a closing action and dua.",
+   "why_flagged": "Written by the app as drafts, not copied from any khutbah. A scholar must check every outline, its references and its framing before anyone delivers it; the research boxes need a clinician.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar",
+    "Fiqh scholar (per madhab)"
+   ],
+   "madhabs": [
+    "Hanafi",
+    "Maliki",
+    "Shafi'i",
+    "Hanbali"
+   ],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/khutbahs.json",
+    "assets/health/topics.json"
+   ],
+   "label_surface": "Khutbah outlines screens",
+   "status": "open"
+  },
+  {
+   "id": "bms.timeline",
+   "area": "body-mind-soul",
+   "subarea": "timeline",
+   "where_in_app": "Body, Mind and Soul > Taught then, studied now (/body-mind-soul/timeline)",
+   "file": "assets/health/then_now.json",
+   "key": "entries[]",
+   "what_to_review": "Eleven dated pairs: what Islam taught, and when research later looked at the same thing. Includes one practice older than Islam (the miswak) and two findings the teaching never claimed.",
+   "why_flagged": "Dates only, never proof. A scholar should confirm the framing does not claim more than the sources, and a historian or clinician should check the dates, years and source titles.",
+   "reviewer_type": "Clinician (Sakina and health content)",
+   "also_reviewers": [
+    "Hadith / aqidah scholar"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "assets/health/then_now.json"
+   ],
+   "label_surface": "Taught then, studied now screen",
    "status": "open"
   },
   {
