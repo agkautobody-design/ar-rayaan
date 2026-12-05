@@ -1,0 +1,1085 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "pillars": [
+    {"id": "body", "title": "Body", "line": "Cleanliness, food, movement, sleep and fasting"},
+    {"id": "mind", "title": "Mind", "line": "Remembrance, gratitude, forgiveness and what you take in"},
+    {"id": "soul", "title": "Soul and community", "line": "Praying together, family ties and giving"}
+  ],
+  "topics": [
+    {
+      "id": "wudu-handwashing",
+      "pillar": "body",
+      "title": "Wudu and clean hands",
+      "summary": "Washing before prayer. Research looks at handwashing, not wudu itself.",
+      "tags": ["wudu", "ablution", "handwashing", "hands", "wash", "clean", "germs", "cold", "flu", "infection", "hygiene", "purity", "tahara"],
+      "elder": true,
+      "kids": true,
+      "evidence": "strong",
+      "teaching": [
+        {"ref": "Qur'an 5:6", "text": "Before prayer, wash the face and the hands to the elbows, wipe the head and wash the feet."},
+        {"ref": "Muslim 223", "text": "Cleanliness is described as half of faith."}
+      ],
+      "findings": [
+        {
+          "claim": "Washing hands with soap was associated with about 17% less acute respiratory infection in a review of 26 studies.",
+          "direction": "supports",
+          "label": "strong",
+          "studyType": "Systematic review (26 studies, about 160,000 people)",
+          "n": "about 160,000",
+          "year": 2023,
+          "sourceTitle": "Handwashing during normal times can reduce burden of respiratory disease (LSHTM, Lancet review)",
+          "url": "https://www.lshtm.ac.uk/newsevents/news/2023/handwashing-during-normal-times-can-reduce-burden-respiratory-disease",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No study was found that tests wudu itself. The findings above are about handwashing in general.",
+      "caution": "Wudu is worship. Its reward does not depend on any health result. Washing with soap and water at other times is what the research looks at.",
+      "askDoctorIf": ["You have a skin condition that cracks or burns when you wash often.", "Washing causes pain or bleeding."],
+      "notShown": ["That wudu on its own lowers the chance of catching an illness.", "That any one wash protects against any one illness."],
+      "tryToday": "Before your next prayer, wash slowly and say Bismillah. Then wash your hands with soap for 20 seconds after using the toilet and before you eat.",
+      "kidsLine": "Wudu keeps us clean for prayer. Soap and water on your hands keeps germs away too.",
+      "kidsTry": "Wash your hands with soap before you eat, and sing a short song while you rub.",
+      "related": ["nails-grooming", "miswak", "cold-water-ghusl"],
+      "quiz": [
+        {"q": "What do the studies in this topic actually look at?", "options": ["Wudu itself", "Handwashing with soap", "Cold water on the face"], "answer": 1, "why": "No study of wudu itself was found. The research is about handwashing with soap."},
+        {"q": "Why do Muslims make wudu?", "options": ["To lower the chance of illness", "Because Allah commanded it before prayer", "To feel awake"], "answer": 1, "why": "Wudu is worship, commanded in 5:6. Health is a side note."},
+        {"q": "About how much less respiratory infection was linked to handwashing with soap?", "options": ["About 17%", "About 90%", "None"], "answer": 0, "why": "The review linked soap handwashing to about 17% less acute respiratory infection in lower-income settings."}
+      ]
+    },
+    {
+      "id": "salah-movement",
+      "pillar": "body",
+      "title": "Salah and the body",
+      "summary": "Standing, bowing and prostrating are gentle movement. Studies so far are small.",
+      "tags": ["salah", "salat", "namaz", "prayer", "movement", "exercise", "balance", "joints", "heart", "older", "elder", "posture"],
+      "elder": true,
+      "kids": false,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Qur'an 2:45", "text": "Seek help through patience and prayer."},
+        {"ref": "Qur'an 20:14", "text": "Establish the prayer for the remembrance of Allah."}
+      ],
+      "findings": [
+        {
+          "claim": "In a small crossover trial of 30 overweight men, praying after a meal for 4 weeks was associated with lower body weight and body fat than praying before it. The authors say the trial is small and the effort of prayer was not measured.",
+          "direction": "mixed",
+          "label": "little",
+          "studyType": "Randomized crossover trial",
+          "n": "30 men",
+          "year": 2022,
+          "sourceTitle": "Improvement in cardio-metabolic health and immune signatures in old individuals using daily chores (Salat) as an intervention (Frontiers in Public Health)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9638034/",
+          "retrievedOn": "2026-12-04"
+        },
+        {
+          "claim": "A review of the literature says salah may work as a mild warm-up level of exercise. The authors call the evidence on its effects very limited and some muscle findings inconsistent.",
+          "direction": "mixed",
+          "label": "little",
+          "studyType": "Literature review",
+          "n": "not stated",
+          "year": 2019,
+          "sourceTitle": "Salat (Muslim prayer) as a therapeutic exercise (Journal of the Pakistan Medical Association)",
+          "url": "https://www.archive.jpma.org.pk/article-details/9082",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Pray in the way that is comfortable for you. A person who cannot stand or kneel may pray sitting or lying down, and the prayer is complete. Do not treat prayer as an exercise plan.",
+      "askDoctorIf": ["Standing, bowing or prostrating causes pain, dizziness or chest tightness.", "You are recovering from surgery or an injury."],
+      "notShown": ["That prayer treats arthritis, heart disease or any other illness.", "That more movement in prayer means more reward."],
+      "tryToday": "Take your time in each position and breathe out slowly as you bow. If a position hurts, ask a scholar about praying seated and tell your doctor.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["sleep-fajr", "quran-listening", "congregation"],
+      "quiz": [
+        {"q": "How strong is the research on salah and the body?", "options": ["Very strong", "Small and limited so far", "None at all"], "answer": 1, "why": "A few small studies exist. The authors call the evidence limited."},
+        {"q": "Who may pray sitting or lying down?", "options": ["Nobody", "A person who cannot stand or kneel", "Only the elderly"], "answer": 1, "why": "Islamic teaching allows praying in the position you are able to. Ask a scholar about your case."},
+        {"q": "Is prayer a treatment plan for an illness?", "options": ["Yes", "No, it is worship", "Only for the heart"], "answer": 1, "why": "Prayer is worship. This app does not present it as a treatment."}
+      ]
+    },
+    {
+      "id": "miswak",
+      "pillar": "body",
+      "title": "Miswak and clean teeth",
+      "summary": "A natural tooth stick. Reviews link it with less plaque and healthier gums.",
+      "tags": ["miswak", "siwak", "teeth", "tooth", "brush", "gums", "plaque", "dental", "mouth", "breath", "sunnah"],
+      "elder": true,
+      "kids": true,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Bukhari 887", "text": "The Prophet said that if it were not hard on his community, he would have told them to use the miswak at every prayer."}
+      ],
+      "findings": [
+        {
+          "claim": "In a scoping review of 21 adult studies, miswak was effective at removing plaque and improved gum health, about as well as toothbrushing. Gum recession and attachment loss were reported more often in users, likely linked to how it was used.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Scoping review (9 randomized trials, 10 cross-sectional studies, 2 case reports)",
+          "n": "21 studies",
+          "year": 2021,
+          "sourceTitle": "Clinical benefits and adverse effects of siwak (S. persica) use on periodontal health: a scoping review (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641788/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Miswak can help clean teeth. It does not replace a toothbrush and fluoride toothpaste for everyone. Brushing too hard with any tool can wear the gums.",
+      "askDoctorIf": ["Your gums bleed often or are receding.", "You have braces, implants or dentures.", "You have a toothache or loose tooth."],
+      "notShown": ["That miswak is better than a toothbrush.", "That it protects teeth from decay on its own."],
+      "tryToday": "Use a fresh miswak gently for a minute, or brush your teeth before wudu. Use light pressure and short strokes.",
+      "kidsLine": "Brushing your teeth is a way of taking care of the body Allah gave you.",
+      "kidsTry": "Brush your teeth in the morning and before bed. Ask a grown-up to check how it went.",
+      "related": ["wudu-handwashing", "nails-grooming"],
+      "quiz": [
+        {"q": "What did the review say about miswak and plaque?", "options": ["It removed plaque", "It had no effect", "It caused plaque"], "answer": 0, "why": "The review found miswak effective at removing plaque."},
+        {"q": "Does this app say miswak is better than a toothbrush?", "options": ["Yes", "No, only about as good in the studies", "It does not say"], "answer": 1, "why": "The review found it performed about as well as toothbrushing, not better."},
+        {"q": "What risk did the review mention?", "options": ["Gum recession from how it was used", "Stained teeth", "Tooth loss in every user"], "answer": 0, "why": "Gum recession was reported more often in users, likely linked to how they used it."}
+      ]
+    },
+    {
+      "id": "nails-grooming",
+      "pillar": "body",
+      "title": "Nails and fitrah grooming",
+      "summary": "Trimming the nails is part of the fitrah. Public-health advice supports short, clean nails.",
+      "tags": ["nails", "fingernails", "trim", "clip", "fitrah", "grooming", "hygiene", "germs", "dirt", "sunnah"],
+      "elder": true,
+      "kids": true,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Bukhari 5889", "text": "The Prophet listed things of the fitrah, and clipping the nails is one of them."},
+        {"ref": "Muslim 257", "text": "The same list is reported in Muslim, with the same items."}
+      ],
+      "findings": [
+        {
+          "claim": "The CDC says dirt and germs can collect under fingernails and spread some infections, so keeping nails short and clean lowers that risk. This is public-health advice, not a trial.",
+          "direction": "supports",
+          "label": "little",
+          "studyType": "Public-health guidance",
+          "n": "not applicable",
+          "year": 2024,
+          "sourceTitle": "Healthy Habits: Nail Hygiene (CDC)",
+          "url": "https://cdc.gov/hygiene/about/nail-hygiene.html",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No studies were found on the other fitrah grooming practices.",
+      "caution": "Use clean clippers and take care not to cut the skin.",
+      "askDoctorIf": ["A nail is painful, swollen, or changes colour.", "You have diabetes or poor circulation and need help trimming your nails."],
+      "notShown": ["That grooming practices lower the chance of any serious illness."],
+      "tryToday": "Check your nails today. If they are long, trim them and wash your hands afterwards.",
+      "kidsLine": "Short, clean nails are part of looking after yourself.",
+      "kidsTry": "Ask a grown-up to help you trim your nails this week.",
+      "related": ["wudu-handwashing", "miswak"],
+      "quiz": [
+        {"q": "Is nail clipping part of the fitrah?", "options": ["Yes, in the hadith list", "No", "Only for men"], "answer": 0, "why": "Bukhari 5889 and Muslim 257 list it among the things of the fitrah."},
+        {"q": "What kind of source is the CDC page?", "options": ["A clinical trial", "Public-health advice", "A hadith book"], "answer": 1, "why": "It is health guidance. It is not a trial of the practice."},
+        {"q": "What should you do if a nail is painful or swollen?", "options": ["Ignore it", "Ask a doctor", "Trim it shorter"], "answer": 1, "why": "Pain or swelling is a reason to see a clinician."}
+      ]
+    },
+    {
+      "id": "cold-water-ghusl",
+      "pillar": "body",
+      "title": "Ghusl and cold water",
+      "summary": "Bathing for purity. Claims about cold water are limited.",
+      "tags": ["ghusl", "bath", "shower", "cold water", "face", "purity", "wash", "heart", "temperature"],
+      "elder": true,
+      "kids": false,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Qur'an 5:6", "text": "If you are in a state requiring a full wash, purify yourselves."},
+        {"ref": "Qur'an 2:222", "text": "Allah loves those who turn to Him and those who keep themselves clean."}
+      ],
+      "findings": [
+        {
+          "claim": "Harvard Health says the evidence for health benefits of cold-water immersion is limited, and people with heart-rhythm disorders should be cautious.",
+          "direction": "mixed",
+          "label": "little",
+          "studyType": "Health education article",
+          "n": "not applicable",
+          "year": 2025,
+          "sourceTitle": "Cold-water dips: Healthy or risky? (Harvard Health)",
+          "url": "https://content.health.harvard.edu/blog/cold-water-dips-healthy-or-risky/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No studies were found on ghusl itself.",
+      "caution": "Use water at a temperature that is safe and comfortable for you. Ghusl is valid with warm water.",
+      "askDoctorIf": ["You have a heart condition or a heart-rhythm problem.", "You have high blood pressure and feel faint in cold water."],
+      "notShown": ["That cold water has clear benefits for the body."],
+      "tryToday": "Make ghusl with comfortable warm water. Move slowly when you stand up.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["wudu-handwashing"],
+      "quiz": [
+        {"q": "Is ghusl valid with warm water?", "options": ["Yes", "No, only cold", "Only in winter"], "answer": 0, "why": "Warm water is fine. Cold water is not required."},
+        {"q": "Who should be careful with cold water on the face?", "options": ["People with heart-rhythm problems", "Everyone under 40", "Nobody"], "answer": 0, "why": "Harvard Health advises caution for people with heart-rhythm disorders."},
+        {"q": "How strong is the evidence for cold-water benefits?", "options": ["Strong", "Limited", "Disproved"], "answer": 1, "why": "The article calls it limited."}
+      ]
+    },
+    {
+      "id": "fasting-ramadan",
+      "pillar": "body",
+      "title": "Fasting in Ramadan",
+      "summary": "Reviews link Ramadan fasting with small drops in BMI and blood pressure on average.",
+      "tags": ["fasting", "ramadan", "sawm", "fast", "blood pressure", "weight", "bmi", "diabetes", "pregnant", "suhoor", "iftar", "hydration"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 2:183-185", "text": "Fasting is prescribed. The sick and the traveller may make it up later, and Allah wants ease for you."},
+        {"ref": "Bukhari 1894", "text": "Fasting is described as a shield."}
+      ],
+      "findings": [
+        {
+          "claim": "Across 14 studies of religious fasting, Ramadan fasting was associated with a small lower BMI (about 0.5 points) and lower systolic blood pressure (about 4 mmHg). Orthodox Christian fasting showed no clear change.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Systematic review and meta-analysis (14 studies)",
+          "n": "14 studies",
+          "year": 2024,
+          "sourceTitle": "The effect of observing religious or faith-based fasting on cardiovascular disease risk factors (Nutrition, Metabolism and Cardiovascular Diseases)",
+          "url": "https://research.aston.ac.uk/files/169047415/N_Gholampoor_et_al_effect_of_observing_religious_or_faith_based_fasting_on_cardiovascular_disease_risk_factors_systematic_review.pdf",
+          "retrievedOn": "2026-12-04"
+        },
+        {
+          "claim": "In a London study of 85 people and a meta-analysis of 33 studies (3,213 people), blood pressure was lower after Ramadan. The drop was not seen in people with chronic kidney disease.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Observational study and meta-analysis",
+          "n": "85 people, plus 3,213 in the meta-analysis",
+          "year": 2021,
+          "sourceTitle": "Effect of Religious Fasting in Ramadan on Blood Pressure: LORANS and a Meta-Analysis (Journal of the American Heart Association)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8751902",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Islam allows the sick, the pregnant, the nursing, the elderly who cannot fast and travellers to leave the fast. Do not fast against medical advice. This topic does not promise weight loss.",
+      "askDoctorIf": ["You take medicine for diabetes, blood pressure or the heart.", "You are pregnant, nursing, or have a kidney condition.", "You feel faint, confused or very thirsty while fasting."],
+      "notShown": ["That fasting leads to weight loss for everyone.", "That fasting can replace medicine for blood pressure."],
+      "tryToday": "Before Ramadan, talk to your doctor if you take regular medicine. Break the fast with dates and water, and drink steadily between iftar and suhoor.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dates", "sleep-fajr", "alcohol"],
+      "quiz": [
+        {"q": "What did the reviews link with Ramadan fasting on average?", "options": ["Small drops in BMI and blood pressure", "Large weight loss for everyone", "No change at all"], "answer": 0, "why": "The reviews found small average drops. They are averages, not promises."},
+        {"q": "Who should speak to a doctor before fasting?", "options": ["Only the very old", "People on regular medicine or with a health condition", "Nobody"], "answer": 1, "why": "Medicine and conditions can change how fasting affects you."},
+        {"q": "Can a sick person leave the fast?", "options": ["Yes, and make it up later", "No", "Only in winter"], "answer": 0, "why": "2:184 gives this ease. Ask a scholar about your case."}
+      ]
+    },
+    {
+      "id": "alcohol",
+      "pillar": "body",
+      "title": "Intoxicants and alcohol",
+      "summary": "Alcohol is forbidden by command. The health information is shown separately, not as the reason.",
+      "tags": ["alcohol", "khamr", "intoxicants", "wine", "beer", "drugs"],
+      "elder": true,
+      "kids": false,
+      "evidence": "strong",
+      "teaching": [
+        {"ref": "Qur'an 5:90-91", "text": "Intoxicants and gambling are impure and should be avoided."},
+        {"ref": "Qur'an 2:219", "text": "In them is great harm, and some benefit, and the harm is greater."}
+      ],
+      "findings": [
+        {
+          "claim": "The WHO says alcohol is linked to at least seven kinds of cancer and that no level of alcohol use has been shown to be safe for health.",
+          "direction": "supports",
+          "label": "strong",
+          "studyType": "WHO statement summarising the evidence",
+          "n": "not applicable",
+          "year": 2023,
+          "sourceTitle": "No level of alcohol consumption is safe for our health (WHO)",
+          "url": "https://www.who.int/azerbaijan/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "The prohibition rests on the command of Allah. The health information is given for understanding. It is not the reason for the ruling.",
+      "askDoctorIf": ["You are worried about your own or someone else's drinking.", "You feel unwell after stopping."],
+      "notShown": ["That avoiding alcohol is the only thing that matters for health."],
+      "tryToday": "If someone you love is struggling with alcohol or drugs, the I Need Help page lists places to call.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["pork", "fasting-ramadan"],
+      "quiz": [
+        {"q": "What is the basis of the ruling on alcohol?", "options": ["The command in the Qur'an", "A health study", "Local custom"], "answer": 0, "why": "The ruling rests on 5:90-91. Health findings are shown for understanding."},
+        {"q": "What does the WHO say about a safe level of alcohol?", "options": ["No level has been shown safe", "Small amounts are fine", "It depends on the drink"], "answer": 0, "why": "The WHO states there is no safe level for health."},
+        {"q": "Where can you find help for someone struggling?", "options": ["I Need Help page", "Nowhere", "Only a doctor"], "answer": 0, "why": "The app's I Need Help page lists support."}
+      ]
+    },
+    {
+      "id": "pork",
+      "pillar": "body",
+      "title": "Pork",
+      "summary": "Forbidden by command. Modern research on parasites is shown for information only.",
+      "tags": ["pork", "pig", "swine", "trichinella", "parasite", "bacon", "ham"],
+      "elder": true,
+      "kids": false,
+      "evidence": "mixed",
+      "teaching": [
+        {"ref": "Qur'an 2:173", "text": "Carrion, blood, the flesh of swine and what is offered to other than Allah are forbidden."},
+        {"ref": "Qur'an 5:3", "text": "The same prohibition is repeated."}
+      ],
+      "findings": [
+        {
+          "claim": "A 2022 review says that in modern, confined pork production with strict barriers, Trichinella risk is negligible. Pigs raised outdoors or without those controls remain at risk.",
+          "direction": "neutral",
+          "label": "mixed",
+          "studyType": "Review article",
+          "n": "not applicable",
+          "year": 2022,
+          "sourceTitle": "Trichinella spp. control in modern pork production systems (Food and Waterborne Parasitology)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9356189",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "The prohibition does not depend on any health finding. Whatever research says about production, the command stands. Ask a scholar for rulings on mixed foods and ingredients.",
+      "askDoctorIf": ["You are unsure whether a medicine contains animal gelatin. Ask a pharmacist and a scholar."],
+      "notShown": ["That pork is forbidden because of parasites.", "That the ruling would change if pork were safe to eat."],
+      "tryToday": "Check labels for gelatin or pork-derived ingredients when you shop. Use a halal food guide you trust.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["alcohol"],
+      "quiz": [
+        {"q": "What is the reason for the prohibition of pork?", "options": ["The command of Allah in the Qur'an", "A parasite study", "Local custom"], "answer": 0, "why": "The Qur'an commands it in 2:173 and 5:3."},
+        {"q": "Would the ruling change if modern farming made pork safe?", "options": ["Yes", "No", "Only in some countries"], "answer": 1, "why": "The ruling does not depend on a health finding."},
+        {"q": "Who can you ask about ingredients such as gelatin?", "options": ["A pharmacist and a scholar", "Nobody", "A friend"], "answer": 0, "why": "A pharmacist knows the ingredients, and a scholar gives the ruling."}
+      ]
+    },
+    {
+      "id": "honey",
+      "pillar": "body",
+      "title": "Honey",
+      "summary": "A review of six trials links honey with less cough in children over a year old.",
+      "tags": ["honey", "cough", "cold", "throat", "child", "children", "sweet", "remedy", "sunnah"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 16:68-69", "text": "From the bees comes a drink of many colours, and in it is a remedy for people."}
+      ],
+      "findings": [
+        {
+          "claim": "Honey probably reduces cough symptoms more than placebo or salbutamol when given for up to three days to children aged 12 months to 18 years. The review included 6 trials with 899 children, and the evidence is of low to moderate quality.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Cochrane systematic review (6 randomized trials)",
+          "n": "899 children",
+          "year": 2018,
+          "sourceTitle": "Honey for acute cough in children (Cochrane)",
+          "url": "https://www.cochrane.org/evidence/CD007094/honey-acute-cough-children",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Do not give honey to a baby under 12 months. Honey is a food, not a treatment for a serious cough.",
+      "askDoctorIf": ["A baby or child is struggling to breathe.", "A cough lasts more than a few days or comes with fever.", "You have diabetes. Honey is still sugar."],
+      "notShown": ["That honey works for adults in the same way.", "That honey replaces medicine."],
+      "tryToday": "For a child over one year with a mild cough, ask your doctor or pharmacist whether honey is suitable. Never give it to a baby under 12 months.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["black-seed", "dates"],
+      "quiz": [
+        {"q": "What age is honey NOT for?", "options": ["Under 12 months", "Under 5 years", "Over 60"], "answer": 0, "why": "Babies under 12 months should not be given honey."},
+        {"q": "How many trials did the Cochrane review include?", "options": ["6", "60", "600"], "answer": 0, "why": "Six randomized trials with 899 children."},
+        {"q": "Does honey replace medicine for a serious cough?", "options": ["Yes", "No", "Always"], "answer": 1, "why": "See a doctor for a serious or long cough."}
+      ]
+    },
+    {
+      "id": "black-seed",
+      "pillar": "body",
+      "title": "Black seed (Nigella sativa)",
+      "summary": "Trials link supplements with small changes in blood sugar and cholesterol. Ask your doctor first.",
+      "tags": ["black seed", "habbatus sauda", "nigella", "kalonji", "supplement", "diabetes", "sugar", "cholesterol", "hadith"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Bukhari and Muslim, Book of Medicine", "text": "A hadith describes the black seed as a remedy. Scholars and doctors read this hadith alongside the rule to seek treatment."}
+      ],
+      "findings": [
+        {
+          "claim": "A meta-analysis of 50 trials found lower fasting glucose, HbA1c, triglycerides and LDL cholesterol in people taking Nigella sativa. The page does not state an overall certainty rating.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Systematic review and meta-analysis of randomized trials (50 trials)",
+          "n": "50 trials",
+          "year": 2020,
+          "sourceTitle": "Effects of Nigella sativa on glycemic control, lipid profiles, and biomarkers of inflammatory and oxidative stress (Phytotherapy Research)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32394508/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "These are supplement trials, not food use. The hadith is about the faith, and it does not tell you to skip medicine.",
+      "askDoctorIf": ["You take medicine for blood sugar or blood pressure.", "You are pregnant or nursing.", "You are about to have surgery."],
+      "notShown": ["That black seed replaces diabetes medicine.", "That it works for every illness."],
+      "tryToday": "If you want to try it, speak to your doctor or pharmacist first, especially if you take regular medicine.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["honey", "barley-talbina"],
+      "quiz": [
+        {"q": "What kind of studies are these?", "options": ["Supplement trials", "Studies of cooking", "Studies of prayer"], "answer": 0, "why": "They are trials of supplements."},
+        {"q": "Should you stop diabetes medicine for black seed?", "options": ["Yes", "No, ask your doctor", "Only in Ramadan"], "answer": 1, "why": "Never stop medicine without your doctor."},
+        {"q": "Who should ask a doctor first?", "options": ["People on medicine, pregnant women, and anyone having surgery", "Nobody", "Only children"], "answer": 0, "why": "These groups need medical advice before a supplement."}
+      ]
+    },
+    {
+      "id": "barley-talbina",
+      "pillar": "body",
+      "title": "Barley and talbina",
+      "summary": "Barley fibre is linked with lower LDL cholesterol. Talbina itself has not been studied.",
+      "tags": ["barley", "talbina", "oats", "fibre", "fiber", "cholesterol", "ldl", "heart", "porridge", "sunnah"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Bukhari and Muslim, Book of Medicine", "text": "Talbina, a barley and milk porridge, is mentioned as comfort for the grieving and the ill."}
+      ],
+      "findings": [
+        {
+          "claim": "In 14 trials (615 people), barley beta-glucan lowered LDL cholesterol by about 0.25 mmol/L compared with control diets. The usual dose was 6.5 g a day for about 4 weeks.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Systematic review and meta-analysis of randomized trials",
+          "n": "615 people",
+          "year": 2016,
+          "sourceTitle": "Effect of barley beta-glucan on LDL-C, non-HDL-C and apoB (European Journal of Clinical Nutrition)",
+          "url": "https://www.nature.com/articles/ejcn201689.pdf",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No studies were found on talbina itself. The findings are about barley fibre.",
+      "caution": "Barley is a food. A small change in cholesterol is not a replacement for medicine.",
+      "askDoctorIf": ["You have coeliac disease or gluten sensitivity. Barley contains gluten.", "You take cholesterol medicine and want to change your diet."],
+      "notShown": ["That talbina has been shown to lift mood or treat grief."],
+      "tryToday": "Try a bowl of barley porridge or barley soup this week as part of a varied meal.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dates", "black-seed", "eating-thirds"],
+      "quiz": [
+        {"q": "What was studied in the trials?", "options": ["Barley fibre", "Talbina itself", "Milk"], "answer": 0, "why": "The trials looked at barley beta-glucan."},
+        {"q": "Who should avoid barley?", "options": ["People with coeliac disease", "Children", "Nobody"], "answer": 0, "why": "Barley contains gluten."},
+        {"q": "Has talbina itself been studied?", "options": ["Yes, widely", "Not found", "Only for grief"], "answer": 1, "why": "No studies of talbina itself were found."}
+      ]
+    },
+    {
+      "id": "dates",
+      "pillar": "body",
+      "title": "Dates",
+      "summary": "Reviews link dates with lower blood sugar in people with diabetes, and mixed results in pregnancy.",
+      "tags": ["dates", "tamr", "khajoor", "iftar", "pregnancy", "labour", "labor", "diabetes", "sugar", "fruit", "sunnah"],
+      "elder": true,
+      "kids": false,
+      "evidence": "mixed",
+      "teaching": [
+        {"ref": "Qur'an 19:25-26", "text": "Maryam is told to shake the palm trunk, and fresh dates fall to her."},
+        {"ref": "Muslim, Book of Drinks", "text": "A hadith says a house without dates has hungry people."}
+      ],
+      "findings": [
+        {
+          "claim": "In 5 trials (about 390 adults with diabetes), dates reduced fasting and after-meal blood glucose and did not change HbA1c. The authors note few studies and high variation.",
+          "direction": "mixed",
+          "label": "promising",
+          "studyType": "Review and meta-analysis (5 trials)",
+          "n": "about 390 adults",
+          "year": 2021,
+          "sourceTitle": "Dates fruits effects on blood glucose among patients with diabetes mellitus (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8281151",
+          "retrievedOn": "2026-12-04"
+        },
+        {
+          "claim": "A review of 48 studies on eating dates in late pregnancy and labour found several outcomes associated with dates, but the authors concluded the evidence is not strong enough to call dates effective and safe care.",
+          "direction": "mixed",
+          "label": "mixed",
+          "studyType": "Systematic review (48 studies)",
+          "n": "48 studies",
+          "year": 2024,
+          "sourceTitle": "Is oral consumption of dates in the peripartum period effective and safe integrative care? (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759543",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Dates are rich in sugar. People with diabetes should count them in their meal plan. A pregnant woman should talk to her midwife or doctor before changing her diet.",
+      "askDoctorIf": ["You have diabetes and want to eat dates regularly.", "You are pregnant and thinking of eating dates to bring on labour."],
+      "notShown": ["That dates bring on labour.", "That dates lower blood sugar for everyone."],
+      "tryToday": "Break your fast with dates and water if you are able. Keep to a handful if you watch your sugar.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["fasting-ramadan", "barley-talbina"],
+      "quiz": [
+        {"q": "What happened to HbA1c in the diabetes review?", "options": ["No change", "Big drop", "Big rise"], "answer": 0, "why": "Fasting and after-meal glucose fell, and HbA1c did not change."},
+        {"q": "What did the pregnancy review conclude?", "options": ["Dates are shown to be safe care", "The evidence is not strong enough", "Dates are harmful"], "answer": 1, "why": "The authors said the evidence is not strong enough."},
+        {"q": "Who should count dates in a meal plan?", "options": ["People with diabetes", "Nobody", "Only children"], "answer": 0, "why": "Dates contain sugar."}
+      ]
+    },
+    {
+      "id": "eating-thirds",
+      "pillar": "body",
+      "title": "Eating in thirds",
+      "summary": "A third for food, a third for drink, a third for air. The practice itself has not been studied.",
+      "tags": ["thirds", "eating", "stomach", "moderation", "portion", "full", "overeating", "weight", "diet", "food", "sunnah"],
+      "elder": true,
+      "kids": false,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Tirmidhi 2380, graded hasan by al-Tirmidhi", "text": "The Prophet said no vessel is worse to fill than the stomach. A few bites to keep the back straight, or else a third for food, a third for drink and a third for breath."}
+      ],
+      "findings": [],
+      "noResearch": "No study was found that tests eating in thirds. This app does not make a health claim for it.",
+      "caution": "This is a guide to moderation, not a diet. It is not for people who struggle with eating or who need extra food for medical reasons.",
+      "askDoctorIf": ["You are underweight, pregnant or recovering from illness and need more food.", "You have a history of difficult feelings about food. Please see someone who can help."],
+      "notShown": ["That this practice causes weight loss.", "That it is right for every person at every meal."],
+      "tryToday": "At one meal, stop when you feel comfortably satisfied, not full, and say Alhamdulillah.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["barley-talbina", "fasting-ramadan"],
+      "quiz": [
+        {"q": "Is this a diet plan?", "options": ["Yes", "No, it is a guide to moderation", "Only in Ramadan"], "answer": 1, "why": "It is a teaching about moderation."},
+        {"q": "Was this practice tested in a study?", "options": ["Yes, many", "No study found", "One trial"], "answer": 1, "why": "No study of the practice itself was found."},
+        {"q": "Who may need more food, not less?", "options": ["Someone recovering from illness", "Nobody", "Only athletes"], "answer": 0, "why": "People who are underweight or recovering need to eat enough."}
+      ]
+    },
+    {
+      "id": "sleep-fajr",
+      "pillar": "body",
+      "title": "Sleep and Fajr",
+      "summary": "Sleep is a rest and a mercy. Prayer times can shorten sleep in some seasons.",
+      "tags": ["sleep", "fajr", "isha", "night", "tired", "insomnia", "rest", "wake", "early", "summer", "winter", "northern"],
+      "elder": true,
+      "kids": false,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Qur'an 78:9", "text": "Allah made your sleep a rest."},
+        {"ref": "Qur'an 25:47", "text": "He made the night a covering and sleep a rest."}
+      ],
+      "findings": [
+        {
+          "claim": "An editorial notes that prayer times shift with place and season, so a late Isha and an early Fajr in northern summers can shorten sleep, while earlier winter nights can allow more. It is an opinion piece, not a study.",
+          "direction": "neutral",
+          "label": "little",
+          "studyType": "Editorial",
+          "n": "not applicable",
+          "year": 2024,
+          "sourceTitle": "Between Fajr and Isha: Understanding Sleep Dynamics in Islamic Prayer Timings (Cureus)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38800282/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No trial was found on prayer timing and sleep health.",
+      "caution": "If sleep is short for weeks, it is a health matter and not a failing. Ask a scholar how to arrange prayer and rest in places with very late or very early times.",
+      "askDoctorIf": ["You cannot sleep for several nights in a row.", "You snore loudly or stop breathing in your sleep.", "You feel unsafe tired when driving."],
+      "notShown": ["That praying Fajr fixes sleep problems.", "A ruling on sleeping positions."],
+      "tryToday": "Aim for a regular bedtime, put the phone away, and say your night adhkar.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["salah-movement", "fasting-ramadan", "quran-listening"],
+      "quiz": [
+        {"q": "How does the Qur'an describe sleep?", "options": ["As a rest", "As a waste", "As a test"], "answer": 0, "why": "78:9 calls sleep a rest."},
+        {"q": "What kind of source is the Cureus paper?", "options": ["An editorial", "A big trial", "A hadith book"], "answer": 0, "why": "It is an opinion piece, not a study."},
+        {"q": "When should you see a doctor about sleep?", "options": ["When you cannot sleep for several nights", "Never", "Only once a year"], "answer": 0, "why": "Persistent sleep problems should be checked."}
+      ]
+    },
+    {
+      "id": "breastfeeding",
+      "pillar": "body",
+      "title": "Breastfeeding",
+      "summary": "The Qur'an speaks of two years. The WHO recommends continuing up to two years or beyond.",
+      "tags": ["breastfeeding", "nursing", "baby", "infant", "milk", "mother", "mothers", "two years", "newborn", "feeding"],
+      "elder": false,
+      "kids": false,
+      "evidence": "strong",
+      "teaching": [
+        {"ref": "Qur'an 2:233", "text": "Mothers may nurse their children for two full years for those who wish to complete the nursing."}
+      ],
+      "findings": [
+        {
+          "claim": "The WHO and UNICEF recommend exclusive breastfeeding for the first 6 months, then continuing for up to two years of age or beyond with safe, suitable foods.",
+          "direction": "supports",
+          "label": "strong",
+          "studyType": "WHO guidance (the page shows no date; retrieved 2026)",
+          "n": "not applicable",
+          "year": 2026,
+          "sourceTitle": "Breastfeeding (WHO health topic page)",
+          "url": "https://www.who.int/health-topics/breastfeeding",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Some mothers cannot breastfeed, or choose not to. This is not a judgement. Ask a midwife, doctor or lactation consultant for support.",
+      "askDoctorIf": ["Feeding is painful or your baby is not gaining weight.", "You take medicine and are nursing."],
+      "notShown": ["That a mother who cannot nurse has failed."],
+      "tryToday": "If you are nursing, drink water, rest when you can, and ask for help when you need it.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dates"],
+      "quiz": [
+        {"q": "How long does 2:233 speak of?", "options": ["Two full years", "Six months", "Five years"], "answer": 0, "why": "The verse speaks of two full years for those who wish to complete it."},
+        {"q": "What does the WHO recommend for the first 6 months?", "options": ["Exclusive breastfeeding", "Water and tea", "Solid food"], "answer": 0, "why": "Exclusive breastfeeding for the first 6 months."},
+        {"q": "Is a mother who cannot nurse at fault?", "options": ["No", "Yes", "Sometimes"], "answer": 0, "why": "Many cannot. Support is available."}
+      ]
+    },
+    {
+      "id": "cupping",
+      "pillar": "body",
+      "title": "Cupping (hijama)",
+      "summary": "Cupping is mentioned in hadith. Reviews say pain evidence is low to moderate quality.",
+      "tags": ["cupping", "hijama", "hijamah", "pain", "back pain", "blood", "sunnah", "remedy"],
+      "elder": true,
+      "kids": false,
+      "evidence": "mixed",
+      "teaching": [
+        {"ref": "Bukhari and Muslim, Book of Medicine", "text": "Cupping is mentioned in hadith as a remedy and the Prophet had it done."}
+      ],
+      "findings": [
+        {
+          "claim": "An evidence map says cupping may help manage several pain conditions, but the supporting evidence ranges from very low to moderate quality and no high-quality studies were found.",
+          "direction": "mixed",
+          "label": "mixed",
+          "studyType": "Evidence-mapping study",
+          "n": "not applicable",
+          "year": 2023,
+          "sourceTitle": "Efficacy of cupping therapy on pain outcomes: an evidence-mapping study (Frontiers in Neurology)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10640990",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Ask your doctor before cupping and choose a trained, licensed practitioner.",
+      "askDoctorIf": ["You take blood thinners or have a bleeding disorder.", "You have a skin condition or are pregnant.", "You have unexplained pain that needs a diagnosis."],
+      "notShown": ["That cupping treats any named illness."],
+      "tryToday": "If you want to try cupping, ask your doctor first and choose a licensed practitioner.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["honey", "black-seed"],
+      "quiz": [
+        {"q": "What quality is the pain evidence for cupping?", "options": ["Very low to moderate", "High", "None at all"], "answer": 0, "why": "No high-quality studies were found."},
+        {"q": "Who should ask a doctor first?", "options": ["People on blood thinners", "Nobody", "Only men"], "answer": 0, "why": "Bleeding risk matters."},
+        {"q": "Is cupping a treatment for a named illness in this app?", "options": ["No", "Yes", "For some"], "answer": 0, "why": "The app makes no such claim."}
+      ]
+    },
+    {
+      "id": "quran-listening",
+      "pillar": "mind",
+      "title": "Listening to Qur'an",
+      "summary": "Reviews link listening with lower anxiety, but the studies are low in quality.",
+      "tags": ["quran", "recitation", "listening", "anxiety", "calm", "stress", "worry", "sleep", "peace", "listen"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 13:28", "text": "Hearts find rest in the remembrance of Allah."},
+        {"ref": "Qur'an 7:204", "text": "When the Qur'an is recited, listen to it and be silent, so that you may receive mercy."}
+      ],
+      "findings": [
+        {
+          "claim": "A review of 28 trials with 2,108 people found a positive effect of listening to Qur'an recitation on anxiety across settings. The authors described the studies as low in quality and varied, and said stronger trials are needed.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Systematic review (28 trials)",
+          "n": "2,108 people",
+          "year": 2018,
+          "sourceTitle": "The Effect of Listening to Holy Quran Recitation on Anxiety: A Systematic Review (Iranian Journal of Nursing and Midwifery Research)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6178573",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Listening is worship and comfort. If anxiety stops you from doing daily things, it is a reason to seek care in addition, not instead.",
+      "askDoctorIf": ["Worry stops you sleeping, working or eating.", "You have thoughts of ending your life. Please use I Need Help right now."],
+      "notShown": ["That recitation is a treatment for anxiety disorders.", "That any one reciter or surah works better."],
+      "tryToday": "Listen to a surah you love for five minutes before bed.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dhikr", "sleep-fajr", "faith-and-mood"],
+      "quiz": [
+        {"q": "How many trials were in the review?", "options": ["28", "3", "280"], "answer": 0, "why": "The review covered 28 trials."},
+        {"q": "How did the authors describe the studies?", "options": ["Low quality and varied", "Perfect", "Too few to count"], "answer": 0, "why": "They asked for stronger trials."},
+        {"q": "If worry stops you sleeping, what should you do?", "options": ["Seek care as well", "Only listen", "Ignore it"], "answer": 0, "why": "Comfort and care can go together."}
+      ]
+    },
+    {
+      "id": "dhikr",
+      "pillar": "mind",
+      "title": "Dhikr and remembrance",
+      "summary": "A small trial and a cohort study link remembrance with better mood. Both are limited.",
+      "tags": ["dhikr", "remembrance", "istighfar", "forgiveness", "adhkar", "tasbih", "mood", "depression", "anxiety", "elderly"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 33:41", "text": "O you who believe, remember Allah often."},
+        {"ref": "Qur'an 13:28", "text": "Hearts find rest in the remembrance of Allah."}
+      ],
+      "findings": [
+        {
+          "claim": "In a randomized trial of 62 Muslim patients in Malaysia, a 15-week programme of remembrance and seeking forgiveness was associated with lower depression in men and lower anxiety in women than the comparison programme. It was a single centre and used self-report.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Randomized controlled trial",
+          "n": "62 people",
+          "year": 2022,
+          "sourceTitle": "The Effect of an Islamic-Based Intervention on Depression and Anxiety in Malaysia (Journal of Religion and Health)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8722650",
+          "retrievedOn": "2026-12-04"
+        },
+        {
+          "claim": "Among 114 adults aged 60 or over in Indonesia, members of a dhikr assembly were more likely to have better mental health than non-members (risk ratio about 1.9). It was not a trial, so it does not show cause.",
+          "direction": "supports",
+          "label": "observational",
+          "studyType": "Retrospective cohort study",
+          "n": "114 older adults",
+          "year": 2024,
+          "sourceTitle": "The dhikr and the mental health of the elderly in Aceh, Indonesia (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10913047",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Dhikr is worship. Use it with care for yourself, not instead of care from a doctor or counsellor.",
+      "askDoctorIf": ["Low mood lasts more than two weeks.", "You feel hopeless or have thoughts of harming yourself. Use I Need Help now."],
+      "notShown": ["That dhikr treats depression.", "That a set number of repetitions gives a set result."],
+      "tryToday": "After one prayer today, say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each, slowly.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["quran-listening", "gratitude", "faith-and-mood"],
+      "quiz": [
+        {"q": "What kind of study was the Indonesian one?", "options": ["Observational", "A large trial", "A drug test"], "answer": 0, "why": "It compared members and non-members. Cause is not shown."},
+        {"q": "Is dhikr a replacement for care?", "options": ["No, it is worship and comfort", "Yes", "For some illnesses"], "answer": 0, "why": "Seek care as well."},
+        {"q": "How long did the Malaysian programme run?", "options": ["15 weeks", "1 day", "5 years"], "answer": 0, "why": "30 sessions over 15 weeks."}
+      ]
+    },
+    {
+      "id": "gratitude",
+      "pillar": "mind",
+      "title": "Gratitude (shukr)",
+      "summary": "Reviews link gratitude practices with a small fall in low mood and worry.",
+      "tags": ["gratitude", "shukr", "thankful", "thanks", "alhamdulillah", "mood", "depression", "anxiety", "journal", "blessings"],
+      "elder": true,
+      "kids": true,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 14:7", "text": "If you are grateful, I will give you more."}
+      ],
+      "findings": [
+        {
+          "claim": "A review of 27 studies with 3,675 people found a small effect of gratitude interventions on depression and anxiety. Effects were larger against waiting-list groups than against active comparisons.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Meta-analysis (27 studies)",
+          "n": "3,675 people",
+          "year": 2021,
+          "sourceTitle": "Gratitude Interventions: Effective Self-help? (Journal of Happiness Studies)",
+          "url": "https://link.springer.com/article/10.1007/s10902-020-00236-6",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Gratitude is not a duty to feel happy. You can be thankful and still grieve. It is not a treatment.",
+      "askDoctorIf": ["Low mood is getting worse or lasting."],
+      "notShown": ["That gratitude treats depression.", "That sadness means you are ungrateful."],
+      "tryToday": "Write down three things you are thankful for tonight. Say Alhamdulillah for each.",
+      "kidsLine": "Saying Alhamdulillah for good things helps us notice them.",
+      "kidsTry": "Tell a grown-up one thing you are thankful for today.",
+      "related": ["dhikr", "forgiveness"],
+      "quiz": [
+        {"q": "How big was the effect of gratitude on mood?", "options": ["Small", "Huge", "None"], "answer": 0, "why": "The effect was small."},
+        {"q": "Can you feel sad and still be thankful?", "options": ["Yes", "No", "Never"], "answer": 0, "why": "Both can sit together."},
+        {"q": "Is gratitude a medical treatment?", "options": ["No", "Yes", "Always"], "answer": 0, "why": "It is a practice, not a treatment."}
+      ]
+    },
+    {
+      "id": "forgiveness",
+      "pillar": "mind",
+      "title": "Forgiveness (afw)",
+      "summary": "Reviews link forgiveness work with better well-being. It is not about excusing harm.",
+      "tags": ["forgiveness", "afw", "forgive", "pardon", "anger", "resentment", "grudge", "peace", "wellbeing"],
+      "elder": true,
+      "kids": false,
+      "evidence": "promising",
+      "teaching": [
+        {"ref": "Qur'an 42:40", "text": "The reward of a wrong is a similar wrong, but whoever pardons and makes peace, their reward is with Allah."},
+        {"ref": "Qur'an 24:22", "text": "Let them pardon and overlook. Would you not love that Allah forgive you?"}
+      ],
+      "findings": [
+        {
+          "claim": "A review of randomized trials found moderately strong evidence that forgiving real-life offences can improve several parts of mental well-being. The authors say more research is needed.",
+          "direction": "supports",
+          "label": "promising",
+          "studyType": "Systematic review and meta-analysis",
+          "n": "not stated",
+          "year": 2016,
+          "sourceTitle": "Forgiveness therapy for the promotion of wellbeing (Oxford Research Archive)",
+          "url": "https://ora.ox.ac.uk/objects/uuid:c4f1e260-c0e9-4ff1-b858-030826eeefbd",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Forgiving does not mean staying with someone who harms you. You may forgive and still be safe. If you are in danger, use I Need Help.",
+      "askDoctorIf": ["Anger or hurt from the past takes over your days.", "You are being harmed by someone close to you."],
+      "notShown": ["That you must forgive quickly.", "That forgiveness means going back to an unsafe situation."],
+      "tryToday": "Make a dua for someone who hurt you, even if you are not ready to speak to them.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["gratitude", "dhikr", "social-connection"],
+      "quiz": [
+        {"q": "Does forgiving mean returning to an unsafe situation?", "options": ["No", "Yes", "Always"], "answer": 0, "why": "You may forgive and stay safe."},
+        {"q": "What did the review find?", "options": ["Moderately strong evidence of better well-being", "No effect", "Harm"], "answer": 0, "why": "The authors found moderately strong evidence."},
+        {"q": "What does 24:22 invite?", "options": ["To pardon and overlook", "To take revenge", "To avoid people"], "answer": 0, "why": "It asks us to pardon, as we wish to be forgiven."}
+      ]
+    },
+    {
+      "id": "faith-and-mood",
+      "pillar": "mind",
+      "title": "Faith and mood",
+      "summary": "Studies link faith with better well-being, but cause is not shown and faith can also bring guilt.",
+      "tags": ["faith", "religiosity", "mood", "depression", "anxiety", "wellbeing", "guilt", "fear", "mental health", "coping", "sabr", "tawakkul"],
+      "elder": true,
+      "kids": false,
+      "evidence": "observational",
+      "teaching": [
+        {"ref": "Qur'an 94:5-6", "text": "With hardship comes ease."},
+        {"ref": "Qur'an 2:286", "text": "Allah does not burden a soul beyond what it can bear."}
+      ],
+      "findings": [
+        {
+          "claim": "A narrative review says religiosity is moderately associated with greater well-being and lower depression and anxiety, but many studies are cross-sectional, so cause cannot be shown. It also notes religion can sometimes increase guilt, fear and shame, and that Muslim mental health in English-speaking countries is under-studied.",
+          "direction": "mixed",
+          "label": "observational",
+          "studyType": "Narrative review",
+          "n": "not applicable",
+          "year": 2021,
+          "sourceTitle": "Religion and mental health: a narrative review with a focus on Muslims in English-speaking countries (BJPsych Bulletin)",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9341235/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Mental illness is not a lack of faith. Hardship and low mood are not a punishment from Allah. Care from a clinician and faith go together.",
+      "askDoctorIf": ["Low mood or worry lasts more than two weeks.", "You think a hardship is a punishment and cannot stop thinking so."],
+      "notShown": ["That strong faith means you will never feel low.", "That depression is a sign of weak faith."],
+      "tryToday": "Talk to someone you trust about how you are feeling this week.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dhikr", "quran-listening", "soul-teaching"],
+      "quiz": [
+        {"q": "Does the research show that faith causes better mood?", "options": ["No, only an association", "Yes, it is shown", "It shows the opposite"], "answer": 0, "why": "Many studies are cross-sectional. Cause is not shown."},
+        {"q": "Is depression a sign of weak faith?", "options": ["No", "Yes", "Often"], "answer": 0, "why": "Mental illness is not a lack of faith."},
+        {"q": "What else can faith sometimes bring?", "options": ["Guilt, fear and shame", "Nothing", "Only joy"], "answer": 0, "why": "The review notes this. Gentle support helps."}
+      ]
+    },
+    {
+      "id": "screens-gaze",
+      "pillar": "mind",
+      "title": "Screens and lowering the gaze",
+      "summary": "Reviews link heavy or passive social media use with worse mood in young people. Cause is not shown.",
+      "tags": ["screens", "phone", "social media", "gaze", "lowering the gaze", "ghadd al-basar", "tiktok", "instagram", "scrolling", "mood", "teens", "youth"],
+      "elder": false,
+      "kids": false,
+      "evidence": "observational",
+      "teaching": [
+        {"ref": "Qur'an 24:30-31", "text": "Believing men and women are told to lower their gaze and guard their modesty."}
+      ],
+      "findings": [
+        {
+          "claim": "A review of 43 reviews linked social media use with worse depression and anxiety in young people. Problematic and passive use showed the strongest links, and some reviews also found benefits such as support. The authors say links do not show cause and effect.",
+          "direction": "mixed",
+          "label": "observational",
+          "studyType": "Scoping review of reviews (43 reviews)",
+          "n": "43 reviews",
+          "year": 2025,
+          "sourceTitle": "Effects of Social Media Use on Youth and Adolescent Mental Health: A Scoping Review of Reviews (Behavioral Sciences)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12108867/",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": "No research was found on lowering the gaze as a practice.",
+      "caution": "This topic does not say what is permitted online. Ask a scholar about rulings.",
+      "askDoctorIf": ["Time on screens is hurting sleep, school or work and you cannot cut back."],
+      "notShown": ["That lowering the gaze changes mood.", "That all social media harms everyone."],
+      "tryToday": "Pick a time tonight when the phone goes in another room, and notice how it feels.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["sleep-fajr", "faith-and-mood"],
+      "quiz": [
+        {"q": "Which use showed the strongest links with harm?", "options": ["Problematic and passive use", "Calling family", "Reading Qur'an"], "answer": 0, "why": "Problematic and passive use showed the strongest links."},
+        {"q": "Do the links show cause and effect?", "options": ["No", "Yes", "Always"], "answer": 0, "why": "The authors say they do not."},
+        {"q": "Was lowering the gaze itself studied?", "options": ["No research found", "Yes, widely", "In one trial"], "answer": 0, "why": "No research on the practice was found."}
+      ]
+    },
+    {
+      "id": "congregation",
+      "pillar": "soul",
+      "title": "Praying together and the masjid",
+      "summary": "People who attend religious services often have lower mortality in studies, but cause is not shown.",
+      "tags": ["congregation", "jamaah", "masjid", "mosque", "jumuah", "friday", "community", "attendance", "lonely", "loneliness", "belonging"],
+      "elder": true,
+      "kids": false,
+      "evidence": "observational",
+      "teaching": [
+        {"ref": "Bukhari 645", "text": "Prayer in congregation is higher in reward than prayer alone."},
+        {"ref": "Qur'an 62:9", "text": "When the call to Friday prayer is made, go to the remembrance of Allah."}
+      ],
+      "findings": [
+        {
+          "claim": "In three cohorts of about 92,000 people, weekly religious-service attenders had about 26% lower risk of death than people who never attended, and lower rates of heavy drinking, smoking and depression. The authors say causation cannot be firmly established. The study measured service attendance in general, not the masjid or Jumu'ah specifically.",
+          "direction": "supports",
+          "label": "observational",
+          "studyType": "Three prospective cohort studies",
+          "n": "about 92,000",
+          "year": 2020,
+          "sourceTitle": "Religious-service attendance and subsequent health and well-being throughout adulthood (International Journal of Epidemiology)",
+          "url": "https://academic.oup.com/ije/article/49/6/2030/5892419",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Reward for congregation comes from Allah. If you cannot go (illness, age, distance), you are not shut out. Ask a scholar about your case.",
+      "askDoctorIf": ["You cannot leave the house and feel lonely or low."],
+      "notShown": ["That going to the masjid makes you live longer.", "That staying home is a failing."],
+      "tryToday": "Pray one prayer in jamaah this week, or call someone who prays there.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["social-connection", "salah-movement"],
+      "quiz": [
+        {"q": "What did the study measure?", "options": ["Service attendance in general", "The masjid only", "Fajr only"], "answer": 0, "why": "It looked at attendance in general."},
+        {"q": "Does the study show cause?", "options": ["No", "Yes", "Fully"], "answer": 0, "why": "It is observational."},
+        {"q": "Is a person who cannot attend shut out of reward?", "options": ["No", "Yes", "Sometimes"], "answer": 0, "why": "Ask a scholar about your case."}
+      ]
+    },
+    {
+      "id": "social-connection",
+      "pillar": "soul",
+      "title": "Family ties and friends",
+      "summary": "A large review links strong relationships with a higher chance of survival.",
+      "tags": ["family", "friends", "social", "relationships", "loneliness", "ties", "kinship", "silat al-rahim", "kind", "kindness", "neighbours", "brotherhood"],
+      "elder": true,
+      "kids": true,
+      "evidence": "strong",
+      "teaching": [
+        {"ref": "Qur'an 49:10", "text": "The believers are brothers and sisters, so make peace between them."},
+        {"ref": "Bukhari and Muslim, Book of Manners", "text": "Keeping family ties is taught as a means of an expanded provision and a long life."}
+      ],
+      "findings": [
+        {
+          "claim": "In 148 studies with 308,849 people, stronger social relationships were associated with a 50% greater likelihood of survival. This was found across age, sex and cause of death.",
+          "direction": "supports",
+          "label": "strong",
+          "studyType": "Meta-analysis (148 studies)",
+          "n": "308,849 people",
+          "year": 2010,
+          "sourceTitle": "Social Relationships and Mortality Risk: A Meta-analytic Review (PLOS Medicine)",
+          "url": "https://journals.plos.org/plosmedicine/article/info%3Adoi%2F10.1371%2Fjournal.pmed.1000316",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "The finding concerns the number and quality of relationships. It does not say any one person owes you time. Be gentle with yourself if people are far away.",
+      "askDoctorIf": ["Loneliness is weighing on you or you feel you have no one to turn to."],
+      "notShown": ["That keeping ties guarantees a longer life."],
+      "tryToday": "Call or message one relative or friend you have not spoken to in a while.",
+      "kidsLine": "Being kind to family and friends is loved by Allah.",
+      "kidsTry": "Give a hug or say a kind word to someone in your family today.",
+      "related": ["congregation", "charity-giving", "forgiveness"],
+      "quiz": [
+        {"q": "What did the review link with stronger relationships?", "options": ["A greater likelihood of survival", "Nothing", "Less sleep"], "answer": 0, "why": "About 50% greater likelihood of survival."},
+        {"q": "How many studies were in the review?", "options": ["148", "8", "1,480"], "answer": 0, "why": "148 studies with 308,849 people."},
+        {"q": "What is one thing you can do today?", "options": ["Call a relative", "Wait for them", "Nothing"], "answer": 0, "why": "Small contact counts."}
+      ]
+    },
+    {
+      "id": "charity-giving",
+      "pillar": "soul",
+      "title": "Giving and serving",
+      "summary": "People who volunteer have lower mortality in studies. Cause is not shown.",
+      "tags": ["charity", "sadaqah", "zakat", "giving", "volunteering", "serving", "help", "generosity", "purpose"],
+      "elder": true,
+      "kids": false,
+      "evidence": "observational",
+      "teaching": [
+        {"ref": "Qur'an 2:261", "text": "Those who spend in the way of Allah are like a grain that grows seven ears, each with a hundred grains."}
+      ],
+      "findings": [
+        {
+          "claim": "A review of 40 papers found that volunteers had about 22% lower risk of death than non-volunteers in 5 pooled cohort studies. The authors say the causal mechanisms are unclear and that volunteers may be healthier or wealthier to begin with.",
+          "direction": "supports",
+          "label": "observational",
+          "studyType": "Systematic review and meta-analysis",
+          "n": "40 papers",
+          "year": 2013,
+          "sourceTitle": "Is volunteering a public health intervention? (BMC Public Health)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3766013",
+          "retrievedOn": "2026-12-04"
+        }
+      ],
+      "noResearch": null,
+      "caution": "Giving is for the sake of Allah. Give within your means and do not go into debt for it.",
+      "askDoctorIf": ["Money worries are affecting your sleep or health."],
+      "notShown": ["That giving makes you live longer.", "That people who cannot give much gain less."],
+      "tryToday": "Give a small sadaqah today, or an hour of your time to someone who needs help.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["social-connection", "soul-teaching"],
+      "quiz": [
+        {"q": "What did the review find about volunteers?", "options": ["Lower risk of death in studies", "Higher risk", "No data"], "answer": 0, "why": "About 22% lower in pooled cohorts."},
+        {"q": "Does it show giving causes longer life?", "options": ["No", "Yes", "Fully"], "answer": 0, "why": "Volunteers may be healthier to start with."},
+        {"q": "Should you go into debt to give?", "options": ["No", "Yes", "Always"], "answer": 0, "why": "Give within your means."}
+      ]
+    },
+    {
+      "id": "soul-teaching",
+      "pillar": "soul",
+      "title": "The soul: what the faith teaches",
+      "summary": "Science cannot measure the soul. This card shows what the faith teaches.",
+      "tags": ["soul", "nafs", "ruh", "heart", "qalb", "purification", "tazkiyah", "peace", "contentment", "spirit"],
+      "elder": true,
+      "kids": false,
+      "evidence": "little",
+      "teaching": [
+        {"ref": "Qur'an 91:9-10", "text": "Successful is the one who purifies the soul, and lost is the one who corrupts it."},
+        {"ref": "Qur'an 13:28", "text": "Hearts find rest in the remembrance of Allah."},
+        {"ref": "Qur'an 89:27-28", "text": "O soul at peace, return to your Lord, pleased and pleasing."}
+      ],
+      "findings": [],
+      "noResearch": "The soul is not something a study can measure. This card gives teaching only. The other cards in this pillar show what research has found about community and giving.",
+      "caution": "For a ruling or a spiritual question, ask a scholar you trust.",
+      "askDoctorIf": ["Feelings of emptiness or despair stay with you. Speak to a doctor or counsellor as well as a scholar."],
+      "notShown": ["Any measurement of the soul."],
+      "tryToday": "Spend two quiet minutes after a prayer. Say what is on your heart to Allah in your own words.",
+      "kidsLine": null,
+      "kidsTry": null,
+      "related": ["dhikr", "faith-and-mood", "charity-giving"],
+      "quiz": [
+        {"q": "Can a study measure the soul?", "options": ["No", "Yes", "Sometimes"], "answer": 0, "why": "This card gives teaching only."},
+        {"q": "What gives hearts rest in 13:28?", "options": ["Remembrance of Allah", "Wealth", "Sleep"], "answer": 0, "why": "13:28 says hearts find rest in the remembrance of Allah."},
+        {"q": "Who can you ask a spiritual question?", "options": ["A scholar you trust", "Nobody", "A search engine only"], "answer": 0, "why": "Ask a scholar you trust."}
+      ]
+    }
+  ],
+  "myths": [
+    {"id": "m1", "topic": "wudu-handwashing", "claim": "Wudu cures colds.", "truth": "No study tests wudu itself. Handwashing with soap is associated with fewer respiratory infections, but that is not the same as wudu. Wudu is worship.", "label": "little"},
+    {"id": "m2", "topic": "salah-movement", "claim": "Studies prove that prayer prevents arthritis.", "truth": "No such finding was found. The few small studies on prayer and the body do not show that prayer treats any disease.", "label": "little"},
+    {"id": "m3", "topic": "fasting-ramadan", "claim": "Fasting always lowers weight and blood pressure.", "truth": "Reviews found small average drops. Averages are not promises, and some people should not fast. Ask your doctor.", "label": "promising"},
+    {"id": "m4", "topic": "black-seed", "claim": "Black seed cures diabetes.", "truth": "Trials of supplements link black seed with small changes in blood sugar. It does not replace diabetes medicine. Ask your doctor.", "label": "promising"},
+    {"id": "m5", "topic": "pork", "claim": "Pork is forbidden only because of worms.", "truth": "The prohibition rests on the command of Allah. It does not depend on any health finding.", "label": "mixed"},
+    {"id": "m6", "topic": "miswak", "claim": "The miswak is better than a toothbrush.", "truth": "A review found it removes plaque about as well as brushing. Misuse can lead to gum recession.", "label": "promising"},
+    {"id": "m7", "topic": "honey", "claim": "Honey is safe for every baby.", "truth": "Do not give honey to a baby under 12 months. The trials covered children from 12 months.", "label": "promising"},
+    {"id": "m8", "topic": "quran-listening", "claim": "Listening to the Qur'an is proven to treat anxiety.", "truth": "A review found a positive effect across 28 trials, but the studies were low in quality. Listening is comfort and worship, and care is still needed when anxiety is severe.", "label": "promising"},
+    {"id": "m9", "topic": "congregation", "claim": "Going to the masjid makes you live longer.", "truth": "Studies link service attendance with lower mortality, but cause is not shown and the studies did not look at the masjid specifically.", "label": "observational"},
+    {"id": "m10", "topic": "cold-water-ghusl", "claim": "Cold water is good for everyone.", "truth": "The evidence for cold-water benefits is limited, and people with heart-rhythm problems should be careful.", "label": "little"},
+    {"id": "m11", "topic": "cupping", "claim": "Cupping is proven medicine.", "truth": "An evidence map found low to moderate quality evidence for some pain and no high-quality studies.", "label": "mixed"},
+    {"id": "m12", "topic": "faith-and-mood", "claim": "Depression means your faith is weak.", "truth": "Mental illness is not a lack of faith. Care from a clinician and faith go together.", "label": "observational"}
+  ],
+  "course": [
+    {"day": 1, "title": "Clean for prayer", "topics": ["wudu-handwashing", "nails-grooming"], "do": "Wash your hands with soap before one meal, and make wudu slowly once.", "reflect": "What does it feel like to start a prayer clean?"},
+    {"day": 2, "title": "Teeth and the miswak", "topics": ["miswak"], "do": "Brush your teeth before wudu or use a miswak gently.", "reflect": "How can you make this a daily habit?"},
+    {"day": 3, "title": "Eating well", "topics": ["eating-thirds", "dates"], "do": "Stop one meal when comfortably satisfied. Say Alhamdulillah after eating.", "reflect": "How did you feel an hour after eating less?"},
+    {"day": 4, "title": "Prayer, movement and rest", "topics": ["salah-movement", "sleep-fajr"], "do": "Pray one prayer slowly and go to bed at a regular time tonight.", "reflect": "What helps you rest?"},
+    {"day": 5, "title": "Fasting and your body", "topics": ["fasting-ramadan"], "do": "If you are able, fast a voluntary day, or read the cautions and talk to your doctor if you take medicine.", "reflect": "What does hunger teach you?"},
+    {"day": 6, "title": "Mind: remembrance and thanks", "topics": ["quran-listening", "dhikr", "gratitude"], "do": "Listen to a surah for five minutes and write three things you are thankful for.", "reflect": "What made you feel calmer?"},
+    {"day": 7, "title": "Soul and people", "topics": ["congregation", "social-connection", "soul-teaching"], "do": "Call a relative or pray one prayer in jamaah.", "reflect": "Who do you want to be closer to?"}
+  ]
+}
