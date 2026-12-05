@@ -85,7 +85,7 @@ v('ie-womensaid', 'IE', 'Women\'s Aid National Freephone Helpline', '1800 341 90
 v('ie-drcc', 'IE', 'Dublin Rape Crisis Centre National Helpline', '1800 77 8888', ['sexual-violence'], '24/7', 'https://www.drcc.ie/services/helpline/')
 v('ie-quit', 'IE', 'HSE Quit Team', '1800 201 203', ['smoking'], 'Mon-Wed 10-20 (Wed to 19), Thu 10-19, Fri 10-17, Sat 10-14', 'https://www2.hse.ie/living-well/quit-smoking/contact/')
 v('ie-alone', 'IE', 'ALONE support line (older people)', '0818 222 024', ['elder'], 'Daily 08:00-20:00', 'https://alone.ie/referral-information/')
-v('ie-112', 'IE', 'Emergency services', '112 or 999', ['emergency'], None, 'https://www.gov.ie/en/department-of-the-taoiseach/services/how-to-contact-emergency-services-in-ireland/', note='Both free; hours not stated on the page.')
+v('ie-112', 'IE', 'Emergency services', '112', ['emergency'], None, 'https://www.gov.ie/en/department-of-the-taoiseach/services/how-to-contact-emergency-services-in-ireland/', note='999 also works in Ireland. Both free; hours not stated on the page.')
 # ---------------------------------------------------------------- Australia
 v('au-lifeline', 'AU', 'Lifeline', '13 11 14', ['suicide', 'general'], '24/7', 'https://www.lifeline.org.au/get-help/national-services/lifeline-crisis-support', text='Text 0477 13 11 14', note='English; interpreters via 13 14 50.')
 v('au-1800respect', 'AU', '1800RESPECT', '1800 737 732', ['domestic-abuse', 'sexual-violence'], '24/7', 'https://1800respect.org.au/calling-1800respect', text='Text 0458 737 732')
@@ -118,8 +118,8 @@ v('ae-999', 'AE', 'Police', '999', ['emergency'], '24/7', 'https://u.ae/en/infor
 v('ae-998', 'AE', 'Ambulance', '998', ['emergency'], '24/7', 'https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies')
 v('ae-997', 'AE', 'Fire / Civil Defence', '997', ['emergency'], '24/7', 'https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies')
 # ---------------------------------------------------------------- Qatar
-v('qa-mh', 'QA', 'National Mental Health Helpline (HMC)', '16000 then option 4', ['suicide', 'general'], None, 'https://www.hamad.qa/EN/news/2025/April/Pages/National-Mental-Health-Helpline-Celebrates-Milestone-in-Providing-Specialized-Support-Across-Qatar.aspx',
-  ['ar', 'en', 'tl', 'hi', 'ur', 'ml'], note='Hours not stated on the page.')
+v('qa-mh', 'QA', 'National Mental Health Helpline (HMC)', '16000', ['suicide', 'general'], None, 'https://www.hamad.qa/EN/news/2025/April/Pages/National-Mental-Health-Helpline-Celebrates-Milestone-in-Providing-Specialized-Support-Across-Qatar.aspx',
+  ['ar', 'en', 'tl', 'hi', 'ur', 'ml'], note='After the greeting, choose option 4. Hours not stated on the page.')
 v('qa-aman', 'QA', 'Aman Centre hotline', '919', ['domestic-abuse', 'child', 'elder'], '24/7', 'https://www.aman.org.qa/en/faq', ['multiple'], aud='adult-or-concerned', note='Eligibility not stated; services open to all citizens and residents.')
 v('qa-999', 'QA', 'Emergency services', '999', ['emergency'], '24/7', 'https://portal.moi.gov.qa/UNCCPCJDoha/English/Emergency_Services.html', note='992 is the service for deaf people.')
 # ---------------------------------------------------------------- Malaysia
@@ -127,7 +127,7 @@ v('my-befrienders', 'MY', 'Befrienders Kuala Lumpur', '+603-7627 2929', ['suicid
 v('my-kasih', 'MY', 'Talian Kasih', '15999', ['domestic-abuse', 'child', 'elder'], '24/7', 'https://www.malaysia.gov.my/en/topics/talian-kasih-15999', text='WhatsApp 019-261 5999', aud='adult-or-concerned')
 v('my-999', 'MY', 'Emergency services (MERS 999)', '999', ['emergency'], '24/7', 'https://www.malaysia.gov.my/en/categories/safety-and-community/public-safety/mers-999-emergency-line')
 # ---------------------------------------------------------------- Indonesia
-v('id-healing119', 'ID', 'Healing119.id (Ministry of Health)', '119 then extension 8', ['suicide', 'general'], 'Morning to night (exact hours not stated)', 'https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id', ['id'], note='Free; WhatsApp chat via the website.')
+v('id-healing119', 'ID', 'Healing119.id (Ministry of Health)', '119', ['suicide', 'general'], 'Morning to night (exact hours not stated)', 'https://kesprimkom.kemkes.go.id/konten/158/151/0/cegah-bunuh-diri-dukung-kesehatan-jiwa-kenali-layanan-healing119-id', ['id'], note='Free. After the greeting, press extension 8. WhatsApp chat via the website.')
 v('id-129', 'ID', 'SAPA 129 (women and children)', '129', ['domestic-abuse', 'child', 'sexual-violence'], None, 'https://laporsapa129.kemenpppa.go.id/', ['id'], text='WhatsApp 08-111-129-129', aud='adult-or-concerned', note='Hours not stated.')
 v('id-bnn', 'ID', 'BNN Call Center', '184', ['addiction'], '24/7', 'https://bnn.go.id/resmi-diluncurkan-layanan-bnn-call-center-184-siap-terima-laporan-dan-pengaduan/', ['id'], note='Narcotics reports and rehabilitation consultation.')
 # ---------------------------------------------------------------- Pakistan
