@@ -115,7 +115,7 @@ class _BmsHubScreenState extends ConsumerState<BmsHubScreen> {
                       icon: Icons.checklist_outlined,
                       title: 'My habits',
                       subtitle: progress.habits.isEmpty
-                          ? 'Pick small things to try. No streaks.'
+                          ? 'Pick small things to try. Missing a day costs nothing.'
                           : '${progress.habits.length} chosen',
                       onTap: () => context.push(BmsRoutes.habits),
                     ),

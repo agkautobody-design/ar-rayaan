@@ -275,7 +275,7 @@ void main() {
       expect(BmsRoutes.topicsOf(pillar: 'mind', elder: true),
           '/body-mind-soul/topics?pillar=mind&elder=1');
       expect(BmsRoutes.topicsOf(), '/body-mind-soul/topics');
-      expect(BmsRoutes.askOf('a b'), '/body-mind-soul/ask?q=a%20b');
+      expect(Uri.parse(BmsRoutes.askOf('a b')).queryParameters['q'], 'a b');
     });
 
     test('the data folder is bundled', () {

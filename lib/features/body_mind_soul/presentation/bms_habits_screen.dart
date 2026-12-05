@@ -36,7 +36,7 @@ class BmsHabitsScreen extends ConsumerWidget {
               const ScreenHeader(title: 'My habits'),
               Text(
                 'Small things you chose to try. Tick one when you do it. '
-                'There are no streaks, and a missed day costs nothing.',
+                'Nothing is counted against you, and a missed day costs nothing.',
                 style: AppText.body.copyWith(height: 1.55),
               ),
               const SizedBox(height: 10),

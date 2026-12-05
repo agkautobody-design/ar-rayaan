@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:ar_rayaan/features/body_mind_soul/application/bms_providers.dart';
+import 'package:ar_rayaan/features/body_mind_soul/domain/bms_models.dart';
 import 'package:ar_rayaan/features/body_mind_soul/presentation/bms_routes.dart';
 import 'package:ar_rayaan/features/elder/application/elder_mode.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +16,24 @@ import '../app_harness.dart';
 /// a 375 pixel phone width with large text or in Elder Mode.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // The topics are read from the file directly: asset loading does not
+  // finish under the test clock.
+  final BmsData data =
+      BmsData.parse(File('assets/health/topics.json').readAsStringSync());
+
+  Future<void> boot(
+    WidgetTester tester, {
+    Map<String, Object> prefsValues = const <String, Object>{},
+  }) async {
+    await AppHarness.boot(
+      tester,
+      prefsValues: prefsValues,
+      overrides: <Override>[
+        bmsDataProvider.overrideWith((ref) async => data),
+      ],
+    );
+  }
 
   Future<void> phone(WidgetTester tester, {double scale = 1.0}) async {
     tester.view.physicalSize = const Size(375, 3200);
@@ -31,7 +52,7 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
 
   testWidgets('the hub opens with its labels, pillars and ways in', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.hub);
     expect(find.text('Body, Mind and Soul'), findsWidgets);
@@ -50,7 +71,7 @@ void main() {
 
   testWidgets('a topic walks through four steps and a quiz, and is kept as read',
       (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.topicOf('wudu-handwashing'));
     expect(find.text('Wudu and clean hands'), findsWidgets);
@@ -92,7 +113,7 @@ void main() {
   });
 
   testWidgets('a missing topic shows a way back, not a blank screen', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.topicOf('no-such-topic'));
     expect(find.text('That topic was not found.'), findsOneWidget);
@@ -100,7 +121,7 @@ void main() {
   });
 
   testWidgets('the list filters by evidence and by older readers', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.topicsOf(pillar: 'soul'));
     expect(find.text('Praying together and the masjid'), findsOneWidget);
@@ -112,7 +133,7 @@ void main() {
   });
 
   testWidgets('Ask finds a card and sends distress to support', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.ask);
     await tester.enterText(find.byType(TextField), 'honey for cough');
@@ -130,7 +151,7 @@ void main() {
   });
 
   testWidgets('a personal medical question is sent to a doctor', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.askOf('what dose of black seed is right for me'));
     expect(find.textContaining('ask your doctor or pharmacist'), findsWidgets);
@@ -138,7 +159,7 @@ void main() {
   });
 
   testWidgets('the myth check reveals what we found', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.myths);
     expect(find.textContaining('Wudu cures colds.'), findsOneWidget);
@@ -149,7 +170,7 @@ void main() {
   });
 
   testWidgets('the course marks a day done and remembers it', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.course);
     expect(find.text('0 of 7 days done'), findsOneWidget);
@@ -162,7 +183,7 @@ void main() {
   });
 
   testWidgets('habits are chosen on a topic and ticked for today', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.habits);
     expect(find.textContaining('have not picked any habits'), findsOneWidget);
@@ -176,7 +197,7 @@ void main() {
   });
 
   testWidgets('the children\'s set is short and safe', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.kids);
     expect(find.text('Wudu and clean hands'), findsOneWidget);
@@ -187,7 +208,7 @@ void main() {
   });
 
   testWidgets('review shows an empty state, then a due question', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     await open(tester, BmsRoutes.review);
     expect(find.textContaining('Nothing to review today'), findsOneWidget);
@@ -200,7 +221,7 @@ void main() {
   });
 
   testWidgets('Home shows today\'s card and it opens a topic', (tester) async {
-    await AppHarness.boot(tester);
+    await boot(tester);
     await phone(tester);
     expect(find.byKey(const Key('home-bms-card'), skipOffstage: false), findsOneWidget);
   });
@@ -222,7 +243,7 @@ void main() {
   ];
   for (final double scale in <double>[1.3, 2.0]) {
     testWidgets('no screen overflows at 375 wide, text ${scale}x', (tester) async {
-      await AppHarness.boot(tester);
+      await boot(tester);
       await phone(tester, scale: scale);
       for (final String p in pages) {
         await open(tester, p);
@@ -232,7 +253,7 @@ void main() {
   }
 
   testWidgets('no screen overflows in Elder Mode', (tester) async {
-    await AppHarness.boot(
+    await boot(
       tester,
       prefsValues: <String, Object>{ElderMode.pref: true},
     );

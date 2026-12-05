@@ -74,7 +74,7 @@ class BmsCourseScreen extends ConsumerWidget {
       const BmsReviewLabels(reviewKey: 'bms.course'),
       Text(
         'Healthy living in Islam, one small step a day. Each day has a topic '
-        'to read and one thing to try. There are no streaks: a missed day '
+        'to read and one thing to try. Nothing is counted against you: a missed day '
         'costs nothing.',
         style: AppText.body.copyWith(height: 1.55),
       ),
