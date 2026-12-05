@@ -106,14 +106,38 @@ class Connect4Board extends StatelessWidget {
                       lit: game.line.contains(r * ConnectFour.cols + c),
                       token: game.at(r, c) == 0
                           ? null
-                          : _img(game.at(r, c) == 1 ? 'token_emerald' : 'token_ruby',
-                              fit: BoxFit.contain,
-                              fallback: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: game.at(r, c) == 1 ? emerald : ruby,
+                          : Stack(
+                              fit: StackFit.expand,
+                              children: <Widget>[
+                                _img(
+                                    game.at(r, c) == 1
+                                        ? 'token_emerald'
+                                        : 'token_ruby',
+                                    fit: BoxFit.contain,
+                                    fallback: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: game.at(r, c) == 1
+                                            ? emerald
+                                            : ruby,
+                                      ),
+                                    )),
+                                // Colour-blind aid: emerald and ruby are the
+                                // classic red/green pair, so each token also
+                                // carries its own mark (diamond / ring).
+                                Center(
+                                  child: Icon(
+                                    game.at(r, c) == 1
+                                        ? Icons.diamond_outlined
+                                        : Icons.circle_outlined,
+                                    key: ValueKey<String>(
+                                        'c4-mark-${game.at(r, c)}'),
+                                    size: cell * 0.36,
+                                    color: Colors.white.withValues(alpha: 0.9),
+                                  ),
                                 ),
-                              )),
+                              ],
+                            ),
                     ),
                   ),
               // One tap target per column, with a plain spoken label.
