@@ -90,8 +90,10 @@ class _BmsMythScreenState extends ConsumerState<BmsMythScreen> {
             if (!open)
               Row(
                 children: <Widget>[
-                  Text('Tap to see what we found',
-                      style: AppText.body.copyWith(color: AppColors.gold)),
+                  Flexible(
+                    child: Text('Tap to see what we found',
+                        style: AppText.body.copyWith(color: AppColors.gold)),
+                  ),
                   const SizedBox(width: 6),
                   const Icon(Icons.expand_more, color: AppColors.gold),
                 ],
