@@ -93,7 +93,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
 - [ ] Broader "audit everything" pass of Ar-Rayaan
 
-- [ ] E16 Nothing calls recordProgress, so child progress (academy_progress/{childUid}/entries) is never written and the parent summary (PR #434) stays empty; wire lesson completion to write it for child profiles. Review-due is device-local, not per child.
+- [~] E16 (checked 4 Dec): ChildProgressWriter is built and called from lesson_player, lesson_v3, letters (wasia_lessons) and academy_family screens; rules let the child write and family read; unit tests exist (test/academy/child_progress_writer_test.dart). Not yet seen live: needs a signed-in family child account. Still open: review-due is device-local, not per child.
 
 - [x] E17 (PR #447, verified live 3 Dec on Quranic Arabic): placeholder row hidden app-wide via ArabicBlock default; Stories, handout, adhkar still draw their own
 - [x] E18 (PR #447, verified live 3 Dec): Enter sends once in Ask Wasia, answer shown
@@ -101,6 +101,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 4 Dec (E16): the 'nothing calls recordProgress' note was stale; writer is wired and tested. Live check needs a child account.
 - 4 Dec (C elder, Wasia, kids): PR #475 merged and verified live (Review title wraps fully in elder mode). /family/child/:id/wasia renders; parent bot is keyword-scripted (no AI), unrecognised or sensitive parent questions fall to a generic reply (noted, not changed). /kids/ask live-tested with a secret-keeping question: honest reply, no secrecy promise, sends to a trusted grown-up and a child helpline. Open: lesson player header truncates in elder mode (3 header buttons), lessons/quizzes/audio taps, empty/error states. C stays open.
 - 4 Dec (C route walk): opened all 36 Academy and kids routes live at 375x812 in the built-in browser. All load; no bug found at this depth. Not done yet: elder mode, in-screen taps (lessons, quizzes, audio playback), Wasia chat answers, kids privacy, empty/error states. C stays open.
 - 4 Dec (rules check): compared the live Firestore rules (read from the console editor, 800 lines) with firestore.rules on main (804 lines) line by line. Same ruleset; no publish made, nothing changed in the console. B is open for re-testing create/join/race; two-player join needs two devices.
