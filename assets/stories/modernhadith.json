@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-06-21",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Accountability",
+    "kicker": "HADITHS FOR OUR TIMES · ACCOUNTABILITY",
+    "subtitle": "A reflection on accountability for December 06, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 99:7-8"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "مَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ\n\nWhoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it.\n\n— Qur'an 99:7-8"
+      }
+    ],
+    "familyQuestion": "How can you practice accountability in your life today?",
+    "date": "2026-12-06",
+    "published_at": "2026-12-05T22:31:55.362500+00:00",
+    "bank_id": 21,
+    "theme": "Accountability"
   }
 ]
