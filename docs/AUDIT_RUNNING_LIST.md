@@ -102,6 +102,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 5 Dec (scheduled run): blocked, same cause. No built-in browser tools (ToolSearch finds none, also no add_repo tool, repo was already cloned with push access) and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is C Inventory (elder-mode pass and in-screen taps). Needs a run with the built-in browser and the site allowed.
 - 4 Dec (G): Four in a Row token marks for colour-blind players, #482, verified live.
 - 4 Dec (C gate and letters): gate, Academy home and letter lesson 1 played through live; no new bug. E11 (teacher/homeschool plans and assignments) needs new Firestore data and rules, so it waits for an owner design decision; existing teacher screens are guidance, invite and review only.
 - 4 Dec (E5): placement live-walked end to end; background-fill bug fixed in #479 (ScenicScaffold, affects every scenic screen).
