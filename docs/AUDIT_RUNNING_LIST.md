@@ -91,7 +91,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [x] Rating prompt appears on first open (timing): already guarded (once per session, waits for onboarding, needs 5 launches, 90-day cooldown); read in code 3 Dec
 - [~] Splash stall after cache clear: the 'taking longer than expected' message fired at 12 s on normal cold loads; now 20 s (PR #455, 3 Dec, cold load of a lesson route showed no message). Real startup time still open (see Startup speed).
 - [ ] My log: count a Qur'an reading session, refresh the Home card at midnight (offered to owner)
-- [ ] Ornate maze boards, colour-blind symbols, jigsaw pictures
+- [~] Colour-blind symbols DONE 4 Dec: Ludo had shapes, Colour Sort prints a letter on each colour, Pattern uses distinct pieces, Four in a Row tokens had none: diamond and ring marks added (PR #482, seen live). Draughts not changed (light vs dark pieces). Still open: ornate maze boards, jigsaw pictures (art needed from owner)
 - [ ] Broader "audit everything" pass of Ar-Rayaan
 
 - [~] E16 (checked 4 Dec): ChildProgressWriter is built and called from lesson_player, lesson_v3, letters (wasia_lessons) and academy_family screens; rules let the child write and family read; unit tests exist (test/academy/child_progress_writer_test.dart). Not yet seen live: needs a signed-in family child account. Still open: review-due is device-local, not per child.
@@ -102,6 +102,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 4 Dec (G): Four in a Row token marks for colour-blind players, #482, verified live.
 - 4 Dec (C gate and letters): gate, Academy home and letter lesson 1 played through live; no new bug. E11 (teacher/homeschool plans and assignments) needs new Firestore data and rules, so it waits for an owner design decision; existing teacher screens are guidance, invite and review only.
 - 4 Dec (E5): placement live-walked end to end; background-fill bug fixed in #479 (ScenicScaffold, affects every scenic screen).
 - 4 Dec (E16): the 'nothing calls recordProgress' note was stale; writer is wired and tested. Live check needs a child account.
