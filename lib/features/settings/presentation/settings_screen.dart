@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/analytics.dart';
 import '../../../app/core/i18n/app_locale.dart';
 import '../../../app/core/sound/sound_services.dart';
 import '../../../app/core/providers.dart';
@@ -463,6 +464,32 @@ class SettingsScreen extends ConsumerWidget {
                               onChanged: (bool v) async {
                                 await prefs.setBool(
                                     HadiMissService.enabledPref, v);
+                                setLocal(() {});
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      GlassCard(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 6,
+                        ),
+                        child: StatefulBuilder(
+                          builder: (BuildContext ctx, StateSetter setLocal) {
+                            final SharedPreferences prefs =
+                                ref.read(sharedPreferencesProvider);
+                            return SwitchRow(
+                              icon: Icons.insights_outlined,
+                              title: 'Share anonymous usage',
+                              subtitle:
+                                  'Off by default. When on, the app tells us which screens and features are used, with no name, email or what you read or write, so we can improve it. Switch it off any time.',
+                              value:
+                                  prefs.getBool(AppAnalytics.optInPref) ??
+                                      false,
+                              onChanged: (bool v) async {
+                                await AppAnalytics.setEnabled(prefs, v);
                                 setLocal(() {});
                               },
                             );

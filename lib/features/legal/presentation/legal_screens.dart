@@ -161,6 +161,14 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'unless you press Send.',
   ),
   LegalSection(
+    'Anonymous usage statistics (optional)',
+    'This is off unless you switch it on in Settings. When on, Google '
+        'Analytics for Firebase records which screens and features are used '
+        '(for example that a lesson was opened), with no name, email address '
+        'or the text you read or write. Switching it off stops new records. '
+        'Nothing is recorded before you switch it on.',
+  ),
+  LegalSection(
     'Help Hādi learn (optional)',
     'This is off unless you switch it on in Settings. When on, the words of '
         'a question Hādi could not answer (shortened to 300 characters) are '

@@ -6,6 +6,7 @@ import 'app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app/analytics.dart';
 import 'app/app.dart';
 import 'app/core/child_mode.dart';
 import 'app/core/env_config.dart';
@@ -97,6 +98,8 @@ Future<void> _start() async {
   // (dart-defines), local mode otherwise. The override below is the only
   // place that chooses — screens never know the difference.
   final bool firebaseLive = await FirebaseBootstrap.maybeInit();
+  // Usage statistics stay off unless the person opted in (Settings).
+  AppAnalytics.configure(prefs);
   if (firebaseLive) {
     await _tryBoot('crashlytics', () async => CrashlyticsInitializer.initialize());
     await _tryBoot('push', PushNotificationService.initialize);
