@@ -313,7 +313,12 @@ class _FindingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final String meta = <String>[
       f.studyType,
-      if (f.n.isNotEmpty && f.n != 'not applicable' && f.n != 'not stated') f.n,
+      // Skip the sample size when the study type already says it.
+      if (f.n.isNotEmpty &&
+          f.n != 'not applicable' &&
+          f.n != 'not stated' &&
+          !f.studyType.toLowerCase().contains(f.n.toLowerCase()))
+        f.n,
       '${f.year}',
     ].join(' · ');
     return Padding(
