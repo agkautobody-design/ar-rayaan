@@ -7,6 +7,14 @@
   "note": "Imran ibn Husayn: pray standing, else sitting, else on the side. Used in the movement card.",
   "verdict": "ok"
  },
+ "bukhari:165": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Hurayrah: perform wudu fully; the Prophet said woe to the heels from the Fire. Used in the wudu feet card.",
+  "verdict": "ok"
+ },
  "bukhari:201": {
   "checked": "2026-12-05",
   "correct": "",
@@ -109,6 +117,14 @@
   "grade": "sahih",
   "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
   "note": "Anas: time limit of forty nights for trimming moustache, clipping nails, plucking armpit hair, shaving pubic hair. Used in the nails card.",
+  "verdict": "ok"
+ },
+ "muslim:772": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari/Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Hudhayfah: night prayer with the Prophet; Subhana Rabbiyal A'la in sujood, as long as the standing. Used in the sujood card.",
   "verdict": "ok"
  }
 }
