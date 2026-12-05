@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry, kIsWeb;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart' hide Text;
 import 'app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,6 +42,11 @@ import 'features/auth/data/firebase_auth_repository.dart';
 void main() {
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // The bundled Bangla font is SIL OFL: list its licence on the licences page.
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks(<String>['Noto Sans Bengali (font)'],
+          await rootBundle.loadString('assets/fonts/OFL-NotoSansBengali.txt'));
+    });
     AppErrorHandling.install();
     try {
       await _start();

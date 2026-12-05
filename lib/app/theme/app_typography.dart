@@ -74,6 +74,9 @@ abstract final class AppText {
     fontWeight: FontWeight.w500,
     letterSpacing: 1.8,
     color: Color(0xCCD4AF37),
+    // A soft dark halo keeps the heading readable when it scrolls over the
+    // busy geometric background.
+    shadows: <Shadow>[Shadow(color: Color(0xE6050B14), blurRadius: 6)],
   );
 
   /// Base Arabic style (Amiri). Screens size it with copyWith.
