@@ -1827,16 +1827,32 @@
       "teaching": [
         {
           "ref": "Qur'an 13:28",
-          "text": "Hearts find rest in the remembrance of Allah."
+          "text": "Those who believe, and whose hearts find rest in the remembrance of Allah. Allah says that it is in the remembrance of Allah that hearts find rest. The Qur'an is the greatest remembrance."
         },
         {
           "ref": "Qur'an 7:204",
-          "text": "When the Qur'an is recited, listen to it and be silent, so that you may receive mercy."
+          "text": "When the Qur'an is recited, listen to it and be silent, so that you may receive mercy. Listening is itself an act of worship, with a promise attached."
+        },
+        {
+          "ref": "Qur'an 17:82",
+          "text": "The Qur'an is described as something sent down that is a source of mercy and a remedy for believers. Scholars explain that this is first for the heart and belief, and that it does not replace treatment for illness."
+        },
+        {
+          "ref": "Bukhari 5011",
+          "text": "A man reciting Surat al-Kahf at night saw a cloud cover him and his horse started jumping. The Prophet said that was sakina, tranquility, which came down because of the Qur'an."
+        },
+        {
+          "ref": "Bukhari 5049",
+          "text": "The Prophet asked Ibn Mas'ud to recite to him, saying he loves to hear it from others. So listening to the Qur'an is a sunnah in its own right."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say listening attentively to recitation is rewarded, that one should be quiet and respectful while it is read aloud, and that recitation heard on a device is still the Qur'an. They add that understanding what is heard, not only the sound, is the aim."
         }
       ],
       "findings": [
         {
-          "claim": "A review of 28 trials with 2,108 people found a positive effect of listening to Qur'an recitation on anxiety across settings. The authors described the studies as low in quality and varied, and said stronger trials are needed.",
+          "claim": "A 2018 systematic review of 28 studies with 2,108 participants (24 to 180 per study), including trials from 1990 to 2017, reported a positive effect of listening to Qur'an recitation on anxiety across hospitals, schools and other settings; 22 of them used the State-Trait Anxiety Inventory. The authors rated the quality as low: randomisation was poorly described, only three trials hid group allocation, none blinded participants, and nearly all studies were in Iran and other Muslim-majority countries. No pooled numbers are given, so the size of the effect is unknown.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Systematic review (28 trials)",
@@ -1854,10 +1870,11 @@
         "You have thoughts of ending your life. Please use I Need Help right now."
       ],
       "notShown": [
-        "That recitation is a treatment for anxiety disorders.",
-        "That any one reciter or surah works better."
+        "That listening replaces treatment for anxiety, depression or any illness.",
+        "That any particular reciter, speed or length works better.",
+        "That non-Arabic speakers get less benefit: the studies did not test this."
       ],
-      "tryToday": "Listen to a surah you love for five minutes before bed.",
+      "tryToday": "Listen to five minutes of recitation of a surah you know, with the translation open, in a quiet moment, and notice how your breathing slows.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -1920,17 +1937,37 @@
       "evidence": "promising",
       "teaching": [
         {
-          "ref": "Qur'an 33:41",
-          "text": "O you who believe, remember Allah often."
+          "ref": "Qur'an 33:41-42",
+          "text": "Believers are told to remember Allah often, and glorify Him morning and evening. The command is for frequency, not only for set times."
         },
         {
           "ref": "Qur'an 13:28",
-          "text": "Hearts find rest in the remembrance of Allah."
+          "text": "It is in the remembrance of Allah that hearts find rest. This is the verse most often cited for dhikr and calm."
+        },
+        {
+          "ref": "Qur'an 2:152",
+          "text": "Remember Me and I will remember you. Be grateful to Me and do not deny Me. The reward of dhikr is Allah's own remembrance of the servant."
+        },
+        {
+          "ref": "Bukhari 6407",
+          "text": "The Prophet said the one who remembers his Lord and the one who does not are like the living and the dead."
+        },
+        {
+          "ref": "Bukhari 6405",
+          "text": "Whoever says Subhan Allah wa bihamdihi, one hundred times a day, will have his sins forgiven even if they are like the foam of the sea."
+        },
+        {
+          "ref": "Bukhari 7405",
+          "text": "In a hadith qudsi Allah says that He is with His servant as the servant thinks of Him, and that He is with him when he remembers Me. If he draws near by a hand-span, I draw near by an arm's length."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say dhikr includes saying tasbih, tahmid, takbir and istighfar, reciting the Qur'an and making dua, and that it is best with the heart present, not only the tongue. They also say fixed numbers in the reports are rewarded but there is no harm in doing more."
         }
       ],
       "findings": [
         {
-          "claim": "In a randomized trial of 62 Muslim patients in Malaysia, a 15-week programme of remembrance and seeking forgiveness was associated with lower depression in men and lower anxiety in women than the comparison programme. It was a single centre and used self-report.",
+          "claim": "In a Malaysian trial of 62 Muslim patients (32 men with high depression and 30 women with high anxiety), a programme of remembrance of Allah, seeking forgiveness, supplication and patience was given in 30 sessions of 60 minutes over 15 weeks, with an active comparison programme. After the programme, men's depression scores were lower (29.3 vs 44.8) and women's anxiety scores were lower (23.6 vs 33.5). The sample was small and from one centre, outcomes were self-reported and measured only right after the programme, and the paper has errors in its effect-size tables.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Randomized controlled trial",
@@ -1941,7 +1978,7 @@
           "retrievedOn": "2026-12-04"
         },
         {
-          "claim": "Among 114 adults aged 60 or over in Aceh Barat, Indonesia, members of a dhikr assembly were more likely to have better mental health than non-members (risk ratio about 1.9). It was not a trial, so it does not show cause, and the authors say it is not nationally representative.",
+          "claim": "In a 2024 study in Aceh, Indonesia, of 114 adults aged 60 or older, 68.4% of those in a dhikr assembly (at least 3 months) had high mental health scores versus 36.8% of non-members (risk ratio 1.86, 95% CI 1.27 to 2.72). Emotional well-being (68% vs 42%) and social well-being (70% vs 39%) were higher; psychological well-being was not significantly different (p = 0.06). It looked back at people who already chose to join, so it cannot show cause.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Retrospective cohort study",
@@ -1959,10 +1996,11 @@
         "You feel hopeless or have thoughts of harming yourself. Use I Need Help now."
       ],
       "notShown": [
-        "That dhikr treats depression.",
-        "That a set number of repetitions gives a set result."
+        "That dhikr treats depression or anxiety.",
+        "That any count of repetitions has a measured effect.",
+        "That the studies tested the specific phrases in the hadith: they tested group programmes that included remembrance."
       ],
-      "tryToday": "After one prayer today, say SubhanAllah, Alhamdulillah and Allahu Akbar 33 times each, slowly.",
+      "tryToday": "After one prayer today, say Subhan Allah, Alhamdulillah and Allahu Akbar thirty-three times each, slowly, with your attention on the meaning.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2026,12 +2064,28 @@
       "teaching": [
         {
           "ref": "Qur'an 14:7",
-          "text": "If you are grateful, I will give you more."
+          "text": "Allah announced that if you are grateful, He will certainly give you more, and if you are ungrateful, His punishment is severe. Gratitude in the Qur'an is bound to increase."
+        },
+        {
+          "ref": "Muslim 2999",
+          "text": "The Prophet said that the affairs of the believer are strange: all of them are good, and this is for no one except the believer. If good comes to him he is thankful, and that is good for him; if harm comes to him he is patient, and that is good for him."
+        },
+        {
+          "ref": "Bukhari 1130",
+          "text": "The Prophet prayed at night until his feet swelled. When asked why, since he was already forgiven, he said, should I not be a thankful servant? Gratitude was expressed with the body, not only words."
+        },
+        {
+          "ref": "Abu Dawud 4811 (al-Albani: sahih)",
+          "text": "The Prophet said that whoever does not thank people does not thank Allah. So gratitude includes thanking the people who did good to you."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars describe shukr in three parts: recognising the blessing in the heart, praising the giver with the tongue, and using the blessing in obedience with the limbs. They also say gratitude and patience are not opposites: a believer holds both."
         }
       ],
       "findings": [
         {
-          "claim": "A review of 27 studies with 3,675 people found a small effect of gratitude interventions on depression and anxiety. Effects were larger against waiting-list groups than against active comparisons.",
+          "claim": "A 2021 meta-analysis of 27 studies with 3,675 participants found gratitude exercises produced small improvements in depression and anxiety symptoms: effect size g = -0.29 straight after the intervention and -0.23 at follow-up. Effects were larger when the comparison group was on a waiting list than when it did something else, which fits the possibility of a placebo effect. The authors call the effects modest and not a substitute for stronger treatment.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Meta-analysis (27 studies)",
@@ -2048,10 +2102,10 @@
         "Low mood is getting worse or lasting."
       ],
       "notShown": [
-        "That gratitude treats depression.",
-        "That sadness means you are ungrateful."
+        "That gratitude lists treat depression.",
+        "That one should be grateful for harm done to them: the hadith about hardship is about patience."
       ],
-      "tryToday": "Write down three things you are thankful for tonight. Say Alhamdulillah for each.",
+      "tryToday": "Tonight, before sleep, say out loud three specific things from today you are thankful for, and the person who made one of them possible. Thank that person tomorrow.",
       "kidsLine": "Saying Alhamdulillah for good things helps us notice them.",
       "kidsTry": "Tell a grown-up one thing you are thankful for today.",
       "related": [
@@ -2113,16 +2167,32 @@
       "teaching": [
         {
           "ref": "Qur'an 42:40",
-          "text": "The reward of a wrong is a similar wrong, but whoever pardons and makes peace, their reward is with Allah."
+          "text": "The repayment of a wrong is a wrong equal to it, but whoever pardons and makes reconciliation, his reward is with Allah. Justice is allowed; pardon is better."
         },
         {
           "ref": "Qur'an 24:22",
-          "text": "Let them pardon and overlook. Would you not love that Allah forgive you?"
+          "text": "After Aisha was falsely accused, Abu Bakr swore not to help his relative Mistah, who had joined the talk. Allah revealed: do not swear not to give, and let them pardon and overlook; would you not love that Allah forgive you? Abu Bakr said yes, I love that Allah forgive me, and he resumed giving. (Bukhari 4757)"
+        },
+        {
+          "ref": "Qur'an 3:134",
+          "text": "The mindful are those who spend in ease and hardship, who restrain anger and pardon people. Allah loves the doers of good."
+        },
+        {
+          "ref": "Muslim 2588",
+          "text": "The Prophet said that charity does not decrease wealth, that Allah increases in honour the one who pardons, and that no one humbles himself for Allah except that Allah raises him."
+        },
+        {
+          "ref": "Bukhari 2449",
+          "text": "Whoever has wronged his brother in his honour or in anything, let him seek his pardon today, before the day when there is no dinar or dirham, only good deeds that will be taken from him to pay what he owes."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say that forgiving a wrong done to you is recommended and rewarded, but that rights stay: a person may still seek justice, repay a debt, and protect themselves from harm. They also distinguish between pardoning and pretending nothing happened."
         }
       ],
       "findings": [
         {
-          "claim": "A review of randomized trials found moderately strong evidence that forgiving real-life offences can improve several parts of mental well-being. The authors say more research is needed.",
+          "claim": "A 2016 meta-analysis of trials of forgiveness therapy for people hurt by someone else found moderate improvements compared with comparison groups: lower depression (SMD -0.37, 95% CI -0.68 to -0.07), anger (-0.49), stress and distress (-0.66) and more positive feeling (-0.29). These were structured therapy programmes in adolescents and adults who had been hurt, not simple advice to forgive. The authors call the evidence moderately strong and say more research is needed.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Systematic review and meta-analysis",
@@ -2140,10 +2210,11 @@
         "You are being harmed by someone close to you."
       ],
       "notShown": [
-        "That you must forgive quickly.",
-        "That forgiveness means going back to an unsafe situation."
+        "That forgiveness means staying in contact with someone who is harmful.",
+        "That a victim must forgive at once or is at fault if they cannot yet.",
+        "That forgiveness cancels a legal right or a debt."
       ],
-      "tryToday": "Make a dua for someone who hurt you, even if you are not ready to speak to them.",
+      "tryToday": "Write down one small hurt you are carrying. Say a dua for the person by name, and decide whether you will let it go, or take it to a person who can help.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2209,16 +2280,32 @@
       "teaching": [
         {
           "ref": "Qur'an 94:5-6",
-          "text": "With hardship comes ease."
+          "text": "With hardship comes ease; with hardship comes ease. The promise is repeated for emphasis."
         },
         {
           "ref": "Qur'an 2:286",
-          "text": "Allah does not burden a soul beyond what it can bear."
+          "text": "Allah does not burden a soul beyond its capacity. Hardship is real and limited."
+        },
+        {
+          "ref": "Qur'an 13:28",
+          "text": "Hearts find rest in the remembrance of Allah, and this comfort is attached to practice, not just belief."
+        },
+        {
+          "ref": "Muslim 2999",
+          "text": "The believer's affairs are all good: thanks in ease and patience in hardship, both good."
+        },
+        {
+          "ref": "Bukhari 5269",
+          "text": "Allah has forgiven my community the passing thoughts of their hearts, so long as they do not act on them or speak them. A troubling thought, in itself, is not a sin."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say that sadness, fear and anxiety are human, that the Prophet himself wept, and that seeking treatment for illness, mental illness included, is encouraged. Dua and treatment go together."
         }
       ],
       "findings": [
         {
-          "claim": "A narrative review says religiosity is moderately associated with greater well-being and lower depression and anxiety, but many studies are cross-sectional, so cause cannot be shown. It also notes religion can sometimes increase guilt, fear and shame, and that Muslim mental health in English-speaking countries is under-studied.",
+          "claim": "A 2021 narrative review in BJPsych Bulletin on religion and mental health, with a focus on Muslims in English-speaking countries, reports that religiosity is moderately associated with greater well-being and lower rates of depression, anxiety and suicide. Most studies are cross-sectional, so cause cannot be shown. The authors also warn that religiosity can bring excessive guilt, fear and shame, and that some leaders treat mental illness as weak faith, the evil eye or possession, which can lead people away from treatment.",
           "direction": "mixed",
           "label": "observational",
           "studyType": "Narrative review",
@@ -2236,10 +2323,11 @@
         "You think a hardship is a punishment and cannot stop thinking so."
       ],
       "notShown": [
-        "That strong faith means you will never feel low.",
-        "That depression is a sign of weak faith."
+        "That more faith means no sadness or anxiety, or that depression is a sign of weak faith.",
+        "That prayer replaces therapy or medicine.",
+        "That the studies show cause: most are cross-sectional."
       ],
-      "tryToday": "Talk to someone you trust about how you are feeling this week.",
+      "tryToday": "If you are carrying a heavy mood, tell one person you trust today. If it has lasted two weeks or more, book a doctor's visit as well as making dua.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2305,12 +2393,24 @@
       "teaching": [
         {
           "ref": "Qur'an 24:30-31",
-          "text": "Believing men and women are told to lower their gaze and guard their modesty."
+          "text": "Believing men and women are told to lower their gaze and guard their private parts, because it is purer for them. The command is for both, and it is about the eyes as the first door."
+        },
+        {
+          "ref": "Qur'an 17:36",
+          "text": "Do not pursue what you have no knowledge of. Hearing, sight and the heart, each of these will be asked about. What we look at and listen to is a trust."
+        },
+        {
+          "ref": "Bukhari 6412",
+          "text": "The Prophet said two blessings are lost by many people: health and free time. Time is one of the two."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say lowering the gaze applies to what is on screens as well as in the street. An unintended first glance is not sinful, but one should look away. They also teach to leave what does not concern you, which includes endless scrolling that costs worship and sleep."
         }
       ],
       "findings": [
         {
-          "claim": "A review of 43 reviews linked social media use with worse depression and anxiety in young people. Problematic and passive use showed the strongest links, and some reviews also found benefits such as support. The authors say links do not show cause and effect.",
+          "claim": "A 2025 scoping review of 43 reviews of social media and youth mental health (published 2020 to 2024) found depression and anxiety were the most studied outcomes. One meta-analysis of 55,340 adolescents found a 13% higher depression rate for each added hour of daily use, stronger in girls. Problematic and passive use were linked most strongly to harm; moderate use under about two hours a day was linked to better wellbeing in one review, and some reviews found benefits such as social support. Most reviews relied on self-report and cross-sectional data, so cause is not shown.",
           "direction": "mixed",
           "label": "observational",
           "studyType": "Scoping review of reviews (43 reviews)",
@@ -2327,10 +2427,11 @@
         "Time on screens is hurting sleep, school or work and you cannot cut back."
       ],
       "notShown": [
-        "That lowering the gaze changes mood.",
-        "That all social media harms everyone."
+        "That all screen use harms mood, or that social media is forbidden.",
+        "That the studies show screens cause depression: most show links.",
+        "That children should never use screens."
       ],
-      "tryToday": "Pick a time tonight when the phone goes in another room, and notice how it feels.",
+      "tryToday": "Put your phone out of reach for the first 15 minutes after Fajr and the last 30 minutes before sleep, and use that time for dua or a page of Qur'an.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2393,17 +2494,29 @@
       "evidence": "observational",
       "teaching": [
         {
-          "ref": "Bukhari 645",
-          "text": "Prayer in congregation is higher in reward than prayer alone."
+          "ref": "Qur'an 62:9",
+          "text": "When the call to prayer is made on Friday, hasten to the remembrance of Allah and leave trade. That is better for you, if you only knew."
         },
         {
-          "ref": "Qur'an 62:9",
-          "text": "When the call to Friday prayer is made, go to the remembrance of Allah."
+          "ref": "Bukhari 645",
+          "text": "The Prophet said that prayer in congregation is twenty-seven degrees better than praying alone. (Muslim 650 has the same.)"
+        },
+        {
+          "ref": "Muslim 656",
+          "text": "Whoever prays Isha in congregation is as if he stood half the night in prayer, and whoever prays Fajr in congregation is as if he prayed the whole night."
+        },
+        {
+          "ref": "Bukhari 660",
+          "text": "Among the seven whom Allah will shade on the day when there is no shade except His is a man whose heart is attached to the masjids."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars differ on whether congregation is obligatory for every man or a strongly recommended sunnah, but agree on its excellence. Women are not required to attend; their prayer at home is valid and a woman may attend the masjid. The sick, travellers and those with excuses are excused."
         }
       ],
       "findings": [
         {
-          "claim": "In three cohorts of about 92,000 people, weekly religious-service attenders had about 26% lower risk of death than people who never attended, and lower rates of heavy drinking, smoking and depression. The authors say causation cannot be definitively established. The study measured service attendance in general, not the masjid or Jumu'ah specifically.",
+          "claim": "A 2020 analysis of three large US cohorts (about 92,000 people) compared those attending religious services at least weekly with those who never attend. Weekly attendance was linked with 26% lower mortality (risk ratio 0.74, 95% CI 0.65 to 0.84), 16% lower risk of diagnosed depression (0.84) and higher life satisfaction. The samples were mostly white and likely Christian, and nurses in one cohort; attendance and well-being are linked but cause is not shown, and physical diseases showed little link.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Three prospective cohort studies",
@@ -2420,10 +2533,11 @@
         "You cannot leave the house and feel lonely or low."
       ],
       "notShown": [
-        "That going to the masjid makes you live longer.",
-        "That staying home is a failing."
+        "That going to the masjid keeps illness or early death away.",
+        "That the studies tested Muslim congregational prayer: most were Christian or mixed samples.",
+        "That people who cannot attend are worse off."
       ],
-      "tryToday": "Pray one prayer in jamaah this week, or call someone who prays there.",
+      "tryToday": "Pray one prayer today in congregation, at the masjid or with your family at home, and greet one person there.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2487,17 +2601,29 @@
       "evidence": "strong",
       "teaching": [
         {
-          "ref": "Qur'an 49:10",
-          "text": "The believers are brothers and sisters, so make peace between them."
+          "ref": "Qur'an 49:10-13",
+          "text": "Believers are brothers, so make peace between your brothers. People were made into peoples and tribes so that they may know one another, and the noblest in Allah's sight is the most mindful."
         },
         {
-          "ref": "Bukhari and Muslim, Book of Manners",
-          "text": "Keeping family ties is taught as a means of an expanded provision and a long life."
+          "ref": "Bukhari 6011",
+          "text": "The Prophet said the believers in their mercy, love and kindness to one another are like one body: when one part is unwell, the whole body shares sleeplessness and fever."
+        },
+        {
+          "ref": "Bukhari 5985",
+          "text": "Whoever would be pleased to have his provision increased and his life extended should keep good relations with his relatives."
+        },
+        {
+          "ref": "Muslim 2565",
+          "text": "The gates of Paradise are opened on Mondays and Thursdays, and everyone who does not associate anything with Allah is forgiven, except a man with enmity between him and his brother. So grudges block forgiveness."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars call cutting family ties a major sin and maintaining them an obligation, with the nearest relatives first. They say ties are kept by visiting, calls, help and gifts, and that one may keep distance from a harmful relative while still giving their rights."
         }
       ],
       "findings": [
         {
-          "claim": "In 148 studies with 308,849 people, stronger social relationships were associated with a 50% greater likelihood of survival. This was found across age, sex and cause of death.",
+          "claim": "A 2010 meta-analysis of 148 studies with 308,849 people found those with stronger social relationships had a 50% greater likelihood of survival over the follow-up periods (odds ratio 1.50, 95% CI 1.42 to 1.59). The effect was largest for complex measures of social integration (OR 1.91). The authors compare the influence of social relationships on mortality with well-established risks such as smoking and alcohol. The studies are observational, so some of the link may run the other way, as sick people have fewer ties.",
           "direction": "supports",
           "label": "strong",
           "studyType": "Meta-analysis (148 studies)",
@@ -2514,9 +2640,10 @@
         "Loneliness is weighing on you or you feel you have no one to turn to."
       ],
       "notShown": [
-        "That keeping ties guarantees a longer life."
+        "That social ties guarantee a longer life for any one person.",
+        "That one must stay close to people who harm them."
       ],
-      "tryToday": "Call or message one relative or friend you have not spoken to in a while.",
+      "tryToday": "Call or visit one relative or friend you have not spoken to in a month. Even a five-minute call counts.",
       "kidsLine": "Being kind to family and friends is loved by Allah.",
       "kidsTry": "Give a hug or say a kind word to someone in your family today.",
       "related": [
@@ -2579,12 +2706,36 @@
       "teaching": [
         {
           "ref": "Qur'an 2:261",
-          "text": "Those who spend in the way of Allah are like a grain that grows seven ears, each with a hundred grains."
+          "text": "The example of those who spend their wealth in the way of Allah is like a seed which grows seven spikes, in each spike a hundred grains. Allah multiplies for whom He wills."
+        },
+        {
+          "ref": "Qur'an 2:271",
+          "text": "If you show your charitable acts, they are good, but if you conceal them and give them to the poor, it is better for you."
+        },
+        {
+          "ref": "Muslim 2588",
+          "text": "The Prophet said charity does not decrease wealth."
+        },
+        {
+          "ref": "Bukhari 1410",
+          "text": "Whoever gives in charity from lawful earnings, even a date, Allah receives it in His right hand and grows it for the giver as one of you raises a foal, until it becomes like a mountain."
+        },
+        {
+          "ref": "Muslim 1031",
+          "text": "Among the seven whom Allah will shade is a man who gives charity so secretly that his left hand does not know what his right hand gives."
+        },
+        {
+          "ref": "Tirmidhi 1956 (al-Albani: sahih)",
+          "text": "The Prophet said your smile in the face of your brother is charity."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Scholars say sadaqah is any good given for Allah's sake, in money, time, a kind word, or removing harm from the road. It is different from zakat, which is a fixed obligation. Giving to relatives in need has a double reward, for charity and for keeping ties."
         }
       ],
       "findings": [
         {
-          "claim": "A review of 40 papers found that volunteers had about 22% lower risk of death than non-volunteers in 5 pooled cohort studies. The authors say the causal mechanisms are unclear and that volunteers may be healthier or wealthier to begin with.",
+          "claim": "A 2013 systematic review of 40 papers (5 randomised trials, 4 non-randomised studies, 17 cohorts) found people who volunteer had lower mortality in 5 cohort studies (risk ratio 0.78, 95% CI 0.66 to 0.90), and cohort studies mostly reported lower depression and higher well-being. The trials found no difference in depression, were small and had high drop-out. Cohort results may be due to healthier or more social people choosing to volunteer, so cause is not shown. Volunteering is not the same as giving money.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Systematic review and meta-analysis",
@@ -2601,10 +2752,10 @@
         "Money worries are affecting your sleep or health."
       ],
       "notShown": [
-        "That giving makes you live longer.",
-        "That people who cannot give much gain less."
+        "That giving is a way to a longer or healthier life.",
+        "That volunteering trials showed lower depression: the trials did not."
       ],
-      "tryToday": "Give a small sadaqah today, or an hour of your time to someone who needs help.",
+      "tryToday": "Give a small amount today, even the price of a coffee, or ten minutes of help, quietly, and tell no one.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [
@@ -2667,7 +2818,7 @@
       "teaching": [
         {
           "ref": "Qur'an 91:9-10",
-          "text": "Successful is the one who purifies the soul, and lost is the one who corrupts it."
+          "text": "Successful is the one who purifies the soul, and failed is the one who corrupts it. The goal of the believer is the work on the self, tazkiyah."
         },
         {
           "ref": "Qur'an 13:28",
@@ -2675,7 +2826,15 @@
         },
         {
           "ref": "Qur'an 89:27-28",
-          "text": "O soul at peace, return to your Lord, pleased and pleasing."
+          "text": "O reassured soul, return to your Lord, well-pleased and pleasing to Him. This is the highest state of the soul in the Qur'an."
+        },
+        {
+          "ref": "Bukhari 52",
+          "text": "The Prophet said that in the body there is a piece of flesh: if it is sound the whole body is sound, and if it is corrupt the whole body is corrupt. It is the heart."
+        },
+        {
+          "ref": "What scholars say",
+          "text": "Classical scholars describe levels of the soul from the one that commands to evil, to the one that blames itself, to the reassured soul, and teach that the work of tazkiyah is lifelong and done through worship, dhikr, repentance and good company, not by a technique."
         }
       ],
       "findings": [],
@@ -2687,7 +2846,7 @@
       "notShown": [
         "Any measurement of the soul."
       ],
-      "tryToday": "Spend two quiet minutes after a prayer. Say what is on your heart to Allah in your own words.",
+      "tryToday": "Take two minutes tonight to sit quietly with one question: what is the one thing my heart needs to put down before I sleep? Then say istighfar.",
       "kidsLine": null,
       "kidsTry": null,
       "related": [

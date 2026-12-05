@@ -23,6 +23,14 @@
   "note": "Jabir: Allah and His Messenger made unlawful the trade in alcohol, dead animals, pigs and idols. Used in the pork card.",
   "verdict": "ok"
  },
+ "bukhari:5011": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Al-Bara: a man reciting al-Kahf, a cloud covered him; the Prophet said it was sakina which came down for the Qur'an. Used in the Qur'an listening card.",
+  "verdict": "ok"
+ },
  "bukhari:5417": {
   "checked": "2026-12-05",
   "correct": "",
