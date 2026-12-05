@@ -26,7 +26,12 @@ class ScenicScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Stack(children: [_background, body]));
+    // StackFit.expand: a short body (a SingleChildScrollView shrinks to its
+    // content) must not shrink the Stack, or the background stops partway
+    // down and the rest of the phone shows the bare scaffold.
+    return Scaffold(
+      body: Stack(fit: StackFit.expand, children: [_background, body]),
+    );
   }
 }
 
