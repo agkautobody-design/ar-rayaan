@@ -46,8 +46,8 @@ Rules check (4 Dec): the live Firestore rules in the Firebase console (project a
 
 ## C. Wasia Academy: audit every screen (phone + elder mode)
 - [~] Inventory (4 Dec): every Academy route in docs/product/academy_route_inventory.md now loaded live at 375x812 (36 routes incl. /support/teachers, /teacher/review, /player, /kids/*): all open with content, no Not Found. Ask Wasia lives behind the Hadi button and /family/child/:id/wasia, not a /academy route. Still open: elder-mode pass, taps inside each screen, empty/error/loading states.
-- [ ] Gate / entry (/academy/gate), Continue hero, daily verse, reminders
-- [ ] Letter school: every letter, audio, tracing/quiz, progress, parent view
+- [~] Gate / entry (/academy/gate): gate, tap to enter, Academy home, 'Where would you like to begin' (It's for my child opens School of Letters) walked live 4 Dec, no bug. Still open: Continue hero, daily verse, reminders
+- [~] Letter school: lesson 1 (Alif) played start to finish live 4 Dec (teacher intro, shape card with Hear it in a verse and Trace it, wrong then right answer, pick-the-letter, finish with Ask Wasia): no bug. Placement check walked (E5). Still open: other 27 letters and units, audio playback, exams, progress ticks, parent view
 - [ ] Wasia the AI teacher: student voice, parent voice, Teachers' Corner; offline answers; wrong/unsafe answers
 - [ ] Courses: hifz, arabic-language, aqeedah, hadith, seerah, history, stories, character, family-life, youth, womens, transactions, end-of-life, dawah, health, hisn, hajj-umrah-pack, ramadan-mode, qa, dua
 - [ ] Review queue, dhikr, audio packs, player (adhan, naats, nasheeds), playlists
@@ -102,6 +102,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 4 Dec (C gate and letters): gate, Academy home and letter lesson 1 played through live; no new bug. E11 (teacher/homeschool plans and assignments) needs new Firestore data and rules, so it waits for an owner design decision; existing teacher screens are guidance, invite and review only.
 - 4 Dec (E5): placement live-walked end to end; background-fill bug fixed in #479 (ScenicScaffold, affects every scenic screen).
 - 4 Dec (E16): the 'nothing calls recordProgress' note was stale; writer is wired and tested. Live check needs a child account.
 - 4 Dec (C elder, Wasia, kids): PR #475 merged and verified live (Review title wraps fully in elder mode). /family/child/:id/wasia renders; parent bot is keyword-scripted (no AI), unrecognised or sensitive parent questions fall to a generic reply (noted, not changed). /kids/ask live-tested with a secret-keeping question: honest reply, no secrecy promise, sends to a trusted grown-up and a child helpline. Open: lesson player header truncates in elder mode (3 header buttons), lessons/quizzes/audio taps, empty/error states. C stays open.
