@@ -22,7 +22,7 @@
       ],
       "findings": [
         {
-          "claim": "Washing hands with soap was associated with about 17% less acute respiratory infection in a review of 26 studies.",
+          "claim": "A review of 26 studies, mostly in low- and middle-income countries, found handwashing was associated with about 17% less respiratory illness burden.",
           "direction": "supports",
           "label": "strong",
           "studyType": "Systematic review (26 studies, about 160,000 people)",
@@ -62,7 +62,7 @@
       ],
       "findings": [
         {
-          "claim": "In a small crossover trial of 30 overweight men, praying after a meal for 4 weeks was associated with lower body weight and body fat than praying before it. The authors say the trial is small and the effort of prayer was not measured.",
+          "claim": "In a small crossover trial of 30 overweight adults (women were not included), praying after a meal for 4 weeks was associated with lower body weight and body fat than praying before it. It compared timing, not prayer against no prayer. The authors say the trial is small and the effort of prayer was not measured.",
           "direction": "mixed",
           "label": "little",
           "studyType": "Randomized crossover trial",
@@ -112,7 +112,7 @@
       ],
       "findings": [
         {
-          "claim": "In a scoping review of 21 adult studies, miswak was effective at removing plaque and improved gum health, about as well as toothbrushing. Gum recession and attachment loss were reported more often in users, likely linked to how it was used.",
+          "claim": "In a scoping review of 21 adult studies, miswak was effective at removing plaque and improved gum health, about as well as toothbrushing. Gum recession and attachment loss were reported more often in some users, but the findings were inconsistent and seemed tied to how it was used.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Scoping review (9 randomized trials, 10 cross-sectional studies, 2 case reports)",
@@ -232,10 +232,10 @@
       ],
       "findings": [
         {
-          "claim": "Across 14 studies of religious fasting, Ramadan fasting was associated with a small lower BMI (about 0.5 points) and lower systolic blood pressure (about 4 mmHg). Orthodox Christian fasting showed no clear change.",
+          "claim": "A review of 14 studies of religious fasting (10 in the pooled analysis) found Ramadan fasting was associated with a small lower BMI (about 0.5 points) and lower systolic blood pressure (about 4 mmHg). Orthodox Christian fasting was associated with lower total cholesterol.",
           "direction": "supports",
           "label": "promising",
-          "studyType": "Systematic review and meta-analysis (14 studies)",
+          "studyType": "Systematic review and meta-analysis (14 studies, 10 pooled)",
           "n": "14 studies",
           "year": 2024,
           "sourceTitle": "The effect of observing religious or faith-based fasting on cardiovascular disease risk factors (Nutrition, Metabolism and Cardiovascular Diseases)",
@@ -362,7 +362,7 @@
       ],
       "findings": [
         {
-          "claim": "Honey probably reduces cough symptoms more than placebo or salbutamol when given for up to three days to children aged 12 months to 18 years. The review included 6 trials with 899 children, and the evidence is of low to moderate quality.",
+          "claim": "Honey probably reduces cough symptoms more than placebo or salbutamol when given for up to three days to children aged 12 months to 18 years. The review included 6 trials with 899 children, and the evidence is of low to moderate quality. Beyond three days it probably had no advantage, and most children got honey for only one night.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Cochrane systematic review (6 randomized trials)",
@@ -440,7 +440,7 @@
       ],
       "findings": [
         {
-          "claim": "In 14 trials (615 people), barley beta-glucan lowered LDL cholesterol by about 0.25 mmol/L compared with control diets. The usual dose was 6.5 g a day for about 4 weeks.",
+          "claim": "In 14 trials (615 people), barley beta-glucan lowered LDL cholesterol by about 0.25 mmol/L compared with control diets. The median dose was about 6.5 g a day for about 4 weeks.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Systematic review and meta-analysis of randomized trials",
@@ -480,7 +480,7 @@
       ],
       "findings": [
         {
-          "claim": "In 5 trials (about 390 adults with diabetes), dates reduced fasting and after-meal blood glucose and did not change HbA1c. The authors note few studies and high variation.",
+          "claim": "In 5 trials (about 390 adults with diabetes), dates were associated with lower fasting blood glucose and no change in HbA1c. The after-meal glucose result was not statistically firm. The authors note few studies and high variation.",
           "direction": "mixed",
           "label": "promising",
           "studyType": "Review and meta-analysis (5 trials)",
@@ -491,7 +491,7 @@
           "retrievedOn": "2026-12-04"
         },
         {
-          "claim": "A review of 48 studies on eating dates in late pregnancy and labour found several outcomes associated with dates, but the authors concluded the evidence is not strong enough to call dates effective and safe care.",
+          "claim": "A review of 48 studies on eating dates in late pregnancy, labour and after birth found several outcomes associated with dates. The authors say better trials are needed before dates can be called effective and safe care, and only four trials reported side effects.",
           "direction": "mixed",
           "label": "mixed",
           "studyType": "Systematic review (48 studies)",
@@ -636,7 +636,7 @@
       ],
       "findings": [
         {
-          "claim": "An evidence map says cupping may help manage several pain conditions, but the supporting evidence ranges from very low to moderate quality and no high-quality studies were found.",
+          "claim": "An evidence map says cupping may help manage several pain conditions, but the supporting evidence is mostly low quality, ranging from very low to moderate, and no high-quality studies were found.",
           "direction": "mixed",
           "label": "mixed",
           "studyType": "Evidence-mapping study",
@@ -727,7 +727,7 @@
           "retrievedOn": "2026-12-04"
         },
         {
-          "claim": "Among 114 adults aged 60 or over in Indonesia, members of a dhikr assembly were more likely to have better mental health than non-members (risk ratio about 1.9). It was not a trial, so it does not show cause.",
+          "claim": "Among 114 adults aged 60 or over in Aceh Barat, Indonesia, members of a dhikr assembly were more likely to have better mental health than non-members (risk ratio about 1.9). It was not a trial, so it does not show cause, and the authors say it is not nationally representative.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Retrospective cohort study",
@@ -925,7 +925,7 @@
       ],
       "findings": [
         {
-          "claim": "In three cohorts of about 92,000 people, weekly religious-service attenders had about 26% lower risk of death than people who never attended, and lower rates of heavy drinking, smoking and depression. The authors say causation cannot be firmly established. The study measured service attendance in general, not the masjid or Jumu'ah specifically.",
+          "claim": "In three cohorts of about 92,000 people, weekly religious-service attenders had about 26% lower risk of death than people who never attended, and lower rates of heavy drinking, smoking and depression. The authors say causation cannot be definitively established. The study measured service attendance in general, not the masjid or Jumu'ah specifically.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Three prospective cohort studies",
