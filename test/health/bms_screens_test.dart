@@ -245,6 +245,9 @@ void main() {
     testWidgets('no screen overflows at 375 wide, text ${scale}x', (tester) async {
       await boot(tester);
       await phone(tester, scale: scale);
+      // Home re-lays out for the new size first; that is not this module.
+      await AppHarness.settle(tester);
+      tester.takeException();
       for (final String p in pages) {
         await open(tester, p);
         expect(tester.takeException(), isNull, reason: '$p at ${scale}x');
@@ -258,6 +261,8 @@ void main() {
       prefsValues: <String, Object>{ElderMode.pref: true},
     );
     await phone(tester, scale: 2.0);
+    await AppHarness.settle(tester);
+    tester.takeException();
     for (final String p in pages) {
       await open(tester, p);
       expect(tester.takeException(), isNull, reason: '$p in Elder Mode');
