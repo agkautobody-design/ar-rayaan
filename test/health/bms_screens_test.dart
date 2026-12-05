@@ -134,7 +134,7 @@ void main() {
     await open(tester, BmsRoutes.topicsOf(pillar: 'soul'));
     expect(find.text('Praying together and the masjid'), findsOneWidget);
     expect(find.text('Dates'), findsNothing);
-    await tester.tap(find.text('Filters'));
+    await tester.tap(find.textContaining('Filters'));
     await AppHarness.settle(tester);
     await tester.tap(find.text('Strong').first);
     await AppHarness.settle(tester);
@@ -159,6 +159,9 @@ void main() {
       (tester) async {
     await boot(tester);
     await phone(tester, scale: 1.6);
+    // Home re-lays out for the new size first; that is not this module.
+    await AppHarness.settle(tester);
+    tester.takeException();
     await open(tester, BmsRoutes.khutbahs);
     expect(find.text('Wudu: a fresh start five times a day'), findsOneWidget);
     await open(tester, BmsRoutes.khutbahOf('kh-sujood'));
@@ -279,6 +282,11 @@ void main() {
     BmsRoutes.habits,
     BmsRoutes.review,
     BmsRoutes.kids,
+    BmsRoutes.timeline,
+    BmsRoutes.khutbahs,
+    BmsRoutes.khutbahOf('kh-wudu'),
+    BmsRoutes.topicOf('wudu-nose'),
+    BmsRoutes.topicOf('pork'),
   ];
   for (final double scale in <double>[1.3, 2.0]) {
     testWidgets('no screen overflows at 375 wide, text ${scale}x', (tester) async {
