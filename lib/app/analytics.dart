@@ -1,4 +1,5 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Centralized analytics for Ar-Rayaan.
 /// Call these methods from screens and controllers to track user behavior.
@@ -8,7 +9,34 @@ class AppAnalytics {
   /// Analytics must never break the product. On runtimes without a
   /// configured Firebase app (tests, web without options) every call is a
   /// no-op instead of a [core/no-app] crash.
+  /// Usage statistics are OFF until the person switches them on in
+  /// Settings; nothing is logged before then.
+  static const String optInPref = 'ar.analytics.optin';
+  static bool _enabled = false;
+
+  /// Reads the saved choice at start-up (default: off).
+  static void configure(SharedPreferences prefs) {
+    _enabled = prefs.getBool(optInPref) ?? false;
+    _apply();
+  }
+
+  /// Saves and applies the person's choice.
+  static Future<void> setEnabled(SharedPreferences prefs, bool on) async {
+    _enabled = on;
+    await prefs.setBool(optInPref, on);
+    _apply();
+  }
+
+  static void _apply() {
+    try {
+      _analytics
+          .setAnalyticsCollectionEnabled(_enabled)
+          .catchError((Object _) => Future<void>.value());
+    } catch (_) {}
+  }
+
   static void _guard(Future<void> Function() call) {
+    if (!_enabled) return;
     try {
       call().catchError((Object _) => Future<void>.value());
     } catch (_) {}
