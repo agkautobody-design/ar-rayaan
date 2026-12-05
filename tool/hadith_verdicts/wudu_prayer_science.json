@@ -1,0 +1,26 @@
+{
+ "abudawud:142": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "al-Albani (sunnah.com: Sahih)",
+  "note": "Laqit ibn Sabirah: sniff water well into the nose unless fasting. Used in the wudu nose card, the wudu khutbah and the timeline.",
+  "verdict": "ok"
+ },
+ "bukhari:162": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih al-Bukhari (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Abu Huraira: whoever makes wudu should snuff water into the nose and blow it out; stones an odd number; wash the hands after waking before dipping them in the water. Used in the wudu and timeline cards.",
+  "verdict": "ok"
+ },
+ "muslim:488": {
+  "checked": "2026-12-05",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Thawban: make many prostrations, each one raises a degree and removes a sin. Used in the sujood card and khutbah.",
+  "verdict": "ok"
+ }
+}

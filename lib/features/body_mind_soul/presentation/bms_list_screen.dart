@@ -34,6 +34,7 @@ class _BmsListScreenState extends ConsumerState<BmsListScreen> {
   BmsPillar? _pillar;
   BmsEvidence? _evidence;
   late bool _elder;
+  bool _showFilters = false;
 
   @override
   void initState() {
@@ -57,6 +58,9 @@ class _BmsListScreenState extends ConsumerState<BmsListScreen> {
     return null;
   }
 
+  int get _activeCount =>
+      (_pillar != null ? 1 : 0) + (_evidence != null ? 1 : 0) + (_elder ? 1 : 0);
+
   List<BmsTopic> _filtered(BmsData d) => <BmsTopic>[
         for (final BmsTopic t in d.topics)
           if ((_pillar == null || t.pillar == _pillar) &&
@@ -76,57 +80,84 @@ class _BmsListScreenState extends ConsumerState<BmsListScreen> {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
             children: <Widget>[
               ScreenHeader(title: title),
-              Text('Pillar', style: AppText.eyebrow),
-              const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
                   BmsPill(
-                    label: 'All',
-                    selected: _pillar == null,
-                    onTap: () => setState(() => _pillar = null),
+                    label: _activeCount == 0
+                        ? 'Filters'
+                        : 'Filters ($_activeCount on)',
+                    selected: _showFilters || _activeCount > 0,
+                    onTap: () => setState(() => _showFilters = !_showFilters),
                   ),
-                  for (final BmsPillar p in BmsPillar.values)
+                  if (_activeCount > 0)
                     BmsPill(
-                      label: p.title,
-                      selected: _pillar == p,
-                      onTap: () => setState(() => _pillar = p),
+                      label: 'Clear',
+                      selected: false,
+                      onTap: () => setState(() {
+                        _pillar = null;
+                        _evidence = null;
+                        _elder = false;
+                      }),
                     ),
                 ],
               ),
-              const SizedBox(height: 14),
-              Text('How strong is the evidence?', style: AppText.eyebrow),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  BmsPill(
-                    label: 'Any',
-                    selected: _evidence == null,
-                    onTap: () => setState(() => _evidence = null),
+              if (_showFilters) ...<Widget>[
+                const SizedBox(height: 12),
+                  Text('Pillar', style: AppText.eyebrow),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      BmsPill(
+                        label: 'All',
+                        selected: _pillar == null,
+                        onTap: () => setState(() => _pillar = null),
+                      ),
+                      for (final BmsPillar p in BmsPillar.values)
+                        BmsPill(
+                          label: p.title,
+                          selected: _pillar == p,
+                          onTap: () => setState(() => _pillar = p),
+                        ),
+                    ],
                   ),
-                  for (final BmsEvidence e in BmsEvidence.values)
-                    BmsPill(
-                      label: e.label,
-                      selected: _evidence == e,
-                      onTap: () => setState(() => _evidence = e),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  BmsPill(
-                    label: 'For older readers',
-                    selected: _elder,
-                    onTap: () => setState(() => _elder = !_elder),
+                  const SizedBox(height: 14),
+                  Text('How strong is the evidence?', style: AppText.eyebrow),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      BmsPill(
+                        label: 'Any',
+                        selected: _evidence == null,
+                        onTap: () => setState(() => _evidence = null),
+                      ),
+                      for (final BmsEvidence e in BmsEvidence.values)
+                        BmsPill(
+                          label: e.label,
+                          selected: _evidence == e,
+                          onTap: () => setState(() => _evidence = e),
+                        ),
+                    ],
                   ),
-                ],
-              ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      BmsPill(
+                        label: 'For older readers',
+                        selected: _elder,
+                        onTap: () => setState(() => _elder = !_elder),
+                      ),
+                    ],
+                  ),
+              ],
               const SizedBox(height: 16),
               data.when(
                 loading: () => const BmsLoading(),

@@ -12,7 +12,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 
 ## Totals
 
-**6880 items.** High priority: 1433. Normal: 4386. Low: 1061.
+**6889 items.** High priority: 1442. Normal: 4386. Low: 1061.
 
 ### By area
 
@@ -43,18 +43,18 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Noor, share cards, Home daily cards | 43 | 0 |
 | Nasheeds and audio | 5 | 2 |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 2411 | 153 |
-| Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) | 29 | 26 |
-| **Total** | **6880** | **1433** |
+| Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) | 38 | 35 |
+| **Total** | **6889** | **1442** |
 
 ### By reviewer type
 
 | Reviewer | Items as lead reviewer | Items where also needed |
 |---|---:|---:|
-| Hadith / aqidah scholar | 2891 | 1314 |
-| Fiqh scholar (per madhab) | 877 | 315 |
+| Hadith / aqidah scholar | 2891 | 1323 |
+| Fiqh scholar (per madhab) | 877 | 323 |
 | Women's scholar | 151 | 98 |
 | Arabic / tajweed / qira'at specialist | 553 | 196 |
-| Clinician (Sakina and health content) | 1309 | 252 |
+| Clinician (Sakina and health content) | 1318 | 252 |
 | Native speaker (ar / bn / ur) | 281 | 13 |
 | Privacy lawyer | 15 | 20 |
 | Rights holder / licensing (not a scholar) | 6 | 2 |
@@ -91,11 +91,11 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 | Noor, share cards, Home daily cards | 43 |  |  |  |  |  |  |  |  |
 | Nasheeds and audio | 1 | 2 |  | 1 |  |  |  | 1 |  |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 368 | 43 |  |  | 1168 | 35 |  |  | 797 |
-| Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) |  |  |  |  | 29 |  |  |  |  |
+| Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) |  |  |  |  | 38 |  |  |  |  |
 
 ## By reviewer type: what each one is asked to look at
 
-### Hadith / aqidah scholar (2891 lead, 1314 also)
+### Hadith / aqidah scholar (2891 lead, 1323 also)
 
 - Academy v3 lessons and steps: 269 items (130 high). Ids start with `lesson.aqid`, `lesson.char`, `lesson.daw`, `lesson.path`, `lesson.und`, `lesson.wasia-claim`.
 - Academy schools, Path lessons and static course screens: 280 items (0 high). Ids start with `school.aqeedah`, `school.character`, `school.dawah`, `school.hadith-school`, `school.history`, `school.seerah`.
@@ -115,7 +115,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.lyrics`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 368 items (0 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
 
-### Fiqh scholar (per madhab) (877 lead, 315 also)
+### Fiqh scholar (per madhab) (877 lead, 323 also)
 
 - Academy v3 lessons and steps: 139 items (68 high). Ids start with `lesson.aqid`, `lesson.eol`, `lesson.fam`, `lesson.hlth`, `lesson.path-established`, `lesson.path`.
 - Academy schools, Path lessons and static course screens: 61 items (1 high). Ids start with `eol.janazah`, `school.end-of-life`, `school.family-life`, `school.hajj-umrah`, `school.ramadan-mode`, `school.transactions`.
@@ -148,13 +148,13 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Qur'an text, translation, transliteration, licences: 5 items (4 high). Ids start with `quran.arabic-diacritics`, `quran.riwaya`, `quran.translit-accuracy`, `quran.translit-generated`, `translit.program-made-gap-fill`.
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.audio-stubs`.
 
-### Clinician (Sakina and health content) (1309 lead, 252 also)
+### Clinician (Sakina and health content) (1318 lead, 252 also)
 
 - Academy v3 lessons and steps: 39 items (30 high). Ids start with `lesson.hlth`.
 - Academy schools, Path lessons and static course screens: 13 items (0 high). Ids start with `school.health`.
 - Sakina rooms, feelings, safety copy, health: 60 items (34 high). Ids start with `health.ruqya-medicine`, `kids.child-reader-r3`, `sakina.child-loss-grief`, `sakina.comfort-deck`, `sakina.feeling`, `sakina.hadi-distress`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 1168 items (118 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
-- Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json): 29 items (26 high). Ids start with `bms.alcohol`, `bms.barley-talbina`, `bms.black-seed`, `bms.breastfeeding`, `bms.charity-giving`, `bms.cold-water-ghusl`.
+- Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json): 38 items (35 high). Ids start with `bms.alcohol`, `bms.barley-talbina`, `bms.black-seed`, `bms.breastfeeding`, `bms.charity-giving`, `bms.cold-water-ghusl`.
 
 ### Native speaker (ar / bn / ur) (281 lead, 13 also)
 
@@ -7231,7 +7231,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 
 ### Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)
 
-29 items, 26 high priority. Area key `body-mind-soul`.
+38 items, 35 high priority. Area key `body-mind-soul`.
 
 | Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
 |---|---|---|---|---|---|---|
@@ -7261,9 +7261,18 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `bms.social-connection` | Body, Mind and Soul > Family ties and friends (/body-mind-soul/topic?id=social-connection) | Teaching in plain words (Qur'an 49:10; Bukhari and Muslim, Book of Manners), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.charity-giving` | Body, Mind and Soul > Giving and serving (/body-mind-soul/topic?id=charity-giving) | Teaching in plain words (Qur'an 2:261), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.soul-teaching` | Body, Mind and Soul > The soul: what the faith teaches (/body-mind-soul/topic?id=soul-teaching) | Teaching in plain words (Qur'an 91:9-10; Qur'an 13:28; Qur'an 89:27-28), 0 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.wudu-nose` | Body, Mind and Soul > Wudu and the nose (/body-mind-soul/topic?id=wudu-nose) | Teaching in plain words (Qur'an 5:6; Bukhari 162; Abu Dawud 142 (al-Albani: sahih)), 6 research findings with sources, the caution, what research does not show, the try-today line and the 3-question… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.wudu-skin-water` | Body, Mind and Soul > Wudu, water and your skin (/body-mind-soul/topic?id=wudu-skin-water) | Teaching in plain words (Qur'an 5:6; Qur'an 2:185), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.wudu-feet` | Body, Mind and Soul > Washing the feet (/body-mind-soul/topic?id=wudu-feet) | Teaching in plain words (Qur'an 5:6; Muslim 223), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.sujood` | Body, Mind and Soul > Sujood (prostration) (/body-mind-soul/topic?id=sujood) | Teaching in plain words (Muslim 482; Muslim 488; Bukhari 812; Qur'an 96:19), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.salah-heart` | Body, Mind and Soul > Prayer and the heart (/body-mind-soul/topic?id=salah-heart) | Teaching in plain words (Qur'an 2:45; Qur'an 13:28), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.salah-joints` | Body, Mind and Soul > Prayer, knees and back (/body-mind-soul/topic?id=salah-joints) | Teaching in plain words (Qur'an 2:286; Qur'an 22:78), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.salah-mind` | Body, Mind and Soul > Prayer and a settled mind (/body-mind-soul/topic?id=salah-mind) | Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.course` | Body, Mind and Soul > 7-day course (/body-mind-soul/course) | The seven day titles, the one thing to try each day and the reflection questions. | Daily actions include a voluntary fast and a night routine; a clinician should confirm the wording is safe for older readers and people on medicine, and a scholar should check the framing. | Clinician + Hadith / aqidah scholar | normal | assets/health/topics.json |
-| `bms.myths` | Body, Mind and Soul > Myth check (/body-mind-soul/myths) | Twelve claims people repeat, each with what the research and the faith say. | The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm it says no more than the sources do. | Clinician + Hadith / aqidah scholar | normal | assets/health/topics.json |
+| `bms.myths` | Body, Mind and Soul > Myth check (/body-mind-soul/myths) | Fifteen claims people repeat, each with what the research and the faith say. | The claim text deliberately quotes the myth; the answer text needs a clinician and a scholar to confirm it says no more than the sources do. | Clinician + Hadith / aqidah scholar | normal | assets/health/topics.json |
 | `bms.kids` | Body, Mind and Soul > For children (/body-mind-soul/kids) | The short lines and "try this" prompts for children (washing, teeth, nails, thanks, kindness). | Content for children: no illness claims, no alcohol. A child-safety reviewer and a scholar should read it. | Clinician + Hadith / aqidah scholar | normal | assets/health/topics.json |
+| `bms.khutbahs` | Body, Mind and Soul > Khutbah outlines (/body-mind-soul/khutbahs) | Five original khutbah outlines (wudu, sujood, cleanliness, calm in prayer, ease in worship), each with references in plain words, a labelled research box and a closing action and dua. | Written by the app as drafts, not copied from any khutbah. A scholar must check every outline, its references and its framing before anyone delivers it; the research boxes need a clinician. | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/khutbahs.json; assets/health/topics.json |
+| `bms.timeline` | Body, Mind and Soul > Taught then, studied now (/body-mind-soul/timeline) | Eleven dated pairs: what Islam taught, and when research later looked at the same thing. Includes one practice older than Islam (the miswak) and two findings the teaching never claimed. | Dates only, never proof. A scholar should confirm the framing does not claim more than the sources, and a historian or clinician should check the dates, years and source titles. | Clinician + Hadith / aqidah scholar | high | assets/health/then_now.json |
 
 ## Not covered by this register
 

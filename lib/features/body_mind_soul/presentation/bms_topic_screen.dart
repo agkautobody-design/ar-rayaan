@@ -21,6 +21,7 @@ import '../application/bms_providers.dart';
 import '../domain/bms_models.dart';
 import 'bms_evidence_sheet.dart';
 import 'bms_routes.dart';
+import 'bms_then_now_widgets.dart';
 import 'bms_widgets.dart';
 
 const List<String> kBmsStepNames = <String>[
@@ -211,6 +212,7 @@ class _BmsTopicScreenState extends ConsumerState<BmsTopicScreen> {
               ),
             ),
           for (final BmsFinding f in t.findings) _FindingCard(f),
+          BmsTopicThenNow(topicId: t.id),
         ];
       case 2:
         return <Widget>[
@@ -313,7 +315,12 @@ class _FindingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final String meta = <String>[
       f.studyType,
-      if (f.n.isNotEmpty && f.n != 'not applicable' && f.n != 'not stated') f.n,
+      // Skip the sample size when the study type already says it.
+      if (f.n.isNotEmpty &&
+          f.n != 'not applicable' &&
+          f.n != 'not stated' &&
+          !f.studyType.toLowerCase().contains(f.n.toLowerCase()))
+        f.n,
       '${f.year}',
     ].join(' · ');
     return Padding(

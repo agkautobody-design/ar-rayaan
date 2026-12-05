@@ -90,6 +90,20 @@ class _BmsHubScreenState extends ConsumerState<BmsHubScreen> {
                       onTap: () => context.push(BmsRoutes.course),
                     ),
                     _RowCard(
+                      icon: Icons.history_edu_outlined,
+                      title: 'Taught then, studied now',
+                      subtitle:
+                          'Dates side by side: what Islam taught, and when research looked',
+                      onTap: () => context.push(BmsRoutes.timeline),
+                    ),
+                    _RowCard(
+                      icon: Icons.mic_none_outlined,
+                      title: 'Khutbah outlines',
+                      subtitle:
+                          'Wudu, sujood, cleanliness, calm and ease. Original drafts.',
+                      onTap: () => context.push(BmsRoutes.khutbahs),
+                    ),
+                    _RowCard(
                       icon: Icons.fact_check_outlined,
                       title: 'Myth check',
                       subtitle:

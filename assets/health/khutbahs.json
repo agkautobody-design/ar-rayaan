@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "intro": "Outlines for a khatib, or for anyone who wants to reflect. They are original drafts written for this app, not copies of any khutbah. Each one puts worship first and keeps what research found in its own box with its strength shown. A khatib adds the usual opening praise and the second-khutbah supplication in the usual way, and a scholar should review any outline before it is delivered.",
+  "khutbahs": [
+    {
+      "id": "kh-wudu",
+      "title": "Wudu: a fresh start five times a day",
+      "occasion": "Jumu'ah",
+      "minutes": 10,
+      "summary": "Why we make wudu, what each part teaches the heart, and what research can and cannot say about it.",
+      "topics": ["wudu-handwashing", "wudu-nose", "wudu-skin-water", "wudu-feet"],
+      "sections": [
+        {
+          "heading": "Why we make wudu",
+          "paragraphs": [
+            "Before we speak of any benefit, let us say why we make wudu. Allah commanded it before we stand in prayer. That is the whole reason.",
+            "Everything else we mention today is a gift on the side. We never make it the reason, because a servant who washes only for health has missed the point of worship."
+          ],
+          "refs": [
+            {"ref": "Qur'an 5:6", "text": "Wudu is commanded before prayer: the face and arms are washed, the head is wiped and the feet are washed."},
+            {"ref": "Muslim 223", "text": "Cleanliness is described as half of faith."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "A fresh start, part by part",
+          "paragraphs": [
+            "The Prophet taught us to wash the hands, rinse the mouth, take water into the nose, wash the face and arms, wipe the head and ears, and wash the feet. Five times a day we stop what we are doing and begin again.",
+            "As the water touches each part, ask: what did my hands hold today, what did my eyes look at, where did my feet carry me? Wudu is a small daily door back to Allah."
+          ],
+          "refs": [
+            {"ref": "Qur'an 2:222", "text": "Allah loves those who turn back to Him and those who keep themselves clean."},
+            {"ref": "Qur'an 9:108", "text": "Allah loves those who purify themselves."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "The nose: a small act with a name",
+          "paragraphs": [
+            "Taking water into the nose and blowing it out is part of the wudu the Prophet taught. He told us to do it well, unless we are fasting, when we sniff lightly.",
+            "Researchers have since compared people who make wudu with people who do not. Several studies found less of the germ Staphylococcus aureus in the noses of those who do. Those studies compare groups and cannot show cause.",
+            "Some people say wudu cleans the smell receptors in the nose. No study shows that, and the receptors sit high inside the nose. Let us not say more than is known."
+          ],
+          "refs": [
+            {"ref": "Bukhari 162", "text": "Whoever makes wudu should take water into the nose and blow it out."},
+            {"ref": "Abu Dawud 142", "text": "Sniff water well, unless fasting (graded sahih by al-Albani)."}
+          ],
+          "science": {"topic": "wudu-nose", "line": "Observational studies link wudu with less Staphylococcus aureus in the nose. They cannot show cause."}
+        },
+        {
+          "heading": "Clean hands, then and now",
+          "paragraphs": [
+            "The Prophet taught us to wash our hands after waking, before putting them in the water. About twelve centuries later, a doctor in Vienna called Ignaz Semmelweis asked his colleagues to wash their hands before entering a maternity clinic, and deaths fell sharply.",
+            "We mention the dates to marvel, not to argue. His reason was not ours, and wudu is worship. A large review also links handwashing with soap with less respiratory illness. That research is about soap handwashing, not wudu itself."
+          ],
+          "refs": [
+            {"ref": "Bukhari 162", "text": "Whoever wakes from sleep should wash the hands before putting them into the water for wudu."}
+          ],
+          "science": {"topic": "wudu-handwashing", "line": "Strong evidence for handwashing with soap. No study tests wudu itself."}
+        },
+        {
+          "heading": "Allah wants ease for us",
+          "paragraphs": [
+            "If water hurts your hands, use lukewarm water, pat dry and moisturise. If your feet stay damp between the toes, dry them well. Ask a scholar about your case, and a doctor about your skin.",
+            "The same verse that commands wudu tells us Allah does not want to put difficulty on us."
+          ],
+          "refs": [
+            {"ref": "Qur'an 2:185", "text": "Allah wants ease for you and does not want hardship for you."}
+          ],
+          "science": {"topic": "wudu-skin-water", "line": "Hot water dries and irritates skin more than lukewarm water, in a small study of 50 people."}
+        }
+      ],
+      "closing": {
+        "action": "This week, make one wudu each day slowly, with your attention on each part, and say Bismillah.",
+        "dua": "Our Lord, make us among those who turn back to You and among those who keep themselves clean."
+      }
+    },
+    {
+      "id": "kh-sujood",
+      "title": "Sujood: the nearest we come",
+      "occasion": "Jumu'ah",
+      "minutes": 10,
+      "summary": "What the Prophet taught about prostration, what small studies noticed, and how to be gentle with your body.",
+      "topics": ["sujood", "salah-heart", "salah-joints"],
+      "sections": [
+        {
+          "heading": "The place of nearness",
+          "paragraphs": [
+            "The Prophet told us that the servant is nearest to his Lord when he is in prostration, so we should make much dua there.",
+            "Think of what we do. We place the highest part of the body, the forehead, on the ground, before the One who has no need of us. Nothing teaches humility faster."
+          ],
+          "refs": [
+            {"ref": "Muslim 482", "text": "The servant is nearest to his Lord when prostrating, so make much dua in it."},
+            {"ref": "Qur'an 96:19", "text": "Prostrate and draw near."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "Seven parts, one posture",
+          "paragraphs": [
+            "We were told to prostrate on seven parts: the forehead with the nose, both hands, both knees and the toes of both feet. The whole body takes part in the worship, not only the tongue."
+          ],
+          "refs": [
+            {"ref": "Bukhari 812", "text": "Prostration is on seven parts of the body."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "Every sajdah counts",
+          "paragraphs": [
+            "A companion asked the Prophet for a deed that would take him into Paradise. He was told to make many prostrations, because each one raises a rank and removes a sin.",
+            "Let us ask ourselves whether we rush through sujood. A calm, unhurried sajdah is worth more than a hundred hurried ones."
+          ],
+          "refs": [
+            {"ref": "Muslim 488", "text": "Make many prostrations: each one raises a rank and removes a sin."},
+            {"ref": "Qur'an 32:15", "text": "True believers fall down in prostration and glorify their Lord."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "What small studies noticed",
+          "paragraphs": [
+            "Researchers have measured the body in prayer. In 42 healthy students, blood flowed faster in an artery at the back of the brain during prostration. In 30 people, heart rate was lowest in prostration among the positions of prayer.",
+            "These were small, short studies of healthy people. None of them tested whether sujood helps memory, stroke or any illness, and we must not say it does. We do not prostrate for these reasons. We prostrate because we are commanded, and out of love."
+          ],
+          "refs": [],
+          "science": {"topic": "sujood", "line": "Two small studies noticed changes in blood flow and heart rate. Little research, and not tested as a treatment."}
+        },
+        {
+          "heading": "Be gentle with your body",
+          "paragraphs": [
+            "Allah does not burden a soul beyond what it can bear. Whoever cannot prostrate on the floor because of the knees, the back, a surgery or pregnancy may pray seated or on a chair, and the prayer is complete.",
+            "Do not force a deep bend through pain. Ask a scholar about your case and tell your doctor."
+          ],
+          "refs": [
+            {"ref": "Qur'an 2:286", "text": "Allah does not burden a soul beyond what it can bear."}
+          ],
+          "science": {"topic": "salah-joints", "line": "Small studies on prayer, knees and balance are mixed. Ask a doctor about pain."}
+        }
+      ],
+      "closing": {
+        "action": "In your next prayer, spend a moment longer in sujood, and ask Allah for what you need.",
+        "dua": "Our Lord, make us among those who prostrate to You with humility, and accept our prayer."
+      }
+    },
+    {
+      "id": "kh-clean",
+      "title": "Cleanliness is half of faith",
+      "occasion": "Jumu'ah",
+      "minutes": 9,
+      "summary": "Body, clothes, home, masjid and heart: how a clean life is part of worship.",
+      "topics": ["wudu-handwashing", "miswak", "wudu-feet", "nails-grooming"],
+      "sections": [
+        {
+          "heading": "Half of faith",
+          "paragraphs": [
+            "The Prophet called cleanliness half of faith. Islam did not leave it to taste. It put purity at the door of the prayer."
+          ],
+          "refs": [
+            {"ref": "Muslim 223", "text": "Cleanliness is described as half of faith."},
+            {"ref": "Qur'an 2:222", "text": "Allah loves those who turn back to Him and those who keep themselves clean."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "The body and the clothes",
+          "paragraphs": [
+            "We wash, we trim, we clean our teeth with the miswak. The miswak was in use long before Islam, thousands of years before. Islam did not invent it. It gave it a place in worship and made it a habit at prayer.",
+            "Reviews of the research say it removes plaque and helps gum health about as well as a brush, but it does not replace a toothbrush and toothpaste for everyone."
+          ],
+          "refs": [
+            {"ref": "Bukhari 887", "text": "The Prophet said that if it were not hard on his community, he would have told them to use the miswak at every prayer."},
+            {"ref": "Qur'an 74:4", "text": "Keep your clothes clean."}
+          ],
+          "science": {"topic": "miswak", "line": "Promising. Reviews link miswak with less plaque, about as well as a brush."}
+        },
+        {
+          "heading": "The masjid is ours to keep clean",
+          "paragraphs": [
+            "A study in Durban found athlete's foot was common among regular mosque attenders, and the authors looked at damp washing areas and carpets as ways it spreads. Let us keep our washing areas dry and our carpets clean, and dry our feet well before we step on them.",
+            "A masjid that is clean, dry and cared for is a gift to every worshipper after us."
+          ],
+          "refs": [
+            {"ref": "Qur'an 9:108", "text": "In the masjid are men who love to purify themselves, and Allah loves those who purify themselves."}
+          ],
+          "science": {"topic": "wudu-feet", "line": "One older study found foot fungus common among mosque worshippers. Observational."}
+        },
+        {
+          "heading": "The cleanliness of the heart",
+          "paragraphs": [
+            "We can wash the body and still carry envy, pride and grudges. The outer purity is a reminder of the inner. After wudu, ask: what is it I need to put down before I stand to pray?"
+          ],
+          "refs": [],
+          "science": null
+        }
+      ],
+      "closing": {
+        "action": "This week, pick one thing to clean: a washing area, your nails, or a grudge.",
+        "dua": "Our Lord, purify our bodies and our hearts, and make us among those who love purity."
+      }
+    },
+    {
+      "id": "kh-calm",
+      "title": "Prayer: a pause that steadies the day",
+      "occasion": "Jumu'ah",
+      "minutes": 9,
+      "summary": "Five pauses a day, what the Qur'an says about rest for the heart, and what research can honestly say.",
+      "topics": ["salah-mind", "salah-heart", "dhikr"],
+      "sections": [
+        {
+          "heading": "Five pauses",
+          "paragraphs": [
+            "Five times a day Allah stops us. Whatever we were doing, we put it down and stand. A day cut into five parts is a day that does not run away from us."
+          ],
+          "refs": [
+            {"ref": "Qur'an 2:45", "text": "Seek help through patience and prayer."},
+            {"ref": "Qur'an 20:14", "text": "Establish the prayer for the remembrance of Allah."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "Rest for the heart",
+          "paragraphs": [
+            "Allah tells us that hearts find rest in remembering Him. The prayer is the great remembrance, five times a day.",
+            "We do not measure our prayer by how calm we feel. A prayer with a wandering mind is still a prayer. We bring the mind back, and we begin again."
+          ],
+          "refs": [
+            {"ref": "Qur'an 13:28", "text": "Hearts find rest in the remembrance of Allah."},
+            {"ref": "Qur'an 23:1", "text": "The believers who are humble in their prayer have succeeded."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "What research can say",
+          "paragraphs": [
+            "Researchers have looked at prayer and the mind. Small studies found a calmer heart-rate pattern during prayer, and a review reports a link between prayer and less anxiety. A field experiment in Mauritius, with a Hindu ritual, found a ritual after a stressful task lowered anxiety.",
+            "These studies are small and mostly show links. They do not show that prayer treats anxiety or depression, and we must not tell a struggling brother or sister that prayer is enough."
+          ],
+          "refs": [],
+          "science": {"topic": "salah-mind", "line": "Observational. Links between prayer and calm, from small studies. Not a treatment."}
+        },
+        {
+          "heading": "Help is part of faith too",
+          "paragraphs": [
+            "If worry or sadness stays heavy for more than two weeks, speak to a doctor, and speak to someone you trust. Asking for help is not a weakness in faith. If you ever think of ending your life, call your local emergency number or crisis line now."
+          ],
+          "refs": [],
+          "science": null
+        }
+      ],
+      "closing": {
+        "action": "Before your next prayer, take one slow breath and remember who you are standing in front of.",
+        "dua": "Our Lord, make us steady in prayer and bring rest to our hearts."
+      }
+    },
+    {
+      "id": "kh-ease",
+      "title": "Ease in worship: when it hurts, Allah makes it easy",
+      "occasion": "Jumu'ah",
+      "minutes": 8,
+      "summary": "For people in pain, older people and those who are unwell: what the teaching allows and how to care for the body.",
+      "topics": ["salah-joints", "wudu-skin-water", "salah-movement"],
+      "sections": [
+        {
+          "heading": "Allah wants ease",
+          "paragraphs": [
+            "Some of us stand for prayer with sore knees or a sore back. Some of us wash with cracked hands. Allah knows. He has said He wants ease for us and not hardship, and He has not placed difficulty on us in the religion.",
+            "Worship is not a test of how much pain we can hide."
+          ],
+          "refs": [
+            {"ref": "Qur'an 2:185", "text": "Allah wants ease for you and does not want hardship for you."},
+            {"ref": "Qur'an 22:78", "text": "Allah has not placed any hardship on you in the religion."},
+            {"ref": "Qur'an 2:286", "text": "Allah does not burden a soul beyond what it can bear."}
+          ],
+          "science": null
+        },
+        {
+          "heading": "What is allowed",
+          "paragraphs": [
+            "A person who cannot stand may pray seated, and one who cannot sit may pray lying down, and the prayer is complete. A person who is hurt by water should ask a scholar what is allowed in their case.",
+            "Do not wait until the pain is great. Ask early."
+          ],
+          "refs": [],
+          "science": null
+        },
+        {
+          "heading": "Caring for the body Allah gave us",
+          "paragraphs": [
+            "Use lukewarm water, pat dry, and moisturise your hands. Rise from prostration slowly, with a hand on a wall or chair if you need it. Tell your doctor if bending causes pain, dizziness or chest tightness.",
+            "Studies of prayer and the knees are small and mixed, and prayer is not an exercise plan. It is worship that moves the body gently."
+          ],
+          "refs": [],
+          "science": {"topic": "salah-joints", "line": "Observational. Small studies on knees and balance, mixed results."}
+        },
+        {
+          "heading": "Do not leave anyone behind",
+          "paragraphs": [
+            "Look at the elders and the sick in our masjid. Is there a chair? Is there a ramp, a rail, a warm place to wash? A community that makes worship easy for the weak is a community that Allah loves."
+          ],
+          "refs": [],
+          "science": null
+        }
+      ],
+      "closing": {
+        "action": "This week, ask one person in your masjid whether anything makes prayer hard for them, and help.",
+        "dua": "Our Lord, make worship easy for us and for those who are weak among us."
+      }
+    }
+  ]
+}

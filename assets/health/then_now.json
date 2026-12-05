@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "taughtYear": 610,
+  "intro": "Each card puts what was taught on the left and what research found later on the right, with the years. It is a timeline of dates. The teaching was given as worship, never for these reasons, and the studies did not set out to test it.",
+  "entries": [
+    {
+      "id": "tn-handwash",
+      "topic": "wudu-handwashing",
+      "kind": "first",
+      "title": "Washing the hands",
+      "taught": {"ref": "Bukhari 162", "text": "Whoever wakes from sleep should wash the hands before putting them into the water for wudu."},
+      "found": {
+        "year": 1847,
+        "text": "In Vienna, the doctor Ignaz Semmelweis ordered doctors and students to wash their hands in a chlorinated lime solution before entering a maternity clinic. Deaths from childbed fever in that clinic fell sharply. He did not yet know about germs.",
+        "sourceTitle": "Ignaz Semmelweis (Science History Institute)",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"
+      },
+      "note": "Semmelweis washed to remove what he called a poison from dead bodies. The reason for the hadith is worship."
+    },
+    {
+      "id": "tn-handwash-review",
+      "topic": "wudu-handwashing",
+      "kind": "first",
+      "title": "Washing the hands, measured in millions",
+      "taught": {"ref": "Muslim 223", "text": "Cleanliness is described as half of faith."},
+      "found": {
+        "year": 2023,
+        "text": "A review of 26 studies, mostly in lower-income countries, linked handwashing with about 17% less respiratory illness burden.",
+        "sourceTitle": "Handwashing during normal times can reduce burden of respiratory disease (LSHTM)",
+        "url": "https://www.lshtm.ac.uk/newsevents/news/2023/handwashing-during-normal-times-can-reduce-burden-respiratory-disease"
+      },
+      "note": "The research is on handwashing with soap. No study tests wudu itself."
+    },
+    {
+      "id": "tn-staph-named",
+      "topic": "wudu-nose",
+      "kind": "first",
+      "title": "The nose and the germs found there",
+      "taught": {"ref": "Bukhari 162", "text": "Whoever makes wudu should take water into the nose and blow it out."},
+      "found": {
+        "year": 1880,
+        "text": "The Aberdeen surgeon Alexander Ogston reported Staphylococcus, a bacterium behind skin and wound infections. Many doctors then still blamed bad air. (Some sources give 1881.)",
+        "sourceTitle": "Sir Alexander Ogston (Aberdeen City Council)",
+        "url": "https://emuseum.aberdeencity.gov.uk/people/17236/sir-alexander-ogston"
+      },
+      "note": "Staphylococcus aureus is the germ the later wudu studies counted in the nose."
+    },
+    {
+      "id": "tn-staph-wudu",
+      "topic": "wudu-nose",
+      "kind": "first",
+      "title": "Counting germs in the nose",
+      "taught": {"ref": "Abu Dawud 142", "text": "The Prophet told a questioner to sniff water well into the nose, unless fasting (graded sahih by al-Albani)."},
+      "found": {
+        "year": 2018,
+        "text": "Among 600 Egyptian university students, 24.4% of those who made wudu regularly carried Staphylococcus aureus in the nose, against 38.5% of those who did not.",
+        "sourceTitle": "Nasal Staphylococcus aureus Carriage in Ablution Performers (Egyptian Journal of Medical Microbiology)",
+        "url": "https://journals.ekb.eg/article_285530.html"
+      },
+      "note": "It compares two groups at one moment. It cannot show that wudu was the cause."
+    },
+    {
+      "id": "tn-receptors",
+      "topic": "wudu-nose",
+      "kind": "context",
+      "title": "The smell receptors",
+      "taught": {"ref": "Bukhari 162", "text": "The hadith speaks of taking water into the nose and blowing it out. It says nothing about receptors."},
+      "found": {
+        "year": 1991,
+        "text": "Linda Buck and Richard Axel found the gene family for smell receptors, work that won the 2004 Nobel Prize. The receptors sit on nerve cells in a small patch high in the nose. People have about 350 working types.",
+        "sourceTitle": "Olfactory research wins Nobel (Genome Biology)",
+        "url": "https://genomebiology.biomedcentral.com/articles/10.1186/gb-spotlight-20041004-01"
+      },
+      "note": "No study shows wudu water cleans the smell receptors, and the teaching never claims it."
+    },
+    {
+      "id": "tn-miswak",
+      "topic": "miswak",
+      "kind": "older",
+      "title": "The miswak",
+      "taught": {"ref": "Bukhari 887", "text": "The Prophet said that if it were not hard on his community, he would have told them to use the miswak at every prayer."},
+      "before": {
+        "year": -3500,
+        "text": "Chew sticks like the miswak were used in the Babylonian city of Ur about 3500 BC, thousands of years before Islam. Islam did not invent the miswak. It made it part of worship.",
+        "sourceTitle": "Dental hygiene (Pitt Rivers Museum, Oxford)",
+        "url": "https://bodyarts.prm.ox.ac.uk/index.php/temporary-body-arts/toiletries/44-dental-hygiene.html"
+      },
+      "found": {
+        "year": 2021,
+        "text": "A scoping review of 21 studies found miswak was effective at removing plaque and improving gum health, about as well as a toothbrush.",
+        "sourceTitle": "Clinical benefits and adverse effects of siwak (S. persica) use on periodontal health (BMC Oral Health)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641788/"
+      },
+      "note": "Honest timeline: the practice is older than Islam. What Islam added was the intention and the habit."
+    },
+    {
+      "id": "tn-sujood-flow",
+      "topic": "sujood",
+      "kind": "first",
+      "title": "Prostration and the head",
+      "taught": {"ref": "Bukhari 812", "text": "Prostration is on seven parts: the forehead with the nose, both hands, both knees and the toes of both feet."},
+      "found": {
+        "year": 2008,
+        "text": "In 42 healthy medical students, ultrasound showed blood flow speed in a large artery at the back of the brain was about 23% faster in prostration than sitting.",
+        "sourceTitle": "The Effect of Prostration (Sajda) on Cerebral Blood Flow Velocity (Journal of Rafsanjan University of Medical Sciences)",
+        "url": "https://magiran.com/paper/499603/the-effect-of-prostration-sajda-on-cerebral-blood-flow-velocity?lang=en"
+      },
+      "note": "One small study of healthy people. It did not test memory, stroke or any illness."
+    },
+    {
+      "id": "tn-heart-rate",
+      "topic": "salah-heart",
+      "kind": "first",
+      "title": "The positions of prayer and the heart",
+      "taught": {"ref": "Qur'an 2:45", "text": "Seek help through patience and prayer."},
+      "found": {
+        "year": 2013,
+        "text": "In 30 people, heart rate was highest standing and lowest in prostration, and blood pressure was lower after the prayer.",
+        "sourceTitle": "Assessment of Heart Rates and Blood Pressure in Different Salat Positions (Journal of Physical Therapy Science)",
+        "url": "https://www.jstage.jst.go.jp/article/jpts/25/2/25_JPTS-2012-323/_article"
+      },
+      "note": "Minutes of measurement in a small group. Not a study of years."
+    },
+    {
+      "id": "tn-eeg",
+      "topic": "salah-heart",
+      "kind": "first",
+      "title": "The mind and the heart during prayer",
+      "taught": {"ref": "Qur'an 13:28", "text": "Hearts find rest in the remembrance of Allah."},
+      "found": {
+        "year": 2014,
+        "text": "In 30 healthy Muslim men, brain alpha waves were higher during a short prayer than before it, and a heart-rate measure linked with calm rose.",
+        "sourceTitle": "Effect of Muslim Prayer (Salat) on α Electroencephalography and Its Relationship with Autonomic Nervous System Activity (Journal of Alternative and Complementary Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4086364"
+      },
+      "note": "One short session. The authors did not measure anxiety directly."
+    },
+    {
+      "id": "tn-feet",
+      "topic": "wudu-feet",
+      "kind": "first",
+      "title": "Washing the feet",
+      "taught": {"ref": "Qur'an 5:6", "text": "The feet are washed in wudu."},
+      "found": {
+        "year": 2015,
+        "text": "In 33 people with diabetes in Japan, those with athlete's foot had more soap or dirt left on their feet after washing.",
+        "sourceTitle": "Association between Washing Residue on the Feet and Tinea Pedis in Diabetic Patients (Nursing Research and Practice)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4352499/"
+      },
+      "note": "A caution sits next to it: a 1998 Durban study found foot fungus common among mosque worshippers. Dry well between the toes."
+    },
+    {
+      "id": "tn-skin",
+      "topic": "wudu-skin-water",
+      "kind": "context",
+      "title": "Water, heat and the skin",
+      "taught": {"ref": "Qur'an 2:185", "text": "Allah wants ease for you and does not want hardship for you."},
+      "found": {
+        "year": 2022,
+        "text": "In 50 healthy people, hot water made the skin lose more water and look redder than cold water did. The authors advise cold or lukewarm water for handwashing.",
+        "sourceTitle": "Impact of Water Exposure and Temperature Changes on Skin Barrier Function (Journal of Clinical Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8778033/"
+      },
+      "note": "A caution, not a benefit. Lukewarm water and gentle drying are kind to the skin."
+    }
+  ]
+}
