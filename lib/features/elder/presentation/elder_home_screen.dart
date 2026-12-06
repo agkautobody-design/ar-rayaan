@@ -11,6 +11,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
 import '../../../app/theme/widgets/whole_word_text.dart';
+import '../../body_mind_soul/presentation/bms_routes.dart';
 import '../../sakina/presentation/widgets/need_help_button.dart';
 import '../application/elder_mode.dart';
 
@@ -119,6 +120,7 @@ class _ElderHomeState extends ConsumerState<ElderHomeScreen> {
               ('Comfort (Sakina)', 'Rest here a while', Icons.self_improvement, AppRoutes.sakina),
               ('Qibla', 'Which way to pray', Icons.explore_outlined, AppRoutes.qibla),
               ('Learning', 'Lessons, one small step at a time', Icons.school_outlined, AppRoutes.academy),
+              ('Body, Mind and Soul', 'Health and worship, in plain words', Icons.spa_outlined, BmsRoutes.hub),
               ('Games', 'Gentle games to play together', Icons.sports_esports_outlined, AppRoutes.games),
             ])
               Padding(
