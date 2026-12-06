@@ -102,6 +102,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
 ## H. Log
+- 6 Dec (third blocked run): no built-in browser tools (ToolSearch finds none), add_repo tool not offered, and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still C (Wasia the AI teacher). Needs a run with the built-in browser and the site allowed.
 - 6 Dec (scheduled run, second blocked): ToolSearch finds no built-in browser tools and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still C (Wasia the AI teacher: student voice, parent voice, Teachers' Corner). Needs a run with the built-in browser and the site allowed.
 
 - 6 Dec (scheduled run): blocked again. No built-in browser tools in the session and ar-rayaan.onrender.com returns 403 from the agent proxy ("no rule or network setting allows this host"), so no live audit or verification was possible. No item ticked. Section A is all ticked; first open item is C (Inventory elder-mode pass). Needs a session with the built-in browser or the host allowed on the proxy.
