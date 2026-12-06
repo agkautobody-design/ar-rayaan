@@ -241,7 +241,7 @@ class _RowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: GlassCard(
+      child: SizedBox(width: double.infinity, child: GlassCard(
         blur: false,
         padding: const EdgeInsets.all(14),
         semanticsLabel: '$title. $subtitle',
@@ -264,7 +264,7 @@ class _RowCard extends StatelessWidget {
             const Icon(Icons.chevron_right, color: AppColors.gold),
           ],
         ),
-      ),
+      )),
     );
   }
 }

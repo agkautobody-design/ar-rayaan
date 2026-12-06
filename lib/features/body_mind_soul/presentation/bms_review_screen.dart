@@ -110,7 +110,7 @@ class _BmsReviewScreenState extends ConsumerState<BmsReviewScreen> {
         for (int k = 0; k < q.options.length; k++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: GlassCard(
+            child: SizedBox(width: double.infinity, child: GlassCard(
               blur: false,
               padding: const EdgeInsets.all(14),
               semanticsLabel: q.options[k],
@@ -127,7 +127,7 @@ class _BmsReviewScreenState extends ConsumerState<BmsReviewScreen> {
                   ),
                 ],
               ),
-            ),
+            )),
           ),
         if (_picked != null) ...<Widget>[
           Text(
