@@ -7,7 +7,7 @@
   "stories/signs.json": 6,
   "stories/tales.json": 8,
   "stories/khutbahs.json": 16,
-  "stories/modernhadith.json": 40,
+  "stories/modernhadith.json": 34,
   "family/tree.json": 4,
   "guides/guides.json": 16,
   "games/trivia.json": 5,
@@ -17,6 +17,5 @@
   "stories/newmuslim.json": 8,
   "share/cards.json": 3,
   "finance/paper_market.json": 1,
-  "qa/hadi_learned.json": 1,
-  "last_updated": "2026-12-06T22:31:43.951617+00:00"
+  "qa/hadi_learned.json": 1
 }
