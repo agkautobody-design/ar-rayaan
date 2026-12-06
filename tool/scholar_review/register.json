@@ -1,7 +1,7 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6889,
+ "total": 6890,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
@@ -105,7 +105,7 @@
   },
   "languages": {
    "title": "UI labels and crisis phrases in Arabic, Bangla, Urdu",
-   "items": 245,
+   "items": 246,
    "high_priority": 125
   },
   "legal": {
@@ -140,14 +140,14 @@
   "Women's scholar": 151,
   "Arabic / tajweed / qira'at specialist": 553,
   "Clinician (Sakina and health content)": 1318,
-  "Native speaker (ar / bn / ur)": 281,
+  "Native speaker (ar / bn / ur)": 282,
   "Privacy lawyer": 15,
   "Rights holder / licensing (not a scholar)": 6,
   "App owner (product wording and voice, not a scholar)": 797
  },
  "totals_by_priority": {
   "high": 1442,
-  "normal": 4386,
+  "normal": 4387,
   "low": 1061
  },
  "items": [
@@ -92249,6 +92249,26 @@
    "status": "open"
   },
   {
+   "id": "lang.phrases.bms",
+   "area": "languages",
+   "subarea": "ui-phrases",
+   "where_in_app": "Arabic, Urdu and Bangla wording of: Body, Mind and Soul screens (labels and buttons only)",
+   "file": "lib/app/core/i18n/ui_phrases_data.dart",
+   "key": "group \"bms\"",
+   "what_to_review": "Every English / Arabic / Urdu / Bangla row of group \"bms\" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safety or religious content show a visible \"Native-speaker review needed\" note.",
+   "why_flagged": "Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables.",
+   "reviewer_type": "Native speaker (ar / bn / ur)",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "docs/OWNER_ACTIONS.md item 22",
+    "docs/content_needed/translation_review.md"
+   ],
+   "label_surface": "Language settings note",
+   "status": "open"
+  },
+  {
    "id": "lang.phrases.faith",
    "area": "languages",
    "subarea": "ui-phrases",
@@ -93940,7 +93960,7 @@
    "where_in_app": "Body, Mind and Soul > Barley and talbina (/body-mind-soul/topic?id=barley-talbina)",
    "file": "assets/health/topics.json",
    "key": "topics[id='barley-talbina']",
-   "what_to_review": "Teaching in plain words (Bukhari 5417; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Bukhari 5417; Muslim 2216; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [

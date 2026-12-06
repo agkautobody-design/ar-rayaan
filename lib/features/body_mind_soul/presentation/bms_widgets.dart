@@ -10,6 +10,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/gold_button.dart';
+import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../domain/bms_models.dart';
 import 'bms_routes.dart';
@@ -356,6 +357,31 @@ class BmsSourceLink extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+/// The page every Body, Mind and Soul screen sits on: the app's pattern
+/// background with a darker layer over it, so text stays easy to read where
+/// the gold pattern is bold (tablets and desktops).
+class BmsScaffold extends StatelessWidget {
+  const BmsScaffold({required this.body, super.key});
+
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    return ScenicScaffold.pattern(
+      body: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          const IgnorePointer(
+            child: ColoredBox(color: Color(0x9905090F)),
+          ),
+          body,
+        ],
       ),
     );
   }

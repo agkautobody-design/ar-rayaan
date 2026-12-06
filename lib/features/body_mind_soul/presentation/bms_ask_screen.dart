@@ -11,7 +11,6 @@ import '../../../app/router.dart' show AppRoutes;
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/gold_button.dart';
-import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../application/bms_providers.dart';
@@ -64,7 +63,7 @@ class _BmsAskScreenState extends ConsumerState<BmsAskScreen> {
   Widget build(BuildContext context) {
     final AsyncValue<BmsData> data = ref.watch(bmsDataProvider);
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
