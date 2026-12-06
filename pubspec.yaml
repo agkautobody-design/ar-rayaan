@@ -64,6 +64,7 @@ flutter:
 
   assets:
     - assets/fonts/OFL-NotoSansBengali.txt
+    - assets/fonts/OFL-Amiri-Inter-Playfair.txt
     - assets/images/
     - assets/images/tiles/
     - assets/audio/

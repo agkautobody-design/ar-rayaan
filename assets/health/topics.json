@@ -190,7 +190,7 @@
           "retrievedOn": "2026-12-04"
         },
         {
-          "claim": "In a 2022 randomised crossover trial, 30 overweight men aged 40 to 80 prayed within 10 minutes after lunch and dinner for 4 weeks, and before the meals for another 4 weeks. After-meal prayer was linked with body weight 3.3 kg lower and body fat about 3.6 points lower than before-meal prayer. It compared timing, not prayer against no prayer; the authors did not measure effort, tables had inconsistencies, and women were not included.",
+          "claim": "In a 2022 randomised crossover trial, 30 overweight adults aged 40 to 80 (women were not included) prayed within 10 minutes after lunch and dinner for 4 weeks, and before the meals for another 4 weeks. After-meal prayer was linked with body weight 3.3 kg lower and body fat about 3.6 points lower than before-meal prayer. It compared timing, not prayer against no prayer; the authors did not measure effort, tables had inconsistencies.",
           "direction": "supports",
           "label": "little",
           "studyType": "Randomised crossover trial",
@@ -297,7 +297,7 @@
       ],
       "findings": [
         {
-          "claim": "A 2021 scoping review of 21 studies (9 randomised trials, 10 cross-sectional studies, 2 case reports) found miswak removed plaque and improved gum health about as well as a toothbrush. In one cross-sectional study of 144 siwak users and 216 brushers, gingivitis scores were lower with siwak. Gum recession and attachment loss were reported more often in some siwak users, which the authors link to hard scrubbing, hard fibres and how often it is used. The review had no formal quality rating and the trials were small.",
+          "claim": "A 2021 scoping review of 21 studies (9 randomised trials, 10 cross-sectional studies, 2 case reports) found miswak removed plaque and improved gum health about as well as a toothbrush. In one cross-sectional study of 144 siwak users and 216 brushers, gingivitis scores were lower with siwak. Gum recession and attachment loss were reported more often in siwak users, which the review links to differences in how people clean their teeth; hard fibres and hard scrubbing are suspected, not shown. The review had no formal quality rating and the trials were small.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Scoping review",
@@ -899,7 +899,7 @@
           "retrievedOn": "2026-12-05"
         },
         {
-          "claim": "The CDC says people get trichinellosis from raw or undercooked meat, usually wild game such as bear or wild boar, and that curing, drying, smoking or microwaving alone does not reliably kill the worms. The US sees about 15 confirmed cases a year; about 10,000 are recorded worldwide.",
+          "claim": "The CDC says people get trichinellosis from raw or undercooked meat, often wild game such as bear or wild boar, and it also names raw or undercooked pork, and that curing, drying, smoking or microwaving alone does not reliably kill the worms. The US sees about 15 confirmed cases a year; about 10,000 are recorded worldwide.",
           "direction": "neutral",
           "label": "strong",
           "studyType": "Public health agency page",
@@ -999,7 +999,7 @@
       ],
       "findings": [
         {
-          "claim": "A Cochrane review of 6 trials with 899 children aged 12 months to 18 years found honey probably relieves cough symptoms and night-time cough better than no treatment, and probably better than a placebo or salbutamol when given for up to three days. It was no different from dextromethorphan. Evidence quality was low to moderate, and most children received honey for only one night.",
+          "claim": "A Cochrane review of 6 trials with 899 children aged 12 months to 18 years found honey probably relieves cough symptoms more than a placebo or salbutamol when given for up to three days. There may be little or no difference from dextromethorphan. Evidence quality was low to moderate, and most children received honey for only one night.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Systematic review of randomised trials",
@@ -1322,7 +1322,7 @@
       ],
       "findings": [
         {
-          "claim": "A 2021 systematic review of 5 small trials (about 390 adults with diabetes, one day to 12 weeks, doses from 19 g to 3 dates a day) found dates lowered fasting blood glucose on average (-24.8, 95% CI -34.8 to -14.8) but results for sugar after meals and for HbA1c were neutral. The trials differed a lot and several were at high risk of bias.",
+          "claim": "A 2021 systematic review of 5 small trials (about 390 adults with diabetes, one day to 12 weeks, doses from 19 g to 3 dates a day) found dates lowered fasting blood glucose on average (-24.8, 95% CI -34.8 to -14.8) HbA1c was neutral, and sugar after meals fell in the studies but the pooled result was wide and uncertain. The trials differed a lot and several were at high risk of bias.",
           "direction": "mixed",
           "label": "mixed",
           "studyType": "Systematic review",
@@ -1333,7 +1333,7 @@
           "retrievedOn": "2026-12-05"
         },
         {
-          "claim": "A 2024 review of 48 studies (15 randomised) on dates in late pregnancy found more spontaneous labour (RR 1.32), less induction (RR 0.48), and about 1.3 hours shorter labour, but most studies had a high risk of bias, certainty was low to moderate, and safety data were scarce, with a possible concern for women with diabetes because of the sugar.",
+          "claim": "A 2024 review of 48 studies (15 randomised) on dates in late pregnancy found more spontaneous labour (RR 1.32), less induction (RR 0.48), and a 1.3-hour shorter labour was reported only for dates eaten during labour, from three non-randomised trials, but most studies had a high risk of bias, certainty was low to moderate, and safety data were scarce, with a possible concern for women with diabetes because of the sugar.",
           "direction": "mixed",
           "label": "mixed",
           "studyType": "Systematic review with meta-analysis",
@@ -1856,7 +1856,7 @@
       ],
       "findings": [
         {
-          "claim": "A 2018 systematic review of 28 studies with 2,108 participants (24 to 180 per study), including trials from 1990 to 2017, reported a positive effect of listening to Qur'an recitation on anxiety across hospitals, schools and other settings; 22 of them used the State-Trait Anxiety Inventory. The authors rated the quality as low: randomisation was poorly described, only three trials hid group allocation, none blinded participants, and nearly all studies were in Iran and other Muslim-majority countries. No pooled numbers are given, so the size of the effect is unknown.",
+          "claim": "A 2018 systematic review of 28 studies with 2,108 participants (24 to 180 per study), from a search covering 1990 to 2017, reported a positive effect of listening to Qur'an recitation on anxiety across hospitals, schools and other settings; 22 of them used the State-Trait Anxiety Inventory. The authors rated the quality as low: randomisation was poorly described, only three trials hid group allocation, the studies gave no information on blinding, and the review focused on studies done in Iran and found none from other Islamic countries. No pooled numbers are given, so the size of the effect is unknown.",
           "direction": "supports",
           "label": "promising",
           "studyType": "Systematic review (28 trials)",
@@ -2972,7 +2972,7 @@
           "retrievedOn": "2026-12-05"
         },
         {
-          "claim": "Students and staff in Saudi Arabia and Egypt who prayed had less S. aureus growth in the nose (a lower density, p < 0.001). The share who carried the germ at all was 38% of those who prayed and 62% of those who did not, and that difference was not statistically significant.",
+          "claim": "Students and staff in Saudi Arabia and Egypt who prayed (200 people, compared with 100 who did not) had a lower density of S. aureus in the nose (p < 0.001).",
           "direction": "mixed",
           "label": "observational",
           "studyType": "Cross-sectional study",
@@ -3234,7 +3234,7 @@
       ],
       "findings": [
         {
-          "claim": "In 33 people with diabetes in Japan, those with athlete's foot (17 people) had more soap or dirt left on their feet after washing than those without it. The study shows washing well and rinsing off matters. It was not about wudu.",
+          "claim": "In 33 people with diabetes in Japan, those with athlete's foot (17 people) had more of a test cream (standing in for soap) left on their feet after washing than those without it: 65% vs 25% between the toes. The study shows washing well and rinsing off matters. It was not about wudu.",
           "direction": "supports",
           "label": "little",
           "studyType": "Cross-sectional study (33 people with diabetes)",
@@ -3373,7 +3373,7 @@
       ],
       "findings": [
         {
-          "claim": "In 42 healthy medical students (22 men, 20 women), blood flow speed in a large artery at the back of the brain was about 23% faster in prostration than sitting (39.25 to 50 cm/s, p < 0.05). The authors suggest it may help older people and stroke patients; that was not tested.",
+          "claim": "In 42 healthy medical students (22 men, 20 women), blood flow speed in a large artery at the back of the brain was faster in prostration than sitting, 39.25 to 50 cm/s (the paper states 23%, but its own averages work out to about 27%; p < 0.05). The authors suggest it may help older people and stroke patients; that was not tested.",
           "direction": "supports",
           "label": "little",
           "studyType": "Ultrasound measurement study (42 people)",
@@ -3384,7 +3384,7 @@
           "retrievedOn": "2026-12-05"
         },
         {
-          "claim": "A review says prostration is the only position of prayer where the head is lower than the heart, so it may bring more blood to the head and possibly help memory and concentration. The authors say this is speculation. A small study of 7 adults found the back muscles contract and relax in balance in bowing and prostration. The review gives no safety guidance for people with knee problems or pregnancy.",
+          "claim": "A review says prostration is the only position of prayer where the head is lower than the heart, so it may bring more blood to the head and possibly help memory and concentration. The authors only say it may help; it was not tested. A small study of 7 adults found the back muscles contract and relax in balance in bowing and prostration. The review gives no safety guidance for people with knee problems or pregnancy.",
           "direction": "mixed",
           "label": "little",
           "studyType": "Narrative review",
@@ -3760,7 +3760,7 @@
       ],
       "findings": [
         {
-          "claim": "A mini-review of clinical studies reports that prayer is linked with less anxiety and depression and more hope and endurance. It describes relationships, not proof of cause, and most of the studies were small.",
+          "claim": "A mini-review of clinical studies reports that prayer is linked with less anxiety and depression and more hope and endurance. The abstract gives no study sizes and does not say whether cause was tested, so treat these as links.",
           "direction": "supports",
           "label": "observational",
           "studyType": "Mini-review of clinical studies",

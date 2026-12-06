@@ -48,6 +48,11 @@ void main() {
       yield LicenseEntryWithLineBreaks(<String>['Noto Sans Bengali (font)'],
           await rootBundle.loadString('assets/fonts/OFL-NotoSansBengali.txt'));
     });
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks(
+          <String>['Amiri, Inter and Playfair Display (fonts)'],
+          await rootBundle.loadString('assets/fonts/OFL-Amiri-Inter-Playfair.txt'));
+    });
     AppErrorHandling.install();
     try {
       await _start();
