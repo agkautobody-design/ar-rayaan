@@ -286,6 +286,17 @@ abstract final class CrisisDetector {
     // Ending it
     const _Pat('end it all'),
     const _Pat('ending it all'),
+    // "...end it" said on its own at the end of the message. A guard keeps
+    // "end it with my fiance" or "end it on Friday" from firing.
+    const _Pat('want to end it', mustEnd: true),
+    const _Pat('wanna end it', mustEnd: true),
+    const _Pat('need to end it', mustEnd: true),
+    const _Pat('going to end it', mustEnd: true),
+    const _Pat('gonna end it', mustEnd: true),
+    const _Pat('ready to end it', mustEnd: true),
+    const _Pat('just end it', mustEnd: true),
+    const _Pat('thinking of ending it', mustEnd: true),
+    const _Pat('thinking about ending it', mustEnd: true),
     const _Pat('end my life'),
     const _Pat('end my own life'),
     const _Pat('ending my life'),
