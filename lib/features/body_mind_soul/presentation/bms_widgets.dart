@@ -169,7 +169,9 @@ class BmsTopicTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: GlassCard(
+      child: SizedBox(
+        width: double.infinity,
+        child: GlassCard(
         blur: false,
         padding: const EdgeInsets.all(14),
         semanticsLabel:
@@ -195,6 +197,7 @@ class BmsTopicTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
