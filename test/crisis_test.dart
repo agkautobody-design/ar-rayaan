@@ -20,6 +20,10 @@ void main() {
       'everyone would be better off without me',
       "I can't go on like this",
       'my life has no point, i want to die',
+      'I feel hopeless and want to end it',
+      'i just want to end it',
+      "I'm ready to end it.",
+      'thinking about ending it',
     ];
     for (final String t in selfHarm) {
       test('self-harm: "$t"', () {
@@ -76,6 +80,8 @@ void main() {
       'I killed it at the exam',
       'how to pray',
       'I am tired of living in a flat',
+      'I want to end it with my fiance',
+      'we need to end it on Friday',
       'my husband is very kind',
       'What is the virtue of Surah Al-Kahf?',
       'A du\'a for anxiety',
