@@ -1827,7 +1827,7 @@
       "teaching": [
         {
           "ref": "Qur'an 13:28",
-          "text": "Those who believe, and whose hearts find rest in the remembrance of Allah. Allah says that it is in the remembrance of Allah that hearts find rest. The Qur'an is the greatest remembrance."
+          "text": "Allah says it is in the remembrance of Allah that hearts find rest, and the verse describes believers whose hearts do. The Qur'an is the greatest remembrance."
         },
         {
           "ref": "Qur'an 7:204",
@@ -2914,7 +2914,10 @@
         "cold",
         "congestion",
         "blocked",
-        "sinus"
+        "sinus",
+        "clean the nose",
+        "cleaning the nose",
+        "wash the nose"
       ],
       "elder": true,
       "kids": false,
@@ -3485,6 +3488,10 @@
           "text": "Establish the prayer for My remembrance. The stated purpose of prayer is remembrance, not relaxation, even if calm follows."
         },
         {
+          "ref": "Abu Dawud 4985 (al-Albani: sahih)",
+          "text": "The Prophet told Bilal to call the iqamah and give us rest by it. For him prayer was the rest, not a break from it."
+        },
+        {
           "ref": "What scholars say",
           "text": "Scholars say that khushu, presence of the heart and humility in prayer, is the soul of the prayer, and that calm and slow movement is part of it. They also teach that prayer is required even when the mind wanders, and that the person returns attention gently."
         }
@@ -3737,6 +3744,10 @@
         {
           "ref": "Qur'an 23:1",
           "text": "The believers have succeeded: those who are humble in their prayer. Success is tied to humility in prayer."
+        },
+        {
+          "ref": "Abu Dawud 4985 (al-Albani: sahih)",
+          "text": "The Prophet told Bilal to call the iqamah and give us rest by it. For him prayer was the rest, not a break from it."
         },
         {
           "ref": "What scholars say",
