@@ -78,7 +78,7 @@ class _KidCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: GlassCard(
+      child: SizedBox(width: double.infinity, child: GlassCard(
         blur: false,
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -99,7 +99,7 @@ class _KidCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

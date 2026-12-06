@@ -86,7 +86,7 @@ class BmsCourseScreen extends ConsumerWidget {
       for (final BmsCourseDay c in d.course)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: GlassCard(
+          child: SizedBox(width: double.infinity, child: GlassCard(
             blur: false,
             padding: const EdgeInsets.all(14),
             semanticsLabel:
@@ -113,7 +113,7 @@ class BmsCourseScreen extends ConsumerWidget {
                 const Icon(Icons.chevron_right, color: AppColors.gold),
               ],
             ),
-          ),
+          )),
         ),
       const BmsNotAdvice(),
     ];

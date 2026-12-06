@@ -44,7 +44,7 @@ class BmsKhutbahListScreen extends ConsumerWidget {
                     for (final BmsKhutbah x in d.items)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: GlassCard(
+                        child: SizedBox(width: double.infinity, child: GlassCard(
                           blur: false,
                           padding: const EdgeInsets.all(14),
                           semanticsLabel:
@@ -63,7 +63,7 @@ class BmsKhutbahListScreen extends ConsumerWidget {
                                   style: AppText.caption.copyWith(fontSize: 12)),
                             ],
                           ),
-                        ),
+                        )),
                       ),
                   ],
                 ),
