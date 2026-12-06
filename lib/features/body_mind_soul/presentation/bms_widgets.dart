@@ -228,7 +228,6 @@ class BmsPill extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
           child: Container(
-            alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               color: selected
@@ -241,12 +240,15 @@ class BmsPill extends StatelessWidget {
                     : AppColors.sand.withValues(alpha: 0.35),
               ),
             ),
-            child: Text(
-              label,
-              style: AppText.body.copyWith(
-                fontSize: 14,
-                color: selected ? AppColors.goldLight : AppColors.sand,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                label,
+                style: AppText.body.copyWith(
+                  fontSize: 14,
+                  color: selected ? AppColors.goldLight : AppColors.sand,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
               ),
             ),
           ),
