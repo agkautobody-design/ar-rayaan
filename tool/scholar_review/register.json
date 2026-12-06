@@ -94422,7 +94422,7 @@
    "where_in_app": "Body, Mind and Soul > Prayer and the heart (/body-mind-soul/topic?id=salah-heart)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-heart']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 13:28; Qur'an 20:14; What scholars say), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 13:28; Qur'an 20:14; Abu Dawud 4985 (al-Albani: sahih); What scholars say), 3 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
@@ -94478,7 +94478,7 @@
    "where_in_app": "Body, Mind and Soul > Prayer and a settled mind (/body-mind-soul/topic?id=salah-mind)",
    "file": "assets/health/topics.json",
    "key": "topics[id='salah-mind']",
-   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
+   "what_to_review": "Teaching in plain words (Qur'an 2:45; Qur'an 20:14; Qur'an 23:1; Abu Dawud 4985 (al-Albani: sahih); What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz.",
    "why_flagged": "Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as the reason for a ruling.",
    "reviewer_type": "Clinician (Sakina and health content)",
    "also_reviewers": [
