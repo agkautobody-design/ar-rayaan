@@ -196,3 +196,13 @@ Why: the community mosque list, events, reports and the Majlis refuse reads and 
 Before you do step 4: publishing replaces every rule in the project with the repo file. The file was reviewed and statically tested but never run against the Firestore emulator. If you want it run first, say so.
 
 The quicker manual way is still Firebase console, Firestore Database, Rules, paste `firestore.rules` from main, Publish.
+
+## 26. Confirm where the pictures, sounds and games art came from (6 Dec 2026 copyright check)
+
+The repository records no source or licence for these files, and the files carry no author or licence tags. Claude cannot work out the rights from the files alone:
+
+- `assets/audio/ambient.mp3` (the splash soundscape).
+- `assets/audio/adhan_mecca.mp3`: the code comment says "MIT-licensed Muezzin recording", but the project and licence are not written down. Write the repository name and its licence file here.
+- `assets/images/` (backgrounds, splash, avatar, tiles), `assets/story_art/` (149 pictures) and `assets/games/art`, `maze`, `jigsaw`, `ludo`, `pattern`, `rites`: confirm each set was made by you or your designer, or generated for you, or licensed, and write which.
+
+Fonts are covered: Amiri, Inter and Playfair Display are SIL Open Font Licence; their notices are now in the app's licences page together with Noto Sans Bengali.
