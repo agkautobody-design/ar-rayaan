@@ -7,7 +7,6 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_typography.dart';
-import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../application/bms_providers.dart';
@@ -74,7 +73,7 @@ class _BmsListScreenState extends ConsumerState<BmsListScreen> {
     final AsyncValue<BmsData> data = ref.watch(bmsDataProvider);
     final String title = _pillar == null ? 'All topics' : _pillar!.title;
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),

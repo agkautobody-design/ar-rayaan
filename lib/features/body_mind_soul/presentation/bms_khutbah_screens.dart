@@ -10,7 +10,6 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/gold_button.dart';
-import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../application/bms_providers.dart';
@@ -26,7 +25,7 @@ class BmsKhutbahListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<BmsKhutbahs> k = ref.watch(bmsKhutbahsProvider);
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
@@ -88,7 +87,7 @@ class BmsKhutbahScreen extends ConsumerWidget {
     final AsyncValue<BmsKhutbahs> k = ref.watch(bmsKhutbahsProvider);
     final BmsData? topics = ref.watch(bmsDataProvider).valueOrNull;
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),

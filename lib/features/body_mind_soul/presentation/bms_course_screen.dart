@@ -11,7 +11,6 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/gold_button.dart';
 import '../../../app/theme/widgets/icon_tile.dart';
-import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../application/bms_providers.dart';
@@ -30,7 +29,7 @@ class BmsCourseScreen extends ConsumerWidget {
     final AsyncValue<BmsData> data = ref.watch(bmsDataProvider);
     final BmsProgress progress = ref.watch(bmsProgressProvider);
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: data.when(
             loading: () => ListView(

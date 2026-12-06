@@ -119,6 +119,14 @@
   "note": "Sa'd: seven dates from between the two lava plains each morning, no poison until evening. Used in the dates card.",
   "verdict": "ok"
  },
+ "muslim:2216": {
+  "checked": "2026-12-06",
+  "correct": "",
+  "grade": "sahih",
+  "grader": "Sahih Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "note": "Aisha: talbina gives comfort to the aggrieved heart and lessens grief. Used in the barley and talbina card.",
+  "verdict": "ok"
+ },
  "muslim:258": {
   "checked": "2026-12-05",
   "correct": "",

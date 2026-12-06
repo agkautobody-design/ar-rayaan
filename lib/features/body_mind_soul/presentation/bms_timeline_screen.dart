@@ -6,7 +6,6 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme/app_typography.dart';
-import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../application/bms_providers.dart';
@@ -21,7 +20,7 @@ class BmsTimelineScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<BmsTimeline> t = ref.watch(bmsTimelineProvider);
     return Scaffold(
-      body: ScenicScaffold.pattern(
+      body: BmsScaffold(
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),

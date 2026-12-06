@@ -12,7 +12,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 
 ## Totals
 
-**6889 items.** High priority: 1442. Normal: 4386. Low: 1061.
+**6890 items.** High priority: 1442. Normal: 4387. Low: 1061.
 
 ### By area
 
@@ -38,13 +38,13 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Prayer times, qibla, Hijri calendar, observances | 41 | 37 |
 | Qur'an text, translation, transliteration, licences | 11 | 6 |
 | Games and quizzes with religious content | 14 | 9 |
-| UI labels and crisis phrases in Arabic, Bangla, Urdu | 245 | 125 |
+| UI labels and crisis phrases in Arabic, Bangla, Urdu | 246 | 125 |
 | Privacy, terms, children's privacy, community rules | 10 | 10 |
 | Noor, share cards, Home daily cards | 43 | 0 |
 | Nasheeds and audio | 5 | 2 |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 2411 | 153 |
 | Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) | 38 | 35 |
-| **Total** | **6889** | **1442** |
+| **Total** | **6890** | **1442** |
 
 ### By reviewer type
 
@@ -55,7 +55,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Women's scholar | 151 | 98 |
 | Arabic / tajweed / qira'at specialist | 553 | 196 |
 | Clinician (Sakina and health content) | 1318 | 252 |
-| Native speaker (ar / bn / ur) | 281 | 13 |
+| Native speaker (ar / bn / ur) | 282 | 13 |
 | Privacy lawyer | 15 | 20 |
 | Rights holder / licensing (not a scholar) | 6 | 2 |
 | App owner (product wording and voice, not a scholar) | 797 | 0 |
@@ -86,7 +86,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 | Prayer times, qibla, Hijri calendar, observances | 10 | 31 |  |  |  |  |  |  |  |
 | Qur'an text, translation, transliteration, licences | 1 | 1 |  | 5 |  |  |  | 4 |  |
 | Games and quizzes with religious content | 13 | 1 |  |  |  |  |  |  |  |
-| UI labels and crisis phrases in Arabic, Bangla, Urdu |  |  |  |  |  | 245 |  |  |  |
+| UI labels and crisis phrases in Arabic, Bangla, Urdu |  |  |  |  |  | 246 |  |  |  |
 | Privacy, terms, children's privacy, community rules |  |  |  |  |  |  | 10 |  |  |
 | Noor, share cards, Home daily cards | 43 |  |  |  |  |  |  |  |  |
 | Nasheeds and audio | 1 | 2 |  | 1 |  |  |  | 1 |  |
@@ -156,10 +156,10 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 1168 items (118 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
 - Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json): 38 items (35 high). Ids start with `bms.alcohol`, `bms.barley-talbina`, `bms.black-seed`, `bms.breastfeeding`, `bms.charity-giving`, `bms.cold-water-ghusl`.
 
-### Native speaker (ar / bn / ur) (281 lead, 13 also)
+### Native speaker (ar / bn / ur) (282 lead, 13 also)
 
 - Sakina rooms, feelings, safety copy, health: 1 items (0 high). Ids start with `academy.letters-age-fit`.
-- UI labels and crisis phrases in Arabic, Bangla, Urdu: 245 items (125 high). Ids start with `i18n.elder-doors`, `lang.app-locale`, `lang.arb`, `lang.crisis`, `lang.elder-rtl`, `lang.label`.
+- UI labels and crisis phrases in Arabic, Bangla, Urdu: 246 items (125 high). Ids start with `i18n.elder-doors`, `lang.app-locale`, `lang.arb`, `lang.crisis`, `lang.elder-rtl`, `lang.label`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 35 items (35 high). Ids start with `support.alcohol`, `support.checkin`, `support.child_abuse`, `support.domestic_abuse`, `support.drugs`, `support.gambling`.
 
 ### Privacy lawyer (15 lead, 20 also)
@@ -4476,7 +4476,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 
 ### UI labels and crisis phrases in Arabic, Bangla, Urdu
 
-245 items, 125 high priority. Area key `languages`.
+246 items, 125 high priority. Area key `languages`.
 
 | Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
 |---|---|---|---|---|---|---|
@@ -4704,6 +4704,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `lang.crisis.114` | Hadi / Sakina crisis detector (fires the help-line card) | Crisis phrase in Bengali script: "খিঁচুনি" (normalised form, no vowel marks): is it natural, does it catch what a speaker would write, and does it avoid common idioms? | Crisis phrases in ar/ur/bn were written without a native speaker; a missed crisis costs far more than a needless card (crisis_detector.dart design rules). OWNER_ACTIONS item 4: native speakers for non-English crisis phrases. | Native speaker + Clinician | high | docs/OWNER_ACTIONS.md item 4; crisis_detector.dart |
 | `lang.crisis.115` | Hadi / Sakina crisis detector (fires the help-line card) | Crisis phrase in Bengali script: "খিচুনি" (normalised form, no vowel marks): is it natural, does it catch what a speaker would write, and does it avoid common idioms? | Crisis phrases in ar/ur/bn were written without a native speaker; a missed crisis costs far more than a needless card (crisis_detector.dart design rules). OWNER_ACTIONS item 4: native speakers for non-English crisis phrases. | Native speaker + Clinician | high | docs/OWNER_ACTIONS.md item 4; crisis_detector.dart |
 | `lang.crisis.116` | Hadi / Sakina crisis detector (fires the help-line card) | Crisis phrase in Bengali script: "শ্বাস নিচ্ছে না" (normalised form, no vowel marks): is it natural, does it catch what a speaker would write, and does it avoid common idioms? | Crisis phrases in ar/ur/bn were written without a native speaker; a missed crisis costs far more than a needless card (crisis_detector.dart design rules). OWNER_ACTIONS item 4: native speakers for non-English crisis phrases. | Native speaker + Clinician | high | docs/OWNER_ACTIONS.md item 4; crisis_detector.dart |
+| `lang.phrases.bms` | Arabic, Urdu and Bangla wording of: Body, Mind and Soul screens (labels and buttons only) | Every English / Arabic / Urdu / Bangla row of group "bms" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safety… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | normal | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
 | `lang.phrases.faith` | Arabic, Urdu and Bangla wording of: Faith tab (Explore) and Family Trees | Every English / Arabic / Urdu / Bangla row of group "faith" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safet… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | normal | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
 | `lang.phrases.hadi` | Arabic, Urdu and Bangla wording of: Hadi screen chrome (header, menus, composer, report and AI-account sheets) | Every English / Arabic / Urdu / Bangla row of group "hadi" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safety… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | high | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
 | `lang.phrases.more` | Arabic, Urdu and Bangla wording of: Qur’an bookmarks and reciter labels, Sakina hub, handout | Every English / Arabic / Urdu / Bangla row of group "more" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safety… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | normal | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
@@ -7245,7 +7246,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `bms.pork` | Body, Mind and Soul > Pork (/body-mind-soul/topic?id=pork) | Teaching in plain words (Qur'an 2:173; Qur'an 5:3; Qur'an 6:145; Bukhari 2236; What scholars say; Why it is forbidden; Hard cases), 4 research findings with sources, the caution, what research does n… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar, Fiqh scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.honey` | Body, Mind and Soul > Honey (/body-mind-soul/topic?id=honey) | Teaching in plain words (Qur'an 16:68-69; Bukhari 5684; Bukhari 5716; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-ques… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.black-seed` | Body, Mind and Soul > Black seed (Nigella sativa) (/body-mind-soul/topic?id=black-seed) | Teaching in plain words (Bukhari 5688; What scholars say; Why it matters), 1 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
-| `bms.barley-talbina` | Body, Mind and Soul > Barley and talbina (/body-mind-soul/topic?id=barley-talbina) | Teaching in plain words (Bukhari 5417; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
+| `bms.barley-talbina` | Body, Mind and Soul > Barley and talbina (/body-mind-soul/topic?id=barley-talbina) | Teaching in plain words (Bukhari 5417; Muslim 2216; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-question quiz. | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.dates` | Body, Mind and Soul > Dates (/body-mind-soul/topic?id=dates) | Teaching in plain words (Qur'an 19:23-26; Bukhari 953; Bukhari 5445; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-today line and the 3-quest… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.eating-thirds` | Body, Mind and Soul > Eating in thirds (/body-mind-soul/topic?id=eating-thirds) | Teaching in plain words (Tirmidhi 2380, graded hasan by al-Tirmidhi; Qur'an 7:31; What scholars say), 0 research findings with sources, the caution, what research does not show, the try-today line an… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
 | `bms.sleep-fajr` | Body, Mind and Soul > Sleep and Fajr (/body-mind-soul/topic?id=sleep-fajr) | Teaching in plain words (Qur'an 78:9; Qur'an 25:47; Bukhari 568; Muslim 681; Bukhari 1153; What scholars say), 2 research findings with sources, the caution, what research does not show, the try-toda… | Health information next to worship. Every finding carries a source link and one of five evidence labels, but no named clinician has checked the wording and no named scholar has checked the teaching paraphrase. Worship comes first and health is never given as… | Clinician + Hadith / aqidah scholar | high | assets/health/topics.json; Healthy_Living_Module_Research_and_Design |
