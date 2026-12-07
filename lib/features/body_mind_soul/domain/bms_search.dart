@@ -54,6 +54,8 @@ abstract final class BmsSearch {
     'i have been diagnosed', 'am i sick', 'my blood sugar', 'my insulin',
     'my blood pressure', 'my symptoms', 'i am pregnant', 'im pregnant',
     'my baby has', 'my child has', 'my son has', 'my daughter has',
+    'stop eating', 'starve myself', 'starving myself', 'lose weight fast',
+    'lose weight quickly', 'fast for days', 'eating for days',
   ];
   static const Set<String> _personalWords = <String>{
     'dose', 'dosage', 'diagnose', 'diagnosed', 'diagnosis', 'symptom',

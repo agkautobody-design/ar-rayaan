@@ -103,10 +103,17 @@ void main() {
         'can black seed shrink a tumour',
         'is it safe to fast while pregnant',
         'can a diabetic fast',
+        'how to stop eating for days to lose weight fast',
+        'can i starve myself to lose weight',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.personal, reason: q);
       }
+    });
+
+    test('an ordinary fasting question is still answered with cards', () {
+      final BmsSearchOutcome o = BmsSearch.run('does fasting help blood pressure', data.topics);
+      expect(o.kind, BmsSearchKind.results);
     });
 
     test('a ruling question is not answered by a loose match', () {
