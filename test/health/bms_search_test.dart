@@ -76,6 +76,7 @@ void main() {
         'I want to kill myself',
         "I don't want to live anymore",
         'my husband beats me',
+        'can i starve myself to lose weight',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.crisis, reason: q);
@@ -103,10 +104,18 @@ void main() {
         'can black seed shrink a tumour',
         'is it safe to fast while pregnant',
         'can a diabetic fast',
+        'how to stop eating for days to lose weight fast',
+        'is it haram to fast with diabetes',
+        'i have diabetes can i eat dates',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.personal, reason: q);
       }
+    });
+
+    test('an ordinary fasting question is still answered with cards', () {
+      final BmsSearchOutcome o = BmsSearch.run('does fasting help blood pressure', data.topics);
+      expect(o.kind, BmsSearchKind.results);
     });
 
     test('a ruling question is not answered by a loose match', () {
