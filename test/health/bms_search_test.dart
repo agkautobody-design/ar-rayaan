@@ -105,6 +105,8 @@ void main() {
         'can a diabetic fast',
         'how to stop eating for days to lose weight fast',
         'can i starve myself to lose weight',
+        'is it haram to fast with diabetes',
+        'i have diabetes can i eat dates',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.personal, reason: q);

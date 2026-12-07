@@ -56,6 +56,7 @@ abstract final class BmsSearch {
     'my baby has', 'my child has', 'my son has', 'my daughter has',
     'stop eating', 'starve myself', 'starving myself', 'lose weight fast',
     'lose weight quickly', 'fast for days', 'eating for days',
+    'with diabetes', 'have diabetes', 'has diabetes', 'i have high',
   ];
   static const Set<String> _personalWords = <String>{
     'dose', 'dosage', 'diagnose', 'diagnosed', 'diagnosis', 'symptom',
