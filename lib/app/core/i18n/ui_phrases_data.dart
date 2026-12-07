@@ -926,6 +926,11 @@ const Map<String, List<String>> _pBms = <String, List<String>>{
   'The teaching came about 1,400 years before this research.': <String>['جاء التعليم قبل هذا البحث بنحو ١٬٤٠٠ سنة.', 'یہ تعلیم اس تحقیق سے تقریباً 1,400 سال پہلے آئی۔', 'এই শিক্ষা এই গবেষণার প্রায় ১,৪০০ বছর আগে এসেছিল।'],
   'The teaching came about 1,410 years before this research.': <String>['جاء التعليم قبل هذا البحث بنحو ١٬٤١٠ سنة.', 'یہ تعلیم اس تحقیق سے تقریباً 1,410 سال پہلے آئی۔', 'এই শিক্ষা এই গবেষণার প্রায় ১,৪১০ বছর আগে এসেছিল।'],
   'The teaching did not claim this. It is shown so it is not mistaken for a claim.': <String>['لم يدّعِ التعليم هذا. يُعرض حتى لا يُظن أنه ادعاء.', 'تعلیم نے یہ دعویٰ نہیں کیا۔ اسے اس لیے دکھایا گیا ہے کہ اسے دعویٰ نہ سمجھا جائے۔', 'শিক্ষা এটি দাবি করেনি। এটি দেখানো হয়েছে যাতে একে দাবি বলে ভুল না বোঝা হয়।'],
+  'Mark this day done': <String>['علّم هذا اليوم منجزًا', 'اس دن کو مکمل کریں', 'এই দিনকে সম্পন্ন করুন'],
+  'Marked done. Tap to undo': <String>['تم وضع علامة الإنجاز. اضغط للتراجع', 'مکمل نشان لگ گیا۔ واپس کرنے کے لیے ٹیپ کریں', 'সম্পন্ন চিহ্নিত। ফিরিয়ে নিতে ট্যাপ করুন'],
+  'Read': <String>['اقرأ', 'پڑھیں', 'পড়ুন'],
+  'Think about it': <String>['تأمّل في ذلك', 'اس پر غور کریں', 'এ নিয়ে ভাবুন'],
+  'Try today': <String>['جرّب اليوم', 'آج آزمائیں', 'আজ করে দেখুন'],
 };
 
 const Map<String, List<String>> kUiPhrases = <String, List<String>>{
