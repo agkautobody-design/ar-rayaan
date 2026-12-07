@@ -1371,7 +1371,7 @@
             "Big rise"
           ],
           "answer": 0,
-          "why": "Fasting and after-meal glucose fell, and HbA1c did not change."
+          "why": "Fasting glucose fell on average and HbA1c was neutral. Sugar after meals fell in the studies, but the pooled result was uncertain."
         },
         {
           "q": "What did the pregnancy review conclude?",
@@ -1381,7 +1381,7 @@
             "Dates are harmful"
           ],
           "answer": 1,
-          "why": "The authors said the evidence is not strong enough."
+          "why": "Certainty was low to moderate, most studies had a high risk of bias, and safety data were scarce."
         },
         {
           "q": "Who should count dates in a meal plan?",
