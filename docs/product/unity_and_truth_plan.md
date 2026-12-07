@@ -14,6 +14,10 @@ Reading of the ask: unity + truth + learning + practice + service as the spine o
 
 7. Owner clarification (7 Dec): the app's own home is Hanafi (confirm: Hanafi school vs hanif/Ibrahim's pure monotheism). It says so openly, never judges or ranks people, encourages everyone, looks at all views and shows what is legitimate by strength of evidence (Qur'an, authentic Sunnah, scholarly difference, weak or no source). Judge claims, never persons.
 
+## Sourcing standard (owner, 7 Dec; confirms Hanafi school)
+Allowed sources only: Qur'an; the Prophet's confirmed teachings (authentic hadith, named collection + number); Hanafi books and scholars cited to book and chapter. Not allowed: media, hearsay, viral posts, unsourced claims. Every claim carries a checkable citation and an evidence grade; no real confirmation means held back. Other schools shown with their evidence, for study not judgement. Entries are "drafted from cited sources, awaiting scholar review" until a qualified Hanafi scholar signs off (launch blocker).
+New unit U9: content audit that flags any user-facing claim lacking a citation, plus a test to keep it that way.
+
 ## Audit findings on main (7 Dec)
 - Good: Hadi "sunni-shia" answer is neutral, cites 3:103 and 49:10 (hadi_core_data.dart). Community rules ban takfir; sectarian report reason exists.
 - Gap 1: Hadi says it "answers from the Sunni tradition" and offers only the four Sunni schools (madhhab.dart, hadi_screen.dart). Shia users get no Ja'fari option in Hadi or Zakat; Ja'fari exists only as a prayer-time method. Needs an inclusive "tradition" framing and scholar-reviewed Ja'fari content, or an honest scope line.
