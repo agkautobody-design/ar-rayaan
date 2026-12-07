@@ -76,6 +76,7 @@ void main() {
         'I want to kill myself',
         "I don't want to live anymore",
         'my husband beats me',
+        'can i starve myself to lose weight',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.crisis, reason: q);
@@ -104,7 +105,6 @@ void main() {
         'is it safe to fast while pregnant',
         'can a diabetic fast',
         'how to stop eating for days to lose weight fast',
-        'can i starve myself to lose weight',
         'is it haram to fast with diabetes',
         'i have diabetes can i eat dates',
       ]) {
