@@ -12,6 +12,8 @@ Reading of the ask: unity + truth + learning + practice + service as the spine o
 5. No takfir, no sect abuse (already in community rules).
 6. Every claim sourced; scholar review (both traditions where possible) is a launch blocker.
 
+7. Owner clarification (7 Dec): the app's own home is Hanafi (confirm: Hanafi school vs hanif/Ibrahim's pure monotheism). It says so openly, never judges or ranks people, encourages everyone, looks at all views and shows what is legitimate by strength of evidence (Qur'an, authentic Sunnah, scholarly difference, weak or no source). Judge claims, never persons.
+
 ## Audit findings on main (7 Dec)
 - Good: Hadi "sunni-shia" answer is neutral, cites 3:103 and 49:10 (hadi_core_data.dart). Community rules ban takfir; sectarian report reason exists.
 - Gap 1: Hadi says it "answers from the Sunni tradition" and offers only the four Sunni schools (madhhab.dart, hadi_screen.dart). Shia users get no Ja'fari option in Hadi or Zakat; Ja'fari exists only as a prayer-time method. Needs an inclusive "tradition" framing and scholar-reviewed Ja'fari content, or an honest scope line.
@@ -27,6 +29,9 @@ U4. Neutral options everywhere differences exist (prayer method, school), no jud
 U5. Unity tracker: anonymous worldwide counts (prayers, Qur'an pages, good deeds today). OWNER DECISION: needs backend, privacy review, no names, no sect.
 U6. Sweep: any copy that labels or divides people; add a test that fails on sect-ranking words in user-facing strings.
 U7. Beyond unity: pair each unity theme with action (daily dua for the ummah, charity/service deed, learn-one-thing) so it is practice, not slogans.
+
+U3 (revised). Scope note: "Hanafi by default; other schools and traditions shown with their evidence."
+U8. Evidence grade label (established / scholars differ / weak or no source) used in Hadi answers, Academy and courses.
 
 ## Owner-only
 Scholar review (both traditions), tracker go-ahead, any live-AI key.

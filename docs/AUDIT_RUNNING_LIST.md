@@ -109,6 +109,7 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [ ] U5 Unity tracker (owner decision)
 - [ ] U6 Sweep for dividing copy plus guard test
 - [ ] U7 Pair unity with action (dua, service, learn)
+- [ ] U8 Evidence grade label across the app
 
 ## H. Log
 - 6 Dec (fifth blocked run): no built-in browser tools (ToolSearch finds none), add_repo tool not offered (repo already cloned), and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still C (Wasia the AI teacher). Needs a run with the built-in browser and the site allowed.
