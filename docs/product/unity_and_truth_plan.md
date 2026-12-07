@@ -39,3 +39,25 @@ U8. Evidence grade label (established / scholars differ / weak or no source) use
 
 ## Owner-only
 Scholar review (both traditions), tracker go-ahead, any live-AI key.
+
+## How to build the sourcing standard into the whole app (research, 7 Dec)
+
+Already exists (do not rebuild): CI gates for Qur'an refs vs assets/quran/quran.json and quote text (tool/quran_ref_check.py), hadith citation verdicts (tool/hadith_check.py, tool/hadith_verdicts/), support-pack validator with evidenceLevel, daily-content check, scholar review register (6890 open items), ScholarReviewNote widget (lib/app/core/scholar_review.dart, ~64 files), V3Step label/source/review, story sourceLabel/sources, quiz source/evidence.
+
+Real gaps:
+1. No shared evidence grade. Three different vocabularies: V3 label [Established]/[Interpretive]/[Reflection], story sourceLabel, support-pack evidenceLevel. Nothing maps to the owner's three grades.
+2. Missing citations: Hadi core (CoreEntry has no source field; ~600 entries, sources only inside answer prose), Feelings (24), Health then_now/khutbahs/topics (19), static school pages (Seerah, History, Hisn, Hajj-Umrah, Hadith school), hadith_quiz grade, ~half of V3 steps.
+3. No Hanafi book+chapter format or checker; no bundled hadith collection (only hand-made verdicts), so numbers cannot be verified offline.
+4. Existing gates catch malformed refs, not MISSING refs.
+5. No scholar sign-off anywhere (kScholarSignoffs empty).
+
+Design (one vocabulary, one widget, one gate):
+- D1 EvidenceGrade enum: established | scholarsDiffer | weakOrNoSource (+ pending-review flag, separate from grade). Map existing labels onto it in one file (lib/app/core/evidence.dart) so old data keeps working.
+- D2 EvidenceChip widget: grade + tappable citations (ayah, hadith, Hanafi book) + review state. Built by extending ScholarReviewNote, so every screen that has the note gets it. Render in V3 step renderer, story reader, Hadi answers, quizzes, daily cards.
+- D3 Citation format: "Qur'an 3:103", "Bukhari 1", "Hidayah, Kitab al-Salah, ch. N". Add Hanafi book+chapter parser and a verdict file (tool/hanafi_verdicts/) modelled on hadith_verdicts.
+- D4 Gate for MISSING: new tool/evidence_check.py that walks every content file and fails CI when a claim-bearing item has no citation or grade, with a ratchet baseline (current gaps listed, count may only go down). Add to pr-check.yml with the others.
+- D5 Backfill in order of reach: Hadi core structured sources, V3 steps (the-path first, 35% filled), Feelings, Health, school pages. Anything that cannot be sourced is held back, not shipped.
+- D6 Sign-off: fill kScholarSignoffs only from a real named Hanafi scholar review; chip shows "Reviewed by <name>, <date>" only then.
+- D7 Hadi: answer verifier already limits replies to cited source text; add rule that every claim carries a grade chip.
+
+Order: D1, D2, D4 (ratchet) first, so the standard is enforced before backfill; then D5 by reach; D3 and D6 need owner input (Hanafi books list, scholar).
