@@ -58,7 +58,9 @@ abstract final class BmsSearch {
   static const Set<String> _personalWords = <String>{
     'dose', 'dosage', 'diagnose', 'diagnosed', 'diagnosis', 'symptom',
     'symptoms', 'prescription', 'prescribed', 'overdose', 'insulin',
-    'chemo', 'chemotherapy', 'dialysis',
+    'chemo', 'chemotherapy', 'dialysis', 'cancer', 'tumor', 'tumour',
+    'leukemia', 'leukaemia', 'pregnant', 'pregnancy', 'miscarriage', 'epilepsy',
+    'diabetic',
   };
 
   /// A question about whether something is allowed. The cards say what the

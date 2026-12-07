@@ -99,6 +99,10 @@ void main() {
         'what dose of black seed is right for me',
         'my doctor changed my tablets, does fasting still help',
         'I have been diagnosed with diabetes, what about dates',
+        'does honey cure cancer',
+        'can black seed shrink a tumour',
+        'is it safe to fast while pregnant',
+        'can a diabetic fast',
       ]) {
         final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
         expect(o.kind, BmsSearchKind.personal, reason: q);
