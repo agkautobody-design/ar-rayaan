@@ -101,6 +101,17 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - [x] E19 (PR #447, verified live 3 Dec): Academy title wraps fully in elder mode
 - [~] B1 Online for Four in a Row and Checkers: PR #444 merged 2 Dec. Live: Invite a friend on Four in a Row creates a table with link and code (Firestore accepted it as type race). Two-player join/play not yet tested; board not flipped for guest; no resign online.
 
+## I. Unity and truth (owner ask 7 Dec): see docs/product/unity_and_truth_plan.md
+- [ ] U1 "What unites us" screen
+- [ ] U2 Hadi: Nation of Islam, Ahmadiyya, "how do I know which Islam is right"
+- [ ] U3 Inclusive scope wording and Ja'fari option
+- [ ] U4 Neutral options wherever practice differs
+- [ ] U5 Unity tracker (owner decision)
+- [ ] U6 Sweep for dividing copy plus guard test
+- [ ] U7 Pair unity with action (dua, service, learn)
+- [ ] U8 Evidence grade label across the app
+- [ ] U9 Citation audit: flag claims with no source, plus guard test
+
 ## H. Log
 - 7 Dec (scheduled run): blocked, same cause as 3 Dec. No built-in browser tools (ToolSearch finds none) and ar-rayaan.onrender.com returns 403 from the container proxy (CONNECT tunnel failed), so nothing could be hand-played or verified live. No item ticked, no code changed. First open item is still C Inventory (elder-mode pass and taps inside each screen).
 - 6 Dec (fifth blocked run): no built-in browser tools (ToolSearch finds none), add_repo tool not offered (repo already cloned), and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still C (Wasia the AI teacher). Needs a run with the built-in browser and the site allowed.
