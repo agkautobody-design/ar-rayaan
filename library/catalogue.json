@@ -1,0 +1,42 @@
+{
+ "books": [
+  {
+   "id": "welcome",
+   "title": "Welcome to the Library",
+   "subtitle": "How to download, read, keep and delete books",
+   "author": "Ar-Rayaan",
+   "category": "guide",
+   "audience": "all",
+   "summary": "A short illustrated guide to the Library: how a book is downloaded, read with its pictures, kept on your device and deleted, and how to tell who made a book and whether a scholar has reviewed it.",
+   "language": "en",
+   "cover": "cover.jpg",
+   "pages": 4,
+   "version": 1,
+   "files": [
+    {
+     "name": "book.json",
+     "bytes": 1541
+    },
+    {
+     "name": "cover.jpg",
+     "bytes": 54314
+    },
+    {
+     "name": "page-pattern.jpg",
+     "bytes": 89310
+    },
+    {
+     "name": "page-shelf.jpg",
+     "bytes": 80242
+    }
+   ],
+   "licence": {
+    "name": "Written for this app",
+    "sourceUrl": "app",
+    "verifiedOn": "2026-12-07",
+    "credit": "Text and pictures made for Ar-Rayaan.",
+    "notes": "This guide teaches nothing about religion."
+   }
+  }
+ ]
+}
