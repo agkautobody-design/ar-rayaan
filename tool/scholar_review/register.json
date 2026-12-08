@@ -1,7 +1,7 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6890,
+ "total": 6892,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
@@ -105,7 +105,7 @@
   },
   "languages": {
    "title": "UI labels and crisis phrases in Arabic, Bangla, Urdu",
-   "items": 246,
+   "items": 248,
    "high_priority": 125
   },
   "legal": {
@@ -140,14 +140,14 @@
   "Women's scholar": 151,
   "Arabic / tajweed / qira'at specialist": 553,
   "Clinician (Sakina and health content)": 1318,
-  "Native speaker (ar / bn / ur)": 282,
+  "Native speaker (ar / bn / ur)": 284,
   "Privacy lawyer": 15,
   "Rights holder / licensing (not a scholar)": 6,
   "App owner (product wording and voice, not a scholar)": 797
  },
  "totals_by_priority": {
   "high": 1442,
-  "normal": 4387,
+  "normal": 4389,
   "low": 1061
  },
  "items": [
@@ -92526,6 +92526,46 @@
     "docs/content_needed/translation_review.md"
    ],
    "label_surface": "NativeReviewNote on the screen",
+   "status": "open"
+  },
+  {
+   "id": "lang.phrases.latin",
+   "area": "languages",
+   "subarea": "ui-phrases",
+   "where_in_app": "Turkish, Indonesian, Malay and French wording of the Body, Mind and Soul screens",
+   "file": "lib/app/core/i18n/ui_phrases_latin.dart",
+   "key": "kUiPhrasesLatin",
+   "what_to_review": "Every row of the Turkish / Indonesian / Malay / French table (labels, buttons, helper sentences, evidence-label meanings, the khutbah and timeline notes, and the numbered variants such as \"Step 2 of 4\"). Check meaning, register and religious terms (abdest/wudu/wuduk/ablutions, hutbe/khutbah/khotba, misvak/siwak).",
+   "why_flagged": "Machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables.",
+   "reviewer_type": "Native speaker (ar / bn / ur)",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "docs/OWNER_ACTIONS.md item 22"
+   ],
+   "label_surface": "Scholar and clinician review labels on each screen",
+   "status": "open"
+  },
+  {
+   "id": "lang.ask-terms",
+   "area": "languages",
+   "subarea": "ui-phrases",
+   "where_in_app": "Ask (Body, Mind and Soul): the words in Arabic, Urdu, Bangla, Turkish, Indonesian, Malay and French that find a topic card",
+   "file": "lib/features/body_mind_soul/domain/bms_search_terms.dart",
+   "key": "_raw",
+   "what_to_review": "Each word or phrase maps to English tag words (for example a word for fasting maps to \"fasting ramadan\"). Check that the word means what the English says and that common spellings are covered. A wrong entry would point a question at the wrong card.",
+   "why_flagged": "Machine drafted. Personal-medical words (pregnant, cancer, dose) in these lists send the question to the doctor card, so a missing word means a medical question is answered with cards only.",
+   "reviewer_type": "Native speaker (ar / bn / ur)",
+   "also_reviewers": [
+    "Clinician (Sakina and health content)"
+   ],
+   "madhabs": [],
+   "priority": "normal",
+   "source_of_flag": [
+    "docs/OWNER_ACTIONS.md item 22"
+   ],
+   "label_surface": "Not user-visible; behaviour of Ask",
    "status": "open"
   },
   {

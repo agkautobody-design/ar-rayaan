@@ -14,6 +14,7 @@ library;
 
 import '../../sakina/domain/crisis_detector.dart';
 import 'bms_models.dart';
+import 'bms_search_terms.dart';
 
 enum BmsSearchKind { empty, crisis, personal, results, none }
 
@@ -166,17 +167,20 @@ abstract final class BmsSearch {
     if (crisis != null) {
       return BmsSearchOutcome(BmsSearchKind.crisis, crisis: crisis);
     }
-    final bool ruling = isRulingQuestion(query);
+    // A word typed in another language adds its English tag words; the
+    // crisis check above always saw the person's own words.
+    final String q = BmsSearchTerms.expand(query);
+    final bool ruling = isRulingQuestion(q);
     final List<BmsTopic> found =
-        rank(query, topics, minScore: ruling ? rulingMinScore : 3);
-    if (isPersonalMedical(query)) {
+        rank(q, topics, minScore: ruling ? rulingMinScore : 3);
+    if (isPersonalMedical(q)) {
       return BmsSearchOutcome(BmsSearchKind.personal, topics: found);
     }
     if (found.isNotEmpty) {
       return BmsSearchOutcome(BmsSearchKind.results, topics: found);
     }
     // No match: offer a few close-ish cards from a weaker pass.
-    final List<BmsTopic> weak = rank(query, topics, minScore: 1, limit: 3);
+    final List<BmsTopic> weak = rank(q, topics, minScore: 1, limit: 3);
     return BmsSearchOutcome(BmsSearchKind.none, topics: weak);
   }
 }

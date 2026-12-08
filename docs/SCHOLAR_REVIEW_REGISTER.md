@@ -12,7 +12,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 
 ## Totals
 
-**6890 items.** High priority: 1442. Normal: 4387. Low: 1061.
+**6892 items.** High priority: 1442. Normal: 4389. Low: 1061.
 
 ### By area
 
@@ -38,13 +38,13 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Prayer times, qibla, Hijri calendar, observances | 41 | 37 |
 | Qur'an text, translation, transliteration, licences | 11 | 6 |
 | Games and quizzes with religious content | 14 | 9 |
-| UI labels and crisis phrases in Arabic, Bangla, Urdu | 246 | 125 |
+| UI labels and crisis phrases in Arabic, Bangla, Urdu | 248 | 125 |
 | Privacy, terms, children's privacy, community rules | 10 | 10 |
 | Noor, share cards, Home daily cards | 43 | 0 |
 | Nasheeds and audio | 5 | 2 |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 2411 | 153 |
 | Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) | 38 | 35 |
-| **Total** | **6890** | **1442** |
+| **Total** | **6892** | **1442** |
 
 ### By reviewer type
 
@@ -54,8 +54,8 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Fiqh scholar (per madhab) | 877 | 323 |
 | Women's scholar | 151 | 98 |
 | Arabic / tajweed / qira'at specialist | 553 | 196 |
-| Clinician (Sakina and health content) | 1318 | 252 |
-| Native speaker (ar / bn / ur) | 282 | 13 |
+| Clinician (Sakina and health content) | 1318 | 253 |
+| Native speaker (ar / bn / ur) | 284 | 13 |
 | Privacy lawyer | 15 | 20 |
 | Rights holder / licensing (not a scholar) | 6 | 2 |
 | App owner (product wording and voice, not a scholar) | 797 | 0 |
@@ -86,7 +86,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 | Prayer times, qibla, Hijri calendar, observances | 10 | 31 |  |  |  |  |  |  |  |
 | Qur'an text, translation, transliteration, licences | 1 | 1 |  | 5 |  |  |  | 4 |  |
 | Games and quizzes with religious content | 13 | 1 |  |  |  |  |  |  |  |
-| UI labels and crisis phrases in Arabic, Bangla, Urdu |  |  |  |  |  | 246 |  |  |  |
+| UI labels and crisis phrases in Arabic, Bangla, Urdu |  |  |  |  |  | 248 |  |  |  |
 | Privacy, terms, children's privacy, community rules |  |  |  |  |  |  | 10 |  |  |
 | Noor, share cards, Home daily cards | 43 |  |  |  |  |  |  |  |  |
 | Nasheeds and audio | 1 | 2 |  | 1 |  |  |  | 1 |  |
@@ -148,7 +148,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Qur'an text, translation, transliteration, licences: 5 items (4 high). Ids start with `quran.arabic-diacritics`, `quran.riwaya`, `quran.translit-accuracy`, `quran.translit-generated`, `translit.program-made-gap-fill`.
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.audio-stubs`.
 
-### Clinician (Sakina and health content) (1318 lead, 252 also)
+### Clinician (Sakina and health content) (1318 lead, 253 also)
 
 - Academy v3 lessons and steps: 39 items (30 high). Ids start with `lesson.hlth`.
 - Academy schools, Path lessons and static course screens: 13 items (0 high). Ids start with `school.health`.
@@ -156,10 +156,10 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 1168 items (118 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
 - Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json): 38 items (35 high). Ids start with `bms.alcohol`, `bms.barley-talbina`, `bms.black-seed`, `bms.breastfeeding`, `bms.charity-giving`, `bms.cold-water-ghusl`.
 
-### Native speaker (ar / bn / ur) (282 lead, 13 also)
+### Native speaker (ar / bn / ur) (284 lead, 13 also)
 
 - Sakina rooms, feelings, safety copy, health: 1 items (0 high). Ids start with `academy.letters-age-fit`.
-- UI labels and crisis phrases in Arabic, Bangla, Urdu: 246 items (125 high). Ids start with `i18n.elder-doors`, `lang.app-locale`, `lang.arb`, `lang.crisis`, `lang.elder-rtl`, `lang.label`.
+- UI labels and crisis phrases in Arabic, Bangla, Urdu: 248 items (125 high). Ids start with `i18n.elder-doors`, `lang.app-locale`, `lang.arb`, `lang.ask-terms`, `lang.crisis`, `lang.elder-rtl`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 35 items (35 high). Ids start with `support.alcohol`, `support.checkin`, `support.child_abuse`, `support.domestic_abuse`, `support.drugs`, `support.gambling`.
 
 ### Privacy lawyer (15 lead, 20 also)
@@ -4476,7 +4476,7 @@ Listed in short form (same reason and sources for the whole family; full text in
 
 ### UI labels and crisis phrases in Arabic, Bangla, Urdu
 
-246 items, 125 high priority. Area key `languages`.
+248 items, 125 high priority. Area key `languages`.
 
 | Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
 |---|---|---|---|---|---|---|
@@ -4718,6 +4718,8 @@ Listed in short form (same reason and sources for the whole family; full text in
 | `lang.phrases.sources` | Arabic, Urdu and Bangla wording of: Our Sources, Elder Mode and share footer | Every English / Arabic / Urdu / Bangla row of group "sources" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, saf… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | high | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
 | `lang.phrases.support` | Arabic, Urdu and Bangla wording of: Support & wellbeing hub, pathways, Need help sheet, help-line tiles | Every English / Arabic / Urdu / Bangla row of group "support" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, saf… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | high | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
 | `lang.phrases.you` | Arabic, Urdu and Bangla wording of: You tab (Profile) and journeys | Every English / Arabic / Urdu / Bangla row of group "you" (generated table; each row is shown through the Text wrapper). Check meaning, register and direction; the screens that carry support, safety… | Pass D (languages): machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | normal | docs/OWNER_ACTIONS.md item 22; docs/content_needed/translation_review.md |
+| `lang.phrases.latin` | Turkish, Indonesian, Malay and French wording of the Body, Mind and Soul screens | Every row of the Turkish / Indonesian / Malay / French table (labels, buttons, helper sentences, evidence-label meanings, the khutbah and timeline notes, and the numbered variants such as "Step 2 of… | Machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur’an, hadith and du’a text is never in these tables. | Native speaker | normal | docs/OWNER_ACTIONS.md item 22 |
+| `lang.ask-terms` | Ask (Body, Mind and Soul): the words in Arabic, Urdu, Bangla, Turkish, Indonesian, Malay and French that find… | Each word or phrase maps to English tag words (for example a word for fasting maps to "fasting ramadan"). Check that the word means what the English says and that common spellings are covered. A wron… | Machine drafted. Personal-medical words (pregnant, cancer, dose) in these lists send the question to the doctor card, so a missing word means a medical question is answered with cards only. | Native speaker + Clinician | normal | docs/OWNER_ACTIONS.md item 22 |
 | `lang.crisis.cards-l10n` | Crisis cards, follow-ups and the "which country" note in Arabic, Urdu and Bangla | Arabic, Urdu and Bangla wording of the fixed crisis cards (self-harm, suicide question, abuse, child safety, eating disorder, substance emergency, extremism). The verse is not translated: the card gi… | Machine draft of safety text; a native-speaking clinician must read it before it can lose its on-screen "Native-speaker review needed" line. Until then a reply without checked wording is shown in English with a note in the language. | Native speaker + Clinician, Hadith / aqidah scholar | high | docs/OWNER_ACTIONS.md item 22; OWNER_ACTIONS item 4 |
 | `lang.crisis.roman-urdu` | Crisis detector and reply cards | Roman-Urdu and Roman-Bangla crisis phrases (for example "marna chahta hoon", "jaan de dunga") | OWNER_ACTIONS item 4: native speakers for non-English crisis phrases; replies are English-only. | Native speaker + Clinician | high | docs/OWNER_ACTIONS.md item 4 |
 | `lang.crisis.abuse-child-ed-extremism` | Crisis detector and reply cards | Non-English phrases for abuse, child safety, eating disorders and extremism in the detector, and the fixed replies | OWNER_ACTIONS item 4: native speakers for non-English crisis phrases; replies are English-only. | Native speaker + Clinician | high | docs/OWNER_ACTIONS.md item 4 |

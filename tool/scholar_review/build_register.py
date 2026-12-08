@@ -1136,6 +1136,22 @@ def build_languages():
             priority='high' if gid in ('support', 'hadi', 'sources') else 'normal',
             label_surface='NativeReviewNote on the screen' if gid in ('support', 'hadi', 'sources', 'prayer', 'qibla', 'quran', 'faith', 'you', 'settings', 'more') else 'Language settings note')
     R.add(
+        id='lang.phrases.latin', area='languages', subarea='ui-phrases',
+        where_app='Turkish, Indonesian, Malay and French wording of the Body, Mind and Soul screens',
+        file='lib/app/core/i18n/ui_phrases_latin.dart', key='kUiPhrasesLatin',
+        what='Every row of the Turkish / Indonesian / Malay / French table (labels, buttons, helper sentences, evidence-label meanings, the khutbah and timeline notes, and the numbered variants such as "Step 2 of 4"). Check meaning, register and religious terms (abdest/wudu/wuduk/ablutions, hutbe/khutbah/khotba, misvak/siwak).',
+        why='Machine drafts, no native speaker has read them. OWNER_ACTIONS item 22. Qur\u2019an, hadith and du\u2019a text is never in these tables.',
+        reviewer=NATIVE, also=[], source=['docs/OWNER_ACTIONS.md item 22'], priority='normal',
+        label_surface='Scholar and clinician review labels on each screen')
+    R.add(
+        id='lang.ask-terms', area='languages', subarea='ui-phrases',
+        where_app='Ask (Body, Mind and Soul): the words in Arabic, Urdu, Bangla, Turkish, Indonesian, Malay and French that find a topic card',
+        file='lib/features/body_mind_soul/domain/bms_search_terms.dart', key='_raw',
+        what='Each word or phrase maps to English tag words (for example a word for fasting maps to "fasting ramadan"). Check that the word means what the English says and that common spellings are covered. A wrong entry would point a question at the wrong card.',
+        why='Machine drafted. Personal-medical words (pregnant, cancer, dose) in these lists send the question to the doctor card, so a missing word means a medical question is answered with cards only.',
+        reviewer=NATIVE, also=[CLIN], source=['docs/OWNER_ACTIONS.md item 22'], priority='normal',
+        label_surface='Not user-visible; behaviour of Ask')
+    R.add(
         id='lang.crisis.cards-l10n', area='languages', subarea='crisis-phrase',
         where_app='Crisis cards, follow-ups and the "which country" note in Arabic, Urdu and Bangla',
         file='lib/features/sakina/domain/crisis_l10n.dart', key='seven crisis cards, five follow-ups, four country notes',
