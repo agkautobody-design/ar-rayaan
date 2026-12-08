@@ -114,6 +114,43 @@ void main() {
     });
   });
 
+  group('keep counting (no target)', () {
+    test('switching keeps the total and never reports a finished round', () {
+      const TasbeehState s = TasbeehState(count: 20, rounds: 2, target: 33);
+      final TasbeehState o = TasbeehLogic.setOpen(s);
+      expect(o.open, isTrue);
+      expect(o.total, s.total);
+      TasbeehState cur = o;
+      for (int i = 0; i < 500; i++) {
+        final TasbeehStep step = TasbeehLogic.increment(cur);
+        expect(step.reachedTarget, isFalse);
+        cur = step.state;
+      }
+      expect(cur.total, s.total + 500);
+    });
+
+    test('picking a target again leaves open mode', () {
+      final TasbeehState o = TasbeehLogic.setOpen(const TasbeehState());
+      final TasbeehState t = TasbeehLogic.setTarget(o, 99);
+      expect(t.open, isFalse);
+      expect(t.target, 99);
+    });
+
+    test('it survives sanitize and a reload', () async {
+      final TasbeehState o = TasbeehLogic.setOpen(
+        const TasbeehState(count: 5, label: 'x'),
+      );
+      expect(TasbeehLogic.sanitize(o), o);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final TasbeehStore store = TasbeehStore(
+        await SharedPreferences.getInstance(),
+      );
+      await store.saveCounter(o);
+      expect(store.loadCounter().open, isTrue);
+      expect(store.loadCounter().total, 5);
+    });
+  });
+
   test('reset keeps the target and the label', () {
     final TasbeehState s = TasbeehLogic.reset(
       const TasbeehState(count: 9, rounds: 4, target: 99, label: 'x'),

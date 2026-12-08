@@ -85,6 +85,25 @@ void main() {
     expect(r.width, greaterThan(380));
   });
 
+  testWidgets('Keep counting shows a running total with no target', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      channel: FakeVolumeCounterChannel(supported: false),
+      awake: FakeScreenAwake(),
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('tasbeeh-keep-counting')));
+    await tester.pump();
+    expect(find.textContaining('of 33'), findsNothing);
+    for (int i = 0; i < 40; i++) {
+      await tester.tap(pad);
+      await tester.pump();
+    }
+    expect(shown(tester), '40');
+    expect(find.textContaining('Total: 40'), findsOneWidget);
+  });
+
   testWidgets('a saved count and target come back after a reload', (
     tester,
   ) async {

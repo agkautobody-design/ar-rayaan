@@ -81,7 +81,7 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen>
         semanticLabel: 'Reset the counter?',
         title: const Text('Reset the counter?'),
         content: const Text(
-          'The count and the rounds go back to zero. Your target stays.',
+          'The count goes back to zero. Your target stays.',
         ),
         actions: <Widget>[
           TextButton(
@@ -118,7 +118,7 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen>
     final TasbeehController ctl = ref.read(tasbeehControllerProvider.notifier);
     final bool android = ref.watch(volumeCounterChannelProvider).isSupported;
     final TasbeehState s = view.counter;
-    final bool custom = !kTasbeehPresets.contains(s.target);
+    final bool custom = !s.open && !kTasbeehPresets.contains(s.target);
 
     return Scaffold(
       body: SafeArea(
@@ -144,7 +144,9 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen>
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Rounds completed: ${s.rounds}  ·  Total: ${s.total}',
+                      s.open
+                          ? 'Total: ${s.total}'
+                          : 'Rounds completed: ${s.rounds}  ·  Total: ${s.total}',
                       style: AppText.body,
                     ),
                     const SizedBox(height: 12),
@@ -157,9 +159,15 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen>
                         for (final int p in kTasbeehPresets)
                           ChoiceChip(
                             label: Text('$p'),
-                            selected: s.target == p,
+                            selected: !s.open && s.target == p,
                             onSelected: (_) => ctl.setTarget(p),
                           ),
+                        ChoiceChip(
+                          key: const ValueKey<String>('tasbeeh-keep-counting'),
+                          label: const Text('Keep counting'),
+                          selected: s.open,
+                          onSelected: (_) => ctl.setOpen(),
+                        ),
                         ChoiceChip(
                           label: Text(custom ? 'Custom (${s.target})' : 'Custom'),
                           selected: custom,
@@ -279,8 +287,10 @@ class _TapPad extends StatelessWidget {
       child: FocusSafeSemantics(
         button: true,
         label:
-            'Tap to count. ${state.count} of ${state.target}, '
-            '${state.rounds} rounds completed',
+            state.open
+            ? 'Tap to count. ${state.total} counted'
+            : 'Tap to count. ${state.count} of ${state.target}, '
+                '${state.rounds} rounds completed',
         excludeSemantics: true,
         child: Material(
           color: AppColors.gold.withValues(alpha: 0.12),
@@ -302,7 +312,7 @@ class _TapPad extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '${state.count}',
+                          '${state.open ? state.total : state.count}',
                           key: const ValueKey<String>('tasbeeh-count'),
                           style: const TextStyle(
                             fontFamily: AppFonts.display,
@@ -313,7 +323,8 @@ class _TapPad extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Text('of ${state.target}', style: AppText.titleMedium),
+                    if (!state.open)
+                      Text('of ${state.target}', style: AppText.titleMedium),
                     const SizedBox(height: 8),
                     Text('Tap anywhere here to add one', style: AppText.bodyMuted),
                   ],
