@@ -181,3 +181,4 @@ Source: docs/product/wasia_competitor_research.md Part 4
 - 1 Dec: Jigsaw gives no visual cue when a piece is dropped in a wrong cell (counter simply stays); consider a brief shake/tint.
 - 30 Nov: Games hub hero banner shows baked text over the arch image ("Build your knowledge through play") — check against the no-baked-text rule.
 - 2026-11-30: list created.
+- 8 Dec (tenth scheduled run): blocked, same cause. ToolSearch finds no built-in browser tools (no browser_repl, no add_repo tool; repo already cloned) and ar-rayaan.onrender.com returns 403 (CONNECT tunnel failed) from the container proxy. Nothing hand-played or verified live; no item ticked, no code changed. First open item is still in section A. Needs a run with the built-in browser and the site allowed.
