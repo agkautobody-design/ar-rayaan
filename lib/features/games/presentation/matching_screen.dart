@@ -108,6 +108,7 @@ class _MatchingState extends ConsumerState<MatchingScreen> {
                 detail: _misses == 0
                     ? 'Not one miss.'
                     : '$_misses ${_misses == 1 ? 'miss' : 'misses'} along the way.',
+                    offerAgain: false,
               ),
               const SizedBox(height: 10),
               if (_race.link == null)

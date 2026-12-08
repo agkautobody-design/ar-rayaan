@@ -293,6 +293,7 @@ class _JigsawState extends State<JigsawScreen> {
                       detail: '${_cut.title}\n'
                           'Finished in ${_time(_finishedIn ?? Duration.zero)}, '
                           '$_drops drops.',
+                    offerAgain: false,
                     ),
                     const SizedBox(height: 10),
                     OutlineAction(
