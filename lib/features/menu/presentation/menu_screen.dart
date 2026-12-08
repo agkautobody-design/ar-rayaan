@@ -89,6 +89,7 @@ class MenuScreen extends ConsumerWidget {
       'Tools & Resources',
       [
         (Icons.local_library_outlined, 'Library', AppRoutes.stories),
+        (Icons.menu_book_outlined, 'Books to download', AppRoutes.library),
         (Icons.bookmark_outline, 'Notes & Bookmarks', AppRoutes.notes),
         (Icons.event_available_outlined, 'My log', AppRoutes.tracking),
         (Icons.download_outlined, 'Downloads', AppRoutes.downloads),

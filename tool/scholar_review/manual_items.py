@@ -12,6 +12,19 @@ def add_all(R):
         R.add(id=id, area=area, subarea=sub, where_app=where, file=file, key=key, what=what, why=why,
               reviewer=rev, also=also, source=src, priority=pr, label_surface=surf)
 
+    # ------------------------------------------------ Library books
+    add('library.books', 'library', 'Books to download (Menu > Books to download)',
+        'web/library/catalogue.json', 'every book in the catalogue',
+        'Each book listed in the Library: its text and pictures, the licence recorded for it, and that it teaches what the sources say. A book keeps the label "Scholar review needed" until a named scholar and a date are written on its catalogue entry (reviewedBy, reviewedOn).',
+        'New module (7 Dec 2026). The books are not written by this app; each needs its licence confirmed at the source and a scholar to review the whole book, including Gog and Magog, the Day of Judgment and the prophets, before the label can go.',
+        HADITH, ['docs/library/ADDING_BOOKS.md'], 'high', also=[RIGHTS], sub='books',
+        surf='Scholar review needed on each book card and sheet')
+    add('library.licences', 'library', 'Books to download: licence and credit lines',
+        'web/library/catalogue.json', 'licence.name, licence.sourceUrl, licence.credit',
+        'For every book: that the recorded licence really allows the app to host, show and let people save the text and every picture, and that the credit line is the one the rights holder asks for.',
+        'A book is listed only when a licence is recorded, but a recorded licence is a claim until someone reads it at the source. A rights question, not a scholar question.',
+        RIGHTS, ['docs/library/ADDING_BOOKS.md'], 'high', sub='licence')
+
     # ------------------------------------------------ Qur'an text and licences
     add('quran.saheeh-licence', 'quran-text', "Qur'an reader > English translation; Our Sources; share and copy",
         'assets/quran/translations/en.*.json; docs/content_needed/CLEAR_QURAN_PACK.md', 'Saheeh International licence',

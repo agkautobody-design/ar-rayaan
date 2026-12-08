@@ -342,6 +342,13 @@ const List<AppDestination> kAppDestinations = <AppDestination>[
     keywords: <String>['stories', 'story', 'khutbah', 'khutbahs'],
   ),
   AppDestination(
+    id: 'library-books',
+    title: 'Books to download',
+    subtitle: 'Prophets, history, the Last Day and children\u2019s books, saved to read offline',
+    route: '/library',
+    keywords: <String>['books', 'book', 'library', 'download books', 'ebook', 'read', 'children books', 'gog and magog', 'day of judgment'],
+  ),
+  AppDestination(
     id: 'seerah',
     title: 'Seerah School',
     subtitle: 'The life of the Prophet ﷺ',

@@ -12,7 +12,7 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 
 ## Totals
 
-**6892 items.** High priority: 1442. Normal: 4389. Low: 1061.
+**6894 items.** High priority: 1444. Normal: 4389. Low: 1061.
 
 ### By area
 
@@ -43,21 +43,22 @@ Priority: **high** = a ruling, grade, school position, safety or rights question
 | Noor, share cards, Home daily cards | 43 | 0 |
 | Nasheeds and audio | 5 | 2 |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 2411 | 153 |
+| Library: downloadable books, their licences and reviews (web/library) | 2 | 2 |
 | Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) | 38 | 35 |
-| **Total** | **6892** | **1442** |
+| **Total** | **6894** | **1444** |
 
 ### By reviewer type
 
 | Reviewer | Items as lead reviewer | Items where also needed |
 |---|---:|---:|
-| Hadith / aqidah scholar | 2891 | 1323 |
+| Hadith / aqidah scholar | 2892 | 1323 |
 | Fiqh scholar (per madhab) | 877 | 323 |
 | Women's scholar | 151 | 98 |
 | Arabic / tajweed / qira'at specialist | 553 | 196 |
 | Clinician (Sakina and health content) | 1318 | 253 |
 | Native speaker (ar / bn / ur) | 284 | 13 |
 | Privacy lawyer | 15 | 20 |
-| Rights holder / licensing (not a scholar) | 6 | 2 |
+| Rights holder / licensing (not a scholar) | 7 | 3 |
 | App owner (product wording and voice, not a scholar) | 797 | 0 |
 
 Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each school (Hanafi, Maliki, Shafi'i, Hanbali) wherever the item states a school position.
@@ -91,11 +92,12 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 | Noor, share cards, Home daily cards | 43 |  |  |  |  |  |  |  |  |
 | Nasheeds and audio | 1 | 2 |  | 1 |  |  |  | 1 |  |
 | Hadi and Wasia support, conversation and knowledge packs (assets/support/packs) | 368 | 43 |  |  | 1168 | 35 |  |  | 797 |
+| Library: downloadable books, their licences and reviews (web/library) | 1 |  |  |  |  |  |  | 1 |  |
 | Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json) |  |  |  |  | 38 |  |  |  |  |
 
 ## By reviewer type: what each one is asked to look at
 
-### Hadith / aqidah scholar (2891 lead, 1323 also)
+### Hadith / aqidah scholar (2892 lead, 1323 also)
 
 - Academy v3 lessons and steps: 269 items (130 high). Ids start with `lesson.aqid`, `lesson.char`, `lesson.daw`, `lesson.path`, `lesson.und`, `lesson.wasia-claim`.
 - Academy schools, Path lessons and static course screens: 280 items (0 high). Ids start with `school.aqeedah`, `school.character`, `school.dawah`, `school.hadith-school`, `school.history`, `school.seerah`.
@@ -114,6 +116,7 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Noor, share cards, Home daily cards: 43 items (0 high). Ids start with `noor.app-toc`, `noor.card`, `noor.entry`.
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.lyrics`.
 - Hadi and Wasia support, conversation and knowledge packs (assets/support/packs): 368 items (0 high). Ids start with `support.academy_lessons`, `support.alcohol`, `support.anger`, `support.anxiety_panic`, `support.being_heard`, `support.caregiver_strain`.
+- Library: downloadable books, their licences and reviews (web/library): 1 items (1 high). Ids start with `library.books`.
 
 ### Fiqh scholar (per madhab) (877 lead, 323 also)
 
@@ -167,11 +170,12 @@ Madhab scope: items whose reviewer is a fiqh scholar need a reviewer for each sc
 - Sakina rooms, feelings, safety copy, health: 5 items (5 high). Ids start with `support.children-age-band`, `support.kids-grownups-page`, `support.memory`, `support.online-consent`, `support.privacy-storage`.
 - Privacy, terms, children's privacy, community rules: 10 items (10 high). Ids start with `legal.children-privacy`, `legal.community-rules`, `legal.contact-address`, `legal.data-sync`, `legal.firebase-startup`, `legal.parent-pin`.
 
-### Rights holder / licensing (not a scholar) (6 lead, 2 also)
+### Rights holder / licensing (not a scholar) (7 lead, 3 also)
 
 - Dua, dhikr, Hisn, adhkar, Ramadan duas, daily duas: 1 items (0 high). Ids start with `kids.translit-credit`.
 - Qur'an text, translation, transliteration, licences: 4 items (2 high). Ids start with `quran.clear-quran-pack`, `quran.foundation-terms`, `quran.saheeh-licence`, `quran.word-meanings-source`.
 - Nasheeds and audio: 1 items (0 high). Ids start with `nasheed.channels`.
+- Library: downloadable books, their licences and reviews (web/library): 1 items (1 high). Ids start with `library.licences`.
 
 ### App owner (product wording and voice, not a scholar) (797 lead, 0 also)
 
@@ -7231,6 +7235,15 @@ Listed in short form (same reason and sources for the whole family; full text in
 - `support.work_burnout.affirm.001` (App owner): You are more than your output, and you're allowed to be tired.
 - `support.work_burnout.affirm.002` (App owner): Wanting a sustainable life is not laziness.
 - `support.work_burnout.summary.001` (App owner): What I've heard: {topic} has been weighing on you, and you want it to ease. We found one small step, and you can come back for an…
+
+### Library: downloadable books, their licences and reviews (web/library)
+
+2 items, 2 high priority. Area key `library`.
+
+| Id | Where in the app | What to review | Why flagged | Reviewer | Pri | Source |
+|---|---|---|---|---|---|---|
+| `library.books` | Books to download (Menu > Books to download) | Each book listed in the Library: its text and pictures, the licence recorded for it, and that it teaches what the sources say. A book keeps the label "Scholar review needed" until a named scholar and… | New module (7 Dec 2026). The books are not written by this app; each needs its licence confirmed at the source and a scholar to review the whole book, including Gog and Magog, the Day of Judgment and the prophets, before the label can go. | Hadith / aqidah scholar + Rights holder / licensing | high | docs/library/ADDING_BOOKS.md |
+| `library.licences` | Books to download: licence and credit lines | For every book: that the recorded licence really allows the app to host, show and let people save the text and every picture, and that the credit line is the one the rights holder asks for. | A book is listed only when a licence is recorded, but a recorded licence is a claim until someone reads it at the source. A rights question, not a scholar question. | Rights holder / licensing | high | docs/library/ADDING_BOOKS.md |
 
 ### Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)
 
