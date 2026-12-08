@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'package:http/http.dart' as http;
+
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/material.dart' as m show Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -162,51 +164,138 @@ class LibraryScreen extends ConsumerWidget {
   }
 }
 
-/// The cover: the saved copy when there is one, otherwise the server's.
-class BookCover extends ConsumerWidget {
+/// One picture of a book: the saved copy when there is one, otherwise (for a
+/// cover on the shelf, when [fromSite] is true) the site's copy. The bytes are
+/// read once per file, never again on a rebuild.
+class BookImage extends ConsumerStatefulWidget {
+  const BookImage({
+    required this.book,
+    required this.file,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+    this.fromSite = false,
+    this.label = '',
+    super.key,
+  });
+  final LibBook book;
+  final String file;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final bool fromSite;
+  final String label;
+
+  @override
+  ConsumerState<BookImage> createState() => _BookImageState();
+}
+
+class _BookImageState extends ConsumerState<BookImage> {
+  Uint8List? _bytes;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(BookImage old) {
+    super.didUpdateWidget(old);
+    if (old.book.id != widget.book.id ||
+        old.file != widget.file ||
+        old.book.version != widget.book.version) {
+      _done = false;
+      _bytes = null;
+      _load();
+    }
+  }
+
+  Future<void> _load() async {
+    final LibBook b = widget.book;
+    final String f = widget.file;
+    Uint8List? got;
+    try {
+      got = await ref.read(libraryProvider.notifier).readFile(b, f);
+      if (got == null && widget.fromSite) {
+        final http.Response r = await ref
+            .read(libraryHttpProvider)
+            .get(Uri.parse(b.fileUrl(ref.read(libraryBaseProvider), f)))
+            .timeout(const Duration(seconds: 20));
+        if (r.statusCode == 200 && r.bodyBytes.isNotEmpty) got = r.bodyBytes;
+      }
+    } catch (e) {
+      debugPrint('Library: could not load ${b.id}/$f: $e');
+    }
+    if (!mounted || widget.book.id != b.id || widget.file != f) return;
+    setState(() {
+      _bytes = got;
+      _done = true;
+    });
+  }
+
+  Widget _box(Widget child) => Container(
+        width: widget.width,
+        height: widget.height ?? 120,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.navy,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.goldDark),
+        ),
+        child: child,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final Uint8List? d = _bytes;
+    if (!_done) {
+      return _box(const SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.gold),
+      ));
+    }
+    if (d == null) {
+      return _box(const Icon(Icons.menu_book_outlined, color: AppColors.gold));
+    }
+    return Semantics(
+      image: true,
+      label: widget.label,
+      child: Image.memory(
+        d,
+        width: widget.width,
+        height: widget.height,
+        fit: widget.fit,
+        gaplessPlayback: true,
+        errorBuilder: (BuildContext c, Object e, StackTrace? st) {
+          debugPrint('Library: could not draw ${widget.book.id}/${widget.file}: $e');
+          return _box(const Icon(Icons.broken_image_outlined, color: AppColors.goldDark));
+        },
+      ),
+    );
+  }
+}
+
+/// The cover shown on the shelf and in the sheet.
+class BookCover extends StatelessWidget {
   const BookCover({required this.book, this.size = 72, super.key});
   final LibBook book;
   final double size;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final bool saved = ref.watch(libraryProvider).saved.containsKey(book.id);
-    final Widget fallback = Container(
-      width: size,
-      height: size * 1.35,
-      decoration: BoxDecoration(
-        color: AppColors.navy,
+  Widget build(BuildContext context) => ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.goldDark),
-      ),
-      child: const Icon(Icons.menu_book_outlined, color: AppColors.gold),
-    );
-    Widget net() => Image.network(
-          book.fileUrl(ref.read(libraryBaseProvider), book.cover),
+        child: BookImage(
+          book: book,
+          file: book.cover,
           width: size,
           height: size * 1.35,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => fallback,
-        );
-    return Semantics(
-      label: 'Cover of ${book.title}',
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: saved
-            ? FutureBuilder<Uint8List?>(
-                future: ref.read(libraryProvider.notifier).readFile(book, book.cover),
-                builder: (BuildContext c, AsyncSnapshot<Uint8List?> s) {
-                  final Uint8List? d = s.data;
-                  if (d == null) return s.connectionState == ConnectionState.done ? net() : fallback;
-                  return Image.memory(d,
-                      width: size, height: size * 1.35, fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => fallback);
-                },
-              )
-            : net(),
-      ),
-    );
-  }
+          fromSite: true,
+          label: 'Cover of ${book.title}',
+        ),
+      );
 }
 
 class _BookCard extends ConsumerWidget {

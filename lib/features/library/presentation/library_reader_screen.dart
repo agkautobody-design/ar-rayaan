@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/material.dart' as m show Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +12,7 @@ import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import '../../reading/presentation/arabic_block.dart';
 import '../application/library_controller.dart';
+import 'library_screen.dart' show BookImage;
 import '../domain/library_models.dart';
 
 /// Reads a saved book page by page, with its pictures. Works with no
@@ -217,31 +216,15 @@ class _BookPage extends ConsumerWidget {
       case 'img':
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
-          child: FutureBuilder<Uint8List?>(
-            future: ref.read(libraryProvider.notifier).readFile(book, b.file),
-            builder: (BuildContext c, AsyncSnapshot<Uint8List?> s) {
-              final Uint8List? d = s.data;
-              if (d == null) {
-                return Container(
-                  height: 160,
-                  alignment: Alignment.center,
-                  color: AppColors.navy,
-                  child: s.connectionState == ConnectionState.done
-                      ? const Icon(Icons.broken_image_outlined, color: AppColors.goldDark)
-                      : const CircularProgressIndicator(color: AppColors.gold),
-                );
-              }
-              return Semantics(
-                image: true,
-                label: b.alt,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.memory(d, fit: BoxFit.fitWidth, width: double.infinity,
-                      errorBuilder: (_, __, ___) =>
-                          const Icon(Icons.broken_image_outlined, color: AppColors.goldDark)),
-                ),
-              );
-            },
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: BookImage(
+              book: book,
+              file: b.file,
+              width: double.infinity,
+              fit: BoxFit.fitWidth,
+              label: b.alt,
+            ),
           ),
         );
       default:
