@@ -1,0 +1,31 @@
+# Welcome to your library
+
+Books you download are kept on this device. You can read them page by page, with their pictures, with no internet connection.
+
+img: page-shelf.png | A gold eight-pointed star pattern on a deep blue background
+
+---page---
+
+# Download, keep, delete
+
+Tap Download on a book. The text and every picture are saved together, and the book only counts as saved when every file has arrived whole. If the connection drops, nothing half-finished is kept.
+
+Open it from On this device at any time. When you no longer want it, tap Delete: the book is removed from this device and you can download it again whenever you like.
+
+---page---
+
+# Who made a book, and who checked it
+
+Every book shows its author and where its licence comes from. A book is listed only once its licence is written down.
+
+Until a named scholar and a date are recorded on a book, it carries the words Scholar review needed. For a ruling, always ask a scholar you trust.
+
+img: page-pattern.png | A twelve-pointed gold star pattern, the same style as the cover
+
+---page---
+
+# Reading with pictures
+
+Swipe, or use the arrows, to turn the page. The app remembers the page you stopped on. Pictures sit where the book put them, and the text size follows your Settings.
+
+Happy reading.

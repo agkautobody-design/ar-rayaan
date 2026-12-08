@@ -207,3 +207,11 @@ The repository records no source or licence for these files, and the files carry
 - `assets/images/` (backgrounds, splash, avatar, tiles), `assets/story_art/` (149 pictures) and `assets/games/art`, `maze`, `jigsaw`, `ludo`, `pattern`, `rites`: confirm each set was made by you or your designer, or generated for you, or licensed, and write which.
 
 Fonts are covered: Amiri, Inter and Playfair Display are SIL Open Font Licence; their notices are now in the app's licences page together with Noto Sans Bengali.
+
+## 27. Library of downloadable books: supply books with permission, and name a scholar
+What changed (7 Dec 2026): Menu > Books to download. People download a book (text and pictures), read it page by page, keep it and delete it, and saved books open offline. The module and the importer are built; the shelf holds only a short guide written for the app, because no real book has a confirmed licence yet. Details: `docs/library/ADDING_BOOKS.md` and `docs/library/BOOK_SOURCES.md`.
+Please do:
+1. Choose books for the shelves (prophets, history, Gog and Magog and the Last Day, faith, character, and children's books by age) and send Claude the files with the publisher's written permission or the licence page. Nothing is added without a recorded licence.
+2. Decide about the Dinet and Racim *Life of Mohammad*: the text is public domain in the USA, the illustrations may be in copyright outside it until 2046.
+3. Name a scholar for each book before the "Scholar review needed" label can go (register items `library.books`, `library.licences`).
+4. The Library screens are English only; the book titles, text and licence lines are never machine-translated.

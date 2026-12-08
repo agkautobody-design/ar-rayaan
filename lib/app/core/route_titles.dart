@@ -84,6 +84,8 @@ abstract final class RouteTitles {
     '/family-tree': 'Family Tree of the Prophets',
     '/stories': 'Stories',
     '/stories/read': 'Story',
+    '/library': 'Books',
+    '/library/read': 'Book',
     '/new-muslim': 'New Muslim Path',
     '/auth/login': 'Sign in',
     '/auth/signup': 'Create account',

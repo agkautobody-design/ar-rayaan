@@ -110,6 +110,8 @@ import '../features/sources/presentation/content_policy_screen.dart';
 import '../features/sources/presentation/review_status_screen.dart';
 import '../features/sources/presentation/sources_screen.dart';
 import '../features/stories/presentation/stories_screen.dart';
+import '../features/library/presentation/library_screen.dart';
+import '../features/library/presentation/library_reader_screen.dart';
 import '../features/stories/presentation/new_muslim_path_screen.dart';
 import '../features/family/presentation/family_tree_screen.dart';
 import '../features/family/presentation/family_management_screen.dart';
@@ -265,6 +267,10 @@ abstract final class AppRoutes {
   /// The children's corner: Arabic letters, games and the stories school.
   static const String kids = '/kids';
   static const String stories = '/stories';
+
+  /// Books to download, read, keep or delete.
+  static const String library = '/library';
+  static const String libraryRead = '/library/read';
   static const String storyReader = '/stories/read';
   static const String newMuslimPath = '/new-muslim';
   static const String adhkar = '/adhkar';
@@ -367,6 +373,7 @@ String parentRouteOf(String path) {
   if (p.startsWith('/kids/')) return AppRoutes.kids;
   if (p.startsWith('/academy/')) return AppRoutes.academy;
   if (p.startsWith(AppRoutes.storyReader)) return AppRoutes.stories;
+  if (p.startsWith(AppRoutes.libraryRead)) return AppRoutes.library;
   if (p.startsWith('${AppRoutes.huda}/')) return AppRoutes.huda;
   if (p.startsWith('${AppRoutes.feelings}/')) return AppRoutes.feelings;
   if (p.startsWith('${AppRoutes.sakina}/')) return AppRoutes.sakina;
@@ -1173,6 +1180,17 @@ GoRouter buildRouter({String initialLocation = '/'}) {
                   : null,
             ));
           },
+        ),
+        GoRoute(
+          path: AppRoutes.library,
+          pageBuilder: (context, state) => _fade(const LibraryScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.libraryRead,
+          pageBuilder: (context, state) => _fade(LibraryReaderScreen(
+            key: ValueKey<String>('lib-${state.uri.queryParameters['id'] ?? ''}'),
+            bookId: state.uri.queryParameters['id'],
+          )),
         ),
         GoRoute(
           path: AppRoutes.newMuslimPath,

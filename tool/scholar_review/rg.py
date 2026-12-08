@@ -45,6 +45,7 @@ AREAS = [
     ("noor-cards", "Noor, share cards, Home daily cards"),
     ("nasheeds", "Nasheeds and audio"),
     ("support-packs", "Hadi and Wasia support, conversation and knowledge packs (assets/support/packs)"),
+    ("library", "Library: downloadable books, their licences and reviews (web/library)"),
     ("body-mind-soul", "Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)"),
 ]
 AREA_TITLE = dict(AREAS)

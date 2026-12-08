@@ -1,7 +1,7 @@
 {
  "generated_by": "tool/scholar_review/build_register.py",
  "note": "Every item has status \"open\". A status changes only when a named scholar signs off (lib/app/core/scholar_review.dart). No reviewer has been named yet.",
- "total": 6892,
+ "total": 6894,
  "totals_by_area": {
   "academy-lessons": {
    "title": "Academy v3 lessons and steps",
@@ -128,6 +128,11 @@
    "items": 2411,
    "high_priority": 153
   },
+  "library": {
+   "title": "Library: downloadable books, their licences and reviews (web/library)",
+   "items": 2,
+   "high_priority": 2
+  },
   "body-mind-soul": {
    "title": "Body, Mind and Soul: topic cards, myth check, 7-day course and the children's set (assets/health/topics.json)",
    "items": 38,
@@ -135,18 +140,18 @@
   }
  },
  "totals_by_reviewer_type": {
-  "Hadith / aqidah scholar": 2891,
+  "Hadith / aqidah scholar": 2892,
   "Fiqh scholar (per madhab)": 877,
   "Women's scholar": 151,
   "Arabic / tajweed / qira'at specialist": 553,
   "Clinician (Sakina and health content)": 1318,
   "Native speaker (ar / bn / ur)": 284,
   "Privacy lawyer": 15,
-  "Rights holder / licensing (not a scholar)": 6,
+  "Rights holder / licensing (not a scholar)": 7,
   "App owner (product wording and voice, not a scholar)": 797
  },
  "totals_by_priority": {
-  "high": 1442,
+  "high": 1444,
   "normal": 4389,
   "low": 1061
  },
@@ -94669,6 +94674,46 @@
     "assets/health/then_now.json"
    ],
    "label_surface": "Taught then, studied now screen",
+   "status": "open"
+  },
+  {
+   "id": "library.books",
+   "area": "library",
+   "subarea": "books",
+   "where_in_app": "Books to download (Menu > Books to download)",
+   "file": "web/library/catalogue.json",
+   "key": "every book in the catalogue",
+   "what_to_review": "Each book listed in the Library: its text and pictures, the licence recorded for it, and that it teaches what the sources say. A book keeps the label \"Scholar review needed\" until a named scholar and a date are written on its catalogue entry (reviewedBy, reviewedOn).",
+   "why_flagged": "New module (7 Dec 2026). The books are not written by this app; each needs its licence confirmed at the source and a scholar to review the whole book, including Gog and Magog, the Day of Judgment and the prophets, before the label can go.",
+   "reviewer_type": "Hadith / aqidah scholar",
+   "also_reviewers": [
+    "Rights holder / licensing (not a scholar)"
+   ],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "docs/library/ADDING_BOOKS.md"
+   ],
+   "label_surface": "Scholar review needed on each book card and sheet",
+   "status": "open"
+  },
+  {
+   "id": "library.licences",
+   "area": "library",
+   "subarea": "licence",
+   "where_in_app": "Books to download: licence and credit lines",
+   "file": "web/library/catalogue.json",
+   "key": "licence.name, licence.sourceUrl, licence.credit",
+   "what_to_review": "For every book: that the recorded licence really allows the app to host, show and let people save the text and every picture, and that the credit line is the one the rights holder asks for.",
+   "why_flagged": "A book is listed only when a licence is recorded, but a recorded licence is a claim until someone reads it at the source. A rights question, not a scholar question.",
+   "reviewer_type": "Rights holder / licensing (not a scholar)",
+   "also_reviewers": [],
+   "madhabs": [],
+   "priority": "high",
+   "source_of_flag": [
+    "docs/library/ADDING_BOOKS.md"
+   ],
+   "label_surface": "",
    "status": "open"
   },
   {
