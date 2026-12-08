@@ -19,13 +19,22 @@ const List<int> kTasbeehPresets = <int>[33, 99, 100];
 
 const int kTasbeehDefaultTarget = 33;
 
+/// "Keep counting" has no target. It runs on the largest round so the native
+/// counter and the notification need no second mode; the screen shows the
+/// running total instead of a position in a round.
+const int kTasbeehOpenRound = kTasbeehMaxTarget;
+
 class TasbeehState {
   const TasbeehState({
     this.count = 0,
     this.rounds = 0,
     this.target = kTasbeehDefaultTarget,
     this.label = '',
+    this.open = false,
   });
+
+  /// True for "keep counting": no target, just a number going up.
+  final bool open;
 
   /// Position in the current round, 0..target-1.
   final int count;
@@ -47,12 +56,14 @@ class TasbeehState {
     int? rounds,
     int? target,
     String? label,
+    bool? open,
   }) {
     return TasbeehState(
       count: count ?? this.count,
       rounds: rounds ?? this.rounds,
       target: target ?? this.target,
       label: label ?? this.label,
+      open: open ?? this.open,
     );
   }
 
@@ -62,10 +73,11 @@ class TasbeehState {
       other.count == count &&
       other.rounds == rounds &&
       other.target == target &&
-      other.label == label;
+      other.label == label &&
+      other.open == open;
 
   @override
-  int get hashCode => Object.hash(count, rounds, target, label);
+  int get hashCode => Object.hash(count, rounds, target, label, open);
 
   @override
   String toString() =>
@@ -91,6 +103,16 @@ abstract final class TasbeehLogic {
     final String label = s.label.length > kTasbeehMaxLabel
         ? s.label.substring(0, kTasbeehMaxLabel)
         : s.label;
+    // Open counting always sits on the open round, whatever was stored.
+    if (s.open) {
+      return TasbeehState(
+        count: _clampInt(s.count, 0, kTasbeehOpenRound - 1),
+        rounds: rounds,
+        target: kTasbeehOpenRound,
+        label: label,
+        open: true,
+      );
+    }
     return TasbeehState(
       count: count,
       rounds: rounds,
@@ -155,7 +177,19 @@ abstract final class TasbeehLogic {
   /// A new target restarts the position inside the round and keeps rounds.
   static TasbeehState setTarget(TasbeehState s, int target) {
     final int t = _clampInt(target, 1, kTasbeehMaxTarget);
-    return s.copyWith(target: t, count: s.count % t);
+    return s.copyWith(target: t, count: s.count % t, open: false);
+  }
+
+  /// Switches to "keep counting", keeping everything counted so far.
+  static TasbeehState setOpen(TasbeehState s) {
+    final int total = s.total;
+    final int rounds = total ~/ kTasbeehOpenRound;
+    return s.copyWith(
+      target: kTasbeehOpenRound,
+      count: total % kTasbeehOpenRound,
+      rounds: rounds > kTasbeehMaxRounds ? kTasbeehMaxRounds : rounds,
+      open: true,
+    );
   }
 
   /// Back to zero. Target and label stay.

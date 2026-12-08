@@ -22,6 +22,7 @@ class TasbeehStore {
   static const String kCount = 'ar.tasbeeh.count';
   static const String kRounds = 'ar.tasbeeh.rounds';
   static const String kTarget = 'ar.tasbeeh.target';
+  static const String kOpen = 'ar.tasbeeh.open';
   static const String kLabel = 'ar.tasbeeh.label';
   static const String kVolume = 'ar.tasbeeh.volume';
   static const String kAwake = 'ar.tasbeeh.awake';
@@ -34,6 +35,7 @@ class TasbeehStore {
           rounds: _prefs.getInt(kRounds) ?? 0,
           target: _prefs.getInt(kTarget) ?? kTasbeehDefaultTarget,
           label: _prefs.getString(kLabel) ?? '',
+          open: _prefs.getBool(kOpen) ?? false,
         ),
       );
     } catch (_) {
@@ -58,6 +60,7 @@ class TasbeehStore {
       await _prefs.setInt(kRounds, s.rounds);
       await _prefs.setInt(kTarget, s.target);
       await _prefs.setString(kLabel, s.label);
+      await _prefs.setBool(kOpen, s.open);
     } catch (_) {
       // In memory only for this visit.
     }

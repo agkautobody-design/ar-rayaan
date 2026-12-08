@@ -282,7 +282,13 @@ class TasbeehService : Service() {
         builder
             .setSmallIcon(applicationInfo.icon)
             .setContentTitle("Tasbeeh counter")
-            .setContentText("${snap.count} of ${snap.target}  ·  ${snap.rounds} rounds completed")
+            .setContentText(
+                if (snap.target >= 100000) {
+                    "${snap.rounds * snap.target + snap.count} counted"
+                } else {
+                    "${snap.count} of ${snap.target}  ·  ${snap.rounds} rounds completed"
+                },
+            )
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

@@ -148,6 +148,8 @@ class TasbeehController extends AutoDisposeNotifier<TasbeehViewState> {
   void setTarget(int target) =>
       _setCounter(TasbeehLogic.setTarget(state.counter, target));
 
+  void setOpen() => _setCounter(TasbeehLogic.setOpen(state.counter));
+
   void setLabel(String label) =>
       _setCounter(TasbeehLogic.setLabel(state.counter, label));
 
