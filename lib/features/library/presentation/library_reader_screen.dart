@@ -12,6 +12,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
+import '../../reading/presentation/arabic_block.dart';
 import '../application/library_controller.dart';
 import '../domain/library_models.dart';
 
@@ -192,9 +193,12 @@ class _BookPage extends ConsumerWidget {
       case 'ar':
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: m.Text(b.text, style: AppText.arabicLarge, textAlign: TextAlign.center),
+          child: ArabicBlock(
+            arabic: b.text,
+            translit: b.translit,
+            meaning: b.meaning,
+            needsReview: book.reviewNeeded,
+            centered: true,
           ),
         );
       case 'quote':

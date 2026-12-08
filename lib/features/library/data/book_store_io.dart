@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../../share/application/share_text.dart' show kInviteUrl;
 import 'book_store.dart';
 
 /// The Android / iPhone store: `<app support>/library/<book>/<file>`.
@@ -82,4 +83,4 @@ class IoBookFileStore implements BookFileStore {
 BookFileStore createPlatformBookStore() => IoBookFileStore();
 
 /// What a book's files are fetched from on this platform.
-String platformLibraryBase() => 'https://ar-rayaan.onrender.com/library';
+String platformLibraryBase() => '$kInviteUrl/library';

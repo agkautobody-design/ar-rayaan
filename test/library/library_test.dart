@@ -142,6 +142,23 @@ void main() {
       expect(libraryPackProblems(book(), p), hasLength(2));
     });
 
+    test('Arabic in a book needs its transliteration and meaning', () {
+      LibPack pack(Map<String, dynamic> block) => LibPack.fromJson(<String, dynamic>{
+            'id': 'demo-book',
+            'pages': <dynamic>[
+              <String, dynamic>{'blocks': <dynamic>[block]},
+            ],
+          });
+      expect(
+          libraryPackProblems(book(), pack(<String, dynamic>{'t': 'ar', 'text': 'x'})),
+          isNotEmpty);
+      expect(
+          libraryPackProblems(
+              book(),
+              pack(<String, dynamic>{'t': 'ar', 'text': 'x', 'tr': 'ex', 'mean': 'why'})),
+          isEmpty);
+    });
+
     test('the catalogue keeps only books that pass the checks', () {
       final String raw = jsonEncode(<String, dynamic>{
         'books': <dynamic>[

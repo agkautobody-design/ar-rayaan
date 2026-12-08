@@ -192,13 +192,21 @@ class LibBook {
 
 /// One thing on a page.
 class LibBlock {
-  const LibBlock(this.kind, {this.text = '', this.file = '', this.ref = '', this.alt = ''});
+  const LibBlock(this.kind,
+      {this.text = '',
+      this.file = '',
+      this.ref = '',
+      this.alt = '',
+      this.translit = '',
+      this.meaning = ''});
   factory LibBlock.fromJson(Map<String, dynamic> j) => LibBlock(
         j['t'] as String? ?? 'p',
         text: j['text'] as String? ?? '',
         file: j['file'] as String? ?? '',
         ref: j['ref'] as String? ?? '',
         alt: j['alt'] as String? ?? '',
+        translit: j['tr'] as String? ?? '',
+        meaning: j['mean'] as String? ?? '',
       );
   final String kind;
   final String text;
@@ -211,6 +219,11 @@ class LibBlock {
 
   /// For 'img': what the picture shows, read aloud by a screen reader.
   final String alt;
+
+  /// For 'ar': the Arabic in Latin letters, and what it means. Both are
+  /// required: Arabic is never shown without them.
+  final String translit;
+  final String meaning;
 }
 
 class LibPage {
@@ -298,6 +311,9 @@ List<String> libraryPackProblems(LibBook b, LibPack p) {
         if (bl.alt.trim().isEmpty) out.add('${b.id}: picture ${bl.file} has no description');
       } else if (bl.text.trim().isEmpty) {
         out.add('${b.id}: empty ${bl.kind} block');
+      } else if (bl.kind == 'ar' &&
+          (bl.translit.trim().isEmpty || bl.meaning.trim().isEmpty)) {
+        out.add('${b.id}: Arabic needs its transliteration and meaning');
       }
     }
   }

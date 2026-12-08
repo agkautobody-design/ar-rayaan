@@ -12,7 +12,7 @@ The source folder holds:
               inside a page, blank-line separated blocks:
                 # A heading
                 > A quotation | where it comes from
-                ar: Arabic text
+                ar: Arabic | transliteration | meaning   (all three required)
                 img: picture.jpg | what the picture shows
                 Anything else is a paragraph.
   *.jpg/png   the pictures used above (and the cover)
@@ -58,7 +58,10 @@ def parse_pages(text):
                     b['ref'] = ref.strip()
                 blocks.append(b)
             elif raw.startswith('ar:'):
-                blocks.append({'t': 'ar', 'text': raw[3:].strip()})
+                parts = [x.strip() for x in raw[3:].split('|')]
+                if len(parts) != 3 or not all(parts):
+                    die('Arabic needs its transliteration and meaning: ar: arabic | transliteration | meaning')
+                blocks.append({'t': 'ar', 'text': parts[0], 'tr': parts[1], 'mean': parts[2]})
             elif raw.startswith('img:'):
                 f, _, alt = raw[4:].partition('|')
                 blocks.append({'t': 'img', 'file': f.strip(), 'alt': alt.strip()})
