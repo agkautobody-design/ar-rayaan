@@ -54,9 +54,11 @@ class _BmsAskScreenState extends ConsumerState<BmsAskScreen> {
   }
 
   void _run([String? text]) {
-    if (text != null) _controller.text = text;
+    // A suggestion chip shows in the person's language but is searched by its
+    // English words, which are what the topic cards are tagged with.
+    if (text != null) _controller.text = context.tr(text);
     FocusScope.of(context).unfocus();
-    setState(() => _submitted = _controller.text.trim());
+    setState(() => _submitted = text ?? _controller.text.trim());
   }
 
   @override

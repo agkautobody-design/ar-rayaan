@@ -22,9 +22,16 @@ library;
 import 'bidi.dart';
 import 'ui_labels.dart';
 import 'ui_phrases_data.dart';
+import 'ui_phrases_latin.dart';
 
 /// The languages the phrase table covers, in column order of [kUiPhrases].
 const List<String> kPhraseLanguages = <String>['ar', 'ur', 'bn'];
+
+/// Turkish, Indonesian, Malay and French: a smaller table (the Body, Mind and
+/// Soul screens only, `ui_phrases_latin.dart`), in this column order. Every
+/// phrase is a machine draft; the rest of the app is English in these
+/// languages until a native speaker has read the translations.
+const List<String> kLatinPhraseLanguages = <String>['tr', 'id', 'ms', 'fr'];
 
 /// Languages written right-to-left among [kPhraseLanguages].
 const Set<String> kPhraseRtl = <String>{'ar', 'ur'};
@@ -100,8 +107,12 @@ String _translate(String s, String lang, int depth) {
 
 /// [english] in [lang] (`ar`, `ur` or `bn`) when the table has it; the same
 /// English text otherwise. Always safe to call.
-String translatePhrase(String english, String lang) =>
-    hasPhraseLanguage(lang) ? _translate(english, lang, 0) : english;
+String translatePhrase(String english, String lang) {
+  if (hasPhraseLanguage(lang)) return _translate(english, lang, 0);
+  final int c = kLatinPhraseLanguages.indexOf(lang);
+  if (c >= 0) return kUiPhrasesLatin[english]?[c] ?? english;
+  return english;
+}
 
 /// True when [translatePhrase] would change [english] for [lang].
 bool hasPhrase(String english, String lang) =>

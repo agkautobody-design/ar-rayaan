@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ar_rayaan/features/body_mind_soul/domain/bms_models.dart';
 import 'package:ar_rayaan/features/body_mind_soul/domain/bms_search.dart';
+import 'package:ar_rayaan/features/body_mind_soul/domain/bms_search_terms.dart';
 import 'package:ar_rayaan/features/sakina/domain/crisis_detector.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +38,47 @@ void main() {
         expect(o.topics.first.id, id, reason: q);
         expect(o.topics.length, lessThanOrEqualTo(BmsSearch.maxResults), reason: q);
       });
+    });
+
+    test('a question typed in another language finds the same card', () {
+      const Map<String, String> expectFirst = <String, String>{
+        'الصيام وضغط الدم': 'fasting-ramadan',
+        'روزہ اور بلڈ پریشر': 'fasting-ramadan',
+        'রোজা ও রক্তচাপ': 'fasting-ramadan',
+        'oruç ve tansiyon': 'fasting-ramadan',
+        'puasa dan tekanan darah': 'fasting-ramadan',
+        'jeûne et tension artérielle': 'fasting-ramadan',
+        'العسل': 'honey',
+        'شہد': 'honey',
+        'মধু': 'honey',
+        'kurma': 'dates',
+        'miel pour la toux': 'honey',
+        'الوضوء والجراثيم': 'wudu-handwashing',
+        'السواك': 'miswak',
+      };
+      expectFirst.forEach((String q, String id) {
+        final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
+        expect(o.kind, BmsSearchKind.results, reason: q);
+        expect(o.topics.first.id, id, reason: q);
+      });
+    });
+
+    test('a personal medical question in another language goes to a doctor', () {
+      for (final String q in <String>[
+        'هل العسل يشفي السرطان',
+        'کیا حاملہ روزہ رکھ سکتی ہے',
+        'গর্ভবতী কি রোজা রাখতে পারে',
+        'hamile oruç tutabilir mi',
+        'est-ce que le jeûne est sûr pendant la grossesse',
+      ]) {
+        final BmsSearchOutcome o = BmsSearch.run(q, data.topics);
+        expect(o.kind, BmsSearchKind.personal, reason: q);
+      }
+    });
+
+    test('English words are not changed by the other-language lists', () {
+      expect(BmsSearchTerms.expand('does fasting help blood pressure'),
+          'does fasting help blood pressure');
     });
 
     test('capitals, punctuation and filler words do not matter', () {

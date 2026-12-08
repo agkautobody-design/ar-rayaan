@@ -10,6 +10,7 @@ import 'package:ar_rayaan/app/core/i18n/app_locale.dart';
 import 'package:ar_rayaan/app/core/i18n/bidi.dart';
 import 'package:ar_rayaan/app/core/i18n/ui_phrases.dart';
 import 'package:ar_rayaan/app/core/i18n/ui_phrases_data.dart';
+import 'package:ar_rayaan/app/core/i18n/ui_phrases_latin.dart';
 import 'package:ar_rayaan/app/theme/widgets/tr_text.dart';
 import 'package:ar_rayaan/features/sakina/domain/crisis_detector.dart';
 import 'package:ar_rayaan/features/sakina/domain/crisis_l10n.dart';
@@ -77,6 +78,22 @@ void main() {
       // Turkish and Indonesian are honestly not translated.
       expect(translatePhrase('Prayer Times', 'tr'), 'Prayer Times');
       expect(translatePhrase('Prayer Times', 'id'), 'Prayer Times');
+    });
+
+    test('Turkish, Indonesian, Malay and French: complete rows, same numbers', () {
+      expect(kUiPhrasesLatin, isNotEmpty);
+      String digits(String x) => (x.replaceAll(RegExp(r'\D'), '').split('')..sort()).join();
+      kUiPhrasesLatin.forEach((String en, List<String> cols) {
+        expect(cols.length, kLatinPhraseLanguages.length, reason: en);
+        for (int i = 0; i < cols.length; i++) {
+          expect(cols[i].trim(), isNotEmpty, reason: '$en ${kLatinPhraseLanguages[i]}');
+          expect(digits(cols[i]), digits(en), reason: '$en ${kLatinPhraseLanguages[i]}');
+        }
+      });
+      expect(translatePhrase('Next question', 'fr'), 'Question suivante');
+      expect(translatePhrase('Next question', 'tr'), 'Sonraki soru');
+      expect(translatePhrase('Question 2 of 3', 'id'), 'Pertanyaan 2 dari 3');
+      expect(translatePhrase('Prayer Times', 'fr'), 'Prayer Times');
     });
 
     test('Native-speaker review needed has all three languages', () {

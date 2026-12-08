@@ -951,6 +951,12 @@ const Map<String, List<String>> _pBms = <String, List<String>>{
   'Quiz: best score 1 of 3': <String>['الاختبار: أفضل نتيجة ١ من ٣', 'کوئز: بہترین اسکور 3 میں سے 1', 'কুইজ: সেরা স্কোর ৩-এর মধ্যে ১'],
   'Quiz: best score 2 of 3': <String>['الاختبار: أفضل نتيجة ٢ من ٣', 'کوئز: بہترین اسکور 3 میں سے 2', 'কুইজ: সেরা স্কোর ৩-এর মধ্যে ২'],
   'Quiz: best score 3 of 3': <String>['الاختبار: أفضل نتيجة ٣ من ٣', 'کوئز: بہترین اسکور 3 میں سے 3', 'কুইজ: সেরা স্কোর ৩-এর মধ্যে ৩'],
+  'wudu and germs': <String>['الوضوء والجراثيم', 'وضو اور جراثیم', 'ওযু ও জীবাণু'],
+  'fasting and blood pressure': <String>['الصيام وضغط الدم', 'روزہ اور بلڈ پریشر', 'রোজা ও রক্তচাপ'],
+  'sleep and Fajr': <String>['النوم والفجر', 'نیند اور فجر', 'ঘুম ও ফজর'],
+  'dhikr and mood': <String>['الذكر والمزاج', 'ذکر اور مزاج', 'যিকির ও মেজাজ'],
+  'honey': <String>['العسل', 'شہد', 'মধু'],
+  'dates': <String>['التمر', 'کھجور', 'খেজুর'],
 };
 
 const Map<String, List<String>> kUiPhrases = <String, List<String>>{
