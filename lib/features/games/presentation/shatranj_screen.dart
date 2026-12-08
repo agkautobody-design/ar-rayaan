@@ -1167,17 +1167,24 @@ class _ShatranjState extends ConsumerState<ShatranjScreen> {
           ],
         ),
       ),
-      if (_notice.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              _notice,
-              style: AppText.bodyMuted.copyWith(color: AppColors.goldLight),
-            ),
-          ),
+      // The line keeps its height when empty so the board does not jump down
+      // and up as notices appear and clear (that made taps miss their square).
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 22),
+          child: _notice.isEmpty
+              ? null
+              : Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _notice,
+                    style:
+                        AppText.bodyMuted.copyWith(color: AppColors.goldLight),
+                  ),
+                ),
         ),
+      ),
       if (_syncError != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),

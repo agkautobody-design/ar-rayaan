@@ -94,6 +94,7 @@ class _FamilyQuizState extends State<FamilyQuizScreen> {
             headline: result,
             detail: '${_names[0]}: ${_right[0]} right.  '
                 '${_names[1]}: ${_right[1]} right.',
+            offerAgain: false,
           ),
           const SizedBox(height: 10),
           OutlineAction(

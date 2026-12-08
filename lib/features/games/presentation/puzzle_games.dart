@@ -101,15 +101,20 @@ Widget puzzleDone(
   BuildContext context, {
   required String headline,
   required String detail,
+
+  /// False when the screen draws its own "Play again" (so it is not shown twice).
+  bool offerAgain = true,
 }) {
   // Offer a fresh round for solo play. Not in a race: both players share one
   // seed there, so a replay would not be the same race.
   String? again;
-  try {
-    final Uri uri = GoRouterState.of(context).uri;
-    if (!uri.queryParameters.containsKey('race')) again = uri.toString();
-  } catch (_) {
-    again = null;
+  if (offerAgain) {
+    try {
+      final Uri uri = GoRouterState.of(context).uri;
+      if (!uri.queryParameters.containsKey('race')) again = uri.toString();
+    } catch (_) {
+      again = null;
+    }
   }
   return Column(children: <Widget>[
     GamePanel(
