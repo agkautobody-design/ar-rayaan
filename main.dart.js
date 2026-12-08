@@ -27239,8 +27239,8 @@ if(r.a===a)return r.b}return a},
 dLV(a){var s,r
 for(s=0;s<5;++s){r=B.BY[s]
 if(r.a===a)return r.b}return a},
-d1J(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=A.M(a.h(0,"id"))
-if(c==null)c=""
+d1J(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=A.M(a.h(0,"id"))
+if(b==null)b=""
 s=A.M(a.h(0,"title"))
 if(s==null)s=""
 r=A.M(a.h(0,"subtitle"))
@@ -27284,7 +27284,9 @@ d=A.M(h.h(0,"credit"))
 if(d==null)d=""
 h=A.M(h.h(0,"notes"))
 if(h==null)h=""
-return new A.Aa(c,s,r,q,p,o,n,m,l,k,j,i,new A.bni(g,f,e,d,h),A.M(a.h(0,"reviewedBy")),A.M(a.h(0,"reviewedOn")))},
+c=A.M(a.h(0,"islamicBasis"))
+if(c==null)c=""
+return new A.Aa(b,s,r,q,p,o,n,m,l,k,j,i,new A.bni(g,f,e,d,h),c,A.M(a.h(0,"reviewedBy")),A.M(a.h(0,"reviewedOn")))},
 dtL(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e
 A.M(a.h(0,"id"))
 s=A.a([],t.aN)
@@ -27312,32 +27314,34 @@ e=A.M(k.h(0,"tr"))
 if(e==null)e=""
 k=A.M(k.h(0,"mean"))
 m.push(new A.auK(j,i,h,g,f,e,k==null?"":k))}s.push(new A.auM(m))}return new A.auL(s)},
-dLX(a){var s,r,q,p,o,n=A.a([],t.s),m=new A.cJO(n,a),l=$.dj0()
-m.$2(l.b.test(a.a),"id must be lower-case letters, digits and dashes")
-m.$2(B.d.G(a.b).length!==0,"title is empty")
-m.$2(B.d.G(a.d).length!==0,"author is empty")
-m.$2(B.d.G(a.r).length!==0,"summary is empty")
-m.$2(B.c.aN(B.Cn,new A.cJK(a)),'unknown category "'+a.e+'"')
-m.$2(B.c.aN(B.BY,new A.cJL(a)),'unknown audience "'+a.f+'"')
-m.$2(a.y>0,"no pages")
-l=a.as
-m.$2(B.d.G(l.a).length!==0,"licence name is empty")
-s=l.b
-m.$2(B.d.ad(s,"https://")||s==="app",'licence source must be an https address, or "app" for text written for this app')
-s=$.cWA()
-m.$2(s.b.test(l.c),"licence verifiedOn must be yyyy-mm-dd")
-l=a.Q
-m.$2(B.c.aN(l,new A.cJM()),"files must list book.json")
-m.$2(B.c.aN(l,new A.cJN(a)),"the cover must be in files")
-for(s=l.length,r=0;r<l.length;l.length===s||(0,A.o)(l),++r){q=l[r]
-p=$.dj1()
-o=q.a
-m.$2(p.b.test(o),'bad file name "'+o+'"')
-m.$2(q.b>0,"file "+o+" has no size")}if(a.at!=null||a.ax!=null){if(a.gP8()){l=$.cWA()
-s=a.ax
+dLX(a){var s,r,q,p,o,n,m=A.a([],t.s),l=new A.cJO(m,a),k=$.dj0()
+l.$2(k.b.test(a.a),"id must be lower-case letters, digits and dashes")
+l.$2(B.d.G(a.b).length!==0,"title is empty")
+l.$2(B.d.G(a.d).length!==0,"author is empty")
+l.$2(B.d.G(a.r).length!==0,"summary is empty")
+k=a.e
+l.$2(B.c.aN(B.Cn,new A.cJK(a)),'unknown category "'+k+'"')
+l.$2(B.c.aN(B.BY,new A.cJL(a)),'unknown audience "'+a.f+'"')
+l.$2(a.y>0,"no pages")
+s=a.as
+l.$2(B.d.G(s.a).length!==0,"licence name is empty")
+r=s.b
+l.$2(B.d.ad(r,"https://")||r==="app",'licence source must be an https address, or "app" for text written for this app')
+r=$.cWA()
+l.$2(r.b.test(s.c),"licence verifiedOn must be yyyy-mm-dd")
+s=a.Q
+l.$2(B.c.aN(s,new A.cJM()),"files must list book.json")
+l.$2(B.c.aN(s,new A.cJN(a)),"the cover must be in files")
+for(r=s.length,q=0;q<s.length;s.length===r||(0,A.o)(s),++q){p=s[q]
+o=$.dj1()
+n=p.a
+l.$2(o.b.test(n),'bad file name "'+n+'"')
+l.$2(p.b>0,"file "+n+" has no size")}if(k!=="guide")l.$2(B.d.G(a.at).length!==0,"islamicBasis is empty: the Library lists Islamic content only")
+if(a.ax!=null||a.ay!=null){if(a.gP8()){k=$.cWA()
+s=a.ay
 if(s==null)s=""
-l=l.b.test(s)}else l=!1
-m.$2(l,"a review needs both a name and a yyyy-mm-dd date")}return n},
+k=k.b.test(s)}else k=!1
+l.$2(k,"a review needs both a name and a yyyy-mm-dd date")}return m},
 Ep:function Ep(a,b){this.a=a
 this.b=b},
 bni:function bni(a,b,c,d,e){var _=this
@@ -27346,7 +27350,7 @@ _.b=b
 _.c=c
 _.d=d
 _.e=e},
-Aa:function Aa(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){var _=this
+Aa:function Aa(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -27361,7 +27365,8 @@ _.z=k
 _.Q=l
 _.as=m
 _.at=n
-_.ax=o},
+_.ax=o
+_.ay=p},
 bnh:function bnh(){},
 auK:function auK(a,b,c,d,e,f,g){var _=this
 _.a=a
@@ -124365,8 +124370,8 @@ bW(){var s=this
 return A.a8(["name",s.a,"sourceUrl",s.b,"verifiedOn",s.c,"credit",s.d,"notes",s.e],t.N,t.z)}}
 A.Aa.prototype={
 gaCj(){return B.c.fE(this.Q,0,new A.bnh(),t.S)},
-gP8(){var s=this.at
-if(B.d.G(s==null?"":s).length!==0){s=this.ax
+gP8(){var s=this.ax
+if(B.d.G(s==null?"":s).length!==0){s=this.ay
 s=B.d.G(s==null?"":s).length!==0}else s=!1
 return s},
 bW(){var s,r,q,p,o,n=this,m=t.N,l=t.z,k=A.E(m,l)
@@ -124386,8 +124391,10 @@ for(r=n.Q,q=r.length,p=0;p<r.length;r.length===q||(0,A.o)(r),++p){o=r[p]
 s.push(A.a8(["name",o.a,"bytes",o.b],m,l))}k.n(0,"files",s)
 k.n(0,"licence",n.as.bW())
 m=n.at
-if(m!=null)k.n(0,"reviewedBy",m)
+if(m.length!==0)k.n(0,"islamicBasis",m)
 m=n.ax
+if(m!=null)k.n(0,"reviewedBy",m)
+m=n.ay
 if(m!=null)k.n(0,"reviewedOn",m)
 return k}}
 A.bnh.prototype={
@@ -124724,7 +124731,7 @@ $3(a,b,c){var s=null,r=b.C($.Hh(),t.ia),q=this.a,p=t.p,o=A.a([A.cN(q.b,s,s,s,s,s
 if(n.length!==0)o.push(A.cN(n,s,s,s,s,s,s,s,s,B.h,s,s,s,s,s))
 o.push(A.cN(q.d,s,s,s,s,s,s,s,s,B.h,s,s,s,s,s))
 p=A.a([A.O(A.a([new A.a_5(q,90,s),B.f_,A.a2(A.q(o,B.o,s,B.e,B.f,0,B.k),1,s)],p),B.o,s,B.e,B.f,0,s),B.x,A.cN(q.r,s,s,s,s,s,s,s,s,B.n,s,s,s,s,s),B.H],p)
-if(!q.gP8()&&q.e!=="guide"||q.gP8())p.push(new A.dT("library",q.at,q.ax,u.cY,B.a9,s))
+if(!q.gP8()&&q.e!=="guide"||q.gP8())p.push(new A.dT("library",q.ax,q.ay,u.cY,B.a9,s))
 o=q.as
 p.push(A.cN("Licence: "+o.a,s,s,s,s,s,s,s,s,B.h,s,s,s,s,s))
 n=o.d
