@@ -71,7 +71,9 @@ class ScenicBackground extends StatelessWidget {
     : this._(
         'assets/images/bg_pattern.jpg',
         const [0.0, 1.0],
-        const [Color(0x1F05090F), Color(0x5C05090F)],
+        // Darker at the top so gold section labels and headings stay readable
+        // over the arabesque (the menu's "FAITH & WORSHIP" label was lost in it).
+        const [Color(0x8005090F), Color(0x6605090F)],
         key: key,
       );
 
