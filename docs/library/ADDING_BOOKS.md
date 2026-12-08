@@ -4,6 +4,8 @@ The Library (Menu > Books to download) lists the books in `web/library/catalogue
 
 ## Before a book goes in (all of these, no exceptions)
 
+0. **Islamic content only (owner decision, 7 Dec 2026).** Every book teaches Islam or tells stories that carry Islamic teaching, character, history or practice. They need not be Qur'anic. Folk tales and literature that are merely from Muslim lands (Arabian Nights, Gulistan, Rumi, science fiction by Muslim authors) are not listed. `meta.json` must have `islamicBasis`: one line on what Islamic content the book carries. The importer and a test refuse a book without it. Only the how-to guide (category `guide`) is exempt.
+
 1. **Licence read at the source.** Open the page that states the licence or the publisher's written permission. Write the licence name, the address, today's date and the credit line the rights holder asks for into `meta.json`. A book with no recorded licence is refused by the importer and by a test.
 2. **Pictures are covered too.** Check the pictures' licence separately from the text (a public-domain text can carry a copyrighted illustrator).
 3. **Scholar review.** A book keeps the label "Scholar review needed" until a named scholar and an ISO date are written in `reviewedBy` and `reviewedOn`. Never write a name the scholar has not agreed to show. For Gog and Magog, the Day of Judgment and the prophets, the review covers the whole book.

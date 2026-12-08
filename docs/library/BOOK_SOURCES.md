@@ -20,3 +20,18 @@ Claude could not download books from here (the build environment's network block
 ## The fastest route to a real shelf
 
 Send Claude the book files (EPUB or a folder of text and pictures) together with the written permission or the licence page. Claude prepares the book with the importer and the checks in `ADDING_BOOKS.md`, and it is listed marked "Scholar review needed" until a named scholar signs it off.
+
+## Stories (research, 7 Dec 2026)
+
+Scope rule: **Islamic content only** (see `ADDING_BOOKS.md` step 0). Nothing below was downloaded; only search results and catalogue pages were read, and no licence text was read.
+
+| Source | Islamic content? | Usable? |
+|---|---|---|
+| Layth & Layan (laythlayan.pages.dev) | Yes: picture books on faith and character (Bismillah, honesty, patience). First 4 stories free, later ones $1.49-$1.99. | Ask the author in writing to host the free ones. |
+| Ummi.org free library | Yes: original Islamic resources for children by one parent. | Needs her written permission. |
+| Kube / Islamic Foundation, Tughra, Amana (teen story anthologies), Learning Roots | Yes. | Commercial: written licence needed. |
+| Unglue.it "Muslim" and "Islamic Studies" keyword lists (CC-licensed) | Check each book. | Licence differs per book. A NoDerivatives licence may bar repaginating. Read each book's page. |
+| Arabian Nights retellings, Sa'di's Gulistan, Rumi's Mesnevi, Nasreddin Hodja, Islamicates (science fiction) | **No.** Muslim culture, not Islamic teaching. | **Not listed**, whatever the licence. |
+| Bookshare, Hoopla, igibooks, Telegram PDF collections | Yes in part. | No: accessibility or lending only, or personal use only. |
+
+Public-domain Islamic *stories* are scarce: most free early English texts are history or translations. The fastest real shelf is permissions from Layth & Layan, Ummi and the publishers above, plus books the owner already has rights to.

@@ -109,6 +109,7 @@ class LibBook {
     this.subtitle = '',
     this.language = 'en',
     this.version = 1,
+    this.islamicBasis = '',
     this.reviewedBy,
     this.reviewedOn,
   });
@@ -131,6 +132,7 @@ class LibBook {
         ],
         licence: LibLicence.fromJson(
             (j['licence'] as Map<String, dynamic>?) ?? <String, dynamic>{}),
+        islamicBasis: j['islamicBasis'] as String? ?? '',
         reviewedBy: j['reviewedBy'] as String?,
         reviewedOn: j['reviewedOn'] as String?,
       );
@@ -152,6 +154,11 @@ class LibBook {
   final int version;
   final List<LibFile> files;
   final LibLicence licence;
+
+  /// One line saying what Islamic teaching or content the book carries (for
+  /// example "Hadith-based stories on character"). The Library holds Islamic
+  /// content only, so every book except the how-to guide must say it.
+  final String islamicBasis;
   final String? reviewedBy;
   final String? reviewedOn;
 
@@ -185,6 +192,7 @@ class LibBook {
         'version': version,
         'files': <Map<String, dynamic>>[for (final LibFile f in files) f.toJson()],
         'licence': licence.toJson(),
+        if (islamicBasis.isNotEmpty) 'islamicBasis': islamicBasis,
         if (reviewedBy != null) 'reviewedBy': reviewedBy,
         if (reviewedOn != null) 'reviewedOn': reviewedOn,
       };
@@ -287,6 +295,10 @@ List<String> libraryProblems(LibBook b) {
   for (final LibFile f in b.files) {
     need(_safeName.hasMatch(f.name), 'bad file name "${f.name}"');
     need(f.bytes > 0, 'file ${f.name} has no size');
+  }
+  if (b.category != 'guide') {
+    need(b.islamicBasis.trim().isNotEmpty,
+        'islamicBasis is empty: the Library lists Islamic content only');
   }
   if (b.reviewedBy != null || b.reviewedOn != null) {
     need(b.reviewed && _iso.hasMatch(b.reviewedOn ?? ''),

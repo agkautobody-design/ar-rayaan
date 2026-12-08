@@ -112,6 +112,9 @@ def main():
         die('category must be one of %s' % sorted(CATS))
     if meta['audience'] not in AUD:
         die('audience must be one of %s' % sorted(AUD))
+    if meta['category'] != 'guide' and not (meta.get('islamicBasis') or '').strip():
+        die('islamicBasis is missing: the Library lists Islamic content only. '
+            'Write one line on what Islamic teaching the book carries.')
     if bool(meta.get('reviewedBy')) != bool(meta.get('reviewedOn')):
         die('a review needs both reviewedBy and reviewedOn')
     if meta.get('reviewedOn') and not ISO.match(meta['reviewedOn']):
@@ -152,6 +155,8 @@ def main():
         'cover': jpeg_name(meta['cover']), 'pages': len(pages),
         'version': int(meta.get('version', 1)), 'files': files, 'licence': lic,
     }
+    if meta.get('islamicBasis'):
+        entry['islamicBasis'] = meta['islamicBasis']
     if meta.get('reviewedBy'):
         entry['reviewedBy'] = meta['reviewedBy']
         entry['reviewedOn'] = meta['reviewedOn']

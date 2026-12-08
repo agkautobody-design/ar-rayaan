@@ -40,6 +40,7 @@ LibBook book({
   int version = 1,
   int bookJsonBytes = 12,
   String licence = 'Public domain',
+  String basis = 'Stories of the prophets from the Qur\'an and hadith',
 }) =>
     LibBook(
       id: id,
@@ -50,6 +51,7 @@ LibBook book({
       summary: 'A demo.',
       cover: 'cover.jpg',
       pages: 1,
+      islamicBasis: basis,
       version: version,
       files: <LibFile>[LibFile('book.json', bookJsonBytes), const LibFile('cover.jpg', 5)],
       licence: LibLicence(
@@ -108,6 +110,11 @@ void main() {
     test('a book with no licence is refused', () {
       expect(libraryProblems(book(licence: '')), isNotEmpty);
       expect(libraryProblems(book()), isEmpty);
+    });
+
+    test('a book that does not say what Islamic teaching it carries is refused', () {
+      expect(libraryProblems(book(basis: '')), isNotEmpty);
+      expect(libraryProblems(book(basis: '   ')), isNotEmpty);
     });
 
     test('a review needs a name and a date together', () {
