@@ -130,6 +130,9 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
       _failed = false;
       _failReason = null;
     });
+    // A name rather than a city ("Cafe Zauq"): look for that place near the
+    // current spot first on the food tab, and as a fallback on the others.
+    if (_tab == 1 && _hasPlace && await _showNamed(q)) return;
     try {
       final res = await http.get(Uri.parse(
           'https://nominatim.openstreetmap.org/search?q='
@@ -155,7 +158,10 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
         return;
       }
       if (!mounted) return;
-      setState(() => _error = 'Place not found');
+      if (_tab != 1 && _hasPlace && await _showNamed(q)) return;
+      if (!mounted) return;
+      setState(() => _error =
+          'Nothing found called "$q". Try a city, or check the spelling.');
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -166,6 +172,44 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
     }
     if (!mounted) return;
     setState(() => _loading = false);
+  }
+
+  /// Shows places named [q] near the current spot. True when some were found
+  /// (the list now holds them); false when none, so the caller tries a city.
+  Future<bool> _showNamed(String q) async {
+    final int id = ++_requestId;
+    try {
+      final List<Map<String, dynamic>> hits =
+          await searchByName(_client, q, _lat, _lon);
+      if (!mounted || id != _requestId) return true; // a newer search won
+      if (hits.isEmpty) return false;
+      setState(() {
+        if (_tab == 1) {
+          _foods = hits;
+        } else {
+          _mosques = <Mosque>[
+            for (final Map<String, dynamic> h in hits)
+              Mosque(
+                name: h['name'] as String,
+                lat: h['lat'] as double,
+                lon: h['lon'] as double,
+                addr: h['addr'] as String?,
+                website: h['website'] as String?,
+                phone: h['phone'] as String?,
+              ),
+          ];
+        }
+        _loading = false;
+        _error = null;
+      });
+      try {
+        _map.move(LatLng(hits.first['lat'] as double,
+            hits.first['lon'] as double), 15);
+      } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<PlaceChoice?> _pickPlace(List<PlaceChoice> choices) {
@@ -368,11 +412,13 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(children: [
-                Expanded(child: Semantics(label: 'Search a city or area\u2026', child: TextField(
+                Expanded(child: Semantics(label: _tab == 1 ? 'Search a restaurant or a city\u2026' : 'Search a city, area or masjid\u2026', child: TextField(
                   controller: _search,
                   style: AppText.body,
-                  decoration: const InputDecoration(
-                      hintText: 'Search a city or area\u2026'),
+                  decoration: InputDecoration(
+                      hintText: _tab == 1
+                          ? 'Search a restaurant or a city\u2026'
+                          : 'Search a city, area or masjid\u2026'),
                   onSubmitted: (_) => _searchCity(),
                 ))),
                 const SizedBox(width: 8),

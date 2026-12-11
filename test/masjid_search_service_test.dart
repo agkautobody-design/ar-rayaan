@@ -216,4 +216,47 @@ void main() {
       'geo:1.5,2.5?q=mosque',
     );
   });
+
+  group('searchByName', () {
+    test('finds a restaurant typed by name, nearest first, within range', () async {
+      final MockClient client = MockClient((http.Request r) async {
+        expect(r.url.queryParameters['q'], 'cafe zauq');
+        return http.Response(
+          jsonEncode(<Map<String, Object?>>[
+            <String, Object?>{
+              'name': 'Cafe Zauq',
+              'lat': '43.5183',
+              'lon': '-79.8774',
+              'address': <String, Object?>{
+                'house_number': '1',
+                'road': 'Main St',
+              },
+              'extratags': <String, Object?>{'diet:halal': 'only'},
+            },
+            <String, Object?>{
+              'name': 'Cafe Zauq Far',
+              'lat': '51.0',
+              'lon': '-114.0',
+            },
+          ]),
+          200,
+        );
+      });
+      final List<Map<String, dynamic>> r =
+          await searchByName(client, 'cafe zauq', 43.52, -79.88);
+      expect(r, hasLength(1));
+      expect(r.first['name'], 'Cafe Zauq');
+      expect(r.first['addr'], '1 Main St');
+      expect(r.first['only'], isTrue);
+    });
+
+    test('says so when the lookup fails', () async {
+      final MockClient client =
+          MockClient((http.Request r) async => http.Response('x', 503));
+      expect(
+        () => searchByName(client, 'x', 43.5, -79.8),
+        throwsA(isA<MapSearchFailure>()),
+      );
+    });
+  });
 }
