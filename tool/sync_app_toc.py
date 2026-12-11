@@ -6,7 +6,8 @@ story and guide packs.
     python3 tool/sync_app_toc.py --check  # exit 1 if it is out of date (CI/tests)
 
 Existing entries and their order are kept; ids found in a pack but missing
-from the matching room are appended in pack order, with the pack's title.
+from the matching room are appended in pack order, with the pack's title, and
+entries whose id is no longer in the pack are removed.
 The `games` room is hand-written and left alone. The file is not a versioned
 pack (it is not in assets/content_version.json), so no manifest change is
 needed.
@@ -33,6 +34,11 @@ def synced(toc):
         if not os.path.isfile(path):
             continue
         items = json.load(open(path, encoding='utf-8'))
+        # A story the deploy guard dropped (daily bot content that failed the
+        # check) must leave the table too, or Hadi would point at a story that
+        # is not in the pack and app_toc_test fails on main.
+        real = {it['id'] for it in items}
+        entries[:] = [e for e in entries if e['id'] in real]
         have = {e['id'] for e in entries}
         for it in items:
             if it['id'] not in have:
@@ -52,10 +58,10 @@ def main():
             sys.exit(1)
         print('app_toc.json is up to date')
         return
-    added = sum(len(new['rooms'][r]) - len(toc['rooms'][r]) for r in toc['rooms'])
+    changed = sum(abs(len(new['rooms'][r]) - len(toc['rooms'][r])) for r in toc['rooms'])
     with open(TOC, 'w', encoding='utf-8') as f:
         f.write(text)
-    print('added', added, 'entries')
+    print('changed', changed, 'entries')
 
 
 if __name__ == '__main__':
