@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-12-27",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Closeness",
+    "kicker": "HADITHS FOR OUR TIMES · CLOSENESS",
+    "subtitle": "A reflection on closeness for December 12, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 2:186"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ\n\nAnd when My servants ask you concerning Me, indeed I am near.\n\n— Qur'an 2:186"
+      }
+    ],
+    "familyQuestion": "How can you practice closeness in your life today?",
+    "date": "2026-12-12",
+    "published_at": "2026-12-11T22:31:20.595987+00:00",
+    "bank_id": 27,
+    "theme": "Closeness"
   }
 ]
