@@ -83,4 +83,31 @@ void main() {
       expect(r, contains('[GO:/masajid]'));
     });
   });
+
+  group('where the reply says the search was centred', () {
+    test('a fresh device fix says so and does not mention a saved place', () {
+      final String r = HadiNearestMasjid.reply(
+        mosques: const <Mosque>[],
+        lat: 43.7,
+        lon: -79.4,
+        friday: true,
+        fromDevice: true,
+      );
+      expect(r, contains('where you are now'));
+      expect(r, isNot(contains('saved')));
+    });
+
+    test('without a fix it says the saved place was used', () {
+      final String r = HadiNearestMasjid.reply(
+        mosques: <Mosque>[
+          const Mosque(name: 'A', lat: 43.7, lon: -79.4),
+        ],
+        lat: 43.7,
+        lon: -79.4,
+        friday: false,
+      );
+      expect(r, contains('your saved location'));
+      expect(r, contains('could not get your current location'));
+    });
+  });
 }

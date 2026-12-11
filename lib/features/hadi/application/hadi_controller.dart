@@ -44,6 +44,7 @@ import 'user_knows_provider.dart';
 import '../data/user_knows.dart';
 import '../data/hadi_weather.dart';
 import '../../prayer/application/prayer_providers.dart';
+import '../../prayer/application/location_providers.dart';
 import '../data/hosted_ai.dart';
 import '../data/hosted_cache.dart';
 import '../data/local_knowledge.dart';
@@ -1581,13 +1582,18 @@ class HadiController extends Notifier<HadiState> {
       String? text;
       try {
         final loc = ref.read(prayerLocationProvider);
-        if (!loc.isPlaceholder) {
+        // Asking for the closest masjid is asking for where the person is
+        // now, so try a fresh device fix first; fall back to the saved place.
+        final fix = await PrayerLocationController.currentFix();
+        final double? useLat = fix?.lat ?? (loc.isPlaceholder ? null : loc.latitude);
+        final double? useLon = fix?.lng ?? (loc.isPlaceholder ? null : loc.longitude);
+        if (useLat != null && useLon != null) {
           final http.Client client = http.Client();
           try {
             final MapSearchOutcome out = await searchNearby(
               client: client,
-              lat: loc.latitude,
-              lon: loc.longitude,
+              lat: useLat,
+              lon: useLon,
               food: false,
             );
             Map<String, JumuahEntry> community = const <String, JumuahEntry>{};
@@ -1598,10 +1604,11 @@ class HadiController extends Notifier<HadiState> {
             } catch (_) {}
             text = HadiNearestMasjid.reply(
               mosques: out.mosques,
-              lat: loc.latitude,
-              lon: loc.longitude,
+              lat: useLat,
+              lon: useLon,
               friday: HadiExplain.namesFridayPrayer(q),
               community: community,
+              fromDevice: fix != null,
             );
           } finally {
             client.close();

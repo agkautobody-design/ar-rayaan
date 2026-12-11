@@ -129,6 +129,19 @@ class PrayerLocationController extends Notifier<PrayerLocation> {
     }
   }
 
+  /// One fresh device fix for a question that needs where the person is now
+  /// (the nearest masjid). Does not change the saved location. Null when the
+  /// device has no fix: permission refused, location off, or too slow.
+  static Future<({double lat, double lng})?> currentFix({
+    Duration timeout = const Duration(seconds: 12),
+  }) async {
+    try {
+      return await _deviceGps().timeout(timeout);
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<({double lat, double lng})> _deviceGps() async {
     final bool enabled = await Geolocator.isLocationServiceEnabled();
     if (!enabled) throw const GpsException(GpsStatus.unavailable);
