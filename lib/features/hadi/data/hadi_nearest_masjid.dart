@@ -25,9 +25,12 @@ class HadiNearestMasjid {
     required double lon,
     required bool friday,
     Map<String, JumuahEntry> community = const <String, JumuahEntry>{},
+    bool fromDevice = false,
   }) {
+    final String where =
+        fromDevice ? 'where you are now' : 'your saved location';
     if (mosques.isEmpty) {
-      return 'I searched open map data around your saved location and found '
+      return 'I searched open map data around $where and found '
           'no masjid. Open the Masajid screen to search another city, or add '
           'one you know.\n[GO:/masajid]';
     }
@@ -36,9 +39,9 @@ class HadiNearestMasjid {
         (m: m, d: masjidDistanceMeters(lat, lon, m.lat, m.lon)),
     ]..sort((a, b) => a.d.compareTo(b.d));
     final StringBuffer b = StringBuffer(friday
-        ? 'The closest masajid to your saved location, with Jumu’ah '
+        ? 'The closest masajid to $where, with Jumu’ah '
             'times where anyone has listed one:\n'
-        : 'The closest masajid to your saved location:\n');
+        : 'The closest masajid to $where:\n');
     for (final ({Mosque m, double d}) r in ranked.take(shown)) {
       final Mosque m = r.m;
       final String key = PlacesPolicy.osmTargetId(m.name, m.lat, m.lon);
@@ -57,7 +60,9 @@ class HadiNearestMasjid {
     b.write('\n\nTimes can change, so confirm with the masjid. The Masajid '
         'screen has directions, and a button to add a Jumu’ah time '
         'where none is listed. The search sent only your approximate '
-        'location to OpenStreetMap services.\n[GO:/masajid]');
+        'location to OpenStreetMap services.'
+        '${fromDevice ? '' : ' I could not get your current location, so '
+            'this used the one saved in the app.'}\n[GO:/masajid]');
     return b.toString();
   }
 }
