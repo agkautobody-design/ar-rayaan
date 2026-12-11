@@ -423,6 +423,82 @@ Future<MapSearchOutcome> _nominatim(
   );
 }
 
+/// A business or place looked up by its name near ([lat], [lon]), for when
+/// someone types "Cafe Zauq" instead of a city. Each answer has the same
+/// keys as a food result ('name', 'lat', 'lon', 'cuisine', 'addr', 'phone',
+/// 'website', 'only'). Only answers within [maxMeters] are kept, nearest
+/// first, at most eight. Throws [MapSearchFailure] when the lookup fails.
+Future<List<Map<String, dynamic>>> searchByName(
+  http.Client client,
+  String name,
+  double lat,
+  double lon, {
+  double maxMeters = 60000,
+  Duration timeout = const Duration(seconds: 10),
+}) async {
+  const double d = 0.6;
+  final double dLon = d / math.max(0.2, math.cos(lat * math.pi / 180));
+  final Uri uri = Uri.parse('https://nominatim.openstreetmap.org/search')
+      .replace(queryParameters: <String, String>{
+    'format': 'jsonv2',
+    'q': name.trim(),
+    'viewbox': '${lon - dLon},${lat + d},${lon + dLon},${lat - d}',
+    'bounded': '0',
+    'limit': '20',
+    'addressdetails': '1',
+    'extratags': '1',
+  });
+  final http.Response res = await client.get(uri).timeout(timeout);
+  if (res.statusCode != 200) throw const MapSearchFailure('name lookup failed');
+  final dynamic decoded = json.decode(res.body);
+  if (decoded is! List<dynamic>) {
+    throw const MapSearchFailure('unreadable answer');
+  }
+  return namedPlacesFrom(decoded, lat, lon, maxMeters: maxMeters);
+}
+
+/// Turns a Nominatim answer into food-shaped results near ([lat], [lon]).
+List<Map<String, dynamic>> namedPlacesFrom(
+  List<dynamic> raw,
+  double lat,
+  double lon, {
+  double maxMeters = 60000,
+}) {
+  final List<Map<String, dynamic>> out = <Map<String, dynamic>>[];
+  final Set<String> seen = <String>{};
+  for (final dynamic e in raw) {
+    if (e is! Map) continue;
+    final double? la = double.tryParse('${e['lat']}');
+    final double? lo = double.tryParse('${e['lon']}');
+    if (la == null || lo == null) continue;
+    if (masjidDistanceMeters(lat, lon, la, lo) > maxMeters) continue;
+    if (!seen.add('${la.toStringAsFixed(4)},${lo.toStringAsFixed(4)}')) {
+      continue;
+    }
+    final Map<String, dynamic> extra =
+        (e['extratags'] as Map<dynamic, dynamic>?)?.cast<String, dynamic>() ??
+            <String, dynamic>{};
+    final Map<String, dynamic> a =
+        (e['address'] as Map<dynamic, dynamic>?)?.cast<String, dynamic>() ??
+            <String, dynamic>{};
+    final String? nm = (e['name'] as String?)?.trim();
+    final String? road = a['road'] as String?;
+    out.add(<String, dynamic>{
+      'name': (nm == null || nm.isEmpty) ? 'Place' : nm,
+      'lat': la,
+      'lon': lo,
+      'cuisine': extra['cuisine'],
+      'addr': road == null
+          ? null
+          : '${a['house_number'] ?? ''} $road'.trim(),
+      'phone': extra['phone'] ?? extra['contact:phone'],
+      'website': extra['website'] ?? extra['contact:website'],
+      'only': extra['diet:halal'] == 'only',
+    });
+  }
+  return _nearestFoods(out, lat, lon).take(8).toList();
+}
+
 /// One place a city search can mean ("Milton, Ontario" vs "Milton, Mass.").
 class PlaceChoice {
   final String label;
