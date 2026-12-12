@@ -725,6 +725,8 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
                         } else {
                           _keepOnDevice(widget.examId, _score, qs.length);
                         }
+                        // Left the exam while the family record was saving.
+                        if (!mounted) return;
                         setState(() {
                           _recorded = child != null;
                           _done = true;

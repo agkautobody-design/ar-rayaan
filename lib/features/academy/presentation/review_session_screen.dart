@@ -416,9 +416,12 @@ class _LessonReviewCardState extends ConsumerState<_LessonReviewCard> {
   Future<void> _grade(ReviewGrade g) async {
     if (_grading) return;
     _grading = true;
-    await ref.read(reviewQueueProvider.notifier).grade(_lessonId, g);
+    // Both read before the first await: the card can be replaced by the next
+    // one while grading, and a ref cannot be used once its widget is gone.
+    final ReviewQueueNotifier queue = ref.read(reviewQueueProvider.notifier);
+    final FamilyService fam = ref.read(familyServiceProvider);
+    await queue.grade(_lessonId, g);
     if (_isLetters && (g == ReviewGrade.good || g == ReviewGrade.easy)) {
-      final FamilyService fam = ref.read(familyServiceProvider);
       final String? child = await fam.activeChildId();
       if (child != null) await fam.recordMastery(child, _lessonId, 'mastered');
     }

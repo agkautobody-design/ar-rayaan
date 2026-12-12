@@ -90,6 +90,8 @@ class _LineageState extends ConsumerState<LineageChallengeScreen> {
           tree, widget.seed != null ? Random(widget.seed) : Random()))
         _Round(r.prompt, r.options, r.answer, r.why),
     ];
+    // Left before the family tree finished loading: nothing to show it to.
+    if (!mounted) return;
     setState(() => _rounds = rounds);
   }
 
