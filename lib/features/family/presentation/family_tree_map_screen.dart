@@ -173,6 +173,11 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         Text('${a.name} to ${b.name}', style: AppText.titleMedium),
         const SizedBox(height: 6),
         _KindChip(kind: l.kind, word: _kindWord(l.kind)),
+        if (l.kind == LinkKind.gap) ...<Widget>[
+          const SizedBox(height: 8),
+          Text('Names from tradition, not checked here',
+              style: AppText.body.copyWith(fontWeight: FontWeight.w600)),
+        ],
         const SizedBox(height: 12),
         if (between.isEmpty)
           Text(
@@ -199,8 +204,15 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
             Text(n.lineageNote!,
                 style: AppText.bodyMuted.copyWith(height: 1.55, fontSize: 13)),
           ],
-        const SizedBox(height: 16),
-        _GotIt(onPressed: () => Navigator.of(ctx).pop()),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ),
       ],
     );
   }
@@ -581,7 +593,55 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
     return rows;
   }
 
-  Widget _body(FamilyTreeData data, bool mainOnly) {
+  Widget _branch(FamilyTreeData data, List<String> b) {
+        return Container(
+          margin: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
+          decoration: BoxDecoration(
+            border: Border(
+              left: BorderSide(color: AppColors.gold.withValues(alpha: 0.25)),
+            ),
+          ),
+          child: Column(children: <Widget>[
+            _linkTo(data, 'yaqub', b.first),
+            _person(data, b.first),
+            for (int i = 1; i < b.length; i++) ...<Widget>[
+              _linkTo(data, b[i - 1], b[i]),
+              _person(data, b[i]),
+            ],
+            if (b.last == 'isa' && data.byId['isa']?.lineageNote != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text('No father',
+                          style: AppText.bodyMuted.copyWith(
+                              fontSize: 12,
+                              color: const Color(0xFF0A0F18),
+                              fontWeight: FontWeight.w700)),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      data.byId['isa']!.lineageNote!,
+                      textAlign: TextAlign.center,
+                      style: AppText.bodyMuted
+                          .copyWith(fontSize: 12.5, height: 1.45),
+                    ),
+                  ],
+                ),
+              ),
+          ]),
+        );
+  }
+
+  Widget _body(FamilyTreeData data, bool mainOnly, bool elder) {
     final List<Widget> kids = <Widget>[];
     if (mainOnly) {
       kids.add(_chain(data, _mainLine));
@@ -639,34 +699,28 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
       kids.add(const SizedBox(height: 18));
       kids.add(Text('FROM YA’QUB',
           textAlign: TextAlign.center, style: AppText.eyebrow));
-      for (final List<String> b in _yaqubBranches) {
-        kids.add(Container(
-          margin: const EdgeInsets.only(top: 10),
-          padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
-          decoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(color: AppColors.gold.withValues(alpha: 0.25)),
-            ),
-          ),
-          child: Column(children: <Widget>[
-            _linkTo(data, 'yaqub', b.first),
-            _person(data, b.first),
-            for (int i = 1; i < b.length; i++) ...<Widget>[
-              _linkTo(data, b[i - 1], b[i]),
-              _person(data, b[i]),
-            ],
-            if (b.last == 'isa' && data.byId['isa']?.lineageNote != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  'No father line. ${data.byId['isa']!.lineageNote!}',
-                  textAlign: TextAlign.center,
-                  style: AppText.bodyMuted.copyWith(fontSize: 12.5, height: 1.45),
+      kids.add(LayoutBuilder(builder: (BuildContext c, BoxConstraints box) {
+        final int cols = box.maxWidth >= 640 ? 4 : 2;
+        final List<Widget> rows = <Widget>[
+          _branch(data, _yaqubBranches.first),
+        ];
+        final List<List<String>> rest = _yaqubBranches.sublist(1);
+        for (int i = 0; i < rest.length; i += cols) {
+          final List<List<String>> chunk = rest.sublist(i, math.min(i + cols, rest.length));
+          rows.add(Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (int j = 0; j < cols; j++)
+                Expanded(
+                  child: j < chunk.length
+                      ? _branch(data, chunk[j])
+                      : const SizedBox.shrink(),
                 ),
-              ),
-          ]),
-        ));
-      }
+            ],
+          ));
+        }
+        return Column(children: rows);
+      }));
       final List<FamilyNode> others = <FamilyNode>[
         for (final FamilyNode o in data.nodes)
           if (o.isUnplaced) o,
@@ -675,34 +729,46 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         kids.add(const SizedBox(height: 22));
         kids.add(Text('OTHER PROPHETS THE QUR’AN NAMES',
             textAlign: TextAlign.center, style: AppText.eyebrow));
+        kids.add(const SizedBox(height: 2));
+        kids.add(Text('Not placed in a family line',
+            textAlign: TextAlign.center,
+            style: AppText.bodyMuted.copyWith(fontWeight: FontWeight.w600)));
         kids.add(const SizedBox(height: 6));
         if (data.unplacedNote != null) {
           kids.add(Text(data.unplacedNote!,
               textAlign: TextAlign.center,
               style: AppText.bodyMuted.copyWith(height: 1.5)));
         }
-        kids.add(const SizedBox(height: 4));
+        kids.add(const SizedBox(height: 8));
+        kids.add(LayoutBuilder(builder: (BuildContext c, BoxConstraints box) {
+          final int cols = elder ? 2 : (box.maxWidth >= 640 ? 5 : 3);
+          const double gap = 8;
+          final double w = (box.maxWidth - gap * (cols - 1)) / cols;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: <Widget>[
+              for (final FamilyNode o in others)
+                SizedBox(
+                  width: w,
+                  child: KeyedSubtree(
+                    key: _keyFor(o.id),
+                    child: _Pill(
+                      text: o.name,
+                      lit: _lit.contains(o.id),
+                      expand: true,
+                      onTap: () => _openNode(data, o),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        }));
+        kids.add(const SizedBox(height: 10));
         kids.add(Text(
-          'This is not the full list: the Qur’an says there were others it does not name (4:164; 40:78).',
+          'The Qur\u2019an names 25 prophets; some are not told to us.',
           textAlign: TextAlign.center,
           style: AppText.bodyMuted.copyWith(height: 1.5),
-        ));
-        kids.add(const SizedBox(height: 8));
-        kids.add(Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: <Widget>[
-            for (final FamilyNode o in others)
-              KeyedSubtree(
-                key: _keyFor(o.id),
-                child: _Pill(
-                  text: o.name,
-                  lit: _lit.contains(o.id),
-                  onTap: () => _openNode(data, o),
-                ),
-              ),
-          ],
         ));
       }
     }
@@ -783,7 +849,7 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
             ),
             const SizedBox(height: 6),
             _pathCard(data),
-            _body(data, mainOnly),
+            _body(data, mainOnly, elder),
             if (data.lineageWarning != null) ...<Widget>[
               const SizedBox(height: 22),
               Text('WHERE THE LINEAGE IS UNCERTAIN', style: AppText.eyebrow),
@@ -1094,11 +1160,12 @@ class _KindChip extends StatelessWidget {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.text, required this.onTap, this.icon, this.lit = false});
+  const _Pill({required this.text, required this.onTap, this.icon, this.lit = false, this.expand = false});
   final String text;
   final VoidCallback onTap;
   final IconData? icon;
   final bool lit;
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -1119,7 +1186,9 @@ class _Pill extends StatelessWidget {
               ),
             ),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment:
+                  expand ? MainAxisAlignment.center : MainAxisAlignment.start,
               children: <Widget>[
                 if (icon != null) ...<Widget>[
                   Icon(icon, size: 16, color: AppColors.sand),
