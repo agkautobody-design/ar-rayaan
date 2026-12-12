@@ -83,6 +83,7 @@ abstract final class RouteTitles {
     '/huda/guide': 'Huda Guide',
     '/family-tree': 'Family Tree of the Prophets',
     '/prophets/history': 'History of the Prophets',
+    '/family-tree/full': 'Family Trees, full list',
     '/stories': 'Stories',
     '/stories/read': 'Story',
     '/library': 'Books',
