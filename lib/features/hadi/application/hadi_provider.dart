@@ -4,6 +4,7 @@
 library;
 
 import '../../sakina/domain/crisis_detector.dart';
+import '../grounding/hadi_trust.dart';
 
 class HadiMessage {
   const HadiMessage({
@@ -21,6 +22,7 @@ class HadiMessage {
     this.supportIds = const <String>[],
     this.helpScope,
     this.checkin = false,
+    this.trust,
   });
 
   final bool fromHadi;
@@ -75,6 +77,9 @@ class HadiMessage {
   /// True for the gentle check-in line: the screen shows the three answers
   /// and "Don't ask me again" under it. Shown for this visit only.
   final bool checkin;
+
+  /// How far this reply was checked (see [HadiTrust]); null when unknown.
+  final HadiTrust? trust;
 }
 
 abstract interface class HadiProvider {

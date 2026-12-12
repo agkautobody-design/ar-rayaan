@@ -6,6 +6,7 @@ import '../../../app/theme/widgets/tr_text.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../grounding/hadi_trust.dart';
 import 'hadi_markdown.dart';
 
 /// A reply laid out from its basic Markdown, selectable (long-press to copy)
@@ -242,6 +243,36 @@ class HadiNotesPanel extends StatelessWidget {
   }
 }
 
+
+/// Said under every reply: what was checked, and that a mistake is ours.
+/// Always visible, never tucked away: this is the plain statement of who is
+/// answerable for what Hādi says.
+class HadiAccountabilityNote extends StatelessWidget {
+  const HadiAccountabilityNote({this.trust, super.key});
+
+  final HadiTrust? trust;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? line = HadiAccountability.line(trust);
+    final TextStyle style = AppText.caption.copyWith(
+      color: AppColors.sand.withValues(alpha: 0.75),
+      fontSize: 12.5,
+      height: 1.4,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (line != null) Text(line, style: style),
+          if (line != null) const SizedBox(height: 4),
+          Text(HadiAccountability.notice, style: style),
+        ],
+      ),
+    );
+  }
+}
 
 /// A suggestion or action button for the chat. Unlike a Material chip it
 /// never clips its label: a long label wraps onto more lines (at word

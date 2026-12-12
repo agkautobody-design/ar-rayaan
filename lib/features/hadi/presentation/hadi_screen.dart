@@ -926,6 +926,14 @@ class _HadiScreenState extends ConsumerState<HadiScreen> {
                       // No Report on a crisis or support exchange, or on
                       // a reply to text that is one: that text stays on the
                       // device (see HadiReportPolicy).
+                      showAccountability: hadi.messages[i].fromHadi &&
+                          i > 0 &&
+                          !hadi.messages[i].sensitive &&
+                          hadi.messages[i].support == null &&
+                          hadi.messages[i].crisis == null &&
+                          !hadi.messages[i].checkin &&
+                          !hadi.messages[i].ephemeral &&
+                          !_isHello(hadi.messages[i - 1].text),
                       onReport: hadi.messages[i].fromHadi &&
                               i > 0 &&
                               !hadi.messages[i].sensitive &&
@@ -1418,6 +1426,7 @@ class _Bubble extends ConsumerWidget {
   const _Bubble({
     required this.message,
     this.onReport,
+    this.showAccountability = false,
     this.onOpen,
     this.onRetry,
     this.onOnlineMode,
@@ -1430,6 +1439,11 @@ class _Bubble extends ConsumerWidget {
   /// arrives.
   final bool isLatest;
   final VoidCallback? onReport;
+
+  /// Whether the reply carries the "mistakes are ours" note. Every reply
+  /// does, except the greeting, a line for this visit only, and the gentle
+  /// replies of a crisis or support exchange, where the words stay short.
+  final bool showAccountability;
 
   /// Called with a route when the person taps an "Open …" button.
   final void Function(String route)? onOpen;
@@ -1510,6 +1524,11 @@ class _Bubble extends ConsumerWidget {
                         ),
                         if (message.notes.isNotEmpty)
                           HadiNotesPanel(notes: message.notes),
+                        if (showAccountability)
+                          HadiAccountabilityNote(
+                            key: const Key('hadi-accountability'),
+                            trust: message.trust,
+                          ),
                         if (message.crisis != null)
                           _CrisisHelpPanel(kind: message.crisis!),
                         if (message.checkin) const CheckinPanel(),

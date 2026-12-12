@@ -52,6 +52,7 @@ import '../data/offline_hadi_provider.dart';
 import '../grounding/answer_verifier.dart';
 import '../grounding/corpus.dart';
 import '../grounding/distress_signal.dart';
+import '../grounding/hadi_trust.dart';
 import '../grounding/madhhab.dart';
 import '../grounding/minor_signal.dart';
 import '../grounding/passage.dart';
@@ -2324,6 +2325,7 @@ class HadiController extends Notifier<HadiState> {
     // Live answers are checked before anyone sees them.
     List<String> sources = const <String>[];
     final List<String> notes = <String>[];
+    HadiTrust? trust;
     if (usedLive) {
       final VerifiedAnswer v = AnswerVerifier.verify(
         clean,
@@ -2345,6 +2347,10 @@ class HadiController extends Notifier<HadiState> {
         clean = f.text;
         notes.add('A sentence about your own situation was removed.');
       }
+      trust = HadiAccountability.forLive(
+        changed: v.changed || f.changed || v.unsupportedGrade,
+        sources: sources,
+      );
       // Everything in the reply may have been removed: never show nothing.
       if (clean.trim().isEmpty) {
         clean = 'I could not find a reply here that I can stand behind. '
@@ -2356,6 +2362,7 @@ class HadiController extends Notifier<HadiState> {
         clean = '${limitReply(clean, cap)}\n\n$kHostedAiLabel';
       }
     } else if (crisis == null) {
+      trust = HadiTrust.library;
       // The built-in shelf is written by hand. Whatever Qur'an verse or
       // library hadith its answer cites is printed under it from the app's
       // own library (Arabic, translation, grade), exactly as for a live
@@ -2454,6 +2461,7 @@ class HadiController extends Notifier<HadiState> {
           notes: notes,
           routes: routes,
           retryQuestion: failedLive ? q : null,
+          trust: trust,
         ),
       ],
       typing: false,
