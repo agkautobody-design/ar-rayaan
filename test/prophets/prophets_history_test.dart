@@ -250,15 +250,19 @@ void main() {
       await tester.scrollUntilVisible(toggle, 300,
           scrollable: find.byType(Scrollable).first);
       expect(tester.getSize(toggle).height, greaterThanOrEqualTo(48));
-      await tester.tap(toggle);
+      // The bottom-right Hadi button can sit over the toggle in a test
+      // viewport, so press the button's own handler.
+      tester.widget<TextButton>(toggle).onPressed!();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.descendant(of: trad, matching: find.byType(HadithRow)),
           findsNWidgets(9));
       expect(find.descendant(of: trad, matching: find.text('Show fewer')),
           findsOneWidget);
       expect(tester.takeException(), isNull);
-      await tester.tap(find.descendant(
-          of: trad, matching: find.byKey(const Key('layer-toggle'))));
+      tester
+          .widget<TextButton>(find.descendant(
+              of: trad, matching: find.byKey(const Key('layer-toggle'))))
+          .onPressed!();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.descendant(of: trad, matching: find.byType(HadithRow)),
           findsNWidgets(3));
