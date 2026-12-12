@@ -21,6 +21,7 @@
   {
    "id": "adam",
    "name": "Adam",
+   "nameAr": "آدم",
    "era": "The Beginning",
    "parents": [],
    "children": [
@@ -42,6 +43,7 @@
   {
    "id": "hawwa",
    "name": "Hawwa (Eve)",
+   "nameAr": "حواء",
    "era": "The Beginning",
    "parents": [],
    "children": [
@@ -62,6 +64,7 @@
   {
    "id": "habil",
    "name": "Habil",
+   "nameAr": "هابيل",
    "era": "The Beginning",
    "parents": [
     "adam",
@@ -80,6 +83,7 @@
   {
    "id": "qabil",
    "name": "Qabil",
+   "nameAr": "قابيل",
    "era": "The Beginning",
    "parents": [
     "adam",
@@ -98,6 +102,7 @@
   {
    "id": "sheeth",
    "name": "Sheeth (Seth)",
+   "nameAr": "شيث",
    "era": "The Generations",
    "parents": [
     "adam",
@@ -133,6 +138,8 @@
   {
    "id": "nuh",
    "name": "Nuh",
+   "nameAr": "نوح",
+   "knownAs": ["Noah"],
    "era": "Before the Flood",
    "parents": [
     "nuh-line"
@@ -151,6 +158,7 @@
   {
    "id": "sam",
    "name": "Sam (Shem)",
+   "nameAr": "سام",
    "era": "After the Flood",
    "parents": [
     "nuh"
@@ -202,6 +210,8 @@
   {
    "id": "ibrahim",
    "name": "Ibrahim",
+   "nameAr": "إبراهيم",
+   "knownAs": ["Abraham"],
    "era": "The Friend of Allah",
    "parents": [
     "ibrahim-line"
@@ -225,6 +235,8 @@
   {
    "id": "sarah",
    "name": "Sarah",
+   "nameAr": "سارة",
+   "knownAs": ["Sarai"],
    "era": "The Friend's Household",
    "parents": [],
    "children": [
@@ -243,6 +255,7 @@
   {
    "id": "hajar",
    "name": "Hajar",
+   "nameAr": "هاجر",
    "era": "The Friend's Household",
    "parents": [],
    "children": [
@@ -261,6 +274,8 @@
   {
    "id": "ismail",
    "name": "Ismail",
+   "nameAr": "إسماعيل",
+   "knownAs": ["Ishmael"],
    "era": "The First River",
    "parents": [
     "ibrahim",
@@ -298,6 +313,7 @@
   {
    "id": "adnan",
    "name": "Adnan",
+   "nameAr": "عدنان",
    "era": "The Arab Line",
    "parents": [
     "qaydar"
@@ -353,6 +369,7 @@
   {
    "id": "qusayy",
    "name": "Qusayy ibn Kilab",
+   "nameAr": "قصي",
    "era": "The Age of Quraysh",
    "parents": [
     "fihr"
@@ -370,6 +387,7 @@
   {
    "id": "abd-manaf",
    "name": "Abd Manaf",
+   "nameAr": "عبد مناف",
    "era": "The Age of Quraysh",
    "parents": [
     "qusayy"
@@ -387,6 +405,7 @@
   {
    "id": "hashim",
    "name": "Hashim ibn Abd Manaf",
+   "nameAr": "هاشم",
    "era": "The Age of Quraysh",
    "parents": [
     "abd-manaf"
@@ -405,6 +424,7 @@
   {
    "id": "abdul-muttalib",
    "name": "Abdul-Muttalib",
+   "nameAr": "عبد المطلب",
    "era": "The Age of Quraysh",
    "parents": [
     "hashim"
@@ -425,6 +445,7 @@
   {
    "id": "abu-talib",
    "name": "Abu Talib",
+   "nameAr": "أبو طالب",
    "era": "The Age of Quraysh",
    "parents": [
     "abdul-muttalib"
@@ -451,6 +472,7 @@
   {
    "id": "abdullah",
    "name": "Abdullah ibn Abdul-Muttalib",
+   "nameAr": "عبد الله",
    "era": "The Age of Quraysh",
    "parents": [
     "abdul-muttalib"
@@ -473,6 +495,7 @@
   {
    "id": "amina",
    "name": "Amina",
+   "nameAr": "آمنة",
    "era": "The Age of Quraysh",
    "parents": [],
    "children": [
@@ -493,6 +516,7 @@
   {
    "id": "muhammad",
    "name": "Muhammad ﷺ",
+   "nameAr": "محمد ﷺ",
    "era": "The Final Prophet",
    "parents": [
     "abdullah",
@@ -520,6 +544,7 @@
   {
    "id": "khadijah",
    "name": "Khadijah bint Khuwaylid",
+   "nameAr": "خديجة",
    "era": "The First Believer",
    "parents": [],
    "children": [
@@ -555,6 +580,7 @@
   {
    "id": "fatima",
    "name": "Fatima al-Zahra",
+   "nameAr": "فاطمة",
    "era": "The Household",
    "parents": [
     "muhammad",
@@ -627,6 +653,7 @@
   {
    "id": "ali",
    "name": "Ali ibn Abi Talib",
+   "nameAr": "علي",
    "era": "The Household",
    "parents": [
     "abu-talib"
@@ -649,6 +676,8 @@
   {
    "id": "ishaq",
    "name": "Ishaq",
+   "nameAr": "إسحاق",
+   "knownAs": ["Isaac"],
    "era": "The Second River",
    "parents": [
     "ibrahim",
@@ -668,6 +697,8 @@
   {
    "id": "yaqub",
    "name": "Ya'qub (Israel)",
+   "nameAr": "يعقوب",
+   "knownAs": ["Jacob", "Israel"],
    "era": "The Second River",
    "parents": [
     "ishaq"
@@ -692,6 +723,8 @@
   {
    "id": "yusuf",
    "name": "Yusuf",
+   "nameAr": "يوسف",
+   "knownAs": ["Joseph"],
    "era": "Egypt",
    "parents": [
     "yaqub"
@@ -708,6 +741,7 @@
   {
    "id": "binyamin",
    "name": "Binyamin",
+   "nameAr": "بنيامين",
    "era": "Egypt",
    "parents": [
     "yaqub"
@@ -744,6 +778,8 @@
   {
    "id": "imran",
    "name": "Imran (Amram) — Musa's father, by tradition",
+   "nameAr": "عمران",
+   "knownAs": ["Amram"],
    "era": "Egypt & the Exodus",
    "parents": [
     "musa-line"
@@ -763,6 +799,9 @@
   {
    "id": "musa-harun",
    "name": "Musa & Harun",
+   "nameAr": "موسى وهارون",
+   "knownAs": ["Moses", "Aaron"],
+   "members": [{"name": "Musa", "nameAr": "موسى", "knownAs": ["Moses"]}, {"name": "Harun", "nameAr": "هارون", "knownAs": ["Aaron"]}],
    "era": "The Exodus",
    "parents": [
     "imran"
@@ -796,6 +835,8 @@
   {
    "id": "dawud",
    "name": "Dawud",
+   "nameAr": "داود",
+   "knownAs": ["David"],
    "era": "Israel's Kingdom",
    "parents": [
     "dawud-line"
@@ -814,6 +855,8 @@
   {
    "id": "sulayman",
    "name": "Sulayman",
+   "nameAr": "سليمان",
+   "knownAs": ["Solomon"],
    "era": "Israel's Kingdom",
    "parents": [
     "dawud"
@@ -908,6 +951,8 @@
   {
    "id": "zakariya",
    "name": "Zakariya",
+   "nameAr": "زكريا",
+   "knownAs": ["Zechariah"],
    "era": "The Temple",
    "parents": [
     "zakariya-line"
@@ -932,6 +977,8 @@
   {
    "id": "yahya",
    "name": "Yahya",
+   "nameAr": "يحيى",
+   "knownAs": ["John"],
    "era": "The Temple",
    "parents": [
     "zakariya"
@@ -954,6 +1001,8 @@
   {
    "id": "maryam",
    "name": "Maryam bint Imran",
+   "nameAr": "مريم",
+   "knownAs": ["Mary"],
    "era": "The Annunciation",
    "parents": [
     "imran-maryam",
@@ -980,6 +1029,8 @@
   {
    "id": "isa",
    "name": "Isa",
+   "nameAr": "عيسى",
+   "knownAs": ["Jesus"],
    "era": "The Annunciation",
    "parents": [
     "maryam"
@@ -989,11 +1040,11 @@
    "sourceLabel": "Established",
    "description": "The final prophet of the second river — a word from Allah, raised to Him, and returning. In the Prophets shelf.",
    "sources": [
-    "Qur'an 3:45-51; 4:157-159; 5:110-116",
+    "Qur'an 3:45-51; 3:59; 4:157-159; 5:110-116",
     "Sahih Muslim 162 (Anas): Isa and Yahya, cousins on their mothers’ side"
    ],
    "story": "prophet-isa",
-   "lineageNote": "The Qur'an gives Isa no father (3:47; 19:20-21); he is called the son of Maryam.",
+   "lineageNote": "The Qur'an gives Isa no father (3:47; 19:20-21) and likens his creation to Adam's (3:59); he is called the son of Maryam.",
    "relations": [
     {
      "id": "yahya",
@@ -1004,6 +1055,7 @@
   {
    "id": "hud",
    "name": "Hud",
+   "nameAr": "هود",
    "era": "The people of 'Ad",
    "parents": [],
    "children": [],
@@ -1020,6 +1072,7 @@
   {
    "id": "salih",
    "name": "Salih",
+   "nameAr": "صالح",
    "era": "The people of Thamud",
    "parents": [],
    "children": [],
@@ -1036,6 +1089,7 @@
   {
    "id": "shuayb",
    "name": "Shu'ayb",
+   "nameAr": "شعيب",
    "era": "The people of Madyan",
    "parents": [],
    "children": [],
@@ -1052,6 +1106,8 @@
   {
    "id": "lut",
    "name": "Lut (Lot)",
+   "nameAr": "لوط",
+   "knownAs": ["Lot"],
    "era": "The people of Lut",
    "parents": [],
    "children": [],
@@ -1068,6 +1124,7 @@
   {
    "id": "idris",
    "name": "Idris",
+   "nameAr": "إدريس",
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
@@ -1084,6 +1141,8 @@
   {
    "id": "ayyub",
    "name": "Ayyub (Job)",
+   "nameAr": "أيوب",
+   "knownAs": ["Job"],
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
@@ -1100,6 +1159,8 @@
   {
    "id": "yunus",
    "name": "Yunus (Jonah)",
+   "nameAr": "يونس",
+   "knownAs": ["Jonah"],
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
@@ -1116,6 +1177,8 @@
   {
    "id": "ilyas",
    "name": "Ilyas (Elias)",
+   "nameAr": "إلياس",
+   "knownAs": ["Elijah"],
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
@@ -1132,6 +1195,8 @@
   {
    "id": "alyasa",
    "name": "Al-Yasa' (Elisha)",
+   "nameAr": "اليسع",
+   "knownAs": ["Elisha"],
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
@@ -1148,6 +1213,7 @@
   {
    "id": "dhul-kifl",
    "name": "Dhul-Kifl",
+   "nameAr": "ذو الكفل",
    "era": "Named in the Qur'an",
    "parents": [],
    "children": [],
