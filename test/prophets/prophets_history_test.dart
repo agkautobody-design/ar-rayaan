@@ -229,13 +229,14 @@ void main() {
       await AppHarness.go(
           tester, find.byType(Scaffold).first, '/prophets/history/$id');
       expect(tester.takeException(), isNull);
+      // The name is drawn once, as the title (checked before scrolling away).
+      // The name is drawn once as the title.
+      expect(find.text(id == 'hud' ? 'Hud' : 'Musa'), findsOneWidget);
       final Finder tree = find.byKey(const Key('prophet-open-tree'));
       await tester.scrollUntilVisible(tree, 600,
           scrollable: find.byType(Scrollable).first);
       expect(tester.getSize(tree).width, greaterThan(300));
       expect(tester.getSize(tree).height, greaterThanOrEqualTo(48));
-      // The name is drawn once as the title.
-      expect(find.text(id == 'hud' ? 'Hud' : 'Musa'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
