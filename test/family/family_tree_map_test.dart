@@ -159,8 +159,13 @@ void main() {
       final Offset musa = tester.getTopLeft(onMap('Musa & Harun'));
       final Offset dawud = tester.getTopLeft(onMap('Dawud'));
       final Offset zak = tester.getTopLeft(onMap('Zakariya'));
-      expect(dawud.dy, musa.dy);
-      expect(zak.dy, greaterThan(dawud.dy));
+      // Two columns: Musa & Harun beside Dawud, Zakariya under Musa & Harun.
+      // (Their tops may differ by a few lines: a longer link label above one
+      // of them wraps in the half-width column.)
+      expect(dawud.dx, greaterThan(musa.dx));
+      expect((dawud.dy - musa.dy).abs(), lessThan(80));
+      expect(zak.dx, musa.dx);
+      expect(zak.dy, greaterThan(musa.dy + 40));
       await tester.scrollUntilVisible(onMap('Hud'), 300,
           scrollable: find.byType(Scrollable).first);
       await tester.pump(const Duration(milliseconds: 300));
