@@ -82,6 +82,7 @@ abstract final class RouteTitles {
     '/huda': 'Huda Guides',
     '/huda/guide': 'Huda Guide',
     '/family-tree': 'Family Tree of the Prophets',
+    '/prophets/history': 'History of the Prophets',
     '/family-tree/full': 'Family Trees, full list',
     '/stories': 'Stories',
     '/stories/read': 'Story',
@@ -188,6 +189,7 @@ abstract final class RouteTitles {
 
   /// Paths with an id: matched by prefix, most specific first.
   static const List<(String, String)> _prefixes = <(String, String)>[
+    ('/prophets/history/', 'Prophet'),
     ('/family/child/', 'Speak to Wasia'),
     ('/player/words/', 'Naat Words'),
     ('/support/', 'Support'),

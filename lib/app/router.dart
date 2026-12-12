@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../features/prophets/presentation/prophet_history_page.dart';
+import '../features/prophets/presentation/prophets_history_screen.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:go_router/go_router.dart';
 
@@ -265,6 +267,14 @@ abstract final class AppRoutes {
   static const String huda = '/huda';
   static const String hudaGuide = '/huda/guide';
   static const String familyTree = '/family-tree';
+
+  /// The tree opened on one person (`?focus=<node id>`). A missing id opens
+  /// the plain tree. The one place this path is built.
+  static String familyTreeFocus(String? nodeId) =>
+      (nodeId == null || nodeId.isEmpty)
+          ? familyTree
+          : '$familyTree?focus=${Uri.encodeQueryComponent(nodeId)}';
+  static const String prophetsHistory = '/prophets/history';
   static const String familyTreeFull = '/family-tree/full';
   /// The children's corner: Arabic letters, games and the stories school.
   static const String kids = '/kids';
@@ -370,6 +380,7 @@ String parentRouteOf(String path) {
     }
     return AppRoutes.academy;
   }
+  if (p.startsWith('${AppRoutes.prophetsHistory}/')) return AppRoutes.prophetsHistory;
   if (p == AppRoutes.bms) return AppRoutes.explore;
   if (p.startsWith('${AppRoutes.bms}/')) return AppRoutes.bms;
   if (p.startsWith('/kids/')) return AppRoutes.kids;
@@ -1114,6 +1125,16 @@ GoRouter buildRouter({String initialLocation = '/'}) {
           path: AppRoutes.familyTreeFull,
           pageBuilder: (context, state) =>
               _fade(const FamilyTreeScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.prophetsHistory,
+          pageBuilder: (context, state) =>
+              _fade(const ProphetsHistoryScreen()),
+        ),
+        GoRoute(
+          path: '${AppRoutes.prophetsHistory}/:id',
+          pageBuilder: (context, state) => _fade(
+              ProphetHistoryPage(prophetId: state.pathParameters['id'] ?? '')),
         ),
         GoRoute(
           path: AppRoutes.noorReflections,

@@ -786,7 +786,30 @@ class StoriesSchoolScreen extends StatelessWidget {
                 'The library\u2019s stories as a moral curriculum — patience, courage, mercy, gratitude',
                 style: AppText.bodyMuted,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
+              if (!kChildMode.value)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: GlassCard(
+                    key: const Key('stories-prophets-history'),
+                    onTap: () => context.open(AppRoutes.prophetsHistory),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 56),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Text('History of the Prophets',
+                              style: AppText.titleMedium),
+                          const SizedBox(height: 4),
+                          Text('The prophets in order, from Adam to Muhammad \uFDFA',
+                              style: AppText.bodyMuted),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 4),
               for (final _StoriesUnit unit in kStoriesUnits)
                 if (!kChildMode.value ||
                     unit.chapters.any((c) => kChildStoryIds.contains(c.storyId))) ...<Widget>[
