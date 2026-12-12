@@ -940,7 +940,7 @@ class _PersonBox extends ConsumerWidget {
                         arabic: m.nameAr!, arabicSize: 18, centered: true),
                 Text(
                   established ? 'Established' : node.sourceLabel,
-                  style: AppText.bodyMuted.copyWith(fontSize: 11.5),
+                  style: AppText.bodyMuted.copyWith(fontSize: 12),
                 ),
               ],
             ),
