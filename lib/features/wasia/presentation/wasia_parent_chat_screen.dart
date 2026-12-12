@@ -72,7 +72,10 @@ class _WasiaParentChatScreenState extends ConsumerState<WasiaParentChatScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           tooltip: 'Back',
-          onPressed: () => context.pop(),
+          // Opened by a link or after a reload there is nothing behind this
+          // screen to pop to: go to the Family Wing instead of doing nothing.
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/academy/family'),
         ),
       ),
       body: Column(
