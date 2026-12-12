@@ -266,6 +266,13 @@ abstract final class AppRoutes {
   static const String huda = '/huda';
   static const String hudaGuide = '/huda/guide';
   static const String familyTree = '/family-tree';
+
+  /// The tree opened on one person (`?focus=<node id>`). A missing id opens
+  /// the plain tree. The one place this path is built.
+  static String familyTreeFocus(String? nodeId) =>
+      (nodeId == null || nodeId.isEmpty)
+          ? familyTree
+          : '$familyTree?focus=${Uri.encodeQueryComponent(nodeId)}';
   static const String prophetsHistory = '/prophets/history';
   /// The children's corner: Arabic letters, games and the stories school.
   static const String kids = '/kids';

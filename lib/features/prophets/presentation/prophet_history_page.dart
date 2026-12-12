@@ -11,6 +11,7 @@ import '../../../app/theme/widgets/needs_internet_view.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/tr_text.dart';
+import '../../elder/application/elder_mode.dart';
 import '../data/prophets_history_provider.dart';
 import 'prophets_widgets.dart';
 
@@ -61,13 +62,14 @@ class ProphetHistoryPage extends ConsumerWidget {
   }
 }
 
-class _Page extends StatelessWidget {
+class _Page extends ConsumerWidget {
   const _Page({required this.d, required this.p});
   final ProphetsHistoryData d;
   final ProphetHistory p;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool elder = ref.watch(elderModeProvider);
     final int i = d.prophets.indexOf(p);
     final ProphetHistory? prev = i > 0 ? d.prophets[i - 1] : null;
     final ProphetHistory? next = i < d.prophets.length - 1 ? d.prophets[i + 1] : null;
@@ -76,11 +78,7 @@ class _Page extends StatelessWidget {
       ('Place', p.place),
       ('Sign or mission', p.signOrMission),
     ].where(((String, String?) f) => f.$2 != null).toList();
-    final List<String> refs = <String>[
-      for (final ProphetVerse v in p.keyVerses)
-        if (v.ref != null) v.ref!,
-    ];
-    final bool little = p.quranLayer.length < 2 && p.traditionLayer.isEmpty;
+    final bool little = p.quranLayer.length <= 2 && p.traditionLayer.isEmpty;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: <Widget>[
@@ -143,17 +141,20 @@ class _Page extends StatelessWidget {
                     Text(v.ref!, style: AppText.titleMedium.copyWith(fontSize: 15)),
                   if (v.why != null)
                     Text(v.why!, style: AppText.bodyMuted.copyWith(height: 1.5)),
+                  if (parseVerseRef(v.ref) != null) VerseText(ref: v.ref!),
                 ]),
               ),
             ),
         ],
-        if (p.quranLayer.isNotEmpty || refs.isNotEmpty) ...<Widget>[
+        if (p.quranLayer.isNotEmpty) ...<Widget>[
           const SizedBox(height: 16),
           LayerBox(
               key: const Key('layer-quran'),
               title: 'What the Qur’an says',
-              items: p.quranLayer,
-              chips: refs,
+              rows: <Widget>[
+                for (final ProphetQuranItem q in p.quranLayer)
+                  QuranRow(ref: q.ref, note: q.note),
+              ],
               dashed: false),
         ],
         if (little) ...<Widget>[
@@ -174,7 +175,10 @@ class _Page extends StatelessWidget {
           LayerBox(
               key: const Key('layer-tradition'),
               title: 'What tradition adds (could not be checked here)',
-              items: p.traditionLayer,
+              rows: <Widget>[
+                for (final ProphetTraditionItem t in p.traditionLayer)
+                  HadithRow(item: t),
+              ],
               dashed: true),
         ],
         const SizedBox(height: 16),
@@ -204,7 +208,7 @@ class _Page extends StatelessWidget {
               width: double.infinity,
               child: OutlinedButton.icon(
                 key: const Key('prophet-open-tree'),
-                onPressed: () => context.open(AppRoutes.familyTree),
+                onPressed: () => context.open(AppRoutes.familyTreeFocus(p.treeNodeId)),
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
                 label: const Text('See in Family Trees'),
                 style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
@@ -224,25 +228,42 @@ class _Page extends StatelessWidget {
         const SizedBox(height: 16),
         Wrap(spacing: 10, runSpacing: 10, children: <Widget>[
           if (prev != null)
-            OutlinedButton.icon(
-              key: const Key('prophet-prev'),
-              onPressed: () =>
-                  context.pushReplacement('${AppRoutes.prophetsHistory}/${prev.id}'),
-              icon: const Icon(Icons.chevron_left),
-              label: Text('Before: ${prev.name}'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+            _NavButton(
+              full: elder,
+              child: OutlinedButton.icon(
+                key: const Key('prophet-prev'),
+                onPressed: () => context
+                    .pushReplacement('${AppRoutes.prophetsHistory}/${prev.id}'),
+                icon: const Icon(Icons.chevron_left),
+                label: Text('Before: ${prev.name}'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+              ),
             ),
           if (next != null)
-            OutlinedButton.icon(
-              key: const Key('prophet-next'),
-              onPressed: () =>
-                  context.pushReplacement('${AppRoutes.prophetsHistory}/${next.id}'),
-              icon: const Icon(Icons.chevron_right),
-              label: Text('Next: ${next.name}'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+            _NavButton(
+              full: elder,
+              child: OutlinedButton.icon(
+                key: const Key('prophet-next'),
+                onPressed: () => context
+                    .pushReplacement('${AppRoutes.prophetsHistory}/${next.id}'),
+                icon: const Icon(Icons.chevron_right),
+                label: Text('Next: ${next.name}'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+              ),
             ),
         ]),
       ],
     );
   }
+}
+
+/// Full width in elder mode, so the label never has to share a line.
+class _NavButton extends StatelessWidget {
+  const _NavButton({required this.child, required this.full});
+  final Widget child;
+  final bool full;
+
+  @override
+  Widget build(BuildContext context) =>
+      full ? SizedBox(width: double.infinity, child: child) : child;
 }

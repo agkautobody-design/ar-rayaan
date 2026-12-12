@@ -17,6 +17,46 @@ class ProphetVerse {
 /// One prophet in the History of the Prophets. Every field except [id] and
 /// [name] may be null; a null field is simply not shown (never replaced with
 /// made-up text).
+/// One line of "What the Qur'an says": a verse reference and a short note.
+/// A bare string in the file is read as a note with no reference.
+class ProphetQuranItem {
+  const ProphetQuranItem({this.ref, this.note});
+  final String? ref;
+  final String? note;
+  static ProphetQuranItem? fromJson(dynamic j) {
+    if (j is Map<String, dynamic>) {
+      final ProphetQuranItem i =
+          ProphetQuranItem(ref: _s(j['ref']), note: _s(j['note']));
+      return i.ref == null && i.note == null ? null : i;
+    }
+    final String? t = _s(j);
+    return t == null ? null : ProphetQuranItem(note: t);
+  }
+}
+
+/// One line of "What tradition adds": a hadith reference, the grade and who
+/// gave it, and a short summary. Nothing here was checked beyond that grade.
+class ProphetTraditionItem {
+  const ProphetTraditionItem({this.ref, this.grade, this.grader, this.summary});
+  final String? ref;
+  final String? grade;
+  final String? grader;
+  final String? summary;
+  static ProphetTraditionItem? fromJson(dynamic j) {
+    if (j is Map<String, dynamic>) {
+      final ProphetTraditionItem i = ProphetTraditionItem(
+        ref: _s(j['ref']),
+        grade: _s(j['grade']),
+        grader: _s(j['grader']),
+        summary: _s(j['summary']),
+      );
+      return i.ref == null && i.summary == null ? null : i;
+    }
+    final String? t = _s(j);
+    return t == null ? null : ProphetTraditionItem(summary: t);
+  }
+}
+
 class ProphetHistory {
   const ProphetHistory({
     required this.id,
@@ -30,8 +70,8 @@ class ProphetHistory {
     this.signOrMission,
     this.summary,
     this.keyVerses = const <ProphetVerse>[],
-    this.quranLayer = const <String>[],
-    this.traditionLayer = const <String>[],
+    this.quranLayer = const <ProphetQuranItem>[],
+    this.traditionLayer = const <ProphetTraditionItem>[],
     this.storyId,
     this.layerId,
     this.treeNodeId,
@@ -50,8 +90,8 @@ class ProphetHistory {
   final String? signOrMission;
   final String? summary;
   final List<ProphetVerse> keyVerses;
-  final List<String> quranLayer;
-  final List<String> traditionLayer;
+  final List<ProphetQuranItem> quranLayer;
+  final List<ProphetTraditionItem> traditionLayer;
   final String? storyId;
   final String? layerId;
   final String? treeNodeId;
@@ -90,8 +130,18 @@ class ProphetHistory {
             for (final dynamic v in j['keyVerses'] as List<dynamic>)
               if (v is Map<String, dynamic>) ProphetVerse.fromJson(v),
         ],
-        quranLayer: _list(j['quranLayer']),
-        traditionLayer: _list(j['traditionLayer']),
+        quranLayer: <ProphetQuranItem>[
+          if (j['quranLayer'] is List)
+            for (final dynamic e in j['quranLayer'] as List<dynamic>)
+              if (ProphetQuranItem.fromJson(e) != null)
+                ProphetQuranItem.fromJson(e)!,
+        ],
+        traditionLayer: <ProphetTraditionItem>[
+          if (j['traditionLayer'] is List)
+            for (final dynamic e in j['traditionLayer'] as List<dynamic>)
+              if (ProphetTraditionItem.fromJson(e) != null)
+                ProphetTraditionItem.fromJson(e)!,
+        ],
         storyId: _s(j['storyId']),
         layerId: _s(j['layerId']),
         treeNodeId: _s(j['treeNodeId']),
