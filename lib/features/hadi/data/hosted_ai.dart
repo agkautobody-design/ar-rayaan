@@ -43,6 +43,7 @@ class HostedAiRequest {
     this.preferSmallModel = kHostedSmallModelFirst,
     this.memory = const HostedMemory(),
     this.mode = HostedMode.islam,
+    this.ageBand = '9-12',
   });
 
   /// The question with the app's grounding context already attached.
@@ -70,13 +71,19 @@ class HostedAiRequest {
 
   /// Which rules the service answers under.
   final HostedMode mode;
+
+  /// The parent-set age band of the child (`5-8`, `9-12`, `13-17`). Used only
+  /// in `student` mode; it is the only thing about the child that is sent.
+  final String ageBand;
 }
 
 /// The two sets of rules a live answer can run under. `islam` answers from
 /// the grounding passages only. `comparative` may also describe other
 /// religions from general knowledge, in their own terms, and says whose view
 /// each statement is; what Islam teaches still comes from the passages only.
-enum HostedMode { islam, comparative }
+/// `student` is Wasia, the Academy teacher, answering a child from one lesson
+/// in words fitted to the child's age band.
+enum HostedMode { islam, comparative, student }
 
 /// The long-term memory sent with a hosted question so the answer is pitched
 /// at this person and does not repeat what was already covered. Subject keys,

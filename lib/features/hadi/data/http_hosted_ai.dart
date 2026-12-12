@@ -48,6 +48,7 @@ class HttpHostedAi implements HostedAi {
         'preferSmallModel': r.preferSmallModel,
         'memory': r.memory.toJson(),
         'mode': r.mode.name,
+        if (r.mode == HostedMode.student) 'ageBand': r.ageBand,
       };
 
   @override

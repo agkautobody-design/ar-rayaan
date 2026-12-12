@@ -144,6 +144,12 @@ class VerifiedWasiaAnswer {
 const String kWasiaRemovedNote =
     'Wasia removed something she could not check against this lesson.';
 
+/// Said under a reply that was written with AI. Short and in a child's words.
+/// The wording is for a qualified scholar to approve.
+const String kWasiaAiNotice =
+    'Wasia wrote this with AI, from this lesson. If anything here is wrong, '
+    'the mistake is ours, never the Qur’an’s. Ask a parent or a teacher.';
+
 /// The same, when the question was asked outside any lesson.
 const String kWasiaRemovedNoteOutside =
     'Wasia removed something she could not check. Please ask a parent or '

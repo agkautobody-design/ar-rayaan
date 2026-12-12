@@ -87,6 +87,45 @@ describe('Hadi live-AI route', () => {
     assert.equal(bad.status, 400);
   });
 
+  it('runs a child’s question under Wasia’s rules, fitted to the age band, with no memory', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: {
+        question: 'THE LESSON IN FRONT OF THE STUDENT: Alif\nStudent asks: what is alif?',
+        mode: 'student',
+        ageBand: '5-8',
+        maxReplyChars: 4000,
+        memory: { roles: ['parent'], topics: ['fasting'], covered: ['tarawih-prayer'] },
+      },
+    });
+    assert.equal(r.status, 200);
+    const sent = answerCall(model);
+    assert.match(sent.system, /You are Wasia/);
+    assert.match(sent.system, /aged 5 to 8: very short sentences/);
+    assert.match(sent.system, /Answer ONLY from the lesson text/);
+    assert.match(sent.system, /never a friend or a family member/);
+    assert.match(sent.system, /never keep a secret/);
+    assert.match(sent.system, /tell them kindly to tell a trusted adult now/);
+    // Nothing about the person reaches the model, even when the request sends it.
+    assert.doesNotMatch(sent.system, /has children/);
+    assert.doesNotMatch(sent.system, /fasting and Ramadan/);
+    assert.doesNotMatch(sent.system, /tarawih/);
+    // The reply is kept short for a child, whatever the request asks for.
+    assert.match(sent.system, /under 700 characters/);
+  });
+
+  it('defaults a child’s age band to 9 to 12 and refuses an unknown band', async () => {
+    const s = await signUp(ctx);
+    await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'a lesson question', mode: 'student' } });
+    assert.match(answerCall(model).system, /aged 9 to 12/);
+    const bad = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'a lesson question', mode: 'student', ageBand: '3-4' },
+    });
+    assert.equal(bad.status, 400);
+  });
+
   it('refuses memory that is not from the fixed lists', async () => {
     const s = await signUp(ctx);
     const r = await call(ctx, 'POST', '/v1/hadi/ask', {
@@ -216,6 +255,13 @@ describe('Hadi second check', () => {
     assert.match(v.messages[0]!.content, /EVIDENCE:\nPASSAGES: q:2:183 fasting/);
     assert.match(v.messages[0]!.content, /ANSWER:\nPrayer is a daily act/);
     assert.equal(v.preferSmall, true);
+  });
+
+  it('uses the child checker for a child’s question', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'lesson text. Student asks: why?', mode: 'student' } });
+    assert.match(model.calls.at(-1)!.system, /not suitable for a child/);
   });
 
   it('uses the comparative checker for a comparative question', async () => {
