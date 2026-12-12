@@ -49,7 +49,8 @@
     'self' + inline boot scripts + www.gstatic.com (Firebase JS); connect-src to the
     hosts the app calls (Firebase, Aladhan, MET, gold/currency, OSM/Overpass mirrors
     and tiles, Groq/xAI/OpenRouter, everyayah, islamic.network, mp3quran, tanzil,
-    GitHub raw); frames only from firebaseapp, youtube-nocookie and open.spotify.
+    GitHub raw, and the voice relay once AR_VOICE_URL is set: also allow it in
+    media-src); frames only from firebaseapp, youtube-nocookie and open.spotify.
     Whenever the app starts calling a NEW host, add it there too, or that call is
     blocked (check the browser console for "violates the following Content
     Security Policy"). Also set there: X-Frame-Options, Referrer-Policy,
