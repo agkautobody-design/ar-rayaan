@@ -246,7 +246,9 @@ void main() {
         (WidgetTester tester) async {
       await open(tester);
       final int first = await dropWrong(tester);
-      // About a tenth of the way in, the sine is near its first peak.
+      // One frame starts the cue; about a tenth of the way in, the sine is
+      // near its first peak.
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 40));
       expect(shakeOf(tester, first), greaterThan(0.5));
       expect(shakeOf(tester, first), lessThanOrEqualTo(4.01));
@@ -261,6 +263,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
       await open(tester);
       final int first = await dropWrong(tester);
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 40));
       expect(shakeOf(tester, first), 0);
       await tester.pumpAndSettle();
