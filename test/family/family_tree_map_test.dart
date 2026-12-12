@@ -183,6 +183,26 @@ void main() {
       expect(find.textContaining('Establishe\n'), findsNothing);
     });
 
+    testWidgets('elder mode: the branches also hang from the Ya\'qub root',
+        (WidgetTester tester) async {
+      await pumpMap(tester, elder: true);
+      await tester.tap(find.byKey(const Key('family-main-line-toggle')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.scrollUntilVisible(find.byKey(const Key('family-map-yaqub-later')), 300,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      final double rootY =
+          tester.getTopLeft(find.byKey(const Key('family-map-yaqub-root'))).dy;
+      final double yusufY = tester.getTopLeft(onMap('Yusuf')).dy;
+      final double laterY =
+          tester.getTopLeft(find.byKey(const Key('family-map-yaqub-later'))).dy;
+      final double musaY = tester.getTopLeft(onMap('Musa & Harun')).dy;
+      expect(rootY, lessThan(yusufY));
+      expect(yusufY, lessThan(laterY));
+      expect(laterY, lessThan(musaY));
+    });
+
     testWidgets('elder mode stacks the branches two by two without overflow',
         (WidgetTester tester) async {
       await pumpMap(tester, elder: true);
