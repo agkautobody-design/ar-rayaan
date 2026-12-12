@@ -113,6 +113,47 @@ const Map<String, String> kHadiGrowthScreens = <String, String>{
   'prayer': '/prayer',
 };
 
+/// An "about this part of the app" answer names a screen by one of its tags.
+/// Hādi offers that screen as a button, so "show me the family tree" opens
+/// the tree instead of only describing it. Every route MUST be in
+/// [kHadiNavWhitelist] (test/hadi_app_help_route_test.dart checks).
+const Map<String, String> kHadiAppHelpRoutes = <String, String>{
+  'family-tree': '/family-tree',
+  'prayer-times': '/prayer',
+  'qibla': '/qibla',
+  'quran': '/quran',
+  'hadith': '/hadith',
+  'dua': '/adhkar',
+  'zakat': '/zakat',
+  'huda': '/huda',
+  'new-muslim': '/new-muslim',
+  'sakina': '/sakina',
+  'feelings': '/feelings',
+  'stories': '/stories',
+  'noor': '/noor',
+  'share': '/share',
+  'player': '/player',
+  'downloads': '/downloads',
+  'notes': '/notes',
+  'tracking': '/my-log',
+  'games': '/games',
+  'masjid': '/masajid',
+  'ramadan': '/ramadan',
+  'elder': '/home/elder',
+  'search': '/search',
+  'settings': '/settings',
+};
+
+/// The screen an app-help [snippet] describes, or null.
+String? hadiAppHelpRoute(SupportSnippet snippet) {
+  if (snippet.kind != 'app-help') return null;
+  for (final String tag in snippet.tags) {
+    final String? r = kHadiAppHelpRoutes[tag];
+    if (r != null) return r;
+  }
+  return null;
+}
+
 /// Short names for the screens Hādi offers as buttons. A route that is not
 /// listed still works; its button says "Open this screen".
 const Map<String, String> kHadiRouteNames = <String, String>{
@@ -2147,11 +2188,14 @@ class HadiController extends Notifier<HadiState> {
         if (ruling == RulingClass.general) {
           text = '$text\n\n${RulingGate.generalFooter}';
         }
-        for (final String r in KnowledgeAnswerer.routesFor(
+        final List<String> goRoutes = KnowledgeAnswerer.routesFor(
           ka.snippet,
           isGuide: kHadiGuideNames.containsKey,
           screens: kHadiGrowthScreens,
-        )) {
+        );
+        final String? helpRoute = hadiAppHelpRoute(ka.snippet);
+        if (goRoutes.isEmpty && helpRoute != null) goRoutes.add(helpRoute);
+        for (final String r in goRoutes) {
           text = '$text\n[GO:$r]';
         }
         state = state.copy(
