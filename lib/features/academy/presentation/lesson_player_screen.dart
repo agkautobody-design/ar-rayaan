@@ -111,6 +111,7 @@ class _LessonPlayerScreenState
     final notifier = ref.read(academyProgressProvider.notifier);
     if (_isLast) {
       await notifier.complete(_lesson.id);
+      if (!mounted) return;
       unawaited(ref.read(childProgressWriterProvider).record(
         id: _lesson.id,
         title: AcademyStrings.get(_lesson.titleKey),

@@ -326,6 +326,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
     if (_finishing) return;
     _finishing = true;
     await ref.read(academyProgressProvider.notifier).complete(lesson.id);
+    if (!mounted) return;
     ref.read(reviewQueueProvider.notifier).addLesson(lesson.id);
     unawaited(ref.read(childProgressWriterProvider).record(
       id: lesson.id,

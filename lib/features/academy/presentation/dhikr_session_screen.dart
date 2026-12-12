@@ -102,15 +102,19 @@ class _DhikrSessionScreenState
   Future<void> _tap() async {
     await SfxPlayer.play(
         Sfx.tasbihTap, ref.read(soundSettingsProvider).tier);
+    // Left the screen while the tap sound was starting: nothing to count on.
+    if (!mounted) return;
     final DhikrSessionState next = DhikrSessionEngine.tap(_state);
     setState(() => _state = next);
     // Every tap is counted in the day's ledger and the session is kept, so a
     // session left half way is not lost.
     _persist();
     await ref.read(dhikrLedgerProvider.notifier).record(1);
+    if (!mounted) return;
     if (next.phase == DhikrPhase.milestonePause) {
       await SfxPlayer.play(
           Sfx.dhikrMilestone, ref.read(soundSettingsProvider).tier);
+      if (!mounted) return;
     }
     if (next.phase == DhikrPhase.complete) {
       await SfxPlayer.play(
