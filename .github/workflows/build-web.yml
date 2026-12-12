@@ -103,6 +103,7 @@ jobs:
           --dart-define=FIREBASE_STORAGE_BUCKET=ar-rayaan.firebasestorage.app
           --dart-define=FIREBASE_MEASUREMENT_ID=G-BT1R72F4W7
           --dart-define=PUSH_API_URL=https://ar-rayaan-api.onrender.com
+          --dart-define=HADI_AI_URL=https://ar-rayaan-api.onrender.com
           --dart-define=GOOGLE_PLACES_KEY=${{ secrets.GOOGLE_PLACES_KEY }}
 
       - name: Deploy to render branch

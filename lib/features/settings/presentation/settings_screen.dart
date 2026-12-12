@@ -23,6 +23,7 @@ import '../../habits/application/return_loop.dart';
 import '../../hadi/data/hadi_miss_service.dart';
 import '../../legal/legal_routes.dart';
 import '../../quran/presentation/quran_offline_card.dart';
+import 'live_answers_card.dart';
 import '../../reading/presentation/reading_settings.dart';
 import '../../quran/presentation/quran_translation_card.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
@@ -112,6 +113,7 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
+                      const LiveAnswersCard(),
                       GlassCard(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,

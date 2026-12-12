@@ -15,15 +15,18 @@ class HttpHostedAi implements HostedAi {
   HttpHostedAi({
     required String baseUrl,
     required Future<String?> Function() readToken,
+    Future<void> Function()? onUnauthorized,
     http.Client? client,
     Duration timeout = const Duration(seconds: 30),
   })  : _base = baseUrl.replaceAll(RegExp(r'/+$'), ''),
         _readToken = readToken,
+        _onUnauthorized = onUnauthorized,
         _client = client ?? http.Client(),
         _timeout = timeout;
 
   final String _base;
   final Future<String?> Function() _readToken;
+  final Future<void> Function()? _onUnauthorized;
   final http.Client _client;
   final Duration _timeout;
 
@@ -94,6 +97,13 @@ class HttpHostedAi implements HostedAi {
         }
       }
     } catch (_) {}
+    if (res.statusCode == 401) {
+      // The session ran out or was revoked: forget it so the next ask signs
+      // in again instead of failing the same way for ever.
+      try {
+        await _onUnauthorized?.call();
+      } catch (_) {}
+    }
     if (res.statusCode == 429 && code == 'hadi_cap_reached') {
       throw const HostedAiCapReached();
     }
