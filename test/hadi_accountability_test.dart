@@ -18,7 +18,9 @@ void main() {
   test('no line ever says a reply is verified, correct or authentic', () {
     for (final HadiTrust t in HadiTrust.values) {
       final String line = HadiAccountability.line(t)!.toLowerCase();
-      expect(line, isNot(contains('verified.')), reason: '$t');
+      // "verified" may appear only as "not verified".
+      expect(RegExp(r'(?<!not )\bverified\b').hasMatch(line), isFalse,
+          reason: '$t');
       expect(line, isNot(contains('is correct')), reason: '$t');
       expect(line, isNot(contains('guaranteed')), reason: '$t');
       expect(line, isNot(contains('authentic')), reason: '$t');
