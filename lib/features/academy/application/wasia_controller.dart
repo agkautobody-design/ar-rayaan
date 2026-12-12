@@ -5,6 +5,7 @@ import '../../../app/core/subscription/subscription_service.dart';
 import '../../hadi/application/hadi_provider.dart';
 import '../../hadi/data/api_key_vault.dart';
 import '../../hadi/data/hosted_ai.dart';
+import '../domain/children_privacy.dart' show kChildrenPrivacyVersion;
 import '../../sakina/domain/crisis_detector.dart';
 import '../../sakina/domain/crisis_latch.dart';
 import '../../hadi/grounding/ruling_gate.dart';
@@ -25,6 +26,11 @@ enum WasiaPersona { student, parent, teacher }
 /// Parent-controlled switch: may a child's questions go to an AI service?
 /// Off by default. Even when on, the child's name is never sent.
 const String kWasiaChildLlmPref = 'ar.wasia.child_llm';
+
+/// The version of the children's privacy text the parent agreed to when they
+/// switched the AI on. The owner's own AI service is used only while this
+/// matches the text now in the app, so a change to the text asks again.
+const String kWasiaChildLlmVersionPref = 'ar.wasia.child_llm_v';
 
 /// Fixed reply when a message may describe self-harm, abuse or danger. It
 /// runs before ANY answer (shelf or live AI), nothing the person wrote is
@@ -273,6 +279,40 @@ class WasiaController extends StateNotifier<WasiaState> {
   static Future<void> setChildLlmAllowed(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(kWasiaChildLlmPref, value);
+    if (value) {
+      await prefs.setInt(kWasiaChildLlmVersionPref, kChildrenPrivacyVersion);
+    } else {
+      await prefs.remove(kWasiaChildLlmVersionPref);
+    }
+  }
+
+  /// True only when a parent switched the AI on while the current children's
+  /// privacy text was in force. Needed for the owner's AI service; a switch
+  /// set under an older text is treated as off until a parent turns it on
+  /// again.
+  static Future<bool> childLlmConsentedNow() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return (prefs.getBool(kWasiaChildLlmPref) ?? false) &&
+          prefs.getInt(kWasiaChildLlmVersionPref) == kChildrenPrivacyVersion;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// What leaves the device in a child's question: anything that looks like an
+  /// e-mail address, a phone number, a web address or a street number is
+  /// replaced, so a child who types their own details does not send them.
+  static String scrubChildText(String q) {
+    String t = q;
+    t = t.replaceAll(RegExp(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+'), '[removed]');
+    t = t.replaceAll(RegExp(r'(?:https?://|www\.)\S+', caseSensitive: false), '[removed]');
+    t = t.replaceAll(RegExp(r'\+?\d[\d\s().-]{6,}\d'), '[removed]');
+    t = t.replaceAll(
+        RegExp(r'\b\d{1,5}\s+[A-Za-z]+(?:\s+[A-Za-z]+)?\s+(?:street|st|road|rd|avenue|ave|drive|dr|lane|ln|court|ct|crescent|blvd|boulevard)\b',
+            caseSensitive: false),
+        '[removed]');
+    return t;
   }
 
   Future<String?> _key() async {
@@ -383,6 +423,9 @@ class WasiaController extends StateNotifier<WasiaState> {
   Future<String?> _askHostedLesson(String q, LessonGrounding lesson) async {
     final List<HadiMessage> before = state.messages
         .where((HadiMessage m) => !m.sensitive)
+        .map((HadiMessage m) => HadiMessage(
+            fromHadi: m.fromHadi,
+            text: m.fromHadi ? m.text : scrubChildText(m.text)))
         .toList(growable: false);
     state = state.copy(
       isLoading: true,
@@ -396,7 +439,7 @@ class WasiaController extends StateNotifier<WasiaState> {
       final String band = await ChildAgeBand.active();
       final HostedAiReply r = await ref.read(hostedAiProvider).ask(
             HostedAiRequest(
-              question: '${lessonGroundingBlock(lesson)}\n\nStudent asks: $q',
+              question: '${lessonGroundingBlock(lesson)}\n\nStudent asks: ${scrubChildText(q)}',
               history: before.length > kHostedMaxHistory
                   ? before.sublist(before.length - kHostedMaxHistory)
                   : before,
@@ -682,7 +725,8 @@ class WasiaController extends StateNotifier<WasiaState> {
     final bool hostedLesson = aiAllowed &&
         persona == WasiaPersona.student &&
         lesson != null &&
-        ref.read(hostedAiProvider).isAvailable;
+        ref.read(hostedAiProvider).isAvailable &&
+        await childLlmConsentedNow();
     if (hostedLesson) {
       final String? hostedAnswer = await _askHostedLesson(q, lesson);
       if (hostedAnswer != null) return hostedAnswer;
