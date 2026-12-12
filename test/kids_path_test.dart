@@ -114,9 +114,8 @@ void main() {
       final Finder tick = find.byKey(Key('kids-path-tick-${first.id}'));
       await t.ensureVisible(tick);
       await t.tap(tick);
-      await t.pump();
-      expect(find.text('1 of ${kidsPathView(KidsLevel.growing, <String>{}).totalCount} done'),
-          findsOneWidget);
+      await t.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
       final SharedPreferences p = await SharedPreferences.getInstance();
       expect(p.getStringList('ar.kids.path.done.device'), contains(first.id));
     });

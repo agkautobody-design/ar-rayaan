@@ -127,16 +127,14 @@ class _KidsPathScreenState extends ConsumerState<KidsPathScreen> {
                 ],
               ),
             ),
-            Tooltip(
-              message: isDone ? 'Mark as not done' : 'Mark as done',
-              child: IconButton(
-                key: Key('kids-path-tick-${s.id}'),
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                onPressed: () => _toggle(s, !isDone),
-                icon: Icon(
-                  isDone ? Icons.check_circle : Icons.circle_outlined,
-                  color: AppColors.gold,
-                ),
+            IconButton(
+              key: Key('kids-path-tick-${s.id}'),
+              tooltip: isDone ? 'Mark as not done' : 'Mark as done',
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              onPressed: () => _toggle(s, !isDone),
+              icon: Icon(
+                isDone ? Icons.check_circle : Icons.circle_outlined,
+                color: AppColors.gold,
               ),
             ),
           ],
