@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../features/prophets/presentation/prophet_history_page.dart';
+import '../features/prophets/presentation/prophets_history_screen.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:go_router/go_router.dart';
 
@@ -368,6 +370,7 @@ String parentRouteOf(String path) {
     }
     return AppRoutes.academy;
   }
+  if (p.startsWith('${AppRoutes.prophetsHistory}/')) return AppRoutes.prophetsHistory;
   if (p == AppRoutes.bms) return AppRoutes.explore;
   if (p.startsWith('${AppRoutes.bms}/')) return AppRoutes.bms;
   if (p.startsWith('/kids/')) return AppRoutes.kids;
@@ -1107,6 +1110,16 @@ GoRouter buildRouter({String initialLocation = '/'}) {
           path: AppRoutes.familyTree,
           pageBuilder: (context, state) =>
               _fade(const FamilyTreeScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.prophetsHistory,
+          pageBuilder: (context, state) =>
+              _fade(const ProphetsHistoryScreen()),
+        ),
+        GoRoute(
+          path: '${AppRoutes.prophetsHistory}/:id',
+          pageBuilder: (context, state) => _fade(
+              ProphetHistoryPage(prophetId: state.pathParameters['id'] ?? '')),
         ),
         GoRoute(
           path: AppRoutes.noorReflections,
