@@ -26,6 +26,7 @@ abstract final class RouteTitles {
     '/kids': 'For Children',
     '/kids/surahs': 'Short surahs',
     '/kids/duas': 'Duas for children',
+    '/kids/path': 'My path',
     '/kids/grownups': 'What grown-ups can see',
     '/kids/ask': 'Ask Wasia',
     '/support/teachers': 'For teachers and mentors',

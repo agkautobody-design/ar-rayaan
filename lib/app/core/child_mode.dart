@@ -63,6 +63,7 @@ const List<String> kChildAllowed = <String>[
   // Short surahs and duas, as lists made for children.
   '/kids/surahs',
   '/kids/duas',
+  '/kids/path',
 ];
 
 /// The games a child is shown (and can open) in child mode: a short, curated

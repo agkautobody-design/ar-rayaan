@@ -216,7 +216,7 @@ void main() {
     });
 
     test('kids doors drop Academy ones when the Academy is off', () {
-      expect(kidsDoorsFor(showAcademy: true).length, 5);
+      expect(kidsDoorsFor(showAcademy: true).length, 6);
       expect(
         kidsDoorsFor(showAcademy: false).map((KidsDoor d) => d.id),
         <String>['games', 'surahs', 'duas'],

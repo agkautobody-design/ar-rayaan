@@ -163,6 +163,42 @@ class FamilyService {
     await prefs.setString('$_bandPref.$childId', band);
   }
 
+  /// The parent-set level for the kids' path ('starting', 'growing' or
+  /// 'confident'), per child. Kept on this device only.
+  Future<String> kidsLevel(String? childId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? v = prefs.getString('ar.family.kids_level.${childId ?? 'device'}');
+    return (v == 'growing' || v == 'confident') ? v! : 'starting';
+  }
+
+  Future<void> setKidsLevel(String? childId, String level) async {
+    if (level != 'starting' && level != 'growing' && level != 'confident') {
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('ar.family.kids_level.${childId ?? 'device'}', level);
+  }
+
+  /// Ids of kids'-path steps this child has marked done (device only).
+  Future<Set<String>> kidsPathDone(String? childId) async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList('ar.kids.path.done.${childId ?? 'device'}') ??
+            <String>[])
+        .toSet();
+  }
+
+  Future<void> setKidsPathDone(String? childId, String stepId, bool done) async {
+    final prefs = await SharedPreferences.getInstance();
+    final String k = 'ar.kids.path.done.${childId ?? 'device'}';
+    final Set<String> cur = (prefs.getStringList(k) ?? <String>[]).toSet();
+    if (done) {
+      cur.add(stepId);
+    } else {
+      cur.remove(stepId);
+    }
+    await prefs.setStringList(k, cur.toList());
+  }
+
   /// Cloud sync is opt-in: a signed-in parent switches it on in the Family Wing.
   Future<bool> cloudConsented() async {
     final prefs = await SharedPreferences.getInstance();
