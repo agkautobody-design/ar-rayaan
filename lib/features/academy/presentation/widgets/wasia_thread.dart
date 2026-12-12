@@ -119,6 +119,29 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                                 color: AppColors.sand.withValues(alpha: 0.75)),
                           ),
                         ),
+                      if (m.live && !widget.parent)
+                        TextButton(
+                          key: const Key('wasia-ai-off'),
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(48, 48),
+                            alignment: Alignment.centerLeft,
+                          ),
+                          onPressed: () async {
+                            if (!await requireParent(context, ref)) return;
+                            await WasiaController.setChildLlmAllowed(false);
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                    'AI is off. Wasia answers from the lessons only.'),
+                              ),
+                            );
+                          },
+                          child: Text('Turn AI off (parent)',
+                              style: AppText.caption.copyWith(
+                                  fontSize: 12, color: AppColors.goldLight)),
+                        ),
                     ],
                   )
                 : Text(m.text,

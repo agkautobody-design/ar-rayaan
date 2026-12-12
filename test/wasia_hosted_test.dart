@@ -180,6 +180,25 @@ void main() {
     expect(sent, contains('what is alif'));
   });
 
+  test('turning it off stops the service and records the choice', () async {
+    final _Fake fake = _Fake();
+    final ProviderContainer c = await _rig(fake);
+    await WasiaController.setChildLlmAllowed(false);
+    expect(await WasiaController.childLlmAsked(), isTrue);
+    await c
+        .read(wasiaControllerProvider.notifier)
+        .ask('what is alif', lesson: _lesson);
+    expect(fake.requests, isEmpty);
+    await WasiaController.setChildLlmAllowed(true);
+    expect(await WasiaController.childLlmConsentedNow(), isTrue);
+  });
+
+  test('a family never asked has no consent until a parent chooses', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    expect(await WasiaController.childLlmAsked(), isFalse);
+    expect(await WasiaController.childLlmConsentedNow(), isFalse);
+  });
+
   test('the notice owns the mistake', () {
     expect(kWasiaAiNotice, contains('mistake is ours'));
     expect(kWasiaAiNotice, contains('Qur’an'));

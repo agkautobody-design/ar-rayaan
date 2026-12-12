@@ -954,7 +954,7 @@ class _ConsentDialog extends StatefulWidget {
 
 class _ConsentDialogState extends State<_ConsentDialog> {
   bool _agree = false;
-  bool _ai = false;
+  bool _ai = true;
   bool _showHint = false;
   final ScrollController _scroll = ScrollController();
 
@@ -1000,7 +1000,8 @@ class _ConsentDialogState extends State<_ConsentDialog> {
                       ),
                     ),
                   // A separate choice, not part of the agreement above. It starts
-                  // unticked; saying no changes nothing for the child.
+                  // ticked, with what is sent shown right under it; unticking
+                  // it keeps Wasia teaching from the lessons.
                   CheckboxListTile(
                     key: const Key('consent-ai-choice'),
                     contentPadding: EdgeInsets.zero,
@@ -1008,13 +1009,14 @@ class _ConsentDialogState extends State<_ConsentDialog> {
                     value: _ai,
                     onChanged: (bool? v) => setState(() => _ai = v ?? false),
                     title: Text(
-                      'Also let Wasia use AI to answer my child\u2019s questions about '
-                      'a lesson (optional).',
+                      'Wasia uses AI to answer my child\u2019s questions about a '
+                      'lesson (untick to use lessons only).',
                       style: AppText.body,
                     ),
                     subtitle: Text(
-                      'Only the question, the lesson text and the age band are sent. '
-                      'No name, no progress. You can change this at any time.',
+                      'Only the question, the lesson text and the age band are sent; '
+                      'details like e-mail or phone are removed. No name, no '
+                      'progress. You can switch it off at any time.',
                       style: AppText.caption,
                     ),
                   ),
@@ -1082,10 +1084,14 @@ class _ChildPrivacyCard extends ConsumerStatefulWidget {
 
 class _ChildPrivacyCardState extends ConsumerState<_ChildPrivacyCard> {
   bool _ai = false;
+  bool _asked = true;
 
   @override
   void initState() {
     super.initState();
+    unawaited(WasiaController.childLlmAsked().then((bool v) {
+      if (mounted) setState(() => _asked = v);
+    }));
     unawaited(WasiaController.childLlmAllowed().then((bool v) {
       if (mounted) setState(() => _ai = v);
     }));
@@ -1094,7 +1100,12 @@ class _ChildPrivacyCardState extends ConsumerState<_ChildPrivacyCard> {
   Future<void> _setAi(bool v) async {
     if (!await requireParent(context, ref)) return;
     await WasiaController.setChildLlmAllowed(v);
-    if (mounted) setState(() => _ai = v);
+    if (mounted) {
+      setState(() {
+        _ai = v;
+        _asked = true;
+      });
+    }
   }
 
   Future<void> _deleteAll() async {
@@ -1155,6 +1166,35 @@ class _ChildPrivacyCardState extends ConsumerState<_ChildPrivacyCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('PRIVACY AND CONTROLS', style: AppText.eyebrow),
+          // Families set up before the AI choice existed: asked once.
+          if (!_asked) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Wasia can now use AI to answer your child\u2019s questions about '
+              'a lesson. Only the question, the lesson text and the age band '
+              'are sent \u2014 never a name or progress \u2014 and every '
+              'reply is checked. Until you choose, Wasia uses the lessons '
+              'only.',
+              key: const Key('wasia-ai-once'),
+              style: AppText.bodyMuted.copyWith(height: 1.45),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton(
+                  key: const Key('wasia-ai-once-on'),
+                  onPressed: () => _setAi(true),
+                  child: const Text('Keep AI on',
+                      style: TextStyle(color: AppColors.goldLight)),
+                ),
+                TextButton(
+                  key: const Key('wasia-ai-once-off'),
+                  onPressed: () => _setAi(false),
+                  child: const Text('Lessons only'),
+                ),
+              ],
+            ),
+          ],
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _ai,
