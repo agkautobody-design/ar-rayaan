@@ -46,8 +46,10 @@ class LayerBox extends StatelessWidget {
     required this.title,
     required this.items,
     required this.dashed,
+    this.chips = const <String>[],
     super.key,
   });
+  final List<String> chips;
   final String title;
   final List<String> items;
   final bool dashed;
@@ -69,6 +71,18 @@ class LayerBox extends StatelessWidget {
                 Expanded(child: Text(s, style: AppText.bodyMuted.copyWith(height: 1.5))),
               ]),
             ),
+          if (chips.isNotEmpty)
+            Wrap(spacing: 8, runSpacing: 8, children: <Widget>[
+              for (final String c in chips)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AppColors.gold.withValues(alpha: 0.6)),
+                  ),
+                  child: Text(c, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
+                ),
+            ]),
         ]),
       ),
     );

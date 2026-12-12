@@ -103,9 +103,12 @@ void main() {
     await AppHarness.go(tester, find.byType(Scaffold).first, '/prophets/history/a');
     expect(find.byKey(const Key('layer-tradition')), findsOneWidget);
     expect(find.byKey(const Key('prophet-prev')), findsNothing);
+    expect(find.byKey(const Key('prophet-little-data')), findsNothing);
     await AppHarness.go(tester, find.byType(Scaffold).first, '/prophets/history/c');
     expect(find.byKey(const Key('prophet-read-story')), findsNothing);
     expect(find.byKey(const Key('prophet-open-tree')), findsNothing);
+    expect(find.byKey(const Key('prophet-little-data')), findsOneWidget);
+    expect(find.byKey(const Key('layer-quran')), findsNothing);
     await AppHarness.go(tester, find.byType(Scaffold).first, '/prophets/history/zz');
     expect(find.byKey(const Key('prophet-not-found')), findsOneWidget);
   });

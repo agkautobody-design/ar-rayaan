@@ -76,6 +76,11 @@ class _Page extends StatelessWidget {
       ('Place', p.place),
       ('Sign or mission', p.signOrMission),
     ].where(((String, String?) f) => f.$2 != null).toList();
+    final List<String> refs = <String>[
+      for (final ProphetVerse v in p.keyVerses)
+        if (v.ref != null) v.ref!,
+    ];
+    final bool little = p.quranLayer.length < 2 && p.traditionLayer.isEmpty;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: <Widget>[
@@ -123,11 +128,11 @@ class _Page extends StatelessWidget {
             ]),
           ),
         ],
-        if (p.keyVerses.isNotEmpty) ...<Widget>[
+        if (p.keyVerses.any((ProphetVerse v) => v.why != null)) ...<Widget>[
           const SizedBox(height: 16),
           Text('KEY VERSES', style: AppText.eyebrow),
           const SizedBox(height: 6),
-          for (final ProphetVerse v in p.keyVerses)
+          for (final ProphetVerse v in p.keyVerses.where((ProphetVerse v) => v.why != null))
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: GlassCard(
@@ -142,13 +147,27 @@ class _Page extends StatelessWidget {
               ),
             ),
         ],
-        if (p.quranLayer.isNotEmpty) ...<Widget>[
+        if (p.quranLayer.isNotEmpty || refs.isNotEmpty) ...<Widget>[
           const SizedBox(height: 16),
           LayerBox(
               key: const Key('layer-quran'),
               title: 'What the Qur’an says',
               items: p.quranLayer,
+              chips: refs,
               dashed: false),
+        ],
+        if (little) ...<Widget>[
+          const SizedBox(height: 16),
+          Container(
+            key: const Key('prophet-little-data'),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.4)),
+            ),
+            child: Text('The Qur\u2019an tells us little more.',
+                style: AppText.bodyMuted.copyWith(height: 1.5)),
+          ),
         ],
         if (p.traditionLayer.isNotEmpty) ...<Widget>[
           const SizedBox(height: 16),
@@ -162,7 +181,9 @@ class _Page extends StatelessWidget {
         if (p.storyId != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: ElevatedButton.icon(
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
               key: const Key('prophet-read-story'),
               onPressed: () => context.open(
                   '${AppRoutes.storyReader}?id=${Uri.encodeQueryComponent(p.storyId!)}'),
@@ -174,16 +195,20 @@ class _Page extends StatelessWidget {
                 foregroundColor: const Color(0xFF0A0F18),
               ),
             ),
+            ),
           ),
         if (p.treeNodeId != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton.icon(
-              key: const Key('prophet-open-tree'),
-              onPressed: () => context.open(AppRoutes.familyTree),
-              icon: const Icon(Icons.account_tree_outlined, size: 18),
-              label: const Text('Where he is in the family tree'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const Key('prophet-open-tree'),
+                onPressed: () => context.open(AppRoutes.familyTree),
+                icon: const Icon(Icons.account_tree_outlined, size: 18),
+                label: const Text('See in Family Trees'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+              ),
             ),
           ),
         if (p.sources.isNotEmpty) ...<Widget>[
