@@ -146,6 +146,43 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('the Ya\'qub branches hang from a Ya\'qub root, not from Yusuf',
+        (WidgetTester tester) async {
+      await pumpMap(tester);
+      await tester.scrollUntilVisible(find.byKey(const Key('family-map-yaqub-later')), 300,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      final Finder root = find.byKey(const Key('family-map-yaqub-root'));
+      final Finder later = find.byKey(const Key('family-map-yaqub-later'));
+      expect(root, findsOneWidget);
+      final double rootY = tester.getTopLeft(root).dy;
+      final double yusufY = tester.getTopLeft(onMap('Yusuf')).dy;
+      final double laterY = tester.getTopLeft(later).dy;
+      final double musaY = tester.getTopLeft(onMap('Musa & Harun')).dy;
+      // Order down the page: Ya'qub root, Yusuf, then the 'also linked to
+      // Ya'qub' header, then the four branches.
+      expect(rootY, lessThan(yusufY));
+      expect(yusufY, lessThan(laterY));
+      expect(laterY, lessThan(musaY));
+      expect(find.text('ALSO LINKED TO YA’QUB'), findsOneWidget);
+    });
+
+    testWidgets('"Established" never wraps mid-word in the narrow boxes',
+        (WidgetTester tester) async {
+      await pumpMap(tester);
+      await tester.scrollUntilVisible(onMap('Maryam bint Imran'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      for (final Element e in onMap('Established').evaluate()) {
+        final RenderBox box = e.renderObject! as RenderBox;
+        // One line of 12pt text is well under 22; a mid-word wrap is two.
+        expect(box.size.height, lessThan(22));
+      }
+      expect(find.textContaining('Establishe\n'), findsNothing);
+    });
+
     testWidgets('elder mode stacks the branches two by two without overflow',
         (WidgetTester tester) async {
       await pumpMap(tester, elder: true);
