@@ -220,7 +220,7 @@ paths:
                   type: object
                   description: Subject ids and answer ids only, from fixed lists. Never words the person wrote.
       responses:
-        '200': { description: The answer, as {text} }
+        '200': { description: 'The answer as {text, removed, checked}: removed is how many sentences the second check took out, checked is false when that check could not run.' }
         '429': { $ref: '#/components/responses/Error' }
         '502': { $ref: '#/components/responses/Error' }
         '503': { $ref: '#/components/responses/Error' }

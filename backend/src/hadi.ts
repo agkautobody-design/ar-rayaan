@@ -4,6 +4,7 @@ import type { Deps } from './context.js';
 import { ApiError, unauthorized } from './errors.js';
 import { limit, requireAuth } from './guards.js';
 import { parse } from './validate.js';
+import { verifyAnswer } from './hadiVerify.js';
 
 /**
  * Hadi's live-AI route. The app holds no provider key: this service does,
@@ -222,7 +223,14 @@ export async function registerHadiRoutes(
           maxTokens: b.maxOutputTokens,
           preferSmall: b.preferSmallModel,
         });
-        return { text };
+        // A second, separate check of the answer against the evidence the app
+        // sent. Never a reason to fail the request: if it cannot run, the answer
+        // goes out unchanged and marked as not checked.
+        if (deps.config.hadiVerify) {
+          const v = await verifyAnswer(model, b.mode, b.question, text);
+          return { text: v.text, removed: v.removed, checked: v.checked };
+        }
+        return { text, removed: 0, checked: false };
       } catch (err) {
         // A failed call is not charged to the person.
         await deps.db.query(

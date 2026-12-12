@@ -82,7 +82,14 @@ class HttpHostedAi implements HostedAi {
         if (e is Map && e['code'] is String) code = e['code'] as String;
         if (res.statusCode == 200 && j['text'] is String) {
           final String t = (j['text'] as String).trim();
-          if (t.isNotEmpty) return HostedAiReply(t);
+          if (t.isNotEmpty) {
+            final Object? rem = j['removed'];
+            return HostedAiReply(
+              t,
+              removed: rem is int && rem > 0 ? rem : 0,
+              checked: j['checked'] == true,
+            );
+          }
         }
       }
     } catch (_) {}

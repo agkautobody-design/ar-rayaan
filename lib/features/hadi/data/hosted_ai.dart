@@ -118,8 +118,15 @@ class HostedMemory {
 }
 
 class HostedAiReply {
-  const HostedAiReply(this.text);
+  const HostedAiReply(this.text, {this.removed = 0, this.checked = false});
   final String text;
+
+  /// Sentences the service's second check took out because it could not
+  /// support them.
+  final int removed;
+
+  /// False when the second check could not run on this reply.
+  final bool checked;
 }
 
 /// The server refused because this user's cap is spent.
@@ -265,9 +272,17 @@ class HostedHadiProvider implements HadiProvider {
   /// True when the last [ask] was served from the saved answers.
   bool servedFromCache = false;
 
+  /// What the service's second check did to the last live reply: how many
+  /// sentences it removed, and whether it ran at all. Zero and false for an
+  /// answer served from the saved ones (it was checked when first made).
+  int lastRemoved = 0;
+  bool lastChecked = false;
+
   @override
   Future<String> ask(String question, List<HadiMessage> history) async {
     servedFromCache = false;
+    lastRemoved = 0;
+    lastChecked = false;
     final String? saved = cache?.get(cacheKey);
     if (saved != null) {
       servedFromCache = true;
@@ -289,6 +304,8 @@ class HostedHadiProvider implements HadiProvider {
           mode: mode,
         ),
       );
+      lastRemoved = r.removed;
+      lastChecked = r.checked;
       await cache?.put(cacheKey, r.text);
       return r.text;
     } catch (_) {

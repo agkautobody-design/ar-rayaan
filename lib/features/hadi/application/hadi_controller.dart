@@ -2350,8 +2350,22 @@ class HadiController extends Notifier<HadiState> {
         clean = f.text;
         notes.add('A sentence about your own situation was removed.');
       }
+      final HadiProvider usedProvider = p;
+      final int secondRemoved =
+          usedProvider is HostedHadiProvider ? usedProvider.lastRemoved : 0;
+      if (secondRemoved > 0) {
+        notes.add(secondRemoved == 1
+            ? 'A second check removed 1 sentence it could not support.'
+            : 'A second check removed $secondRemoved sentences it could not '
+                'support.');
+      } else if (usedProvider is HostedHadiProvider &&
+          !usedProvider.servedFromCache &&
+          !usedProvider.lastChecked) {
+        notes.add('The second check could not run on this reply, so it was '
+            'not made.');
+      }
       trust = HadiAccountability.forLive(
-        changed: v.changed || f.changed || v.unsupportedGrade,
+        changed: v.changed || f.changed || v.unsupportedGrade || secondRemoved > 0,
         sources: sources,
       );
       // Everything in the reply may have been removed: never show nothing.

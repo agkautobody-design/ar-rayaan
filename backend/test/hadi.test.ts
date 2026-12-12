@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { AnthropicHadiModel, HadiModelError, memoryLine, type HadiModel, type HadiModelRequest } from '../src/hadi.js';
+import { VERIFIER_MARK, parseUnsupported, removeSentences, NOTHING_LEFT } from '../src/hadiVerify.js';
 import { call, makeCtx, signUp, type Ctx } from './helpers.js';
+
+/** The call that wrote the answer (not the second check that follows it). */
+function answerCall(m: { calls: HadiModelRequest[] }): HadiModelRequest {
+  return m.calls.filter((c) => !c.system.startsWith(VERIFIER_MARK)).at(-1)!;
+}
 
 class FakeModel implements HadiModel {
   calls: HadiModelRequest[] = [];
@@ -40,7 +46,7 @@ describe('Hadi live-AI route', () => {
     });
     assert.equal(r.status, 200);
     assert.equal(r.json.text, 'A friendly answer.');
-    const sent = model.calls.at(-1)!;
+    const sent = answerCall(model);
     assert.match(sent.system, /Never invent a Qur’an verse/);
     assert.match(sent.system, /has children/);
     assert.match(sent.system, /fasting and Ramadan/);
@@ -56,7 +62,7 @@ describe('Hadi live-AI route', () => {
       body: { question: 'What does Adonai mean in Judaism?', mode: 'comparative' },
     });
     assert.equal(r.status, 200);
-    const sent = model.calls.at(-1)!;
+    const sent = answerCall(model);
     assert.match(sent.system, /Your own faith is Islam/);
     assert.match(sent.system, /Say whose view each statement is/);
     assert.match(sent.system, /never guess one/);
@@ -73,7 +79,7 @@ describe('Hadi live-AI route', () => {
       body: { question: 'What is the wisdom of fasting?' },
     });
     assert.equal(r.status, 200);
-    assert.match(model.calls.at(-1)!.system, /Answer only from the grounding text/);
+    assert.match(answerCall(model).system, /Answer only from the grounding text/);
     const bad = await call(ctx, 'POST', '/v1/hadi/ask', {
       token: s.token,
       body: { question: 'a fair question', mode: 'anything' },
@@ -164,5 +170,125 @@ describe('AnthropicHadiModel', () => {
 describe('memoryLine', () => {
   it('is empty with nothing known', () => {
     assert.equal(memoryLine({ roles: [], topics: [], covered: [] }), '');
+  });
+});
+
+
+/** Answers with a fixed text; checks with a fixed JSON (or junk). */
+class CheckedModel implements HadiModel {
+  calls: HadiModelRequest[] = [];
+  answer = 'Prayer is a daily act of worship. Allah has set it at five times. Everyone prays for exactly 11 minutes.';
+  verdict = '{"unsupported":["Everyone prays for exactly 11 minutes."]}';
+  async complete(req: HadiModelRequest): Promise<string> {
+    this.calls.push(req);
+    return req.system.startsWith(VERIFIER_MARK) ? this.verdict : this.answer;
+  }
+}
+
+describe('Hadi second check', () => {
+  const model = new CheckedModel();
+  let ctx: Ctx;
+  before(async () => {
+    ctx = await makeCtx({ hadiModel: model });
+  });
+  after(async () => {
+    await ctx.close();
+  });
+
+  it('removes only the sentences the check names, and says how many', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'How often do Muslims pray?' } });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.text, 'Prayer is a daily act of worship. Allah has set it at five times.');
+    assert.equal(r.json.removed, 1);
+    assert.equal(r.json.checked, true);
+  });
+
+  it('shows the checker the evidence the app sent and the answer, under strict instructions', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'PASSAGES: q:2:183 fasting\nUser’s question: why fast?' },
+    });
+    const v = model.calls.at(-1)!;
+    assert.ok(v.system.startsWith(VERIFIER_MARK));
+    assert.match(v.messages[0]!.content, /EVIDENCE:\nPASSAGES: q:2:183 fasting/);
+    assert.match(v.messages[0]!.content, /ANSWER:\nPrayer is a daily act/);
+    assert.equal(v.preferSmall, true);
+  });
+
+  it('uses the comparative checker for a comparative question', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'What does Adonai mean?', mode: 'comparative' } });
+    assert.match(model.calls.at(-1)!.system, /about another religion/);
+  });
+
+  it('passes an unusable check through unchanged, marked as not checked', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    model.verdict = 'I think it is fine!';
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'How often do Muslims pray?' } });
+    assert.equal(r.status, 200);
+    assert.match(r.json.text, /exactly 11 minutes/);
+    assert.equal(r.json.checked, false);
+    assert.equal(r.json.removed, 0);
+    model.verdict = '{"unsupported":["Everyone prays for exactly 11 minutes."]}';
+  });
+
+  it('never trusts a sentence the answer does not contain', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    model.verdict = '{"unsupported":["A sentence that was never written."]}';
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'How often do Muslims pray?' } });
+    assert.equal(r.json.removed, 0);
+    assert.match(r.json.text, /exactly 11 minutes/);
+    model.verdict = '{"unsupported":["Everyone prays for exactly 11 minutes."]}';
+  });
+
+  it('says so, in place of a stub, when most of the answer is removed', async () => {
+    const s = await signUp(ctx);
+    ctx.clock.advanceMs(7_000);
+    model.answer = 'First claim. Second claim.';
+    model.verdict = '{"unsupported":["First claim.","Second claim."]}';
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'a fair question' } });
+    assert.equal(r.json.text, NOTHING_LEFT);
+    model.answer = 'Prayer is a daily act of worship. Allah has set it at five times. Everyone prays for exactly 11 minutes.';
+    model.verdict = '{"unsupported":["Everyone prays for exactly 11 minutes."]}';
+  });
+});
+
+describe('Hadi second check can be switched off', () => {
+  const model = new CheckedModel();
+  let ctx: Ctx;
+  before(async () => {
+    ctx = await makeCtx({ hadiModel: model, env: { HADI_VERIFY: 'off' } });
+  });
+  after(async () => {
+    await ctx.close();
+  });
+  it('makes one call and reports not checked', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', { token: s.token, body: { question: 'How often do Muslims pray?' } });
+    assert.equal(model.calls.length, 1);
+    assert.equal(r.json.checked, false);
+    assert.match(r.json.text, /exactly 11 minutes/);
+  });
+});
+
+describe('check helpers', () => {
+  it('reads the checker’s JSON even with words around it, and refuses anything else', () => {
+    assert.deepEqual(parseUnsupported('Here: {"unsupported":["a b.","c d."]} done'), ['a b.', 'c d.']);
+    assert.deepEqual(parseUnsupported('{"unsupported":[]}'), []);
+    assert.equal(parseUnsupported('fine'), null);
+    assert.equal(parseUnsupported('{"other":1}'), null);
+    assert.equal(parseUnsupported('{"unsupported":"x"}'), null);
+    assert.equal(parseUnsupported('{ not json }'), null);
+  });
+  it('removes whole sentences exactly, keeping line breaks', () => {
+    const r = removeSentences('One is true.\nTwo is false. Three is true.', ['Two is false.']);
+    assert.equal(r.text, 'One is true.\nThree is true.');
+    assert.equal(r.removed, 1);
   });
 });
