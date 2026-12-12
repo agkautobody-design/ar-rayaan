@@ -113,6 +113,7 @@ import '../features/stories/presentation/stories_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/library/presentation/library_reader_screen.dart';
 import '../features/stories/presentation/new_muslim_path_screen.dart';
+import '../features/family/presentation/family_tree_map_screen.dart';
 import '../features/family/presentation/family_tree_screen.dart';
 import '../features/family/presentation/family_management_screen.dart';
 import '../features/family/presentation/invite_parent_screen.dart';
@@ -264,6 +265,7 @@ abstract final class AppRoutes {
   static const String huda = '/huda';
   static const String hudaGuide = '/huda/guide';
   static const String familyTree = '/family-tree';
+  static const String familyTreeFull = '/family-tree/full';
   /// The children's corner: Arabic letters, games and the stories school.
   static const String kids = '/kids';
   static const String stories = '/stories';
@@ -1105,6 +1107,11 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: AppRoutes.familyTree,
+          pageBuilder: (context, state) =>
+              _fade(const FamilyTreeMapScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.familyTreeFull,
           pageBuilder: (context, state) =>
               _fade(const FamilyTreeScreen()),
         ),
