@@ -32,6 +32,10 @@ const String kWasiaChildLlmPref = 'ar.wasia.child_llm';
 /// matches the text now in the app, so a change to the text asks again.
 const String kWasiaChildLlmVersionPref = 'ar.wasia.child_llm_v';
 
+/// Set once a parent has made the AI choice (in the consent step, or on the
+/// one-time card for families set up earlier).
+const String kWasiaChildLlmAskedPref = 'ar.wasia.child_llm_asked';
+
 /// Fixed reply when a message may describe self-harm, abuse or danger. It
 /// runs before ANY answer (shelf or live AI), nothing the person wrote is
 /// sent anywhere, and it never invents a phone number.
@@ -279,10 +283,21 @@ class WasiaController extends StateNotifier<WasiaState> {
   static Future<void> setChildLlmAllowed(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(kWasiaChildLlmPref, value);
+    await prefs.setBool(kWasiaChildLlmAskedPref, true);
     if (value) {
       await prefs.setInt(kWasiaChildLlmVersionPref, kChildrenPrivacyVersion);
     } else {
       await prefs.remove(kWasiaChildLlmVersionPref);
+    }
+  }
+
+  /// Whether a parent has made the AI choice yet.
+  static Future<bool> childLlmAsked() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(kWasiaChildLlmAskedPref) ?? false;
+    } catch (_) {
+      return false;
     }
   }
 
