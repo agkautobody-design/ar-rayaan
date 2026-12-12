@@ -23,7 +23,11 @@ import '../domain/family_paths.dart';
 /// connect, and how firmly each link is known. Everything drawn comes from
 /// `assets/family/tree.json`; nothing here adds a person, a link or a source.
 class FamilyTreeMapScreen extends ConsumerStatefulWidget {
-  const FamilyTreeMapScreen({super.key});
+  const FamilyTreeMapScreen({super.key, this.focus});
+
+  /// `/family-tree?focus=<id>`: the person to open the map on. An id the tree
+  /// does not know leaves the ordinary map.
+  final String? focus;
 
   @override
   ConsumerState<FamilyTreeMapScreen> createState() => _FamilyTreeMapScreenState();
@@ -53,6 +57,12 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
   String? _pathName;
   bool _noPath = false;
   final Map<String, GlobalKey> _keys = <String, GlobalKey>{};
+
+  /// While a card or a link sheet is open: the people who matter to it. Every
+  /// other box and line is dimmed. Null means nothing is dimmed.
+  Set<String>? _dimmed;
+  int _sheetSeq = 0;
+  bool _deepLinkDone = false;
 
   GlobalKey _keyFor(String id) => _keys.putIfAbsent(id, () => GlobalKey());
 
@@ -89,30 +99,39 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         _noPath = false;
       });
 
-  void _showPath(FamilyTreeData data, FamilyNode from) {
+  void _showPath(FamilyTreeData data, FamilyNode from, {String? name}) {
     final FamilyPath? p = pathToMuhammad(data, from.id);
     setState(() {
       _path = p;
-      _pathName = from.name;
+      _pathName = name ?? from.name;
       _noPath = p == null;
       _lit = p == null ? <String>{} : p.ids.toSet();
     });
   }
 
-  void _focusOn(FamilyTreeData data, FamilyNode n) {
-    final bool onMap = _mainLine.contains(n.id) ||
-        n.id == 'ishaq' ||
-        n.id == 'yaqub' ||
-        n.isUnplaced ||
-        _yaqubBranches.any((List<String> b) => b.contains(n.id));
-    if (!onMap) {
-      _openNode(data, n);
+  bool _isOnMap(FamilyNode n) =>
+      _mainLine.contains(n.id) ||
+      n.id == 'ishaq' ||
+      n.id == 'yaqub' ||
+      n.isUnplaced ||
+      _yaqubBranches.any((List<String> b) => b.contains(n.id));
+
+  /// Opens the map on a person: lights their box and scrolls to it. Someone
+  /// who is not drawn on the map gets their card instead.
+  void _focusOn(FamilyTreeData data, FamilyNode n, {FamilyMember? member}) {
+    if (!_isOnMap(n)) {
+      _openNode(data, n, member: member);
       return;
     }
     setState(() {
       _path = null;
       _noPath = false;
       _lit = <String>{n.id};
+      // The main-line view hides everyone else; show the whole map so the
+      // person can be found.
+      if (!_mainLine.contains(n.id) && (_mainLineOverride ?? ref.read(elderModeProvider))) {
+        _mainLineOverride = false;
+      }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final BuildContext? c = _keys[n.id]?.currentContext;
@@ -121,6 +140,21 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
             duration: const Duration(milliseconds: 250), alignment: 0.3);
       }
     });
+  }
+
+  /// `/family-tree?focus=<id>`: light the person, scroll to them and open
+  /// their card. Runs once, after the tree has loaded.
+  void _applyDeepLink(FamilyTreeData data) {
+    final FocusTarget? t = resolveFocus(data, widget.focus);
+    if (t == null) return;
+    if (_isOnMap(t.node)) {
+      _focusOn(data, t.node, member: t.member);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openNode(data, t.node, member: t.member);
+      });
+    } else {
+      _openNode(data, t.node, member: t.member);
+    }
   }
 
   Future<void> _openStory(BuildContext context, FamilyNode node) async {
@@ -169,6 +203,7 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
     ];
     _sheet(
       label: 'How these two are linked',
+      dim: l.chain.toSet(),
       builder: (BuildContext ctx) => <Widget>[
         Text('${a.name} to ${b.name}', style: AppText.titleMedium),
         const SizedBox(height: 6),
@@ -222,8 +257,11 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
   Future<void> _sheet({
     required String label,
     required List<Widget> Function(BuildContext ctx) builder,
+    Set<String>? dim,
   }) {
-    return showNamedSheet<void>(
+    final int seq = ++_sheetSeq;
+    setState(() => _dimmed = dim);
+    final Future<void> done = showNamedSheet<void>(
       label: label,
       context: context,
       isScrollControlled: true,
@@ -242,6 +280,12 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         ),
       ),
     );
+    done.whenComplete(() {
+      // A later sheet may already have taken over (a pill inside a card opens
+      // the next card); only the latest one clears the dimming.
+      if (mounted && seq == _sheetSeq) setState(() => _dimmed = null);
+    });
+    return done;
   }
 
   void _openHowToRead(FamilyTreeData data) {
@@ -283,7 +327,7 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
       ),
       builder: (BuildContext ctx) => StatefulBuilder(
         builder: (BuildContext ctx, StateSetter setSheet) {
-          final List<FamilyNode> results = searchTree(data, ctl.text);
+          final List<FocusTarget> results = searchTargets(data, ctl.text);
           return Padding(
             padding: const EdgeInsets.fromLTRB(22, 18, 22, 30),
             child: Column(
@@ -310,16 +354,16 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
                   child: ListView(
                     shrinkWrap: true,
                     children: <Widget>[
-                      for (final FamilyNode n in results)
+                      for (final FocusTarget t in results)
                         _SearchResult(
-                          node: n,
+                          target: t,
                           onShow: () {
                             Navigator.of(ctx).pop();
-                            _focusOn(data, n);
+                            _focusOn(data, t.node, member: t.member);
                           },
                           onCard: () {
                             Navigator.of(ctx).pop();
-                            _openNode(data, n);
+                            _openNode(data, t.node, member: t.member);
                           },
                         ),
                     ],
@@ -345,7 +389,7 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
     ];
   }
 
-  void _openNode(FamilyTreeData data, FamilyNode node) {
+  void _openNode(FamilyTreeData data, FamilyNode node, {FamilyMember? member}) {
     final List<FamilyNode> parents = <FamilyNode>[
       for (final String p in node.parents)
         if (data.byId[p] != null) data.byId[p]!,
@@ -388,17 +432,40 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
     }
 
     final bool isMuhammad = node.id == 'muhammad';
+    final List<FamilyMember> others = <FamilyMember>[
+      for (final FamilyMember m in node.members)
+        if (m != member) m,
+    ];
     _sheet(
       label: 'Family member',
+      dim: <String>{
+        node.id,
+        for (final FamilyNode o in parents) o.id,
+        for (final FamilyNode o in spouses) o.id,
+        for (final FamilyNode o in kids) o.id,
+        for (final FamilyRelation r in relations) r.id,
+      },
       builder: (BuildContext ctx) => <Widget>[
-        Text(node.name, style: AppText.titleMedium),
-        if (node.nameAr != null && node.members.isEmpty)
-          ArabicBlock(arabic: node.nameAr!, arabicSize: 26),
-        for (final FamilyMember m in node.members)
-          if (m.nameAr != null) ...<Widget>[
-            Text(m.name, style: AppText.bodyMuted),
-            ArabicBlock(arabic: m.nameAr!, arabicSize: 24),
-          ],
+        Text(member?.name ?? node.name, style: AppText.titleMedium),
+        if (member != null) ...<Widget>[
+          if (member.nameAr != null)
+            ArabicBlock(arabic: member.nameAr!, arabicSize: 26),
+          const SizedBox(height: 4),
+          Text(
+            others.isEmpty
+                ? 'Shares one card in this tree.'
+                : 'Shares one card in this tree with ${others.map((FamilyMember m) => m.name).join(' and ')}.',
+            style: AppText.bodyMuted.copyWith(fontSize: 12.5, height: 1.45),
+          ),
+        ] else ...<Widget>[
+          if (node.nameAr != null && node.members.isEmpty)
+            ArabicBlock(arabic: node.nameAr!, arabicSize: 26),
+          for (final FamilyMember m in node.members)
+            if (m.nameAr != null) ...<Widget>[
+              Text(m.name, style: AppText.bodyMuted),
+              ArabicBlock(arabic: m.nameAr!, arabicSize: 24),
+            ],
+        ],
         const SizedBox(height: 4),
         Text('${node.era}', style: AppText.bodyMuted.copyWith(fontSize: 12)),
         const SizedBox(height: 6),
@@ -413,6 +480,40 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         const SizedBox(height: 12),
         Text(node.description,
             style: AppText.body.copyWith(height: 1.6, fontSize: 13.5)),
+        if (node.members.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text('ON THIS CARD', style: AppText.eyebrow),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: <Widget>[
+                    for (final FamilyMember m in node.members)
+                      _Pill(
+                        text: m.name,
+                        lit: m == member,
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          _openNode(data, node, member: m);
+                        },
+                      ),
+                    if (member != null)
+                      _Pill(
+                        text: 'Both together',
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          _openNode(data, node);
+                        },
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         rel(ctx, 'PARENTS', parents),
         rel(ctx, 'SPOUSES', spouses),
         rel(ctx, 'CHILDREN', kids),
@@ -460,7 +561,7 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
                 style: OutlinedButton.styleFrom(minimumSize: const Size(48, 56)),
                 onPressed: () {
                   Navigator.of(ctx).pop();
-                  _showPath(data, node);
+                  _showPath(data, node, name: member?.name);
                 },
                 child: const Text('Show my path to Muhammad ﷺ'),
               ),
@@ -486,29 +587,50 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
 
   // ---- map pieces --------------------------------------------------------
 
-  Widget _person(FamilyTreeData data, String id, {bool compact = false}) {
-    final FamilyNode? n = data.byId[id];
-    if (n == null) return const SizedBox.shrink();
-    return _PersonBox(
-      key: _keyFor(id),
-      node: n,
-      lit: _lit.contains(id),
-      compact: compact,
-      onTap: () => _openNode(data, n),
+  /// Fades [child] while a card or link sheet is open and [ids] are not among
+  /// the people it is about.
+  Widget _dimWrap(Iterable<String> ids, Widget child) {
+    final Set<String>? d = _dimmed;
+    final bool faded = d != null && !ids.every(d.contains);
+    return AnimatedOpacity(
+      opacity: faded ? 0.3 : 1,
+      duration: const Duration(milliseconds: 180),
+      child: child,
     );
   }
 
-  Widget _linkTo(FamilyTreeData data, String a, String b) {
+  Widget _person(FamilyTreeData data, String id,
+      {bool compact = false, bool tight = false}) {
+    final FamilyNode? n = data.byId[id];
+    if (n == null) return const SizedBox.shrink();
+    return _dimWrap(
+      <String>[id],
+      _PersonBox(
+        key: _keyFor(id),
+        node: n,
+        lit: _lit.contains(id),
+        compact: compact,
+        tight: tight,
+        onTap: () => _openNode(data, n),
+      ),
+    );
+  }
+
+  Widget _linkTo(FamilyTreeData data, String a, String b, {bool tight = false}) {
     final _Link l = _link(data, a, b);
     final String more = l.between.isEmpty
         ? ''
         : ' · ${l.between.length == 1 ? '1 step' : '${l.between.length} steps'} in between';
-    return _LinkRow(
-      kind: l.kind,
-      color: _kindColor(l.kind),
-      lit: _lit.contains(a) && _lit.contains(b),
-      label: '${_kindWord(l.kind)}$more',
-      onTap: () => _openLink(data, l),
+    return _dimWrap(
+      <String>[a, b],
+      _LinkRow(
+        kind: l.kind,
+        color: _kindColor(l.kind),
+        lit: _lit.contains(a) && _lit.contains(b),
+        label: '${_kindWord(l.kind)}$more',
+        tight: tight,
+        onTap: () => _openLink(data, l),
+      ),
     );
   }
 
@@ -593,52 +715,79 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
     return rows;
   }
 
-  Widget _branch(FamilyTreeData data, List<String> b) {
-        return Container(
-          margin: const EdgeInsets.only(top: 6),
-          padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
-          decoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(color: AppColors.gold.withValues(alpha: 0.25)),
+  Widget _branch(FamilyTreeData data, List<String> b, {bool tight = false}) {
+    final FamilyNode? isa = data.byId['isa'];
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: tight
+          ? const EdgeInsets.fromLTRB(2, 0, 2, 10)
+          : const EdgeInsets.fromLTRB(6, 0, 6, 10),
+      decoration: tight
+          ? null
+          : BoxDecoration(
+              border: Border(
+                left: BorderSide(color: AppColors.gold.withValues(alpha: 0.25)),
+              ),
             ),
-          ),
-          child: Column(children: <Widget>[
-            _linkTo(data, 'yaqub', b.first),
-            _person(data, b.first),
-            for (int i = 1; i < b.length; i++) ...<Widget>[
-              _linkTo(data, b[i - 1], b[i]),
-              _person(data, b[i]),
-            ],
-            if (b.last == 'isa' && data.byId['isa']?.lineageNote != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Column(
-                  children: <Widget>[
-                    Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.gold,
-                        borderRadius: BorderRadius.circular(12),
+      child: Column(children: <Widget>[
+        _linkTo(data, 'yaqub', b.first, tight: tight),
+        _person(data, b.first, tight: tight),
+        for (int i = 1; i < b.length; i++) ...<Widget>[
+          _linkTo(data, b[i - 1], b[i], tight: tight),
+          _person(data, b[i], tight: tight),
+        ],
+        if (b.last == 'isa' && isa != null && isa.lineageNote != null)
+          _dimWrap(
+            <String>['isa'],
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                children: <Widget>[
+                  // The tag opens Isa's card, which carries the note and its
+                  // Qur'an references; the four-across view has no room for
+                  // the note itself.
+                  Semantics(
+                    button: true,
+                    label: 'No father. Opens Isa’s card.',
+                    excludeSemantics: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => _openNode(data, isa),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Center(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: tight ? 6 : 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: AppColors.gold,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text('No father',
+                                style: AppText.bodyMuted.copyWith(
+                                    fontSize: 12,
+                                    color: const Color(0xFF0A0F18),
+                                    fontWeight: FontWeight.w700)),
+                          ),
+                        ),
                       ),
-                      child: Text('No father',
-                          style: AppText.bodyMuted.copyWith(
-                              fontSize: 12,
-                              color: const Color(0xFF0A0F18),
-                              fontWeight: FontWeight.w700)),
                     ),
+                  ),
+                  if (!tight) ...<Widget>[
                     const SizedBox(height: 4),
                     Text(
-                      data.byId['isa']!.lineageNote!,
+                      isa.lineageNote!,
                       textAlign: TextAlign.center,
                       style: AppText.bodyMuted
                           .copyWith(fontSize: 12.5, height: 1.45),
                     ),
                   ],
-                ),
+                ],
               ),
-          ]),
-        );
+            ),
+          ),
+      ]),
+    );
   }
 
   Widget _body(FamilyTreeData data, bool mainOnly, bool elder) {
@@ -661,7 +810,10 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
             runSpacing: 4,
             children: <Widget>[
               for (final FamilyNode s in sons)
-                _Pill(text: s.name, onTap: () => _openNode(data, s)),
+                _dimWrap(
+                  <String>[s.id],
+                  _Pill(text: s.name, onTap: () => _openNode(data, s)),
+                ),
             ],
           ),
         ));
@@ -700,7 +852,11 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
       kids.add(Text('FROM YA’QUB',
           textAlign: TextAlign.center, style: AppText.eyebrow));
       kids.add(LayoutBuilder(builder: (BuildContext c, BoxConstraints box) {
-        final int cols = box.maxWidth >= 640 ? 4 : 2;
+        // Four across on a phone with compact boxes; elder mode keeps larger
+        // text by stacking two by two.
+        final bool wide = box.maxWidth >= 640;
+        final int cols = (elder && !wide) ? 2 : 4;
+        final bool tight = cols == 4 && !wide;
         final List<Widget> rows = <Widget>[
           _branch(data, _yaqubBranches.first),
         ];
@@ -710,12 +866,14 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
           rows.add(Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              for (int j = 0; j < cols; j++)
+              for (int j = 0; j < cols; j++) ...<Widget>[
+                if (j > 0) SizedBox(width: tight ? 4 : 0),
                 Expanded(
                   child: j < chunk.length
-                      ? _branch(data, chunk[j])
+                      ? _branch(data, chunk[j], tight: tight)
                       : const SizedBox.shrink(),
                 ),
+              ],
             ],
           ));
         }
@@ -753,11 +911,14 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
                   width: w,
                   child: KeyedSubtree(
                     key: _keyFor(o.id),
-                    child: _Pill(
-                      text: o.name,
-                      lit: _lit.contains(o.id),
-                      expand: true,
-                      onTap: () => _openNode(data, o),
+                    child: _dimWrap(
+                      <String>[o.id],
+                      _Pill(
+                        text: o.name,
+                        lit: _lit.contains(o.id),
+                        expand: true,
+                        onTap: () => _openNode(data, o),
+                      ),
                     ),
                   ),
                 ),
@@ -766,7 +927,9 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         }));
         kids.add(const SizedBox(height: 10));
         kids.add(Text(
-          'The Qur\u2019an names 25 prophets; some are not told to us.',
+          'Scholars commonly count 25 prophets named in the Qur\u2019an; some '
+          'counts differ, for example on Dhul-Kifl. The Qur\u2019an gives no '
+          'number and says there are others it has not told us about (40:78).',
           textAlign: TextAlign.center,
           style: AppText.bodyMuted.copyWith(height: 1.5),
         ));
@@ -806,7 +969,14 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
             ],
           ),
         ),
-        data: (FamilyTreeData data) => ListView(
+        data: (FamilyTreeData data) {
+          if (!_deepLinkDone && widget.focus != null) {
+            _deepLinkDone = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _applyDeepLink(data);
+            });
+          }
+          return ListView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
           children: <Widget>[
             const ScreenHeader(title: 'The Messengers’ Tree', close: true),
@@ -857,8 +1027,23 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
               Text(data.lineageWarning!,
                   style: AppText.bodyMuted.copyWith(height: 1.55)),
             ],
+            const SizedBox(height: 22),
+            Text('SOURCES', style: AppText.eyebrow),
+            const SizedBox(height: 4),
+            for (final String src in <String>[
+              ...data.sources,
+              'Academy > Aqeedah > The Prophets We Know by Name: the common '
+                  'count of twenty-five named prophets (scholars differ on a '
+                  'few names such as Dhul-Kifl); Qur\u2019an 40:78',
+            ])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(src,
+                    style: AppText.bodyMuted.copyWith(fontSize: 12, height: 1.45)),
+              ),
           ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -889,11 +1074,15 @@ class _PersonBox extends ConsumerWidget {
     required this.lit,
     required this.compact,
     required this.onTap,
+    this.tight = false,
   });
 
   final FamilyNode node;
   final bool lit;
   final bool compact;
+
+  /// Four-across phone layout: small padding and type, name wraps freely.
+  final bool tight;
   final VoidCallback onTap;
 
   @override
@@ -914,10 +1103,12 @@ class _PersonBox extends ConsumerWidget {
               maxWidth: compact ? 220 : 280,
             ),
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: tight
+                ? const EdgeInsets.symmetric(horizontal: 3, vertical: 6)
+                : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color: AppColors.glassFill,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(tight ? 10 : 14),
               border: Border.all(
                 color: lit
                     ? AppColors.gold
@@ -930,16 +1121,21 @@ class _PersonBox extends ConsumerWidget {
               children: <Widget>[
                 Text(node.name,
                     textAlign: TextAlign.center,
-                    style: AppText.titleMedium.copyWith(fontSize: 16)),
+                    style: AppText.titleMedium.copyWith(fontSize: tight ? 13 : 16)),
                 if (node.nameAr != null && node.members.isEmpty)
                   ArabicBlock(
-                      arabic: node.nameAr!, arabicSize: 20, centered: true),
+                      arabic: node.nameAr!,
+                      arabicSize: tight ? 15 : 20,
+                      centered: true),
                 for (final FamilyMember m in node.members)
                   if (m.nameAr != null)
                     ArabicBlock(
-                        arabic: m.nameAr!, arabicSize: 18, centered: true),
+                        arabic: m.nameAr!,
+                        arabicSize: tight ? 14 : 18,
+                        centered: true),
                 Text(
                   established ? 'Established' : node.sourceLabel,
+                  textAlign: TextAlign.center,
                   style: AppText.bodyMuted.copyWith(fontSize: 12),
                 ),
               ],
@@ -958,12 +1154,17 @@ class _LinkRow extends StatelessWidget {
     required this.lit,
     required this.label,
     required this.onTap,
+    this.tight = false,
   });
 
   final LinkKind kind;
   final Color color;
   final bool lit;
   final String label;
+
+  /// Four-across layout: only the line, no room for the words. The line's
+  /// pattern and the tap sheet still carry the meaning.
+  final bool tight;
   final VoidCallback onTap;
 
   @override
@@ -990,13 +1191,15 @@ class _LinkRow extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  kind == LinkKind.disputed ? '? $label' : label,
-                  style: AppText.bodyMuted.copyWith(fontSize: 12),
+              if (!tight) ...<Widget>[
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    kind == LinkKind.disputed ? '? $label' : label,
+                    style: AppText.bodyMuted.copyWith(fontSize: 12),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -1229,16 +1432,17 @@ class _GotIt extends StatelessWidget {
 
 class _SearchResult extends StatelessWidget {
   const _SearchResult({
-    required this.node,
+    required this.target,
     required this.onShow,
     required this.onCard,
   });
-  final FamilyNode node;
+  final FocusTarget target;
   final VoidCallback onShow;
   final VoidCallback onCard;
 
   @override
   Widget build(BuildContext context) {
+    final FamilyNode node = target.node;
     final LinkKind k = node.sourceLabel == 'Established'
         ? LinkKind.established
         : node.sourceLabel == 'Disputed in the sources'
@@ -1255,11 +1459,16 @@ class _SearchResult extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(node.name, style: AppText.titleMedium.copyWith(fontSize: 16)),
-            if (node.nameAr != null && node.members.isEmpty)
-              ArabicBlock(arabic: node.nameAr!, arabicSize: 20),
-            for (final FamilyMember m in node.members)
-              if (m.nameAr != null) ArabicBlock(arabic: m.nameAr!, arabicSize: 18),
+            Text(target.name, style: AppText.titleMedium.copyWith(fontSize: 16)),
+            if (target.nameAr != null)
+              ArabicBlock(arabic: target.nameAr!, arabicSize: 20),
+            if (target.member != null)
+              Text('On the ${node.name} card',
+                  style: AppText.bodyMuted.copyWith(fontSize: 12)),
+            if (target.member == null)
+              for (final FamilyMember m in node.members)
+                if (m.nameAr != null && target.nameAr == null)
+                  ArabicBlock(arabic: m.nameAr!, arabicSize: 18),
             const SizedBox(height: 4),
             _KindChip(kind: k, word: node.sourceLabel),
             Wrap(

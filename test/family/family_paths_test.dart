@@ -136,4 +136,42 @@ void main() {
       expect(ids('  '), isEmpty);
     });
   });
+
+  group('focus and member search', () {
+    test('a node id resolves to that node', () {
+      expect(resolveFocus(data, 'yusuf')!.node.id, 'yusuf');
+      expect(resolveFocus(data, 'yusuf')!.member, isNull);
+      expect(resolveFocus(data, 'musa-harun')!.node.id, 'musa-harun');
+    });
+    test('harun and musa resolve to a member of the shared card', () {
+      final FocusTarget h = resolveFocus(data, ' Harun ')!;
+      expect(h.node.id, 'musa-harun');
+      expect(h.member!.name, 'Harun');
+      expect(h.name, 'Harun');
+      expect(h.nameAr, isNotNull);
+      expect(resolveFocus(data, 'musa')!.member!.name, 'Musa');
+    });
+    test('unknown, empty, null and folded ids resolve to nothing', () {
+      expect(resolveFocus(data, 'nobody-here'), isNull);
+      expect(resolveFocus(data, ''), isNull);
+      expect(resolveFocus(data, null), isNull);
+      expect(resolveFocus(data, 'nuh-line'), isNull);
+    });
+    test('searching Harun gives Harun, not only the combined card', () {
+      final List<FocusTarget> r = searchTargets(data, 'harun');
+      expect(r, hasLength(1));
+      expect(r.single.member!.name, 'Harun');
+      final List<FocusTarget> ar = searchTargets(data, 'هارون');
+      expect(ar.single.member!.name, 'Harun');
+    });
+    test('the combined name still finds the combined card', () {
+      final List<FocusTarget> r = searchTargets(data, 'Musa & Harun');
+      expect(r.single.member, isNull);
+      expect(r.single.node.id, 'musa-harun');
+    });
+    test('an ordinary name finds one plain target', () {
+      final List<FocusTarget> r = searchTargets(data, 'Joseph');
+      expect(r.single.node.id, 'yusuf');
+    });
+  });
 }

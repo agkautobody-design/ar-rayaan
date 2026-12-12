@@ -1040,11 +1040,11 @@
    "sourceLabel": "Established",
    "description": "The final prophet of the second river — a word from Allah, raised to Him, and returning. In the Prophets shelf.",
    "sources": [
-    "Qur'an 3:45-51; 4:157-159; 5:110-116",
+    "Qur'an 3:45-51; 3:59; 4:157-159; 5:110-116",
     "Sahih Muslim 162 (Anas): Isa and Yahya, cousins on their mothers’ side"
    ],
    "story": "prophet-isa",
-   "lineageNote": "The Qur'an gives Isa no father (3:47; 19:20-21); he is called the son of Maryam.",
+   "lineageNote": "The Qur'an gives Isa no father (3:47; 19:20-21) and likens his creation to Adam's (3:59); he is called the son of Maryam.",
    "relations": [
     {
      "id": "yahya",

@@ -1107,8 +1107,8 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: AppRoutes.familyTree,
-          pageBuilder: (context, state) =>
-              _fade(const FamilyTreeMapScreen()),
+          pageBuilder: (context, state) => _fade(
+              FamilyTreeMapScreen(focus: state.uri.queryParameters['focus'])),
         ),
         GoRoute(
           path: AppRoutes.familyTreeFull,

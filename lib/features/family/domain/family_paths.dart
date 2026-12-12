@@ -162,3 +162,61 @@ List<FamilyNode> searchTree(FamilyTreeData data, String query) {
   }
   return out;
 }
+
+/// A person the map can focus on: a whole node, or one of the people who share
+/// a node ("Harun" on the Musa & Harun card).
+class FocusTarget {
+  const FocusTarget(this.node, [this.member]);
+  final FamilyNode node;
+  final FamilyMember? member;
+
+  /// The name to show for this person.
+  String get name => member?.name ?? node.name;
+
+  /// The Arabic name to show, when the sources give one.
+  String? get nameAr => member?.nameAr ?? (node.members.isEmpty ? node.nameAr : null);
+}
+
+/// Resolves the `focus` value of `/family-tree?focus=<id>`: a node id
+/// ("yusuf", "musa-harun") or the id form of a person who shares a node
+/// ("harun", "musa"). Null when nothing in the tree matches, so the caller
+/// shows the ordinary map.
+FocusTarget? resolveFocus(FamilyTreeData data, String? raw) {
+  if (raw == null) return null;
+  final String id = raw.trim().toLowerCase();
+  if (id.isEmpty) return null;
+  final FamilyNode? exact = data.byId[id];
+  if (exact != null) return isFoldedRow(exact) ? null : FocusTarget(exact);
+  final String q = normaliseName(id);
+  for (final FamilyNode n in data.nodes) {
+    if (isFoldedRow(n)) continue;
+    for (final FamilyMember m in n.members) {
+      if (normaliseName(m.name) == q) return FocusTarget(n, m);
+    }
+  }
+  return null;
+}
+
+/// Like [searchTree], but a person who shares a node is a result of their own
+/// ("Harun" finds Harun, not only the Musa & Harun card).
+List<FocusTarget> searchTargets(FamilyTreeData data, String query) {
+  final String q = normaliseName(query);
+  if (q.isEmpty) return const <FocusTarget>[];
+  bool hit(String? s) => s != null && normaliseName(s).contains(q);
+  final List<FocusTarget> out = <FocusTarget>[];
+  for (final FamilyNode n in data.nodes) {
+    if (isFoldedRow(n)) continue;
+    final List<FamilyMember> hits = <FamilyMember>[
+      for (final FamilyMember m in n.members)
+        if (hit(m.name) || hit(m.nameAr) || m.knownAs.any(hit)) m,
+    ];
+    if (hits.isNotEmpty) {
+      for (final FamilyMember m in hits) {
+        out.add(FocusTarget(n, m));
+      }
+    } else if (hit(n.name) || hit(n.nameAr) || n.knownAs.any(hit)) {
+      out.add(FocusTarget(n));
+    }
+  }
+  return out;
+}
