@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ import '../../../features/academy/application/recitation_player_provider.dart'
 import '../../../features/academy/domain/recitation_audio.dart'
     show AyahRange, AyahRef, PlaybackEvent, RecitationPlanEngine;
 import '../providers.dart' show sharedPreferencesProvider;
+import 'natural_voice.dart';
 import 'voice_book.dart';
 import 'voice_picker.dart';
 
@@ -343,11 +345,64 @@ recitationServiceProvider =
 // Speech — device voices read English content aloud (NOOR, Hādi, du'as).
 // ---------------------------------------------------------------------------
 
+/// The real natural-voice player: plays the relay's mp3 on the platform player.
+class _PlayerSink implements NaturalAudioSink {
+  AudioPlayer? _player;
+  Completer<void>? _done;
+  StreamSubscription<void>? _sub;
+
+  @override
+  Future<bool> play(Uint8List bytes) async {
+    _player ??= _tryCreatePlayer();
+    final AudioPlayer? p = _player;
+    if (p == null) return false;
+    final Completer<void> done = Completer<void>();
+    _done = done;
+    try {
+      await _sub?.cancel();
+      _sub = p.onPlayerComplete.listen((_) {
+        if (!done.isCompleted) done.complete();
+      });
+      await p.setReleaseMode(ReleaseMode.release);
+      await p.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+      // A clip that never reports its end must not hold the voice forever.
+      await done.future.timeout(const Duration(minutes: 3));
+      return true;
+    } catch (_) {
+      if (!done.isCompleted) done.complete();
+      return false;
+    }
+  }
+
+  @override
+  Future<void> stop() async {
+    final Completer<void>? d = _done;
+    if (d != null && !d.isCompleted) d.complete();
+    final AudioPlayer? p = _player;
+    if (p != null) _swallow(p.stop());
+  }
+}
+
 class SpeechService {
-  SpeechService([SharedPreferences? prefs]) : book = VoiceBook(prefs);
+  SpeechService([
+    SharedPreferences? prefs,
+    NaturalVoiceClient? natural,
+    NaturalAudioSink? sink,
+  ])  : book = VoiceBook(prefs),
+        naturalVoice = natural,
+        _sink = sink;
 
   /// The person's voice choices (which voice, speed, Arabic).
   final VoiceBook book;
+
+  /// The relay client for the natural voices, or null when there is none.
+  final NaturalVoiceClient? naturalVoice;
+  NaturalAudioSink? _sink;
+
+  /// True when natural voices are built in and the person has not turned them
+  /// off (the Settings switch only shows when this feature exists).
+  bool get naturalAvailable =>
+      (naturalVoice?.configured ?? false) && book.naturalVoice;
   FlutterTts? _tts;
   bool _busy = false;
   int _gen = 0;
@@ -399,19 +454,39 @@ class SpeechService {
 
   /// Speaks [text] in the guide's voice. Resolves when it has finished or has
   /// been stopped. Arabic stretches go to an Arabic voice when there is one.
+  ///
+  /// With the natural voices built in (and on), Hādi's and Wasia's English
+  /// goes to the voice relay and the audio is played here; anything that goes
+  /// wrong, or text with Arabic in it, is read by the device voice as before.
+  /// A caller that must not send the text to a third party (a child's
+  /// conversation) passes `natural: false`.
   Future<void> speak(String text,
-      {VoiceProfile profile = VoiceProfile.neutral}) async {
+      {VoiceProfile profile = VoiceProfile.neutral,
+      bool natural = true}) async {
     final String t = clean(text);
     if (t.isEmpty) return;
     final int gen = ++_gen;
+    String rest = t;
+    if (natural && naturalAvailable) {
+      _busy = true;
+      try {
+        rest = await _speakNatural(t, profile, gen) ?? '';
+      } catch (_) {
+        rest = t;
+      }
+      if (rest.isEmpty || gen != _gen) {
+        if (gen == _gen) _busy = false;
+        return;
+      }
+    }
     try {
       final FlutterTts tts = _engine;
       await tts.awaitSpeakCompletion(true);
       if (_busy) await tts.stop();
       _busy = true;
       final List<SpeechRun> runs = book.readArabic
-          ? SpeechRuns.split(t)
-          : <SpeechRun>[SpeechRun(t, false)];
+          ? SpeechRuns.split(rest)
+          : <SpeechRun>[SpeechRun(rest, false)];
       for (final SpeechRun r in runs) {
         if (gen != _gen) break;
         final bool ok = await book.apply(tts, profile, arabic: r.arabic);
@@ -425,10 +500,36 @@ class SpeechService {
     }
   }
 
+  /// Reads [t] with the relay. Returns what is left for the device voice to
+  /// read: nothing when all of it was spoken (or it was stopped), the whole
+  /// text or the unread tail when the relay could not be used.
+  Future<String?> _speakNatural(String t, VoiceProfile profile, int gen) async {
+    final NaturalVoiceClient? relay = naturalVoice;
+    if (relay == null || !NaturalVoiceClient.eligible(t, profile)) return t;
+    final List<String>? parts = NaturalVoiceClient.chunks(t);
+    if (parts == null || parts.isEmpty) return t;
+    final NaturalAudioSink sink = _sink ??= _PlayerSink();
+    Future<Uint8List?> next = relay.fetch(profile, parts.first);
+    for (int i = 0; i < parts.length; i++) {
+      final Uint8List? bytes = await next;
+      if (gen != _gen) return null;
+      if (bytes == null) return parts.sublist(i).join(' ');
+      // The next chunk is fetched while this one plays.
+      if (i + 1 < parts.length) next = relay.fetch(profile, parts[i + 1]);
+      final bool ok = await sink.play(bytes);
+      if (gen != _gen) return null;
+      if (!ok) return parts.sublist(i).join(' ');
+    }
+    return null;
+  }
+
   Future<void> stop() async {
     _gen++;
     try {
       await _tts?.stop();
+    } catch (_) {}
+    try {
+      await _sink?.stop();
     } catch (_) {}
     _busy = false;
   }
@@ -443,7 +544,10 @@ final Provider<SpeechService> speechServiceProvider = Provider<SpeechService>((
   } catch (_) {
     prefs = null; // built without preferences (tests): defaults
   }
-  final SpeechService service = SpeechService(prefs);
+  final SpeechService service = SpeechService(
+    prefs,
+    kVoiceRelayUrl.isEmpty ? null : NaturalVoiceClient(),
+  );
   ref.onDispose(() => service.stop());
   return service;
 });

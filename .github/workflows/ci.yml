@@ -34,6 +34,9 @@ jobs:
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter test
+      # The voice relay (services/voice): ElevenLabs is mocked, no key needed.
+      - run: python3 -m pip install -r services/voice/requirements.txt pytest
+      - run: python3 -m pytest -q services/voice
 
   build-android:
     name: Build Android

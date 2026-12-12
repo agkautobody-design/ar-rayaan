@@ -81,6 +81,7 @@ class VoiceBook {
 
   static const String _speedKey = 'ar.voice.speed';
   static const String _arabicKey = 'ar.voice.arabic';
+  static const String _naturalKey = 'ar.voice.natural';
   static String _key(VoiceProfile p) => 'ar.voice.${p.name}';
 
   /// 1.0 is the guide's normal pace.
@@ -99,6 +100,22 @@ class VoiceBook {
     } catch (_) {
       return true;
     }
+  }
+
+  /// Natural (online) voices for Hādi and Wasia, when they are built in. On by
+  /// default; the person can turn them off in Settings.
+  bool get naturalVoice {
+    try {
+      return _prefs?.getBool(_naturalKey) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> setNaturalVoice(bool v) async {
+    try {
+      await _prefs?.setBool(_naturalKey, v);
+    } catch (_) {}
   }
 
   Future<void> setSpeed(double v) async {

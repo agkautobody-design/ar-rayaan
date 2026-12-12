@@ -224,6 +224,24 @@ class _VoiceSettingsCardState extends ConsumerState<VoiceSettingsCard> {
               onChanged: (double v) => setState(() => _speed = v),
               onChangeEnd: (double v) => _speech.book.setSpeed(v),
             ),
+            if (_speech.naturalVoice?.configured ?? false)
+              SwitchListTile(
+                key: const Key('natural-voice-switch'),
+                contentPadding: EdgeInsets.zero,
+                title: Text('Natural voices', style: AppText.body),
+                subtitle: Text(
+                    'Hādi and Wasia speak with natural, soft voices. Their '
+                    'words are read by an online voice service. The Qur’an '
+                    'and anything in Arabic, and a child’s talk with Wasia, '
+                    'are always read by this phone’s own voice. Turn this '
+                    'off to use only this phone’s voices.',
+                    style: AppText.bodyMuted),
+                value: _speech.book.naturalVoice,
+                onChanged: (bool v) async {
+                  await _speech.book.setNaturalVoice(v);
+                  if (mounted) setState(() {});
+                },
+              ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text('Read Arabic in Arabic', style: AppText.body),
