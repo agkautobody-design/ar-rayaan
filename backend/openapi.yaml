@@ -212,6 +212,10 @@ paths:
                 maxReplyChars: { type: integer }
                 maxOutputTokens: { type: integer, maximum: 400 }
                 preferSmallModel: { type: boolean }
+                mode:
+                  type: string
+                  enum: [islam, comparative]
+                  description: Which rules the answer runs under. comparative is for questions about other religions.
                 memory:
                   type: object
                   description: Subject ids and answer ids only, from fixed lists. Never words the person wrote.

@@ -24,6 +24,7 @@ import '../../sakina/domain/crisis_l10n.dart'
     show crisisRepeatIn, englishWithNote, withEmergencyLine, withEnglishFallbackNote;
 import '../../sakina/domain/crisis_latch.dart';
 import '../data/api_key_vault.dart';
+import '../data/comparative_religion.dart';
 import '../data/groq_hadi_provider.dart';
 import '../data/hadi_core.dart';
 import '../data/hadi_game_ask.dart';
@@ -1338,6 +1339,7 @@ class HadiController extends Notifier<HadiState> {
       limits: limits,
       cache: HostedAnswerCache(ref.read(sharedPreferencesProvider)),
       cacheKey: cacheable ? '${madhhab.name}|$norm' : '',
+      mode: isComparativeReligion(q) ? HostedMode.comparative : HostedMode.islam,
     );
   }
 
@@ -2331,6 +2333,7 @@ class HadiController extends Notifier<HadiState> {
         clean,
         corpus,
         keepUserScript: OfflineHadiProvider.scriptOf(q) != HadiScript.latin,
+        comparative: isComparativeReligion(q),
       );
       clean = v.text;
       sources = v.sourceIds;

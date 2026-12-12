@@ -49,6 +49,38 @@ describe('Hadi live-AI route', () => {
     assert.equal(sent.messages[0]!.role, 'user');
   });
 
+  it('runs a question about another religion under the comparative rules', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'What does Adonai mean in Judaism?', mode: 'comparative' },
+    });
+    assert.equal(r.status, 200);
+    const sent = model.calls.at(-1)!;
+    assert.match(sent.system, /Your own faith is Islam/);
+    assert.match(sent.system, /Say whose view each statement is/);
+    assert.match(sent.system, /never guess one/);
+    // The safety lines stay in the comparative rules.
+    assert.match(sent.system, /Never write a Qur’an verse or a hadith yourself/);
+    assert.match(sent.system, /crisis line/);
+    assert.match(sent.system, /Never say who will go to heaven or hell/);
+  });
+
+  it('defaults to the Islamic grounding rules, and refuses an unknown mode', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'What is the wisdom of fasting?' },
+    });
+    assert.equal(r.status, 200);
+    assert.match(model.calls.at(-1)!.system, /Answer only from the grounding text/);
+    const bad = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'a fair question', mode: 'anything' },
+    });
+    assert.equal(bad.status, 400);
+  });
+
   it('refuses memory that is not from the fixed lists', async () => {
     const s = await signUp(ctx);
     const r = await call(ctx, 'POST', '/v1/hadi/ask', {

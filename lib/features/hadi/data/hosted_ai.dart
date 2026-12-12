@@ -5,6 +5,7 @@ import '../../../app/core/packages/usage_meter.dart';
 import '../application/hadi_provider.dart';
 import 'groq_hadi_provider.dart' show HadiProviderException;
 import 'user_knows.dart';
+import 'comparative_religion.dart';
 import 'hosted_cache.dart';
 
 /// The hosted-AI seam for Hādi: answers out-of-library questions for people
@@ -41,6 +42,7 @@ class HostedAiRequest {
     this.maxOutputTokens = kHostedMaxOutputTokens,
     this.preferSmallModel = kHostedSmallModelFirst,
     this.memory = const HostedMemory(),
+    this.mode = HostedMode.islam,
   });
 
   /// The question with the app's grounding context already attached.
@@ -65,7 +67,16 @@ class HostedAiRequest {
   /// only (never words the person wrote). Empty when they switched noticing
   /// off, are in Private mode, or this is a child session.
   final HostedMemory memory;
+
+  /// Which rules the service answers under.
+  final HostedMode mode;
 }
+
+/// The two sets of rules a live answer can run under. `islam` answers from
+/// the grounding passages only. `comparative` may also describe other
+/// religions from general knowledge, in their own terms, and says whose view
+/// each statement is; what Islam teaches still comes from the passages only.
+enum HostedMode { islam, comparative }
 
 /// The long-term memory sent with a hosted question so the answer is pitched
 /// at this person and does not repeat what was already covered. Subject keys,
@@ -185,7 +196,10 @@ const bool kHostedSmallModelFirst = true;
 /// Hosted AI is for Islam-related questions only. Anything with no Islamic
 /// or app word in it is out of scope and never costs a call (the library's
 /// polite refusal is shown instead).
-bool isHostedScope(String question) => RegExp(
+bool isHostedScope(String question) =>
+    isComparativeReligion(question) || _islamicScope.hasMatch(question);
+
+final RegExp _islamicScope = RegExp(
       r'\b(?:allah|islam\w*|muslims?|quran\w*|qur.an|surah|ayah|ayat|verse|'
       r'hadiths?|sunnah|sunan|prophets?|rasul|messenger|muhammad|sahaba|'
       r'companions?|seerah|sirah|caliph\w*|imam|shaykh|sheikh|scholar|fiqh|'
@@ -199,7 +213,7 @@ bool isHostedScope(String question) => RegExp(
       r'revert|convert|shahada|shahadah|arabic|adam|ibrahim|abraham|musa|'
       r'moses|isa|jesus|yusuf|joseph|nuh|noah|maryam|mary|dawud|sulaiman)\b',
       caseSensitive: false,
-    ).hasMatch(question);
+    );
 
 /// True for a question that asks what is permitted, forbidden or required.
 /// Those go to a scholar, never to a hosted model, even when the library has
@@ -229,10 +243,14 @@ class HostedHadiProvider implements HadiProvider {
     this.cache,
     this.cacheKey = '',
     this.memory = const HostedMemory(),
+    this.mode = HostedMode.islam,
   });
 
   /// See [HostedAiRequest.memory].
   final HostedMemory memory;
+
+  /// See [HostedAiRequest.mode].
+  final HostedMode mode;
 
   final HostedAi backend;
   final UsageMeter meter;
@@ -268,6 +286,7 @@ class HostedHadiProvider implements HadiProvider {
           package: package.name,
           maxReplyChars: limits.maxReplyChars,
           memory: memory,
+          mode: mode,
         ),
       );
       await cache?.put(cacheKey, r.text);

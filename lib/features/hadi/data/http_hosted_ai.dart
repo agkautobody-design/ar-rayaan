@@ -47,6 +47,7 @@ class HttpHostedAi implements HostedAi {
         'maxOutputTokens': r.maxOutputTokens.clamp(50, 400),
         'preferSmallModel': r.preferSmallModel,
         'memory': r.memory.toJson(),
+        'mode': r.mode.name,
       };
 
   @override

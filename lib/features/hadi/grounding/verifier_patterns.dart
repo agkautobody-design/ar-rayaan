@@ -127,14 +127,26 @@ abstract final class VerifierPatterns {
     caseSensitive: false,
   );
 
+  /// Words that show a sentence is about Islamic narrations.
+  static final RegExp hadithTalk = RegExp(
+    r"\b(?:hadiths?|narrations?|isnad|sunan|sahih|bukhari|tirmidhi|nasa['’]?i|"
+    r"ibn\s+majah|abu\s+dawu?d|sunnah)\b",
+    caseSensitive: false,
+  );
+
   /// Sentences of [text] without those that grade a narration. [removed]
-  /// is called once per sentence dropped. Line breaks are kept.
-  static String dropGradeSentences(String text, void Function() removed) {
+  /// is called once per sentence dropped. Line breaks are kept. With
+  /// [onlyHadithTalk], a sentence is dropped only when it is also about
+  /// hadith: in an answer about another religion, "the long ending of Mark
+  /// is weak" is scholarship about a text, not a hadith grade.
+  static String dropGradeSentences(String text, void Function() removed,
+      {bool onlyHadithTalk = false}) {
     final List<String> lines = text.split('\n');
     for (int i = 0; i < lines.length; i++) {
       final List<String> kept = <String>[];
       for (final String s in lines[i].split(RegExp(r'(?<=[.!?])\s+'))) {
-        if (gradeSentence.hasMatch(s)) {
+        if (gradeSentence.hasMatch(s) &&
+            (!onlyHadithTalk || hadithTalk.hasMatch(s))) {
           removed();
           continue;
         }

@@ -98,6 +98,24 @@ abstract final class AnswerVerifier {
     caseSensitive: false,
   );
 
+  /// A Bible, Torah or other scripture reference by book name ("John 3:16",
+  /// "1 Corinthians 13:4-7", "Genesis 1:1"). It is never a Qur'an reference,
+  /// so it is set aside before the Qur'an patterns run and put back after.
+  static final RegExp _otherScriptureRef = RegExp(
+    r"\b(?:[123]\s*)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|"
+    r"Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|"
+    r"Proverbs|Ecclesiastes|Song\s+of\s+(?:Solomon|Songs)|Isaiah|Jeremiah|"
+    r"Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|"
+    r"Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|"
+    r"Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|"
+    r"Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|"
+    r"Revelations?|Tobit|Judith|Sirach|Wisdom|Baruch|Maccabees|Enoch|Jubilees)"
+    r"\s+\d{1,3}\s*:\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?",
+    caseSensitive: false,
+  );
+  static const String _hold = '\uE000';
+  static const String _release = '\uE001';
+
   /// Letters and digits only, lower case: for comparing a quotation with a
   /// passage without caring about punctuation or brackets.
   static String condense(String s) =>
@@ -148,11 +166,24 @@ abstract final class AnswerVerifier {
   /// When [keepUserScript] is true the user wrote in Arabic or Urdu script, so
   /// ordinary prose in that script is kept. Quoted Arabic and any run that
   /// looks like vowelled scripture is still removed.
+  ///
+  /// [comparative] is set for an answer about another religion. A reference
+  /// to another scripture by book name is left alone (and never taken for a
+  /// Qur'an reference), and a sentence that judges the reliability of a
+  /// text ("the long ending of Mark is weak") is kept, because it is
+  /// scholarship about that text and not a hadith grade. A hadith grade
+  /// still needs a hadith from the library.
   static VerifiedAnswer verify(
     String raw,
     HadiCorpus corpus, {
     bool keepUserScript = false,
+    bool comparative = false,
   }) {
+    final List<String> held = <String>[];
+    raw = raw.replaceAllMapped(_otherScriptureRef, (Match m) {
+      held.add(m.group(0)!);
+      return '$_hold${held.length - 1}$_release';
+    });
     final Set<String> sources = <String>{};
     int dropped = 0;
     int removedRefs = 0;
@@ -279,9 +310,25 @@ abstract final class AnswerVerifier {
     final bool hasHadith = sources.any((String id) => id.startsWith('h:'));
     if (!hasHadith) {
       int graded = 0;
-      text = VerifierPatterns.dropGradeSentences(text, () => graded++);
-      if (graded > 0 || _gradeClaim.hasMatch(text)) unsupportedGrade = true;
+      text = VerifierPatterns.dropGradeSentences(
+        text,
+        () => graded++,
+        onlyHadithTalk: comparative,
+      );
+      if (graded > 0 ||
+          (!comparative && _gradeClaim.hasMatch(text)) ||
+          (comparative &&
+              _gradeClaim.hasMatch(text) &&
+              VerifierPatterns.hadithTalk.hasMatch(text))) {
+        unsupportedGrade = true;
+      }
     }
+
+    // Put the other-scripture references back.
+    text = text.replaceAllMapped(
+      RegExp('$_hold(\\d+)$_release'),
+      (Match m) => held[int.parse(m.group(1)!)],
+    );
 
     // Tidy the gaps the removals leave behind. Nothing is written into the
     // reply to mark a removal: the screen shows a collapsed note under it.
