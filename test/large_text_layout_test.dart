@@ -262,7 +262,7 @@ void main() {
 
     testWidgets('the tick box is on screen, not scrolled away', (tester) async {
       await open(tester, <bool>[]);
-      expect(find.byType(CheckboxListTile).hitTestable(), findsOneWidget);
+      expect(find.byKey(const Key('consent-agree')).hitTestable(), findsOneWidget);
     });
 
     testWidgets('Continue without the tick says why and stays open', (
@@ -279,7 +279,7 @@ void main() {
     testWidgets('ticking the box lets Continue agree', (tester) async {
       final List<bool> out = <bool>[];
       await open(tester, out);
-      await tester.tap(find.byType(CheckboxListTile));
+      await tester.tap(find.byKey(const Key('consent-agree')));
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();

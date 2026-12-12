@@ -366,7 +366,9 @@ void main() {
       await t.tap(find.text('Continue'));
       await t.pump();
       expect(find.byKey(const Key('consent-hint')), findsOneWidget);
-      await t.tap(find.byType(Checkbox));
+      await t.tap(find.descendant(
+          of: find.byKey(const Key('consent-agree')),
+          matching: find.byType(Checkbox)));
       await t.pump();
       await t.tap(find.text('Continue'));
       await t.pumpAndSettle();

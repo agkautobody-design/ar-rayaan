@@ -999,12 +999,32 @@ class _ConsentDialogState extends State<_ConsentDialog> {
                         style: AppText.bodyMuted.copyWith(height: 1.45),
                       ),
                     ),
+                  // A separate choice, not part of the agreement above. It starts
+                  // unticked; saying no changes nothing for the child.
+                  CheckboxListTile(
+                    key: const Key('consent-ai-choice'),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _ai,
+                    onChanged: (bool? v) => setState(() => _ai = v ?? false),
+                    title: Text(
+                      'Also let Wasia use AI to answer my child\u2019s questions about '
+                      'a lesson (optional).',
+                      style: AppText.body,
+                    ),
+                    subtitle: Text(
+                      'Only the question, the lesson text and the age band are sent. '
+                      'No name, no progress. You can change this at any time.',
+                      style: AppText.caption,
+                    ),
+                  ),
                 ],
               ),
             ),
             ),
           ),
           CheckboxListTile(
+            key: const Key('consent-agree'),
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
             value: _agree,
@@ -1015,25 +1035,6 @@ class _ConsentDialogState extends State<_ConsentDialog> {
             title: Text(
               'I am this child\u2019s parent or guardian, and I agree.',
               style: AppText.body,
-            ),
-          ),
-          // A separate choice, not part of the agreement above. It starts
-          // unticked; saying no changes nothing for the child.
-          CheckboxListTile(
-            key: const Key('consent-ai-choice'),
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _ai,
-            onChanged: (bool? v) => setState(() => _ai = v ?? false),
-            title: Text(
-              'Also let Wasia use AI to answer my child\u2019s questions about '
-              'a lesson (optional).',
-              style: AppText.body,
-            ),
-            subtitle: Text(
-              'Only the question, the lesson text and the age band are sent. '
-              'No name, no progress. You can change this at any time.',
-              style: AppText.caption,
             ),
           ),
           if (_showHint && !_agree)
