@@ -1,0 +1,1919 @@
+{
+ "meta": {
+  "title": "The Prophets: a history",
+  "note": "Order is a conventional teaching order from Adam to Muhammad ﷺ, not a dated sequence. The Qur'an does not give years or complete genealogies, and 40:78 says it does not name every prophet. Every entry is Scholar review needed.",
+  "reviewNeeded": true,
+  "qur'anNote": "Qur'an references are checked against the bundled text; hadith are listed by collection and number with the grade given in the app's hadith layer."
+ },
+ "prophets": [
+  {
+   "id": "adam",
+   "name": "Adam",
+   "nameAr": "آدم",
+   "familiar": [],
+   "order": 1,
+   "eraText": "The Beginning",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": "Made a successor on the earth and taught the names",
+   "summary": "Allah placed a successor on the earth and taught Adam the names; the angels prostrated and Iblis refused. Adam and his wife slipped, and Adam received words from his Lord and was forgiven and guided.",
+   "keyVerses": [
+    {
+     "ref": "2:30-33",
+     "why": "Allah announces a successor on the earth and Adam is taught the names."
+    },
+    {
+     "ref": "2:34-39",
+     "why": "The prostration, the tree, the slip, and the words Adam received."
+    },
+    {
+     "ref": "3:33",
+     "why": "Adam is among those Allah chose over the worlds."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "2:30-33",
+     "note": "Allah tells the angels He will place a successor on the earth; Adam is taught the names."
+    },
+    {
+     "ref": "2:34-39",
+     "note": "The angels prostrate and Iblis refuses; Adam and his wife are told not to approach the tree; Shaytan makes them slip; Adam receives words from his Lord and his repentance is accepted."
+    },
+    {
+     "ref": "7:19-25",
+     "note": "The same events again: Shaytan whispers to them, they taste of the tree, and they say, Our Lord, we have wronged ourselves."
+    },
+    {
+     "ref": "20:115-123",
+     "note": "Adam’s forgetting, the whisper about the tree of eternity, and then, his Lord chose him and turned to him in forgiveness and guided him."
+    },
+    {
+     "ref": "38:71-76",
+     "note": "Allah announces a human being from clay; the angels prostrate; Iblis says he is better because he was made from fire."
+    },
+    {
+     "ref": "3:59",
+     "note": "The example of Isa to Allah is like that of Adam: created from dust, then Be, and he was."
+    },
+    {
+     "ref": "3:33",
+     "note": "Allah chose Adam, Nuh, the family of Ibrahim and the family of Imran over the worlds."
+    },
+    {
+     "ref": "5:27-31",
+     "note": "The story of Adam’s two sons. The Qur’an does not name them."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3326",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Allah created Adam sixty cubits tall and told him to greet a group of angels and listen to their reply, because that would be his greeting and the greeting of his descendants. Adam said peace be upon you; they answered with the same and added Allah’s mercy. The report adds that everyone who enters Paradise will be in Adam’s form, and that people have been getting smaller since."
+    },
+    {
+     "ref": "Muslim 854",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Friday is the best day on which the sun rises: Adam was created on it, was admitted to Paradise on it, and was taken out of it on it."
+    },
+    {
+     "ref": "Bukhari 3409",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ related that Musa said to Adam that his error had caused him to be put out of Paradise. Adam replied that Allah had chosen Musa for His message and for speaking to him directly, and asked whether Musa blamed him for something Allah had decreed before he was created. The Prophet ﷺ said Adam won the argument, and repeated it twice."
+    },
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Adam is the prophet met in the first heaven; he welcomed the Prophet ﷺ as a son and a prophet."
+    },
+    {
+     "ref": "Bukhari 349",
+     "grade": "Sahih",
+     "summary": "In the account of how the prayers were prescribed, the Prophet ﷺ is said to have met Adam in the nearest heaven, with the souls of his descendants on his right and left: those on one side were people of Paradise and those on the other people of the Fire."
+    },
+    {
+     "ref": "Bukhari 3340",
+     "grade": "Sahih",
+     "summary": "In the long report of the Day of Resurrection, people go to Adam to ask him to intercede. He says his Lord is angrier than ever before, reminds them of the tree he was forbidden, says he is concerned for himself, and sends them on to Nuh."
+    }
+   ],
+   "storyId": "prophet-adam",
+   "layerId": "adam",
+   "treeNodeId": "adam",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "idris",
+   "name": "Idris",
+   "nameAr": "إدريس",
+   "familiar": [],
+   "order": 2,
+   "eraText": "Named in the Qur'an",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": null,
+   "summary": "The Qur'an calls Idris a man of truth and a prophet and says Allah raised him to a high station. It names him with Ismail and Dhul-Kifl among the patient.",
+   "keyVerses": [
+    {
+     "ref": "19:56-57",
+     "why": "Idris is called a man of truth and a prophet and raised to a high station."
+    },
+    {
+     "ref": "21:85-86",
+     "why": "Named with Ismail and Dhul-Kifl among the patient."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "19:56-57",
+     "note": "Idris is called a man of truth and a prophet, and Allah raised him to a high station."
+    },
+    {
+     "ref": "21:85-86",
+     "note": "Ismail, Idris and Dhul-Kifl are named among the patient and the righteous."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the account of the Night Journey, the Prophet ﷺ names the prophets he met in each heaven, with Idris in the fourth. The report does not say that this is the “high station” of 19:57."
+    }
+   ],
+   "storyId": "prophet-idris",
+   "layerId": "idris",
+   "treeNodeId": "idris",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "nuh",
+   "name": "Nuh",
+   "nameAr": "نوح",
+   "familiar": [
+    "Noah"
+   ],
+   "order": 3,
+   "eraText": "Before the Flood",
+   "sentTo": "His people",
+   "place": null,
+   "signOrMission": "The ship, and the flood",
+   "summary": "Nuh called his people night and day to worship Allah alone, and the chiefs said he was only a man like themselves. He built the ship when told, the flood came, and the ship saved those with him.",
+   "keyVerses": [
+    {
+     "ref": "71:1-12",
+     "why": "He warns his people and calls them night and day."
+    },
+    {
+     "ref": "11:36-44",
+     "why": "The ship, the ridicule, the flood, and his son who stayed apart."
+    },
+    {
+     "ref": "29:14-15",
+     "why": "He remained among them a long time; the ship saves him and its companions."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "71:1-12",
+     "note": "He warns his people, calls them night and day, and tells them to ask forgiveness; they put their fingers in their ears."
+    },
+    {
+     "ref": "71:21-28",
+     "note": "He says they have disobeyed him; the names of their idols; his prayer."
+    },
+    {
+     "ref": "11:25-35",
+     "note": "He is sent as a clear warner; the chiefs say he is only a man like themselves."
+    },
+    {
+     "ref": "11:36-44",
+     "note": "He is told no one more will believe; he builds the ship while they ridicule him; the oven overflows; his son stays apart; the water is swallowed and the ship settles on al-Judiyy."
+    },
+    {
+     "ref": "11:45-49",
+     "note": "He calls on his Lord for his son and is told, he is not of your family; indeed, he is [one whose] work was other than righteous."
+    },
+    {
+     "ref": "7:59-64",
+     "note": "He calls them to worship Allah alone; the ship saves those with him."
+    },
+    {
+     "ref": "54:9-15",
+     "note": "They say a madman; the gates of heaven open and the earth gushes springs; he is carried on planks and nails."
+    },
+    {
+     "ref": "29:14-15",
+     "note": "He remained among them a thousand years minus fifty; the flood seized them; the ship saves him and its companions."
+    },
+    {
+     "ref": "66:10",
+     "note": "The wife of Nuh and the wife of Lut as an example of those who disbelieved."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3339",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that on the Day of Resurrection Nuh and his people are called. Allah asks Nuh if he conveyed the message and he says yes; his people say no warner came to them. Nuh names Muhammad ﷺ and his community as his witnesses, and they bear witness that he conveyed it, which the Prophet ﷺ linked to the verse calling the Muslims a just community and witnesses over mankind."
+    },
+    {
+     "ref": "Bukhari 3340",
+     "grade": "Sahih",
+     "summary": "In the long report of the Day of Resurrection, people come to Nuh, saying he is the first messenger to the people of the earth. He says his Lord is angrier than ever before, is concerned for himself, and sends them on to Muhammad ﷺ."
+    },
+    {
+     "ref": "Bukhari 4920",
+     "grade": "Sahih",
+     "summary": "Ibn Abbas said the idols named in Nuh’s story (Wadd, Suwa’, Yaghuth, Ya’uq and Nasr) later came to be worshipped by Arab tribes: Wadd by Kalb, Suwa’ by Hudhayl, Yaghuth by Murad and later Banu Ghutayf, Ya’uq by Hamdan and Nasr by Himyar. The names belonged to righteous men of Nuh’s people; after they died Satan prompted their people to set up stones where they used to sit and name them after them, and they were worshipped only after the original generation had died and knowledge of their purpose faded."
+    }
+   ],
+   "storyId": "prophet-nuh",
+   "layerId": "nuh",
+   "treeNodeId": "nuh",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "hud",
+   "name": "Hud",
+   "nameAr": "هود",
+   "familiar": [],
+   "order": 4,
+   "eraText": "The people of 'Ad",
+   "sentTo": "The people of 'Ad",
+   "place": "Al-Ahqaf",
+   "signOrMission": "Warned 'Ad; a violent wind seized them",
+   "summary": "Hud, brother of 'Ad, called them to worship Allah alone and reminded them of Allah's favours. A violent wind destroyed them, leaving only their dwellings.",
+   "keyVerses": [
+    {
+     "ref": "7:65-72",
+     "why": "Hud calls his people to worship Allah alone."
+    },
+    {
+     "ref": "26:123-134",
+     "why": "He asks no payment and reminds them of favours."
+    },
+    {
+     "ref": "69:6-8",
+     "why": "The violent wind of seven nights and eight days."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "7:65-72",
+     "note": "Hud, the brother of ʿAad, calls them to worship Allah alone; the chiefs call him foolish and ask him to bring what he promises; Hud and those with him are saved."
+    },
+    {
+     "ref": "11:50-60",
+     "note": "The same call; you have not brought us clear evidence; the people of Hud are destroyed."
+    },
+    {
+     "ref": "26:123-134",
+     "note": "Hud warns ‘Aad, asks no payment, and reminds them of Allah’s favours."
+    },
+    {
+     "ref": "46:21-26",
+     "note": "Warning in al-Ahqaf; the cloud they took for rain was a wind with a painful punishment, and nothing was seen of them but their dwellings."
+    },
+    {
+     "ref": "69:6-8",
+     "note": "A violent wind for seven nights and eight days; do you see any remains?"
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3205",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said he was given victory by the Saba wind (the easterly) and that the people of ‘Ad were destroyed by the Dabur wind (the westerly)."
+    },
+    {
+     "ref": "Bukhari 4828",
+     "grade": "Sahih",
+     "summary": "Aisha said she never saw the Prophet ﷺ laugh fully, only smile, and that when he saw a cloud or a strong wind it showed on his face. Asked why, he said he could not be sure it did not carry a punishment, since a people had been punished by a wind, and when they saw the punishment they said it was a cloud bringing rain."
+    }
+   ],
+   "storyId": "prophet-hud",
+   "layerId": "hud",
+   "treeNodeId": "hud",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "salih",
+   "name": "Salih",
+   "nameAr": "صالح",
+   "familiar": [],
+   "order": 5,
+   "eraText": "The people of Thamud",
+   "sentTo": "The people of Thamud",
+   "place": "Homes carved in the mountains",
+   "signOrMission": "The she-camel of Allah, a sign and a trial",
+   "summary": "Salih brought the she-camel of Allah as a sign to Thamud, with the water shared by turns. They hamstrung her and the punishment seized them.",
+   "keyVerses": [
+    {
+     "ref": "7:73-79",
+     "why": "The she-camel as a sign, and what became of Thamud."
+    },
+    {
+     "ref": "54:27-31",
+     "why": "The she-camel as a trial and the water shared by turns."
+    },
+    {
+     "ref": "26:141-145",
+     "why": "Salih, a trustworthy messenger, asks no payment."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "7:73-79",
+     "note": "Salih brings the she-camel of Allah as a sign; they hamstring her; the earthquake seizes them."
+    },
+    {
+     "ref": "11:61-68",
+     "note": "The she-camel is a sign, enjoy yourselves in your homes for three days; the shriek seizes the wrongdoers."
+    },
+    {
+     "ref": "26:141-145",
+     "note": "Salih, a trustworthy messenger, asks no payment."
+    },
+    {
+     "ref": "26:153-158",
+     "note": "They say he is bewitched and ask for a sign; the she-camel has a day to drink and so do they; they hamstring her and the punishment seizes them."
+    },
+    {
+     "ref": "54:27-31",
+     "note": "The she-camel is sent as a trial; the water is shared by turns; one blast leaves them like dry fragments of a pen."
+    },
+    {
+     "ref": "91:11-15",
+     "note": "Thamud deny by reason of their transgression; the most wretched of them is sent forth."
+    },
+    {
+     "ref": "15:80-84",
+     "note": "Those who carved homes from the mountains, feeling secure, are seized by the shriek."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 4942",
+     "grade": "Sahih",
+     "summary": "Ibn Zam’a heard the Prophet ﷺ give a sermon about the she-camel and the man who hamstrung her. He recited “when the most wretched of them was sent forth” (91:12) and described the man as strong and protected by his people. The report goes on to other advice not about Salih."
+    },
+    {
+     "ref": "Bukhari 4419",
+     "grade": "Sahih",
+     "summary": "Passing al-Hijr on the way to Tabuk, the Prophet ﷺ told the Companions not to enter the homes of those who had wronged themselves unless they entered weeping, so that the same would not befall them. He covered his head and hurried until he had left the valley."
+    }
+   ],
+   "storyId": "prophet-salih",
+   "layerId": "salih",
+   "treeNodeId": "salih",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "ibrahim",
+   "name": "Ibrahim",
+   "nameAr": "إبراهيم",
+   "familiar": [
+    "Abraham"
+   ],
+   "order": 6,
+   "eraText": "The Friend of Allah",
+   "sentTo": "His father and his people",
+   "place": null,
+   "signOrMission": "Broke the idols; the fire made coolness and safety",
+   "summary": "Ibrahim was tried with commands and made a leader; he reasoned with his father and people against idols and was saved from the fire. He and Ismail raised the foundations of the House, and he was given Ishaq and Ya'qub.",
+   "keyVerses": [
+    {
+     "ref": "2:124-129",
+     "why": "Tried with commands, made a leader, and raised the House with Ismail."
+    },
+    {
+     "ref": "21:57-63",
+     "why": "The idols broken and the question put to the people."
+    },
+    {
+     "ref": "21:68-70",
+     "why": "The fire is made coolness and safety."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "2:124-129",
+     "note": "Tried with commands and made a leader; he and Ismail raise the foundations of the House and pray."
+    },
+    {
+     "ref": "2:258",
+     "note": "A king who had been given kingship argues with him about his Lord; Ibrahim says Allah brings the sun from the east. The Qur’an does not name the king."
+    },
+    {
+     "ref": "2:260",
+     "note": "He asks to be shown how Allah gives life to the dead, only that my heart may be satisfied."
+    },
+    {
+     "ref": "6:74-79",
+     "note": "He tells his father Azar and his people that idols are error, and reasons from the star, moon and sun to I have turned my face to Him who created the heavens and the earth."
+    },
+    {
+     "ref": "19:41-50",
+     "note": "A man of truth and a prophet; his gentle speech to his father and his father’s threat; he leaves them and is given Ishaq and Ya’qub."
+    },
+    {
+     "ref": "21:57-63",
+     "note": "He breaks the idols except the largest; his people ask who did it; Rather, this, the largest of them, did it, so ask them."
+    },
+    {
+     "ref": "21:68-70",
+     "note": "They say, Burn him; Allah says, O fire, be coolness and safety upon Abraham."
+    },
+    {
+     "ref": "11:69-76",
+     "note": "The messengers come to him with news of Ishaq, then tell him they are sent to the people of Lut; he pleads for them."
+    },
+    {
+     "ref": "14:35-41",
+     "note": "His prayer for a secure city, and for the descendants he settled near the Sacred House."
+    },
+    {
+     "ref": "37:99-107",
+     "note": "He asks for a righteous child, is given good news of a forbearing boy, sees the dream, and the boy is ransomed with a great sacrifice. The Qur’an does not name the boy."
+    },
+    {
+     "ref": "37:108-113",
+     "note": "Peace upon Ibrahim; then the good news of Ishaq, a prophet from among the righteous, is given."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3372",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said he was more deserving of doubt than Ibrahim, who asked how Allah gives life to the dead: Allah asked if he did not believe, and Ibrahim said he did but wanted his heart at ease. The same report has the Prophet ﷺ asking Allah’s mercy on Lut, who sought a strong support, and saying that had he stayed in prison as long as Yusuf he would have answered the call at once."
+    },
+    {
+     "ref": "Bukhari 3364",
+     "grade": "Sahih",
+     "summary": "The long report of Hajar and Ismail. Ibrahim left them in an empty valley by the site of the Ka’ba with dates and water; Hajar asked if Allah had commanded it and, hearing yes, said He would not neglect them. She ran seven times between Safa and Marwa, an angel caused Zamzam to appear, and men of the Jurhum tribe settled by it. Ismail grew up among them, learned their Arabic and married a woman from among them. Ibrahim visited later, and he and Ismail raised the foundations of the Ka’ba together."
+    },
+    {
+     "ref": "Bukhari 3358",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Ibrahim spoke untruths on only three occasions, two of them for Allah’s sake: saying he was ill, and saying the largest idol had broken the others. The third was on a journey with Sarah, when he told a tyrant she was his sister, fearing for his life. The tyrant’s hand was seized each time he reached for her, and after the third time he gave Hajar to Sarah as a servant."
+    },
+    {
+     "ref": "Bukhari 3350",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that on the Day of Resurrection Ibrahim will meet his father with a dark and dusty face and will remind him that he warned him. Ibrahim will ask Allah how he could be left in disgrace on that day, and Allah will say He has forbidden Paradise to the disbelievers."
+    },
+    {
+     "ref": "Bukhari 4563",
+     "grade": "Sahih",
+     "summary": "Ibn Abbas said the words “Allah is sufficient for us and the best disposer of affairs” were first said by Ibrahim when he was thrown into the fire, and were said by Muhammad ﷺ when people told the believers that a great army had gathered against them."
+    },
+    {
+     "ref": "Muslim 2369",
+     "grade": "Sahih",
+     "summary": "A man called the Prophet ﷺ the best of creation and the Prophet ﷺ answered that this was Ibrahim."
+    },
+    {
+     "ref": "Bukhari 3370",
+     "grade": "Sahih",
+     "summary": "The Companions asked how to ask for Allah’s blessing on the Prophet ﷺ and his family, since Allah had taught them how to greet him. He taught them a prayer that asks Allah to bless Muhammad and his family as He blessed Ibrahim and his family."
+    },
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Ibrahim is the prophet in the seventh heaven; he welcomed the Prophet ﷺ as a son and a prophet."
+    },
+    {
+     "ref": "Bukhari 349",
+     "grade": "Sahih",
+     "summary": "In the account of how the prayers were prescribed, the narrator says the Prophet ﷺ met Ibrahim in the sixth heaven."
+    }
+   ],
+   "storyId": "prophet-ibrahim",
+   "layerId": "ibrahim",
+   "treeNodeId": "ibrahim",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "lut",
+   "name": "Lut (Lot)",
+   "nameAr": "لوط",
+   "familiar": [
+    "Lot"
+   ],
+   "order": 7,
+   "eraText": "The people of Lut",
+   "sentTo": "The people of Lut",
+   "place": null,
+   "signOrMission": "Warned his people; saved with his family except his wife",
+   "summary": "Lut warned his people against an immorality no one before them had done. He and his family were saved except his wife, and a rain of stones fell on the city.",
+   "keyVerses": [
+    {
+     "ref": "7:80-84",
+     "why": "Lut warns his people; the family is saved except his wife."
+    },
+    {
+     "ref": "11:77-83",
+     "why": "The angels come to Lut and say what they are sent to do."
+    },
+    {
+     "ref": "29:28-35",
+     "why": "Ibrahim speaks of Lut; the angels promise to save him and his family."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "7:80-84",
+     "note": "Lut tells his people they commit an immorality no one before them did; he and his family are saved except his wife; a rain of stones falls."
+    },
+    {
+     "ref": "11:77-83",
+     "note": "The angels come to Lut; he is anguished for his guests; If only I had against you some power or could take refuge in a strong support; the angels say they are messengers of his Lord."
+    },
+    {
+     "ref": "15:67-77",
+     "note": "The people of the city come rejoicing; Lut asks them not to shame him before his guests; the shriek seizes them at sunrise and the city is turned upside down."
+    },
+    {
+     "ref": "26:160-171",
+     "note": "Lut, a trustworthy messenger, warns them; he and his family are saved except an old woman who remained behind."
+    },
+    {
+     "ref": "29:28-35",
+     "note": "Lut’s people; Ibrahim says within it is Lot; the angels say they will save him and his family except his wife; a sign is left."
+    },
+    {
+     "ref": "54:33-40",
+     "note": "Lut’s people deny the warning; they demanded his guests; Allah obliterated their eyes."
+    },
+    {
+     "ref": "66:10",
+     "note": "The wife of Nuh and the wife of Lut as an example of those who disbelieved."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3372",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ asked Allah’s mercy on Lut, who sought refuge in a strong support. The same report has his remark about being more deserving of doubt than Ibrahim, and about Yusuf’s long stay in prison."
+    }
+   ],
+   "storyId": "prophet-lut",
+   "layerId": "lut",
+   "treeNodeId": "lut",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "ismail",
+   "name": "Ismail",
+   "nameAr": "إسماعيل",
+   "familiar": [
+    "Ishmael"
+   ],
+   "order": 8,
+   "eraText": "The First River",
+   "sentTo": "His people",
+   "place": "The valley near the Sacred House",
+   "signOrMission": "Raised the foundations of the House with Ibrahim",
+   "summary": "Ismail was true to his promise, a messenger and prophet who enjoined prayer and zakah on his people. He and Ibrahim raised the foundations of the House.",
+   "keyVerses": [
+    {
+     "ref": "19:54-55",
+     "why": "True to his promise, a messenger and a prophet."
+    },
+    {
+     "ref": "2:125-129",
+     "why": "He and Ibrahim raise the foundations of the House."
+    },
+    {
+     "ref": "14:35-41",
+     "why": "Ibrahim settles some of his descendants near the Sacred House."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "19:54-55",
+     "note": "True to his promise, a messenger and a prophet who enjoined prayer and zakah on his people."
+    },
+    {
+     "ref": "2:125-129",
+     "note": "Ibrahim and Ismail raise the foundations of the House and pray for a messenger from among their descendants."
+    },
+    {
+     "ref": "14:35-41",
+     "note": "Ibrahim settles some of his descendants in an uncultivated valley near the Sacred House."
+    },
+    {
+     "ref": "37:99-107",
+     "note": "The forbearing boy and the dream; the boy is ransomed with a great sacrifice. The Qur’an does not name him here."
+    },
+    {
+     "ref": "21:85-86",
+     "note": "Ismail, Idris and Dhul-Kifl, all of the patient."
+    },
+    {
+     "ref": "38:48",
+     "note": "Ismail, Elisha and Dhul-Kifl are among the outstanding."
+    },
+    {
+     "ref": "2:133",
+     "note": "Ya’qub’s sons say they will worship the God of Ibrahim, Ismail and Ishaq."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3364",
+     "grade": "Sahih",
+     "summary": "In the long report of Hajar and Ismail, Ismail grew up among the Jurhum tribe who settled near Zamzam, learned their Arabic and married a woman from among them. His father Ibrahim visited twice while he was away and then met him near Zamzam, sharpening arrows; they raised the foundations of the Ka’ba together and prayed that Allah accept their work. The report does not mention a sacrifice."
+    },
+    {
+     "ref": "Muslim 2276",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Allah chose Kinana from the descendants of Ismail, Quraysh from Kinana, Banu Hashim from Quraysh, and himself from Banu Hashim."
+    }
+   ],
+   "storyId": "prophet-ismail",
+   "layerId": "ismail",
+   "treeNodeId": "ismail",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "ishaq",
+   "name": "Ishaq",
+   "nameAr": "إسحاق",
+   "familiar": [
+    "Isaac"
+   ],
+   "order": 9,
+   "eraText": "The Second River",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": null,
+   "summary": "Ishaq's birth was given as good news to Ibrahim and his wife, with Ya'qub after him. Allah made him a prophet from among the righteous and a leader guiding by His command.",
+   "keyVerses": [
+    {
+     "ref": "11:69-73",
+     "why": "The messengers give the news of Ishaq, and after him Ya'qub."
+    },
+    {
+     "ref": "37:112-113",
+     "why": "Good news of Ishaq, a prophet from among the righteous."
+    },
+    {
+     "ref": "21:72-73",
+     "why": "Ishaq and Ya'qub made leaders guiding by Allah's command."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "11:69-73",
+     "note": "The messengers give Ibrahim’s wife news of Ishaq, and after Ishaq, Ya’qub; she wonders, shall I give birth while I am an old woman?"
+    },
+    {
+     "ref": "15:51-56",
+     "note": "The guests of Ibrahim give him good news of a learned boy."
+    },
+    {
+     "ref": "37:112-113",
+     "note": "Good tidings of Ishaq, a prophet from among the righteous; Allah blessed him and Ibrahim."
+    },
+    {
+     "ref": "19:49-50",
+     "note": "Allah gave Ibrahim Ishaq and Ya’qub and made each a prophet."
+    },
+    {
+     "ref": "21:72-73",
+     "note": "Ishaq and Ya’qub made leaders guiding by Allah’s command."
+    },
+    {
+     "ref": "38:45-47",
+     "note": "Ibrahim, Ishaq and Ya’qub, those of strength and [religious] vision, chosen for remembrance of the Hereafter."
+    },
+    {
+     "ref": "29:27",
+     "note": "Prophethood and Scripture placed in Ibrahim’s descendants."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3353",
+     "grade": "Sahih",
+     "summary": "Asked who was the most honoured of people with Allah, the Prophet ﷺ said the most righteous. When they said that was not what they meant, he said Yusuf, a prophet of Allah, the son of a prophet, the son of a prophet, the son of the khalil of Allah. The report then turns to the Arabs and their understanding of the religion."
+    }
+   ],
+   "storyId": "prophet-ishaq",
+   "layerId": "ishaq",
+   "treeNodeId": "ishaq",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "yaqub",
+   "name": "Ya'qub (Israel)",
+   "nameAr": "يعقوب",
+   "familiar": [
+    "Jacob",
+    "Israel"
+   ],
+   "order": 10,
+   "eraText": "The Second River",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": null,
+   "summary": "Ya'qub, with Ibrahim, told his sons not to die except as Muslims. He grieved for Yusuf yet kept to patience, and his family came to Egypt at the end.",
+   "keyVerses": [
+    {
+     "ref": "2:132-133",
+     "why": "Ibrahim and Ya'qub instruct their sons; Ya'qub asks what they will worship after him."
+    },
+    {
+     "ref": "12:84-87",
+     "why": "His grief for Yusuf and his hope in Allah."
+    },
+    {
+     "ref": "12:93-100",
+     "why": "The family comes to Egypt and the dream is fulfilled."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "2:132-133",
+     "note": "Ibrahim and Ya’qub instruct their sons not to die except as Muslims; at his death Ya’qub asks, What will you worship after me?"
+    },
+    {
+     "ref": "12:4-6",
+     "note": "Yusuf tells him his dream; Ya’qub tells him not to tell his brothers, and that Allah will complete His favour on the family of Ya’qub as on Ibrahim and Ishaq."
+    },
+    {
+     "ref": "12:84-87",
+     "note": "His grief, I only complain of my suffering and my grief to Allah; he tells his sons to find out about Yusuf and not to despair of relief from Allah."
+    },
+    {
+     "ref": "12:93-100",
+     "note": "The shirt over his face; the family comes to Egypt; Yusuf raises his parents upon the throne."
+    },
+    {
+     "ref": "19:49-50",
+     "note": "Allah gave Ibrahim Ishaq and Ya’qub and made each a prophet."
+    },
+    {
+     "ref": "38:45-47",
+     "note": "Ibrahim, Ishaq and Ya’qub, chosen for remembrance of the Hereafter."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3353",
+     "grade": "Sahih",
+     "summary": "Asked who was the most honoured of people with Allah, the Prophet ﷺ said the most righteous. When they said that was not what they meant, he said Yusuf, a prophet of Allah, the son of a prophet, the son of a prophet, the son of the khalil of Allah. The report then turns to the Arabs and their understanding of the religion."
+    }
+   ],
+   "storyId": "prophet-yaqub",
+   "layerId": "yaqub",
+   "treeNodeId": "yaqub",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf",
+   "nameAr": "يوسف",
+   "familiar": [
+    "Joseph"
+   ],
+   "order": 11,
+   "eraText": "Egypt",
+   "sentTo": null,
+   "place": "Egypt",
+   "signOrMission": "Interpreted dreams",
+   "summary": "Yusuf saw a dream, was thrown into a well by his brothers and sold, and was later imprisoned. He interpreted the king's dream, was put over the storehouses, and his family came to him in Egypt.",
+   "keyVerses": [
+    {
+     "ref": "12:4-6",
+     "why": "Yusuf tells his father his dream."
+    },
+    {
+     "ref": "12:43-49",
+     "why": "The king's dream and Yusuf's interpretation and plan."
+    },
+    {
+     "ref": "12:93-100",
+     "why": "The family comes to Egypt and the dream is fulfilled."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "12:4-6",
+     "note": "Yusuf tells his father of eleven stars, the sun and the moon prostrating to him; Ya’qub tells him not to tell his brothers."
+    },
+    {
+     "ref": "12:8-10",
+     "note": "The brothers say their father is in clear error and plot against Yusuf; a speaker among them says do not kill him but throw him into the well."
+    },
+    {
+     "ref": "12:11-18",
+     "note": "They ask to take him out to play, put him in the well, and come at night weeping with false blood on his shirt; Ya’qub says patience is most fitting."
+    },
+    {
+     "ref": "12:19-20",
+     "note": "A caravan finds him; he is sold for a reduced price, a few dirhams."
+    },
+    {
+     "ref": "12:23-29",
+     "note": "The wife of the man he lived with tries to seduce him; he says [I seek] the refuge of Allah; the shirt torn from behind shows who is in the wrong."
+    },
+    {
+     "ref": "12:30-35",
+     "note": "The women of the city talk; the women who cut their hands; Yusuf’s prayer, prison is more to my liking; they decide to imprison him."
+    },
+    {
+     "ref": "12:36-42",
+     "note": "In prison he interprets the dreams of two young men and calls them to Allah alone."
+    },
+    {
+     "ref": "12:43-49",
+     "note": "The king’s dream of seven fat cows and seven lean, and Yusuf’s interpretation and plan."
+    },
+    {
+     "ref": "12:50-53",
+     "note": "Yusuf asks that the matter of the women be investigated; the wife of the Aziz says the truth has become evident; I do not acquit myself."
+    },
+    {
+     "ref": "12:54-57",
+     "note": "Yusuf is made trustworthy in the king’s service and asks to be put over the storehouses of the land."
+    },
+    {
+     "ref": "12:69-76",
+     "note": "The cup in his brother’s bag, Thus did We plan for Yusuf."
+    },
+    {
+     "ref": "12:84-87",
+     "note": "Ya’qub’s grief, I only complain of my suffering and my grief to Allah; he tells his sons to go and find out about Yusuf."
+    },
+    {
+     "ref": "12:93-100",
+     "note": "The shirt over his father’s face; the family comes to Egypt; his dream is fulfilled."
+    },
+    {
+     "ref": "12:101",
+     "note": "Yusuf’s prayer: Cause me to die a Muslim and join me with the righteous."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3353",
+     "grade": "Sahih",
+     "summary": "Asked who was the most honoured of people with Allah, the Prophet ﷺ said the most righteous. When they said that was not what they meant, he said Yusuf, a prophet of Allah, the son of a prophet, the son of a prophet, the son of the khalil of Allah (Ibrahim). They said again that was not what they meant, and he spoke of the Arabs and said those who were best before Islam are best in Islam if they gain understanding of the religion."
+    },
+    {
+     "ref": "Bukhari 3372",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that if he had stayed in prison as long as Yusuf did, he would have answered the call to come out at once. The same report mentions his doubt-and-heart-at-ease remark about Ibrahim and his prayer for mercy on Lut; it is given in full under Ibrahim."
+    },
+    {
+     "ref": "Muslim 162",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Yusuf is the prophet in the third heaven and the report says he had been given half of all beauty. The same report names Adam in the first heaven, Isa and Yahya in the second, Idris in the fourth, Harun in the fifth, Musa in the sixth and Ibrahim in the seventh."
+    },
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Yusuf is the prophet in the third heaven; he welcomed the Prophet ﷺ as a brother and a prophet."
+    }
+   ],
+   "storyId": "prophet-yusuf",
+   "layerId": "yusuf",
+   "treeNodeId": "yusuf",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "ayyub",
+   "name": "Ayyub (Job)",
+   "nameAr": "أيوب",
+   "familiar": [
+    "Job"
+   ],
+   "order": 12,
+   "eraText": "Named in the Qur'an",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": "Called on his Lord in adversity and was relieved",
+   "summary": "Ayyub called on his Lord in adversity; Allah removed it and gave him back his family and the like of them. The Qur'an lists revelation to Ayyub among the revelations to the prophets.",
+   "keyVerses": [
+    {
+     "ref": "21:83-84",
+     "why": "Ayyub calls on his Lord and Allah removes the adversity."
+    },
+    {
+     "ref": "38:41-44",
+     "why": "His hardship, the command to strike the ground, and his family given back."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "21:83-84",
+     "note": "Ayyub calls on his Lord in adversity; Allah removes it and gives back his family and the like of them."
+    },
+    {
+     "ref": "38:41-44",
+     "note": "Satan has touched him with hardship and torment; Strike the ground with your foot; his family given back; a bunch of grass and the oath."
+    },
+    {
+     "ref": "6:84-86",
+     "note": "Among those Allah guided from the descendants of Nuh."
+    },
+    {
+     "ref": "4:163",
+     "note": "Revelation to Ayyub is among the revelations to the prophets."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3391",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that while Ayyub was bathing naked, golden locusts fell on him and he began gathering them into his garment. His Lord called, “Have I not made you rich enough to do without what you see?” and Ayyub said yes, but he could not do without His blessing."
+    }
+   ],
+   "storyId": "prophet-ayyub",
+   "layerId": "ayyub",
+   "treeNodeId": "ayyub",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "shuayb",
+   "name": "Shu'ayb",
+   "nameAr": "شعيب",
+   "familiar": [],
+   "order": 13,
+   "eraText": "The people of Madyan",
+   "sentTo": "The people of Madyan",
+   "place": "Madyan",
+   "signOrMission": "Call to give full measure and a fair scale",
+   "summary": "Shu'ayb, brother of Madyan, told his people to worship Allah and to give full measure. They threatened to evict him, and an earthquake seized them.",
+   "keyVerses": [
+    {
+     "ref": "7:85-93",
+     "why": "Give full measure; the chiefs threaten him; the earthquake."
+    },
+    {
+     "ref": "11:84-95",
+     "why": "Do not decrease the measure and the scale."
+    },
+    {
+     "ref": "29:36-37",
+     "why": "Worship Allah and expect the Last Day."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "7:85-93",
+     "note": "Shu’ayb, brother of Madyan: give full measure, do not sit on every path; the chiefs threaten to evict him; the earthquake seizes them."
+    },
+    {
+     "ref": "11:84-95",
+     "note": "Do not decrease the measure and the scale; the shriek seizes the wrongdoers."
+    },
+    {
+     "ref": "26:176-184",
+     "note": "The companions of the thicket deny; Shu’ayb, a trustworthy messenger, says give full measure."
+    },
+    {
+     "ref": "26:185-191",
+     "note": "They call him bewitched and ask for a piece of the sky to fall; the punishment of the day of the black cloud seizes them."
+    },
+    {
+     "ref": "29:36-37",
+     "note": "Shu’ayb to Madyan: worship Allah and expect the Last Day; the earthquake seizes them."
+    }
+   ],
+   "traditionLayer": [],
+   "storyId": "prophet-shuayb",
+   "layerId": "shuayb",
+   "treeNodeId": "shuayb",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "musa",
+   "name": "Musa",
+   "nameAr": "موسى",
+   "familiar": [
+    "Moses"
+   ],
+   "order": 14,
+   "eraText": "The Exodus",
+   "sentTo": "The people who denied the signs, with Harun",
+   "place": "The land of Pharaoh, and Madyan",
+   "signOrMission": "The staff, and the sea parted",
+   "summary": "Musa was cast into the river as a baby, raised in Pharaoh's household, and fled to Madyan after striking a man. At the fire he was called by Allah, sent with Harun, and led his people through the parted sea.",
+   "keyVerses": [
+    {
+     "ref": "28:7-13",
+     "why": "The mother, the river, and the family of Pharaoh."
+    },
+    {
+     "ref": "20:9-16",
+     "why": "The fire and the call at the sacred valley."
+    },
+    {
+     "ref": "26:60-68",
+     "why": "The sea parts when he strikes it with his staff."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "28:7-13",
+     "note": "The mother is inspired to suckle him and then cast him into the river; the family of Pharaoh pick him up; Pharaoh’s wife asks that he not be killed; his sister watches; he is returned to his mother."
+    },
+    {
+     "ref": "28:14-21",
+     "note": "Judgement and knowledge are given to him; he strikes down a man in the city, regrets it, and leaves in fear."
+    },
+    {
+     "ref": "28:22-28",
+     "note": "Madyan: he waters the flocks of two women, then is hired and offered a marriage on a term of service."
+    },
+    {
+     "ref": "20:9-16",
+     "note": "The fire, the call O Moses, the sacred valley of Tuwa, and I am Allah. There is no deity except Me."
+    },
+    {
+     "ref": "20:25-36",
+     "note": "His prayer: expand my breast, ease my task, untie the knot from my tongue, and give me Aaron my brother as a helper."
+    },
+    {
+     "ref": "26:60-68",
+     "note": "The two hosts see one another; he is told to strike the sea with his staff and it parts."
+    },
+    {
+     "ref": "20:77-79",
+     "note": "The path through the sea, and Pharaoh’s pursuit."
+    },
+    {
+     "ref": "2:51-54",
+     "note": "The forty nights, the calf taken for worship in his absence, and forgiveness."
+    },
+    {
+     "ref": "20:85-91",
+     "note": "Allah tells him his people have been led astray by the Samiri; he returns angry and grieved; Harun’s warning to the people."
+    },
+    {
+     "ref": "20:92-98",
+     "note": "Musa questions Harun and the Samiri; the calf is destroyed; Your god is only Allah."
+    },
+    {
+     "ref": "7:143-145",
+     "note": "He asks to see his Lord; the mountain crumbles; he is given the tablets."
+    },
+    {
+     "ref": "18:60-65",
+     "note": "He sets out with his servant for the meeting of the two seas and finds a servant of Allah given knowledge from Him."
+    },
+    {
+     "ref": "18:71-82",
+     "note": "The three events he cannot be patient about: the ship, the boy, the wall, and what lay behind each."
+    },
+    {
+     "ref": "33:69",
+     "note": "Believers are told not to be like those who abused Musa, and Allah cleared him of what they said."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3404",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Musa was very modest and kept his body fully covered, and some of the Children of Israel said it must be because of a defect in his skin. When he was bathing alone and a stone carried off his clothes, he ran after it naked, and they saw he was free of any defect."
+    },
+    {
+     "ref": "Bukhari 3405",
+     "grade": "Sahih",
+     "summary": "After the Prophet ﷺ divided some goods, a man said the division had not been made for Allah’s sake. The Prophet ﷺ became visibly upset and asked Allah’s mercy on Musa, who had been hurt more than this and had been patient."
+    },
+    {
+     "ref": "Bukhari 3407",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ related that when the angel of death came to Musa, Musa struck him in the eye, and the angel went back to Allah. He was told to offer Musa a life extended by a year for every hair his hand covered on the back of an ox; Musa asked for death to come after that, and asked to be brought near the Holy Land, within a stone’s throw. The Prophet ﷺ said that if he were there he would show them the grave by the road, below the red sand hill."
+    },
+    {
+     "ref": "Bukhari 3408",
+     "grade": "Sahih",
+     "summary": "A Muslim and a Jew each swore by the prophet he held highest, and the Muslim struck the Jew. The Prophet ﷺ said not to give him preference over Musa: on the Day of Resurrection people will fall unconscious, and he will find Musa holding a side of the Throne, not knowing whether Musa had fainted and been raised before him or was among those Allah exempted."
+    },
+    {
+     "ref": "Bukhari 3409",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ related that Musa told Adam his error had put him out of Paradise, and Adam answered that Allah had chosen Musa for His message and for speaking to him directly, and asked if Musa blamed him for what was decreed before he was created. The Prophet ﷺ said Adam won the argument."
+    },
+    {
+     "ref": "Bukhari 3401",
+     "grade": "Sahih",
+     "summary": "The long report of Musa and al-Khidr. Musa was rebuked for saying he was the most knowledgeable and told of a servant of Allah at the meeting of the two seas who knew more. He set out with his servant Yusha’ ibn Nun, met al-Khidr and asked to learn from him; al-Khidr warned that he would not be able to be patient, and Musa objected to three of his actions before they parted. The Prophet ﷺ said he wished Musa had been patient so that more of their story would have been told, and prayed for mercy on Musa."
+    },
+    {
+     "ref": "Bukhari 2004",
+     "grade": "Sahih",
+     "summary": "When the Prophet ﷺ came to Madinah and saw the Jews fasting on Ashura, they said it was a good day on which Allah rescued the Children of Israel from their enemy, and Musa fasted it. The Prophet ﷺ said he had more claim to Musa than they did, fasted it, and told the Muslims to fast it."
+    },
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Musa is the prophet in the sixth heaven. He welcomed the Prophet ﷺ as a brother and a prophet, and wept as he passed, saying that a youth sent after him would have more of his followers enter Paradise than Musa’s own."
+    },
+    {
+     "ref": "Bukhari 349",
+     "grade": "Sahih",
+     "summary": "When Allah first prescribed fifty prayers, Musa asked the Prophet ﷺ what had been enjoined, told him his people could not bear it, and kept sending him back to ask for a reduction until five remained. The Prophet ﷺ said he was too shy to ask again, and was told the five carry the reward of fifty."
+    }
+   ],
+   "storyId": "prophet-musa",
+   "layerId": "musa",
+   "treeNodeId": "musa-harun",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "harun",
+   "name": "Harun",
+   "nameAr": "هارون",
+   "familiar": [
+    "Aaron"
+   ],
+   "order": 15,
+   "eraText": "The Exodus",
+   "sentTo": "The people who denied the signs, with Musa",
+   "place": null,
+   "signOrMission": "Helper and minister to Musa",
+   "summary": "Musa asked that his brother Harun be made a prophet and helper, and Allah granted it out of mercy. Musa left Harun in charge when he went up the mountain.",
+   "keyVerses": [
+    {
+     "ref": "19:51-53",
+     "why": "Harun is given to Musa as a prophet out of mercy."
+    },
+    {
+     "ref": "20:29-36",
+     "why": "Musa asks for Harun as his minister and the request is granted."
+    },
+    {
+     "ref": "7:142-145",
+     "why": "Musa tells Harun to take his place among the people."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "19:51-53",
+     "note": "Musa is chosen, and his brother Harun is given to him as a prophet out of mercy."
+    },
+    {
+     "ref": "20:29-36",
+     "note": "Musa asks that Harun be made his minister and share his task; the request is granted."
+    },
+    {
+     "ref": "25:35-36",
+     "note": "Harun is appointed with Musa as an assistant, and both are sent to the people who denied the signs."
+    },
+    {
+     "ref": "7:142-145",
+     "note": "Musa, going up the mountain, tells Harun to take his place and do right among the people."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the account of the Night Journey, the Prophet ﷺ names the prophets he met in each heaven. Harun is in the fifth."
+    },
+    {
+     "ref": "Muslim 2404",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said to Ali that he stood to him as Harun stood to Musa, except that there is no prophet after him."
+    },
+    {
+     "ref": "Muslim 2135",
+     "grade": "Sahih",
+     "summary": "Sent to Najran, he was asked how the Qur’an calls Maryam “sister of Harun” when Musa was born long before Isa. On his return he asked the Prophet ﷺ, who said the people used to name their children after prophets and the righteous before them."
+    }
+   ],
+   "storyId": "prophet-harun",
+   "layerId": "harun",
+   "treeNodeId": "musa-harun",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "dhul-kifl",
+   "name": "Dhul-Kifl",
+   "nameAr": "ذو الكفل",
+   "familiar": [],
+   "order": 16,
+   "eraText": "Named in the Qur'an",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": null,
+   "summary": "Dhul-Kifl is named in the Qur'an among the patient and the outstanding. The Qur'an gives few details about him.",
+   "keyVerses": [
+    {
+     "ref": "21:85-86",
+     "why": "Named with Ismail and Idris among the patient and the righteous."
+    },
+    {
+     "ref": "38:48",
+     "why": "Named with Ismail and Elisha among the outstanding."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "21:85-86",
+     "note": "Dhul-Kifl is named with Ismail and Idris among the patient and the righteous."
+    },
+    {
+     "ref": "38:48",
+     "note": "Dhul-Kifl is named with Ismail and Elisha among the outstanding."
+    }
+   ],
+   "traditionLayer": [],
+   "storyId": "prophet-dhul-kifl",
+   "layerId": "dhul-kifl",
+   "treeNodeId": "dhul-kifl",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Ma’ariful Qur’an (English edition, read on Quran.com) (Mufti Muhammad Shafi’)"
+   ]
+  },
+  {
+   "id": "dawud",
+   "name": "Dawud",
+   "nameAr": "داود",
+   "familiar": [
+    "David"
+   ],
+   "order": 17,
+   "eraText": "Israel's Kingdom",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": "The Zabur; iron made pliable",
+   "summary": "Dawud killed Jalut, and Allah gave him kingship and prophethood and the Zabur. Mountains and birds praised with him, iron was made pliable for him, and he turned back to Allah when tried.",
+   "keyVerses": [
+    {
+     "ref": "2:251",
+     "why": "Dawud kills Jalut; Allah gives him kingship and prophethood."
+    },
+    {
+     "ref": "38:17-20",
+     "why": "The servant who turned back; mountains and birds praise with him."
+    },
+    {
+     "ref": "17:55",
+     "why": "The Zabur given to Dawud."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "2:251",
+     "note": "Dawud kills Jalut (Goliath); Allah gives him kingship and prophethood."
+    },
+    {
+     "ref": "38:17-20",
+     "note": "The servant who turned back to Allah; the mountains and birds praise with him."
+    },
+    {
+     "ref": "38:21-25",
+     "note": "The two adversaries; Dawud realises he has been tried and turns back."
+    },
+    {
+     "ref": "34:10-11",
+     "note": "Iron made pliable; the making of mail."
+    },
+    {
+     "ref": "17:55",
+     "note": "The Zabur given to Dawud."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3417",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said reciting the Zabur was made easy for Dawud: he would have his mounts saddled and finish reciting before they were ready, and he ate only from what his own hands earned."
+    },
+    {
+     "ref": "Bukhari 2073",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Dawud ate only from the earnings of his own manual work."
+    },
+    {
+     "ref": "Bukhari 1131",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ told Abdullah ibn Amr that the prayer most beloved to Allah is Dawud’s: he slept half the night, stood a third, slept a sixth, and fasted every other day."
+    },
+    {
+     "ref": "Bukhari 3418",
+     "grade": "Sahih",
+     "summary": "Advising a man who had vowed to fast every day, the Prophet ﷺ pointed him to fasting on alternate days and called it the fast of Dawud."
+    },
+    {
+     "ref": "Bukhari 5048",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ told Abu Musa al-Ash’ari that he had been given a beautiful voice in recitation like the voices of the family of Dawud."
+    },
+    {
+     "ref": "Bukhari 3427",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ told of two women and a wolf that took one woman’s child. Dawud ruled for the elder; his son Sulayman asked for a knife to divide the living child, and the younger woman’s cry showed who the mother was."
+    }
+   ],
+   "storyId": "prophet-dawud",
+   "layerId": "dawud",
+   "treeNodeId": "dawud",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "sulayman",
+   "name": "Sulayman",
+   "nameAr": "سليمان",
+   "familiar": [
+    "Solomon"
+   ],
+   "order": 18,
+   "eraText": "Israel's Kingdom",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": "The wind, jinn at work, and the language of birds",
+   "summary": "Sulayman inherited from Dawud and asked for a kingdom; he was given the wind, jinn at work, and knowledge of the language of birds. The Qur'an clears him of disbelief.",
+   "keyVerses": [
+    {
+     "ref": "27:15-19",
+     "why": "Knowledge given to Dawud and Sulayman; the valley of the ants."
+    },
+    {
+     "ref": "38:30-35",
+     "why": "Sulayman turns back to Allah and asks for a kingdom."
+    },
+    {
+     "ref": "34:12-14",
+     "why": "The wind and the jinn at work."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "27:15-19",
+     "note": "Knowledge given to Dawud and Sulayman; the language of birds; the valley of the ants."
+    },
+    {
+     "ref": "38:30-35",
+     "note": "Sulayman as one who turned back to Allah, and his prayer for a kingdom."
+    },
+    {
+     "ref": "34:12-14",
+     "note": "The wind, the jinn at work, and how his death was discovered."
+    },
+    {
+     "ref": "2:102",
+     "note": "The Qur’an itself clears Sulayman of disbelief."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3424",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Sulayman once resolved to go to his wives in a single night so that each would bear a rider fighting for Allah, but he did not add “if Allah wills”. Only one conceived, and she bore a child in an incomplete form. Had he said it, the Prophet ﷺ said, they would all have fought for Allah’s cause."
+    },
+    {
+     "ref": "Bukhari 461",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said a powerful jinn tried to break his prayer and Allah let him overpower it. He thought of tying it to a mosque pillar, then remembered his brother Sulayman’s prayer for a kingdom no one after him would have, and let it go."
+    },
+    {
+     "ref": "Nasai 693",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that when Sulayman finished building Bayt al-Maqdis he asked Allah for three things: judgment that matches Allah’s, a kingdom no one after him would have, and that whoever comes to that mosque only to pray in it leaves free of sin."
+    },
+    {
+     "ref": "Ibn Majah 1408",
+     "grade": "Sahih",
+     "summary": "The same report from Abdullah ibn Amr; Ibn Majah’s version records the Prophet ﷺ saying he hoped the third request had also been granted."
+    },
+    {
+     "ref": "Bukhari 3427",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ told of two women and a wolf that took one woman’s child. Dawud ruled for the elder; Sulayman asked for a knife to divide the living child, and the younger woman’s cry showed who the mother was."
+    }
+   ],
+   "storyId": "prophet-sulayman",
+   "layerId": "sulayman",
+   "treeNodeId": "sulayman",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "ilyas",
+   "name": "Ilyas (Elias)",
+   "nameAr": "إلياس",
+   "familiar": [
+    "Elias"
+   ],
+   "order": 19,
+   "eraText": "Named in the Qur'an",
+   "sentTo": "His people",
+   "place": null,
+   "signOrMission": "Call away from Ba'l",
+   "summary": "Ilyas asked his people why they called on Ba'l and left the best of creators. They denied him, and he is left a favourable mention among later generations.",
+   "keyVerses": [
+    {
+     "ref": "37:123-132",
+     "why": "Ilyas asks his people about Ba'l and is denied."
+    },
+    {
+     "ref": "6:85",
+     "why": "Ilyas is listed among the righteous."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "37:123-132",
+     "note": "Ilyas asks his people why they call on Ba’l and leave the best of creators; they deny him, and he is left a favourable mention."
+    },
+    {
+     "ref": "6:85",
+     "note": "Ilyas is listed among the righteous."
+    }
+   ],
+   "traditionLayer": [],
+   "storyId": "prophet-ilyas",
+   "layerId": "ilyas",
+   "treeNodeId": "ilyas",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "alyasa",
+   "name": "Al-Yasa' (Elisha)",
+   "nameAr": "اليسع",
+   "familiar": [
+    "Elisha"
+   ],
+   "order": 20,
+   "eraText": "Named in the Qur'an",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": null,
+   "summary": "Al-Yasa' (Elisha) is named in the Qur'an among those preferred over the worlds and among the outstanding. The Qur'an gives few details about him.",
+   "keyVerses": [
+    {
+     "ref": "6:86",
+     "why": "Named among those preferred over the worlds."
+    },
+    {
+     "ref": "38:48",
+     "why": "Named with Ismail and Dhul-Kifl among the outstanding."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "6:86",
+     "note": "Elisha is named with Ismail, Yunus and Lut, all preferred over the worlds."
+    },
+    {
+     "ref": "38:48",
+     "note": "Elisha is named with Ismail and Dhul-Kifl among the outstanding."
+    }
+   ],
+   "traditionLayer": [],
+   "storyId": "prophet-alyasa",
+   "layerId": "alyasa",
+   "treeNodeId": "alyasa",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Ma’ariful Qur’an (English edition, read on Quran.com) (Mufti Muhammad Shafi’)"
+   ]
+  },
+  {
+   "id": "yunus",
+   "name": "Yunus (Jonah)",
+   "nameAr": "يونس",
+   "familiar": [
+    "Jonah"
+   ],
+   "order": 21,
+   "eraText": "Named in the Qur'an",
+   "sentTo": "The people of Yunus",
+   "place": null,
+   "signOrMission": "The fish, and the call from the darknesses",
+   "summary": "Yunus went off in anger, boarded the laden ship, and was swallowed by the fish. From the darknesses he called out to Allah and was saved; his people are named as a city that believed and benefited.",
+   "keyVerses": [
+    {
+     "ref": "37:139-148",
+     "why": "The laden ship, the lots, and the fish."
+    },
+    {
+     "ref": "21:87-88",
+     "why": "The call from the darknesses and Allah's response."
+    },
+    {
+     "ref": "10:98",
+     "why": "The people of Yunus believed and benefited from their faith."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "37:139-148",
+     "note": "A messenger who ran away to the laden ship; the lots; the fish swallowed him; had he not been of those who exalt Allah he would have stayed there; the gourd vine; sent to a hundred thousand or more, and they believed."
+    },
+    {
+     "ref": "21:87-88",
+     "note": "The man of the fish went off in anger and called out in the darknesses; Allah responded and saved him."
+    },
+    {
+     "ref": "10:98",
+     "note": "No city believed and benefited from its faith except the people of Jonah."
+    },
+    {
+     "ref": "68:48-50",
+     "note": "Be patient and do not be like the companion of the fish; his Lord chose him and made him of the righteous."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3395",
+     "grade": "Sahih",
+     "summary": "Ibn Abbas reports that the Prophet ﷺ said no servant should say “I am better than Yunus ibn Matta”; the report names Yunus’s father, Matta. The report goes on to other matters that we do not use here."
+    }
+   ],
+   "storyId": "prophet-yunus",
+   "layerId": "yunus",
+   "treeNodeId": "yunus",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "zakariya",
+   "name": "Zakariya",
+   "nameAr": "زكريا",
+   "familiar": [
+    "Zechariah"
+   ],
+   "order": 22,
+   "eraText": "The Temple",
+   "sentTo": null,
+   "place": "The Temple",
+   "signOrMission": "Given Yahya; a sign of three nights' silence",
+   "summary": "Zakariya called on his Lord in private for an heir, and Maryam was placed in his care. He was given news of Yahya and a sign of three nights' silence.",
+   "keyVerses": [
+    {
+     "ref": "19:2-6",
+     "why": "He calls on his Lord in private and asks for an heir."
+    },
+    {
+     "ref": "3:37-41",
+     "why": "Maryam is placed in his care; he asks for offspring."
+    },
+    {
+     "ref": "19:7-15",
+     "why": "The news of Yahya and the sign."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "19:2-6",
+     "note": "Zakariya calls on his Lord in private, saying his bones are weak, and asks for an heir."
+    },
+    {
+     "ref": "19:7-15",
+     "note": "He is given the news of Yahya, a sign of three nights’ silence, and Yahya is given judgement as a boy."
+    },
+    {
+     "ref": "3:37-41",
+     "note": "Maryam is placed in Zakariya’s care; he asks for offspring and is told of Yahya."
+    },
+    {
+     "ref": "21:89-90",
+     "note": "Zakariya asks not to be left alone; he is given Yahya, and his wife is amended for him."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Muslim 2379",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Zakariya was a carpenter."
+    },
+    {
+     "ref": "Muslim 162",
+     "grade": "Sahih",
+     "summary": "In the Night Journey report, the Prophet ﷺ meets Yahya and Isa in the second heaven and calls them maternal cousins."
+    }
+   ],
+   "storyId": "prophet-zakariya",
+   "layerId": "zakariya",
+   "treeNodeId": "zakariya",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "yahya",
+   "name": "Yahya",
+   "nameAr": "يحيى",
+   "familiar": [
+    "John"
+   ],
+   "order": 23,
+   "eraText": "The Temple",
+   "sentTo": null,
+   "place": null,
+   "signOrMission": "Given judgement as a boy",
+   "summary": "Yahya was given as good news to Zakariya and was given judgement as a boy. The Qur'an tells his story within Zakariya's.",
+   "keyVerses": [
+    {
+     "ref": "19:7-15",
+     "why": "The news of Yahya, and judgement given to him as a boy."
+    },
+    {
+     "ref": "3:37-41",
+     "why": "Zakariya is told of Yahya."
+    },
+    {
+     "ref": "21:89-90",
+     "why": "Zakariya asks not to be left alone and is given Yahya."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "19:7-15",
+     "note": "He is given the news of Yahya, a sign of three nights’ silence, and Yahya is given judgement as a boy."
+    },
+    {
+     "ref": "3:37-41",
+     "note": "Maryam is placed in Zakariya’s care; he asks for offspring and is told of Yahya."
+    },
+    {
+     "ref": "21:89-90",
+     "note": "Zakariya asks not to be left alone; he is given Yahya, and his wife is amended for him."
+    }
+   ],
+   "traditionLayer": [],
+   "storyId": null,
+   "layerId": null,
+   "treeNodeId": "yahya",
+   "sourceLabel": "Scholar review needed",
+   "sources": []
+  },
+  {
+   "id": "isa",
+   "name": "Isa",
+   "nameAr": "عيسى",
+   "familiar": [
+    "Jesus"
+   ],
+   "order": 24,
+   "eraText": "The Annunciation",
+   "sentTo": "The Children of Israel",
+   "place": null,
+   "signOrMission": "Signs by Allah's permission: the clay bird, healing, raising the dead",
+   "summary": "Isa was born to Maryam by a word from Allah and spoke as a child. He gave signs by Allah's permission, and the Qur'an says he was not killed or crucified but raised to Allah.",
+   "keyVerses": [
+    {
+     "ref": "3:45-51",
+     "why": "The news of a word from Allah and the signs given to him."
+    },
+    {
+     "ref": "19:27-33",
+     "why": "The child speaks in the cradle."
+    },
+    {
+     "ref": "4:157-159",
+     "why": "Not killed or crucified; raised to Allah."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "3:45-51",
+     "note": "The angels give Maryam news of a word from Allah, the Messiah, Jesus, the son of Mary; his signs; Allah is my Lord and your Lord, so worship Him."
+    },
+    {
+     "ref": "19:16-26",
+     "note": "Maryam withdraws; the Angel is sent; Isa is born; she is driven to the trunk of a palm tree."
+    },
+    {
+     "ref": "19:27-33",
+     "note": "Her people accuse her; she points to the child, who says, Indeed, I am the servant of Allah. He has given me the Scripture and made me a prophet."
+    },
+    {
+     "ref": "3:55",
+     "note": "Allah says He will take him and raise him to Himself and purify him from those who disbelieve."
+    },
+    {
+     "ref": "3:59",
+     "note": "The example of Isa to Allah is like that of Adam: created from dust, then Be, and he was."
+    },
+    {
+     "ref": "4:157-159",
+     "note": "They did not kill him or crucify him; another was made to resemble him; Allah raised him to Himself; and before his death every one of the People of the Scripture will believe in him."
+    },
+    {
+     "ref": "4:171-172",
+     "note": "The Messiah was but a messenger of Allah and His word; do not say three; he would never disdain to be a servant of Allah."
+    },
+    {
+     "ref": "5:110-111",
+     "note": "Allah recalls His favour on Isa and his mother; the clay bird, healing and raising the dead by Allah’s permission; the disciples."
+    },
+    {
+     "ref": "5:116-118",
+     "note": "On the Day, Allah asks whether he told people to take him and his mother as deities; his answer."
+    },
+    {
+     "ref": "43:57-61",
+     "note": "He will be a sign for knowledge of the Hour."
+    },
+    {
+     "ref": "61:6",
+     "note": "Isa tells the Children of Israel he is Allah’s messenger confirming the Torah and giving good news of a messenger whose name is Ahmad."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3443",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said he is the closest of all people to Isa, son of Maryam, in this world and the next, and that the prophets are like brothers from one father by different mothers: their religion is one."
+    },
+    {
+     "ref": "Bukhari 3435",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said that whoever testifies that there is no god but Allah alone, that Muhammad is His servant and messenger, that Isa is Allah’s servant, His messenger and His word, and that Paradise and Hell are true, Allah will admit him to Paradise whatever his deeds. A narrator adds that Ubada said he may enter by whichever of its eight gates he wishes."
+    },
+    {
+     "ref": "Bukhari 3445",
+     "grade": "Sahih",
+     "summary": "Umar reported the Prophet ﷺ warning people not to praise him beyond measure as the Christians praised Isa, son of Maryam: he is only a servant, so call him Allah’s servant and messenger."
+    },
+    {
+     "ref": "Bukhari 3431",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Satan touches every child at birth and the child cries out because of it, except Maryam and her son. Abu Huraira then recited the verse that asks Allah’s protection for Maryam and her offspring from the accursed Satan."
+    },
+    {
+     "ref": "Bukhari 3444",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Isa saw a man stealing and asked if he had stolen. The man swore by Allah that he had not, and Isa said he believed in Allah and did not trust his own eyes."
+    },
+    {
+     "ref": "Bukhari 3436",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said only three spoke in infancy: Isa, son of Maryam; the infant in the story of the worshipper Jurayj; and a suckling baby who prayed not to be like a proud rider. The report tells the last two at length and does not record what Isa said."
+    },
+    {
+     "ref": "Bukhari 2476",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said the Hour will not come until the son of Maryam descends among the people as a just judge and ruler: he will break the crosses, kill the swine and abolish the jizya, and wealth will be so abundant that no one will accept it as charity."
+    },
+    {
+     "ref": "Muslim 2937",
+     "grade": "Sahih",
+     "summary": "The long report on the Dajjal, the descent of Isa, and the release and destruction of Gog and Magog before the Last Hour."
+    },
+    {
+     "ref": "Bukhari 3207",
+     "grade": "Sahih",
+     "summary": "In the Prophet’s ﷺ account of the night journey, Isa and Yahya are the prophets in the second heaven; they welcomed him as a brother and a prophet."
+    },
+    {
+     "ref": "Muslim 162",
+     "grade": "Sahih",
+     "summary": "In the night-journey report, Isa and Yahya are met in the second heaven and are described as cousins on their mothers’ side."
+    }
+   ],
+   "storyId": "prophet-isa",
+   "layerId": "isa",
+   "treeNodeId": "isa",
+   "sourceLabel": "Scholar review needed",
+   "sources": [
+    "Tafsir Ibn Kathir (abridged English edition, read on Quran.com) (Ibn Kathir)"
+   ]
+  },
+  {
+   "id": "muhammad",
+   "name": "Muhammad ﷺ",
+   "nameAr": "محمد ﷺ",
+   "familiar": [],
+   "order": 25,
+   "eraText": "The Final Prophet",
+   "sentTo": "The worlds",
+   "place": "Makkah and Madinah",
+   "signOrMission": "Last of the prophets; a mercy to the worlds",
+   "summary": "Muhammad ﷺ received the first revelation with the command to read, and the Qur'an calls him Messenger of Allah and last of the prophets. It describes him as of great character and a mercy to the worlds.",
+   "keyVerses": [
+    {
+     "ref": "96:1-5",
+     "why": "The opening of the first revelation."
+    },
+    {
+     "ref": "33:40",
+     "why": "Messenger of Allah and last of the prophets."
+    },
+    {
+     "ref": "21:107",
+     "why": "Sent only as a mercy to the worlds."
+    }
+   ],
+   "quranLayer": [
+    {
+     "ref": "96:1-5",
+     "note": "The opening of the first revelation: read in the name of your Lord who created."
+    },
+    {
+     "ref": "33:40",
+     "note": "He is the Messenger of Allah and the last of the prophets."
+    },
+    {
+     "ref": "48:29",
+     "note": "Muhammad is the Messenger of Allah, and those with him are firm against the disbelievers and merciful among themselves."
+    },
+    {
+     "ref": "68:4",
+     "note": "He is of great moral character."
+    },
+    {
+     "ref": "21:107",
+     "note": "He was sent only as a mercy to the worlds."
+    },
+    {
+     "ref": "9:128",
+     "note": "A messenger from among themselves, to whom their hardship is grievous, concerned for them and kind to the believers."
+    },
+    {
+     "ref": "61:6",
+     "note": "Isa gives the news of a messenger to come after him."
+    }
+   ],
+   "traditionLayer": [
+    {
+     "ref": "Bukhari 3",
+     "grade": "Sahih",
+     "summary": "Revelation began with true dreams. He then loved seclusion and worshipped in the cave of Hira. The angel came and told him to read, he said he could not read, and he was pressed hard three times before the first words of Surah al-Alaq were recited. He went home frightened to Khadija, who reassured him, and took him to her cousin Waraqa, who knew the earlier scripture. Waraqa said this was the one who had been sent to Musa, and died soon afterwards; revelation then paused."
+    },
+    {
+     "ref": "Muslim 2276",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ said Allah chose Kinana from the descendants of Ismail, Quraysh from Kinana, Banu Hashim from Quraysh, and himself from Banu Hashim."
+    },
+    {
+     "ref": "Muslim 2404",
+     "grade": "Sahih",
+     "summary": "The Prophet ﷺ told Ali he stood to him as Harun stood to Musa, except that there is no prophet after him."
+    }
+   ],
+   "storyId": "seerah-01",
+   "layerId": "muhammad",
+   "treeNodeId": "muhammad",
+   "sourceLabel": "Scholar review needed",
+   "sources": []
+  }
+ ]
+}
