@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -206,12 +207,32 @@ Set<String> _academyDays(Ref ref) {
   }
 }
 
+/// The clock My log reads. Tests replace it; the app uses the real time.
+final Provider<DateTime Function()> trackingClockProvider =
+    Provider<DateTime Function()>((Ref ref) => DateTime.now);
+
+/// Today's date (midnight), and it moves on by itself: a timer fires just
+/// after midnight and everything that reads it (the Home card, the My log
+/// screen, the warm line) rebuilds for the new day, even when the screen has
+/// been open all night.
+final Provider<DateTime> trackingTodayProvider = Provider<DateTime>((Ref ref) {
+  final DateTime now = ref.watch(trackingClockProvider)();
+  final DateTime today = DateTime(now.year, now.month, now.day);
+  final DateTime nextMidnight = DateTime(today.year, today.month, today.day + 1);
+  final Timer timer = Timer(
+    nextMidnight.difference(now) + const Duration(seconds: 1),
+    ref.invalidateSelf,
+  );
+  ref.onDispose(timer.cancel);
+  return today;
+});
+
 final ProviderFamily<TrackingView, TrackingTrack> trackingViewProvider =
     Provider.family<TrackingView, TrackingTrack>((
       Ref ref,
       TrackingTrack track,
     ) {
-      final DateTime now = DateTime.now();
+      final DateTime today = ref.watch(trackingTodayProvider);
       final Map<TrackingAct, Set<String>> store = ref.watch(
         trackingStoreProvider,
       );
@@ -241,7 +262,7 @@ final ProviderFamily<TrackingView, TrackingTrack> trackingViewProvider =
       return TrackingView(
         track: track,
         perDay: perDay,
-        today: DateTime(now.year, now.month, now.day),
+        today: today,
       );
     });
 
@@ -250,5 +271,5 @@ final Provider<Encouragement> encouragementProvider = Provider<Encouragement>((
   Ref ref,
 ) {
   final TrackingView all = ref.watch(trackingViewProvider(TrackingTrack.all));
-  return EncouragementMath.forDays(all.days, DateTime.now());
+  return EncouragementMath.forDays(all.days, ref.watch(trackingTodayProvider));
 });

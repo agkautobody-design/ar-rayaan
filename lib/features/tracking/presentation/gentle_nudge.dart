@@ -9,6 +9,7 @@ import '../../../app/core/providers.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../elder/application/elder_mode.dart';
+import '../application/tracking_providers.dart';
 import '../domain/tracking_math.dart';
 
 /// An optional, kind invitation ("A small step today?"). It can always be
@@ -27,33 +28,32 @@ class GentleNudge extends ConsumerStatefulWidget {
 }
 
 class _GentleNudgeState extends ConsumerState<GentleNudge> {
-  bool _hidden = false;
+  String? _dismissedDay;
 
   @override
   void initState() {
     super.initState();
     try {
-      final String? day = ref
+      _dismissedDay = ref
           .read(sharedPreferencesProvider)
           .getString(GentleNudge.dismissedKey);
-      _hidden = day == TrackingMath.stamp(DateTime.now());
     } catch (_) {}
   }
 
   Future<void> _dismiss() async {
-    setState(() => _hidden = true);
+    final String day = TrackingMath.stamp(ref.read(trackingTodayProvider));
+    setState(() => _dismissedDay = day);
     try {
       final SharedPreferences p = ref.read(sharedPreferencesProvider);
-      await p.setString(
-        GentleNudge.dismissedKey,
-        TrackingMath.stamp(DateTime.now()),
-      );
+      await p.setString(GentleNudge.dismissedKey, day);
     } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_hidden) return const SizedBox.shrink();
+    // 'Not now' hides it for today only; at midnight it can come back.
+    final String today = TrackingMath.stamp(ref.watch(trackingTodayProvider));
+    if (_dismissedDay == today) return const SizedBox.shrink();
     final bool elder = ref.watch(elderModeProvider);
     return Padding(
       padding: const EdgeInsets.only(top: 8),
