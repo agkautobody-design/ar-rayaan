@@ -114,7 +114,7 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                             kWasiaAiNotice,
                             key: const Key('wasia-ai-notice'),
                             style: AppText.caption.copyWith(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 height: 1.4,
                                 color: AppColors.sand.withValues(alpha: 0.75)),
                           ),
