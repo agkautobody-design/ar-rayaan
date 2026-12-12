@@ -34,16 +34,19 @@ class TrackingScreen extends ConsumerStatefulWidget {
 
 class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   TrackingTrack _track = TrackingTrack.all;
-  late DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+  late DateTime _month = DateTime(
+    ref.read(trackingTodayProvider).year,
+    ref.read(trackingTodayProvider).month,
+  );
 
   bool get _atCurrentMonth {
-    final DateTime n = DateTime.now();
+    final DateTime n = ref.read(trackingTodayProvider);
     return _month.year == n.year && _month.month == n.month;
   }
 
   void _shift(int by) {
     final DateTime next = DateTime(_month.year, _month.month + by);
-    final DateTime n = DateTime.now();
+    final DateTime n = ref.read(trackingTodayProvider);
     if (next.isAfter(DateTime(n.year, n.month))) return;
     setState(() => _month = next);
   }

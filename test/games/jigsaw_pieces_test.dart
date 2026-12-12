@@ -212,6 +212,60 @@ void main() {
       expect(find.text('Placed: 0 of ${cut.pieces.length}'), findsOneWidget);
     });
 
+    /// Largest sideways shift of any Transform under piece [i] right now.
+    double shakeOf(WidgetTester tester, int i) {
+      double most = 0;
+      for (final Transform t in tester.widgetList<Transform>(
+        find.descendant(
+          of: find.byKey(ValueKey<int>(i)),
+          matching: find.byType(Transform),
+        ),
+      )) {
+        final double x = t.transform.getTranslation().x.abs();
+        if (x > most) most = x;
+      }
+      return most;
+    }
+
+    Future<int> dropWrong(WidgetTester tester) async {
+      final JigsawCut cut = shown(tester);
+      final int first = topLoose(tester, <int>{});
+      final Offset home = target(tester, cut.pieces[first]);
+      final Offset board = tester.getTopLeft(
+        find.byKey(const ValueKey<String>('jigsaw-board')),
+      );
+      final Offset mid = board + const Offset(b / 2, b / 2);
+      final Offset dest = mid + Offset(home.dx < mid.dx ? b * 0.3 : -b * 0.3, 0);
+      final TestGesture g = await tester.startGesture(tester.getCenter(face(first)));
+      await g.moveTo(dest);
+      await g.up();
+      return first;
+    }
+
+    testWidgets('a wrong drop shakes the piece sideways, then it settles',
+        (WidgetTester tester) async {
+      await open(tester);
+      final int first = await dropWrong(tester);
+      // About a tenth of the way in, the sine is near its first peak.
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(shakeOf(tester, first), greaterThan(0.5));
+      expect(shakeOf(tester, first), lessThanOrEqualTo(4.01));
+      await tester.pumpAndSettle();
+      expect(shakeOf(tester, first), 0);
+    });
+
+    testWidgets('with reduced motion a wrong drop does not shake',
+        (WidgetTester tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await open(tester);
+      final int first = await dropWrong(tester);
+      await tester.pump(const Duration(milliseconds: 40));
+      expect(shakeOf(tester, first), 0);
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('dragging a piece home clicks it in; a wrong drop does not',
         (WidgetTester tester) async {
       await open(tester);
