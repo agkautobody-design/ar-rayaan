@@ -410,8 +410,8 @@ void main() {
       final String bullets = kChildrenPrivacyBullets.join('\n');
       expect(bullets, contains('never given a child’s name or progress'));
       expect(bullets, contains('off for children until you turn it on'));
-      expect(bullets, contains('the question the child types is sent'));
-      expect(kChildrenPrivacyBody, contains('off for children by default'));
+      expect(bullets, contains('the question the child types goes to'));
+      expect(kChildrenPrivacyBody, contains('a separate choice from creating a profile'));
       expect(kChildrenPrivacyBody, contains('no lesson or exam progress'));
       expect(kChildrenPrivacyBody.contains('without other profile data'),
           isFalse);
@@ -424,7 +424,7 @@ void main() {
 
     test('changed text needs fresh consent: version 1 consent is not enough',
         () async {
-      expect(kChildrenPrivacyVersion, 7);
+      expect(kChildrenPrivacyVersion, 8);
       expect(FamilyService.consentVersion, kChildrenPrivacyVersion);
       SharedPreferences.setMockInitialValues(<String, Object>{
         'ar.family.consent':

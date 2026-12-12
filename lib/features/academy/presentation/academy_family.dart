@@ -954,6 +954,7 @@ class _ConsentDialog extends StatefulWidget {
 
 class _ConsentDialogState extends State<_ConsentDialog> {
   bool _agree = false;
+  bool _ai = false;
   bool _showHint = false;
   final ScrollController _scroll = ScrollController();
 
@@ -998,12 +999,32 @@ class _ConsentDialogState extends State<_ConsentDialog> {
                         style: AppText.bodyMuted.copyWith(height: 1.45),
                       ),
                     ),
+                  // A separate choice, not part of the agreement above. It starts
+                  // unticked; saying no changes nothing for the child.
+                  CheckboxListTile(
+                    key: const Key('consent-ai-choice'),
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _ai,
+                    onChanged: (bool? v) => setState(() => _ai = v ?? false),
+                    title: Text(
+                      'Also let Wasia use AI to answer my child\u2019s questions about '
+                      'a lesson (optional).',
+                      style: AppText.body,
+                    ),
+                    subtitle: Text(
+                      'Only the question, the lesson text and the age band are sent. '
+                      'No name, no progress. You can change this at any time.',
+                      style: AppText.caption,
+                    ),
+                  ),
                 ],
               ),
             ),
             ),
           ),
           CheckboxListTile(
+            key: const Key('consent-agree'),
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
             value: _agree,
@@ -1033,7 +1054,10 @@ class _ConsentDialogState extends State<_ConsentDialog> {
         // sitting greyed out and silent.
         TextButton(
           onPressed: _agree
-              ? () => Navigator.pop(context, true)
+              ? () async {
+                  await WasiaController.setChildLlmAllowed(_ai);
+                  if (context.mounted) Navigator.pop(context, true);
+                }
               : () => setState(() => _showHint = true),
           child: Text(
             'Continue',
@@ -1138,11 +1162,11 @@ class _ChildPrivacyCardState extends ConsumerState<_ChildPrivacyCard> {
             title: Text('Ask the AI service for my child',
                 style: AppText.body),
             subtitle: Text(
-              'Off (the default): Wasia answers a child only from the app\u2019s '
-              'own lessons. On: the question the child types goes to the AI '
-              'service you chose, with the text of the lesson they are reading '
-              'when they ask from a lesson \u2014 never their name or '
-              'progress.',
+              'Off: Wasia answers a child only from the app\u2019s own lessons. '
+              'On: the question the child types goes to our service and an AI '
+              'provider, with the text of the lesson they are reading \u2014 '
+              'never their name or progress. Replies are checked and say they '
+              'were written with AI. You can switch this off at any time.',
               style: AppText.caption,
             ),
           ),

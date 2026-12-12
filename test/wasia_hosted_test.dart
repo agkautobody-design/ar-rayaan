@@ -1,5 +1,6 @@
 import 'package:ar_rayaan/app/core/providers.dart';
 import 'package:ar_rayaan/features/academy/application/wasia_controller.dart';
+import 'package:ar_rayaan/features/academy/domain/children_privacy.dart';
 import 'package:ar_rayaan/features/academy/domain/lesson_grounding.dart';
 import 'package:ar_rayaan/features/hadi/application/hadi_provider.dart';
 import 'package:ar_rayaan/features/hadi/data/hosted_ai.dart';
@@ -41,6 +42,7 @@ Future<ProviderContainer> _rig(
 }) async {
   SharedPreferences.setMockInitialValues(<String, Object>{
     if (childAi) kWasiaChildLlmPref: true,
+    if (childAi) kWasiaChildLlmVersionPref: kChildrenPrivacyVersion,
     'ar.family.active': 'c1',
     'ar.family.age_band.c1': band,
   });
@@ -151,6 +153,31 @@ void main() {
           lesson: _lesson,
         );
     expect(fake.requests, isEmpty);
+  });
+
+  test('a switch set under an older privacy text is not enough', () async {
+    final _Fake fake = _Fake();
+    final ProviderContainer c = await _rig(fake);
+    final SharedPreferences p = await SharedPreferences.getInstance();
+    await p.setInt(kWasiaChildLlmVersionPref, kChildrenPrivacyVersion - 1);
+    await c
+        .read(wasiaControllerProvider.notifier)
+        .ask('what is alif', lesson: _lesson);
+    expect(fake.requests, isEmpty);
+  });
+
+  test('what a child types about themselves is removed before sending',
+      () async {
+    final _Fake fake = _Fake();
+    final ProviderContainer c = await _rig(fake);
+    await c.read(wasiaControllerProvider.notifier).ask(
+        'what is alif, mail me at sara@example.com or call 416 555 0199, I live at 12 Oak Street',
+        lesson: _lesson);
+    final String sent = fake.requests.single.question;
+    expect(sent, isNot(contains('sara@example.com')));
+    expect(sent, isNot(contains('555')));
+    expect(sent, isNot(contains('Oak Street')));
+    expect(sent, contains('what is alif'));
   });
 
   test('the notice owns the mistake', () {
