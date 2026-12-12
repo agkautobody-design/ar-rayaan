@@ -6,6 +6,17 @@ import '../../../app/core/content/content_sync.dart';
 class FamilyNode {
   final String id;
   final String name;
+
+  /// The name in Arabic, for people the sources name; null for folded rows
+  /// and groups.
+  final String? nameAr;
+
+  /// Other names in common English use (Joseph, Jacob, Moses...). Search only.
+  final List<String> knownAs;
+
+  /// For a card that stands for more than one person ("Musa & Harun"): each
+  /// of them, so each can be found and shown by name.
+  final List<FamilyMember> members;
   final String era;
   final List<String> parents;
   final List<String> spouses;
@@ -44,6 +55,9 @@ class FamilyNode {
     required this.sourceLabel,
     required this.description,
     required this.sources,
+    this.nameAr,
+    this.knownAs = const <String>[],
+    this.members = const <FamilyMember>[],
     this.story,
     this.lineageNote,
     this.placement = 'placed',
@@ -53,6 +67,12 @@ class FamilyNode {
   factory FamilyNode.fromJson(Map<String, dynamic> j) => FamilyNode(
         id: j['id'] as String,
         name: j['name'] as String,
+        nameAr: j['nameAr'] as String?,
+        knownAs: (j['knownAs'] as List<dynamic>? ?? const <dynamic>[])
+            .cast<String>(),
+        members: (j['members'] as List<dynamic>? ?? const <dynamic>[])
+            .map((dynamic e) => FamilyMember.fromJson(e as Map<String, dynamic>))
+            .toList(),
         era: j['era'] as String,
         parents: (j['parents'] as List<dynamic>? ?? const []).cast<String>(),
         spouses: (j['spouses'] as List<dynamic>? ?? const []).cast<String>(),
@@ -68,6 +88,20 @@ class FamilyNode {
             .map((dynamic e) =>
                 FamilyRelation.fromJson(e as Map<String, dynamic>))
             .toList(),
+      );
+}
+
+/// One person on a card that stands for several.
+class FamilyMember {
+  final String name;
+  final String? nameAr;
+  final List<String> knownAs;
+  const FamilyMember({required this.name, this.nameAr, this.knownAs = const <String>[]});
+
+  factory FamilyMember.fromJson(Map<String, dynamic> j) => FamilyMember(
+        name: j['name'] as String,
+        nameAr: j['nameAr'] as String?,
+        knownAs: (j['knownAs'] as List<dynamic>? ?? const <dynamic>[]).cast<String>(),
       );
 }
 
