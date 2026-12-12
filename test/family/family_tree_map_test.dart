@@ -175,10 +175,17 @@ void main() {
           scrollable: find.byType(Scrollable).first);
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
-      for (final Element e in onMap('Established').evaluate()) {
-        final RenderBox box = e.renderObject! as RenderBox;
+      // Only the four-across boxes use the one-line label.
+      for (final String name in <String>['Maryam bint Imran', 'Isa']) {
+        final Finder boxFinder = find
+            .ancestor(of: onMap(name), matching: find.byType(InkWell))
+            .first;
+        final Finder label = find.descendant(
+            of: boxFinder, matching: find.text('Established'));
+        expect(label, findsOneWidget, reason: name);
+        final RenderBox box = tester.renderObject<RenderBox>(label);
         // One line of 12pt text is well under 22; a mid-word wrap is two.
-        expect(box.size.height, lessThan(22));
+        expect(box.size.height, lessThan(22), reason: name);
       }
       expect(find.textContaining('Establishe\n'), findsNothing);
     });
