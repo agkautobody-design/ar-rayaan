@@ -155,6 +155,8 @@ class _Page extends ConsumerWidget {
                 for (final ProphetQuranItem q in p.quranLayer)
                   QuranRow(ref: q.ref, note: q.note),
               ],
+              collapseAfter: 6,
+              moreNoun: 'lines',
               dashed: false),
         ],
         if (little) ...<Widget>[
@@ -179,6 +181,8 @@ class _Page extends ConsumerWidget {
                 for (final ProphetTraditionItem t in p.traditionLayer)
                   HadithRow(item: t),
               ],
+              collapseAfter: 3,
+              moreNoun: 'hadith',
               dashed: true),
         ],
         const SizedBox(height: 16),

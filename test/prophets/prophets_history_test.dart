@@ -216,6 +216,66 @@ void main() {
     expect(find.byKey(const Key('layer-tradition')), findsOneWidget);
   });
 
+  for (final bool elder in <bool>[false, true]) {
+    testWidgets('real file: Musa\'s long layers collapse and expand (elder: $elder)',
+        (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(375, 812));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await AppHarness.boot(tester,
+          prefsValues: <String, Object>{if (elder) ElderMode.pref: true},
+          overrides: <Override>[_real, _surah1],
+          height: 812);
+      tester.view.physicalSize = const Size(375, 812);
+      await AppHarness.go(
+          tester, find.byType(Scaffold).first, '/prophets/history/musa');
+      // Qur'an layer: 14 lines, first 6 shown, 8 behind the toggle.
+      final Finder quran = find.byKey(const Key('layer-quran'));
+      await tester.scrollUntilVisible(quran, 600,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.descendant(of: quran, matching: find.byType(QuranRow)),
+          findsNWidgets(6));
+      expect(find.descendant(of: quran, matching: find.text('Show 8 more lines')),
+          findsOneWidget);
+      // Tradition layer: 9 hadith, first 3 shown, 6 behind the toggle.
+      final Finder trad = find.byKey(const Key('layer-tradition'));
+      await tester.scrollUntilVisible(trad, 600,
+          scrollable: find.byType(Scrollable).first);
+      expect(find.descendant(of: trad, matching: find.byType(HadithRow)),
+          findsNWidgets(3));
+      final Finder toggle = find.descendant(
+          of: trad, matching: find.byKey(const Key('layer-toggle')));
+      expect(toggle, findsOneWidget);
+      expect(find.descendant(of: trad, matching: find.text('Show 6 more hadith')),
+          findsOneWidget);
+      await tester.scrollUntilVisible(toggle, 300,
+          scrollable: find.byType(Scrollable).first);
+      expect(tester.getSize(toggle).height, greaterThanOrEqualTo(48));
+      await tester.tap(toggle);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.descendant(of: trad, matching: find.byType(HadithRow)),
+          findsNWidgets(9));
+      expect(find.descendant(of: trad, matching: find.text('Show fewer')),
+          findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.descendant(
+          of: trad, matching: find.byKey(const Key('layer-toggle'))));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.descendant(of: trad, matching: find.byType(HadithRow)),
+          findsNWidgets(3));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a short layer shows no toggle (Hud: 5 Qur\'an lines, 2 hadith)',
+      (WidgetTester tester) async {
+    await AppHarness.boot(tester, overrides: <Override>[_real, _surah1]);
+    await AppHarness.go(
+        tester, find.byType(Scaffold).first, '/prophets/history/hud');
+    await tester.scrollUntilVisible(find.byKey(const Key('layer-tradition')), 600,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('layer-toggle')), findsNothing);
+  });
+
   for (final String id in <String>['hud', 'musa']) {
     testWidgets('real file, elder mode at 375x812, no overflow: $id',
         (WidgetTester tester) async {

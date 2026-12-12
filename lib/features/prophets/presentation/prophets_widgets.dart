@@ -46,12 +46,17 @@ class ProphetLabelChip extends StatelessWidget {
 
 /// A rounded box whose outline is solid or dashed. The two layers of a
 /// prophet's page differ by this outline as well as by their headings.
-class LayerBox extends StatelessWidget {
+///
+/// A long list of rows shows only the first [collapseAfter] and puts the rest
+/// behind a counted "Show N more" toggle, so one prophet's page stays short.
+class LayerBox extends StatefulWidget {
   const LayerBox({
     required this.title,
     required this.rows,
     required this.dashed,
     this.chips = const <String>[],
+    this.collapseAfter,
+    this.moreNoun = 'more',
     super.key,
   });
   final List<String> chips;
@@ -61,20 +66,56 @@ class LayerBox extends StatelessWidget {
   final List<Widget> rows;
   final bool dashed;
 
+  /// When set and there are more rows than this, only this many show at first.
+  final int? collapseAfter;
+
+  /// Word after the count in the toggle, e.g. 'hadith' in "Show 12 more hadith".
+  final String moreNoun;
+
+  @override
+  State<LayerBox> createState() => _LayerBoxState();
+}
+
+class _LayerBoxState extends State<LayerBox> {
+  bool _expanded = false;
+
   @override
   Widget build(BuildContext context) {
+    final int? limit = widget.collapseAfter;
+    final bool collapsible = limit != null && widget.rows.length > limit;
+    final List<Widget> shown = (collapsible && !_expanded)
+        ? widget.rows.take(limit).toList()
+        : widget.rows;
+    final int hidden = collapsible ? widget.rows.length - limit : 0;
     return CustomPaint(
-      foregroundPainter: _OutlinePainter(dashed: dashed),
+      foregroundPainter: _OutlinePainter(dashed: widget.dashed),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-          Text(title, style: AppText.titleMedium.copyWith(fontSize: 16)),
+          Text(widget.title, style: AppText.titleMedium.copyWith(fontSize: 16)),
           const SizedBox(height: 8),
-          for (final Widget r in rows)
+          for (final Widget r in shown)
             Padding(padding: const EdgeInsets.only(bottom: 10), child: r),
-          if (chips.isNotEmpty)
+          if (collapsible)
+            Semantics(
+              button: true,
+              expanded: _expanded,
+              child: TextButton.icon(
+                key: const Key('layer-toggle'),
+                onPressed: () => setState(() => _expanded = !_expanded),
+                style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    foregroundColor: AppColors.gold),
+                icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more,
+                    size: 20),
+                label: Text(_expanded
+                    ? 'Show fewer'
+                    : 'Show $hidden more ${widget.moreNoun}'),
+              ),
+            ),
+          if (widget.chips.isNotEmpty)
             Wrap(spacing: 8, runSpacing: 8, children: <Widget>[
-              for (final String c in chips)
+              for (final String c in widget.chips)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
