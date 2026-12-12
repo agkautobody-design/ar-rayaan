@@ -851,6 +851,22 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
       kids.add(const SizedBox(height: 18));
       kids.add(Text('FROM YA’QUB',
           textAlign: TextAlign.center, style: AppText.eyebrow));
+      final FamilyNode? yaqubNode = data.byId['yaqub'];
+      if (yaqubNode != null) {
+        // The root of this section, so every branch below visibly starts at
+        // Ya'qub (no GlobalKey here: his boxed card is already above).
+        kids.add(const SizedBox(height: 6));
+        kids.add(Center(
+          key: const Key('family-map-yaqub-root'),
+          child: _dimWrap(
+            <String>['yaqub'],
+            _Pill(
+              text: yaqubNode.name,
+              onTap: () => _openNode(data, yaqubNode),
+            ),
+          ),
+        ));
+      }
       kids.add(LayoutBuilder(builder: (BuildContext c, BoxConstraints box) {
         // Four across on a phone with compact boxes; elder mode keeps larger
         // text by stacking two by two.
@@ -859,6 +875,21 @@ class _FamilyTreeMapScreenState extends ConsumerState<FamilyTreeMapScreen> {
         final bool tight = cols == 4 && !wide;
         final List<Widget> rows = <Widget>[
           _branch(data, _yaqubBranches.first),
+          Padding(
+            key: const Key('family-map-yaqub-later'),
+            padding: const EdgeInsets.only(top: 14, bottom: 2),
+            child: Text(
+              'ALSO LINKED TO YA’QUB',
+              textAlign: TextAlign.center,
+              style: AppText.eyebrow,
+            ),
+          ),
+          Text(
+            'Each line below starts at Ya’qub. Its style shows how well the '
+            'sources support the link.',
+            textAlign: TextAlign.center,
+            style: AppText.bodyMuted.copyWith(fontSize: 12.5, height: 1.4),
+          ),
         ];
         final List<List<String>> rest = _yaqubBranches.sublist(1);
         for (int i = 0; i < rest.length; i += cols) {
@@ -1133,11 +1164,25 @@ class _PersonBox extends ConsumerWidget {
                         arabic: m.nameAr!,
                         arabicSize: tight ? 14 : 18,
                         centered: true),
-                Text(
-                  established ? 'Established' : node.sourceLabel,
-                  textAlign: TextAlign.center,
-                  style: AppText.bodyMuted.copyWith(fontSize: 12),
-                ),
+                if (tight)
+                  // Narrow four-across boxes: one line, shrunk to fit, never
+                  // broken mid-word ('Establishe/d').
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      established ? 'Established' : node.sourceLabel,
+                      maxLines: 1,
+                      softWrap: false,
+                      textAlign: TextAlign.center,
+                      style: AppText.bodyMuted.copyWith(fontSize: 12),
+                    ),
+                  )
+                else
+                  Text(
+                    established ? 'Established' : node.sourceLabel,
+                    textAlign: TextAlign.center,
+                    style: AppText.bodyMuted.copyWith(fontSize: 12),
+                  ),
               ],
             ),
           ),
