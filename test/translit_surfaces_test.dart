@@ -194,6 +194,8 @@ void main() {
       'mushaf_page_view', 'handout_screen',
       // Lays out original, sounds and a meaning in the reader's chosen language.
       'naat_words_screen',
+      // Prophet names from history.json, shown as a name beside its Latin form.
+      'prophets_history_screen', 'prophet_history_page',
       // The shared block.
       'arabic_block',
     };
