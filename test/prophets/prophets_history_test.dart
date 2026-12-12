@@ -209,6 +209,10 @@ void main() {
     await AppHarness.go(
         tester, find.byType(Scaffold).first, '/prophets/history/musa');
     expect(find.byKey(const Key('prophet-little-data')), findsNothing);
+    // A long page builds lazily: scroll to the tradition layer.
+    await tester.scrollUntilVisible(
+        find.byKey(const Key('layer-tradition')), 600,
+        scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('layer-tradition')), findsOneWidget);
   });
 
@@ -226,7 +230,8 @@ void main() {
           tester, find.byType(Scaffold).first, '/prophets/history/$id');
       expect(tester.takeException(), isNull);
       final Finder tree = find.byKey(const Key('prophet-open-tree'));
-      await tester.ensureVisible(tree);
+      await tester.scrollUntilVisible(tree, 600,
+          scrollable: find.byType(Scrollable).first);
       expect(tester.getSize(tree).width, greaterThan(300));
       expect(tester.getSize(tree).height, greaterThanOrEqualTo(48));
       // The name is drawn once as the title.
