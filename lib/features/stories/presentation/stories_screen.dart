@@ -2,6 +2,7 @@ import '../../../app/core/scholar_review.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../downloads/presentation/pack_save_row.dart';
@@ -24,7 +25,11 @@ final AutoDisposeStateProvider<bool> shortReadsOnlyProvider =
     StateProvider.autoDispose<bool>((ref) => false);
 
 class StoriesScreen extends ConsumerWidget {
-  const StoriesScreen({super.key});
+  const StoriesScreen({super.key, this.shelf});
+
+  /// A collection key (for example `dailyduas`) to show on its own, from
+  /// `?shelf=`. An unknown key shows every shelf.
+  final String? shelf;
 
   static const _collections = [
     ('prophets', 'Stories of the Prophets', 'Peace be upon them all'),
@@ -77,6 +82,8 @@ class StoriesScreen extends ConsumerWidget {
           ),
         ),
         data: (all) {
+          final String? shelfKey =
+              _collections.any((c) => c.$1 == shelf) ? shelf : null;
           final Set<String> deeper =
               ref.watch(storyIdsWithLayersProvider).valueOrNull ?? <String>{};
           final StoriesRepository repo = ref.read(storiesRepositoryProvider);
@@ -160,6 +167,13 @@ class StoriesScreen extends ConsumerWidget {
                     onSelected: (bool v) =>
                         ref.read(shortReadsOnlyProvider.notifier).state = v,
                   ),
+                  if (shelfKey != null)
+                    ActionChip(
+                      key: const Key('stories-show-all-shelves'),
+                      avatar: const Icon(Icons.auto_stories_outlined, size: 18),
+                      label: const Text('Show every shelf'),
+                      onPressed: () => context.go(AppRoutes.stories),
+                    ),
                   ActionChip(
                     key: const Key('stories-for-children'),
                     avatar: const Icon(Icons.child_care, size: 18),
@@ -188,8 +202,11 @@ class StoriesScreen extends ConsumerWidget {
               ],
             ),
           ];
+          final List<Story> pool = shelfKey == null
+              ? all
+              : all.where((Story s) => s.collection == shelfKey).toList();
           final List<_ShelfRow> rows = _shelfRows(
-            shortOnly ? all.where((Story s) => s.isShortRead).toList() : all,
+            shortOnly ? pool.where((Story s) => s.isShortRead).toList() : pool,
           );
           return ListView.builder(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),

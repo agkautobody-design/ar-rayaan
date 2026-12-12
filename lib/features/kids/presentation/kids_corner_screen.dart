@@ -53,6 +53,14 @@ class KidsDoor {
 /// exists and is safe for them.
 const List<KidsDoor> kKidsDoors = <KidsDoor>[
   KidsDoor(
+    id: 'path',
+    title: 'My path',
+    subtitle: 'Small steps, one after another',
+    route: '/kids/path',
+    icon: Icons.flag_outlined,
+    isAcademy: true,
+  ),
+  KidsDoor(
     id: 'letters',
     title: 'Arabic letters',
     subtitle: 'Learn the letters, one at a time',

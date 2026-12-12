@@ -78,6 +78,7 @@ import '../features/home/presentation/home_screen.dart';
 import '../features/journey/presentation/journey_screen.dart';
 import '../features/kids/presentation/kids_corner_screen.dart';
 import '../features/kids/presentation/kids_lists_screens.dart';
+import '../features/kids/presentation/kids_path_screen.dart';
 import '../features/kids/presentation/kids_pages.dart';
 import '../features/support/presentation/teacher_guidance_screen.dart';
 import '../features/noor/presentation/reflections_screen.dart';
@@ -1152,6 +1153,11 @@ GoRouter buildRouter({String initialLocation = '/'}) {
               _fade(const KidsSurahsScreen(), pill: false),
         ),
         GoRoute(
+          path: '/kids/path',
+          pageBuilder: (context, state) =>
+              _fade(const KidsPathScreen(), pill: false),
+        ),
+        GoRoute(
           path: '/kids/duas',
           pageBuilder: (context, state) =>
               _fade(const KidsDuasScreen(), pill: false),
@@ -1168,8 +1174,8 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: AppRoutes.stories,
-          pageBuilder: (context, state) =>
-              _fade(const StoriesScreen()),
+          pageBuilder: (context, state) => _fade(
+              StoriesScreen(shelf: state.uri.queryParameters['shelf'])),
         ),
         GoRoute(
           path: '/handout',

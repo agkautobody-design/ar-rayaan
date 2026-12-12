@@ -2,7 +2,6 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
-import 'avatar_clip_player.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -766,13 +765,6 @@ class _StepBody extends StatelessWidget {
               const SizedBox(height: 8),
               Text(AcademyStrings.get(step.bodyKey),
                   style: AppText.titleMedium),
-              const SizedBox(height: 8),
-              AvatarClipPlayer(clipId: step.clipId ?? ''),
-              const SizedBox(height: 8),
-              Text(
-                AcademyStrings.get('demo.stageCaption'),
-                style: AppText.bodyMuted.copyWith(fontSize: 12, height: 1.4),
-              ),
             ],
           ),
         );
