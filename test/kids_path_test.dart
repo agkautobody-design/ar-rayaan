@@ -1,4 +1,7 @@
 import 'package:ar_rayaan/app/core/child_mode.dart';
+import 'package:ar_rayaan/app/core/providers.dart';
+import 'package:ar_rayaan/features/stories/data/stories_repository.dart';
+import 'package:ar_rayaan/features/stories/domain/story.dart';
 import 'package:ar_rayaan/features/academy/presentation/stories_school_screen.dart';
 import 'package:ar_rayaan/features/kids/domain/child_duas.dart';
 import 'package:ar_rayaan/features/kids/domain/kids_path.dart';
@@ -23,7 +26,8 @@ void main() {
           case KidsStepKind.story:
             expect(kChildStoryIds, contains(s.id));
         }
-        expect(childModeAllows(s.route), isTrue, reason: s.route);
+        expect(childModeAllows(s.route.split('?').first), isTrue,
+            reason: s.route);
       }
       expect(childModeAllows('/kids/path'), isTrue);
     });
@@ -73,10 +77,12 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'ar.family.kids_level.device': 'growing',
       });
+      final SharedPreferences sp = await SharedPreferences.getInstance();
       t.view.physicalSize = const Size(375, 812);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       await t.pumpWidget(ProviderScope(
+        overrides: <Override>[sharedPreferencesProvider.overrideWithValue(sp)],
         child: MaterialApp(
           builder: (BuildContext c, Widget? w) => MediaQuery(
             data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
@@ -119,11 +125,35 @@ void main() {
   group('stories shelf filter', () {
     testWidgets('?shelf= shows one shelf and a way back', (t) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
-      await t.pumpWidget(const ProviderScope(
-        child: MaterialApp(home: StoriesScreen(shelf: 'dailyduas')),
+      final SharedPreferences sp = await SharedPreferences.getInstance();
+      Story st(String id, String col) => Story(
+            id: id,
+            collection: col,
+            title: 'T $id',
+            kicker: 'K',
+            subtitle: 's',
+            sourceLabel: 'Established',
+            sources: const <String>['Q 1:1'],
+            chapters: const <StoryChapter>[
+              StoryChapter(heading: 'h', body: 'b'),
+            ],
+            familyQuestion: 'q?',
+          );
+      t.view.physicalSize = const Size(375, 3000);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(ProviderScope(
+        overrides: <Override>[
+          sharedPreferencesProvider.overrideWithValue(sp),
+          storiesProvider.overrideWith((ref) async =>
+              <Story>[st('d1', 'dailyduas'), st('m1', 'companions')]),
+        ],
+        child: const MaterialApp(home: StoriesScreen(shelf: 'dailyduas')),
       ));
       await t.pump(const Duration(milliseconds: 500));
       expect(find.byKey(const Key('stories-show-all-shelves')), findsOneWidget);
+      expect(find.text('T d1'), findsOneWidget);
+      expect(find.text('T m1'), findsNothing);
     });
   });
 }
