@@ -21,6 +21,18 @@ abstract final class BackendConfig {
   );
   static const String apiUrl = String.fromEnvironment('COMMUNITY_API_URL');
 
+  /// The service for live Hādi/Wasia answers ONLY. Setting this does not turn
+  /// on any community screen (friends, forums, meet-ups); that stays behind
+  /// [mode]. Falls back to [apiUrl] in a build that has the community on.
+  static const String hadiAiUrl = String.fromEnvironment('HADI_AI_URL');
+
+  /// Where live answers are asked, or empty when this build has none.
+  static String get aiBaseUrl {
+    final String u = hadiAiUrl.trim();
+    if (Uri.tryParse(u)?.hasAuthority ?? false) return u;
+    return mode == BackendMode.http ? apiUrl : '';
+  }
+
   /// The mode this build was compiled with.
   static BackendMode get mode => parse(_modeDefine, apiUrl);
 
