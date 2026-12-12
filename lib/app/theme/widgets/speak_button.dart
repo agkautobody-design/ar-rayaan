@@ -21,7 +21,12 @@ class SpeakButton extends ConsumerWidget {
     this.semanticLabel = 'Read aloud',
     super.key,
     this.profile = VoiceProfile.neutral,
+    this.natural = true,
   });
+
+  /// Whether the natural (online) voice may read this. Pass false for words
+  /// that must stay on the device, such as a child's conversation with Wasia.
+  final bool natural;
 
   /// Whose voice reads this: Hādi (a man), Wasia (a gentle woman) or neutral.
   final VoiceProfile profile;
@@ -41,7 +46,7 @@ class SpeakButton extends ConsumerWidget {
       if (speech.isSpeaking) {
         speech.stop();
       } else {
-        speech.speak(text, profile: profile);
+        speech.speak(text, profile: profile, natural: natural);
       }
     }
     final Widget circle = Container(

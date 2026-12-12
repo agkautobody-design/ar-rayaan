@@ -236,6 +236,21 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'region, and the guess is never sent anywhere.',
   ),
   LegalSection(
+    'Natural voices',
+    'Where the app offers natural voices for H\u0101di and Wasia (a switch '
+        'in Settings, Language and Voice, which is on until you turn it off), '
+        'the words to be read aloud are sent to Ar-Rayaan\u2019s own voice '
+        'service and from there to a speech provider (ElevenLabs), which '
+        'returns the audio. Only the text being read to you is sent: no name, '
+        'account, location or progress. Nothing in Arabic or from the '
+        'Qur\u2019an is sent (the phone\u2019s own voice reads it), and a '
+        'child\u2019s talk with Wasia is never sent. Our service keeps the '
+        'text in memory for a short time to avoid asking twice, and does not '
+        'store it. The provider receives the request from our service, not '
+        'from your device. Turn the switch off and only the phone\u2019s own '
+        'voices are used.',
+  ),
+  LegalSection(
     'Sharing',
     'You can share a verse, hadith, du\u2019a, story, lesson text, guide, '
         'calendar occasion or a mosque or restaurant listing. You always see '

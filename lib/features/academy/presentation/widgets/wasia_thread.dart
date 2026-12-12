@@ -100,6 +100,9 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                         const SizedBox(width: 6),
                         SpeakButton(
                           profile: VoiceProfile.wasia,
+                          // A child may be in this talk: never sent to the
+                          // natural-voice service, the device voice reads it.
+                          natural: false,
                           text: m.text,
                           size: 18,
                           minTapTarget: SpeakButton.minTarget,
