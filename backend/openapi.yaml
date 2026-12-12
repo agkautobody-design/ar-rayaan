@@ -212,11 +212,19 @@ paths:
                 maxReplyChars: { type: integer }
                 maxOutputTokens: { type: integer, maximum: 400 }
                 preferSmallModel: { type: boolean }
+                mode:
+                  type: string
+                  enum: [islam, comparative, student]
+                  description: Which rules the answer runs under. comparative is for questions about other religions; student is Wasia answering a child from one lesson.
+                ageBand:
+                  type: string
+                  enum: ['5-8', '9-12', '13-17']
+                  description: The parent-set age band of the child. Used only in student mode.
                 memory:
                   type: object
                   description: Subject ids and answer ids only, from fixed lists. Never words the person wrote.
       responses:
-        '200': { description: The answer, as {text} }
+        '200': { description: 'The answer as {text, removed, checked}: removed is how many sentences the second check took out, checked is false when that check could not run.' }
         '429': { $ref: '#/components/responses/Error' }
         '502': { $ref: '#/components/responses/Error' }
         '503': { $ref: '#/components/responses/Error' }

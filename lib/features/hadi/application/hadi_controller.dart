@@ -24,6 +24,7 @@ import '../../sakina/domain/crisis_l10n.dart'
     show crisisRepeatIn, englishWithNote, withEmergencyLine, withEnglishFallbackNote;
 import '../../sakina/domain/crisis_latch.dart';
 import '../data/api_key_vault.dart';
+import '../data/comparative_religion.dart';
 import '../data/groq_hadi_provider.dart';
 import '../data/hadi_core.dart';
 import '../data/hadi_game_ask.dart';
@@ -1338,6 +1339,7 @@ class HadiController extends Notifier<HadiState> {
       limits: limits,
       cache: HostedAnswerCache(ref.read(sharedPreferencesProvider)),
       cacheKey: cacheable ? '${madhhab.name}|$norm' : '',
+      mode: isComparativeReligion(q) ? HostedMode.comparative : HostedMode.islam,
     );
   }
 
@@ -2331,6 +2333,7 @@ class HadiController extends Notifier<HadiState> {
         clean,
         corpus,
         keepUserScript: OfflineHadiProvider.scriptOf(q) != HadiScript.latin,
+        comparative: isComparativeReligion(q),
       );
       clean = v.text;
       sources = v.sourceIds;
@@ -2347,8 +2350,22 @@ class HadiController extends Notifier<HadiState> {
         clean = f.text;
         notes.add('A sentence about your own situation was removed.');
       }
+      final HadiProvider usedProvider = p;
+      final int secondRemoved =
+          usedProvider is HostedHadiProvider ? usedProvider.lastRemoved : 0;
+      if (secondRemoved > 0) {
+        notes.add(secondRemoved == 1
+            ? 'A second check removed 1 sentence it could not support.'
+            : 'A second check removed $secondRemoved sentences it could not '
+                'support.');
+      } else if (usedProvider is HostedHadiProvider &&
+          !usedProvider.servedFromCache &&
+          !usedProvider.lastChecked) {
+        notes.add('The second check could not run on this reply, so it was '
+            'not made.');
+      }
       trust = HadiAccountability.forLive(
-        changed: v.changed || f.changed || v.unsupportedGrade,
+        changed: v.changed || f.changed || v.unsupportedGrade || secondRemoved > 0,
         sources: sources,
       );
       // Everything in the reply may have been removed: never show nothing.

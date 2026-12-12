@@ -32,6 +32,8 @@ export interface Config {
   hadiAiModel: string;
   /** Live answers one person may use per day (server-enforced). */
   hadiAiDailyCap: number;
+  /** Run the second check on every live answer (default on). */
+  hadiVerify: boolean;
   /** Web Push (VAPID). Unset = the push routes answer 503 and nothing is sent. */
   vapidPublicKey: string | undefined;
   vapidPrivateKey: string | undefined;
@@ -74,6 +76,7 @@ const schema = z.object({
   VAPID_PRIVATE_KEY: z.string().min(20).optional(),
   VAPID_SUBJECT: z.string().min(8).default('mailto:support@rhwktech.com'),
   HADI_AI_DAILY_CAP: z.coerce.number().int().min(1).max(1000).default(20),
+  HADI_VERIFY: z.enum(['on', 'off']).default('on'),
 });
 
 export function loadConfig(env: Record<string, string | undefined>): Config {
@@ -141,6 +144,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     hadiAiApiKey: e.HADI_AI_API_KEY,
     hadiAiModel: e.HADI_AI_MODEL,
     hadiAiDailyCap: e.HADI_AI_DAILY_CAP,
+    hadiVerify: e.HADI_VERIFY === 'on',
     vapidPublicKey: e.VAPID_PUBLIC_KEY,
     vapidPrivateKey: e.VAPID_PRIVATE_KEY,
     vapidSubject: e.VAPID_SUBJECT,

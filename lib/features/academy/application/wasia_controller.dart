@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../app/core/subscription/subscription_service.dart';
 import '../../hadi/application/hadi_provider.dart';
 import '../../hadi/data/api_key_vault.dart';
+import '../../hadi/data/hosted_ai.dart';
 import '../../sakina/domain/crisis_detector.dart';
 import '../../sakina/domain/crisis_latch.dart';
 import '../../hadi/grounding/ruling_gate.dart';
@@ -375,6 +376,60 @@ class WasiaController extends StateNotifier<WasiaState> {
     }
   }
 
+  /// A child's question about [lesson], answered by the hosted service under
+  /// the child rules and checked by [WasiaAnswerVerifier] and the ruling
+  /// filter before it is shown. Null when the service could not answer: the
+  /// pending question is taken back and the caller answers from the shelf.
+  Future<String?> _askHostedLesson(String q, LessonGrounding lesson) async {
+    final List<HadiMessage> before = state.messages
+        .where((HadiMessage m) => !m.sensitive)
+        .toList(growable: false);
+    state = state.copy(
+      isLoading: true,
+      clearNotice: true,
+      messages: <HadiMessage>[
+        ...state.messages,
+        HadiMessage(fromHadi: false, text: q),
+      ],
+    );
+    try {
+      final String band = await ChildAgeBand.active();
+      final HostedAiReply r = await ref.read(hostedAiProvider).ask(
+            HostedAiRequest(
+              question: '${lessonGroundingBlock(lesson)}\n\nStudent asks: $q',
+              history: before.length > kHostedMaxHistory
+                  ? before.sublist(before.length - kHostedMaxHistory)
+                  : before,
+              package: 'free',
+              maxReplyChars: 700,
+              mode: HostedMode.student,
+              ageBand: band,
+            ),
+          );
+      final VerifiedWasiaAnswer v =
+          WasiaAnswerVerifier.verify(r.text, lesson.text);
+      final ({String text, bool changed}) f = RulingGate.filterLive(v.text);
+      String answer = f.text;
+      if (answer.trim().isEmpty) answer = kWasiaNotInLesson;
+      if (v.changed || f.changed || r.removed > 0) {
+        answer = '$answer\n\n$kWasiaRemovedNote';
+      }
+      List<HadiMessage> msgs = <HadiMessage>[
+        ...state.messages,
+        HadiMessage(fromHadi: true, text: answer, live: true),
+      ];
+      if (msgs.length > 14) msgs = msgs.sublist(msgs.length - 12);
+      state = state.copy(messages: msgs, isLoading: false);
+      return answer;
+    } catch (_) {
+      state = state.copy(
+        isLoading: false,
+        messages: state.messages.sublist(0, state.messages.length - 1),
+      );
+      return null;
+    }
+  }
+
   /// Ask Wasia a question. With [lesson] she answers about THAT lesson only:
   /// offline from the lesson's own sentences, or (when this voice may reach an
   /// AI service) from the AI with the lesson text as the only ground and every
@@ -620,13 +675,25 @@ class WasiaController extends StateNotifier<WasiaState> {
     final bool ruled = RulingGate.classify(q) != RulingClass.none;
     final bool aiAllowed = !ruled &&
         await aiAllowedFor(persona, parentVerified: parentVerified);
-    final k = aiAllowed ? await _key() : null;
+    // A child's question inside a lesson goes to the owner's own service when
+    // it is switched on (strict child rules, the lesson as the only ground,
+    // nothing about the child sent but an age band). Never to a key the
+    // person typed in, and when the service fails the lesson shelf answers.
+    final bool hostedLesson = aiAllowed &&
+        persona == WasiaPersona.student &&
+        lesson != null &&
+        ref.read(hostedAiProvider).isAvailable;
+    if (hostedLesson) {
+      final String? hostedAnswer = await _askHostedLesson(q, lesson);
+      if (hostedAnswer != null) return hostedAnswer;
+    }
+    final k = aiAllowed && !hostedLesson ? await _key() : null;
     if (k == null) {
       // Quota spent (but still subscribed)? Say so honestly before the
       // shelf answer — never let a limit masquerade as ignorance.
       String? quotaNote;
       final sub = ref.read(subscriptionServiceProvider.notifier);
-      if (aiAllowed && sub.isEntitled && sub.managedKey != null) {
+      if (aiAllowed && !hostedLesson && sub.isEntitled && sub.managedKey != null) {
         quotaNote = 'Your live questions for today are finished — the '
             'subscription resets at midnight. Meanwhile, from my lesson '
             'shelf:\n\n';

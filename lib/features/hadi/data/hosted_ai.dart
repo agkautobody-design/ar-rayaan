@@ -5,6 +5,7 @@ import '../../../app/core/packages/usage_meter.dart';
 import '../application/hadi_provider.dart';
 import 'groq_hadi_provider.dart' show HadiProviderException;
 import 'user_knows.dart';
+import 'comparative_religion.dart';
 import 'hosted_cache.dart';
 
 /// The hosted-AI seam for Hādi: answers out-of-library questions for people
@@ -41,6 +42,8 @@ class HostedAiRequest {
     this.maxOutputTokens = kHostedMaxOutputTokens,
     this.preferSmallModel = kHostedSmallModelFirst,
     this.memory = const HostedMemory(),
+    this.mode = HostedMode.islam,
+    this.ageBand = '9-12',
   });
 
   /// The question with the app's grounding context already attached.
@@ -65,7 +68,22 @@ class HostedAiRequest {
   /// only (never words the person wrote). Empty when they switched noticing
   /// off, are in Private mode, or this is a child session.
   final HostedMemory memory;
+
+  /// Which rules the service answers under.
+  final HostedMode mode;
+
+  /// The parent-set age band of the child (`5-8`, `9-12`, `13-17`). Used only
+  /// in `student` mode; it is the only thing about the child that is sent.
+  final String ageBand;
 }
+
+/// The two sets of rules a live answer can run under. `islam` answers from
+/// the grounding passages only. `comparative` may also describe other
+/// religions from general knowledge, in their own terms, and says whose view
+/// each statement is; what Islam teaches still comes from the passages only.
+/// `student` is Wasia, the Academy teacher, answering a child from one lesson
+/// in words fitted to the child's age band.
+enum HostedMode { islam, comparative, student }
 
 /// The long-term memory sent with a hosted question so the answer is pitched
 /// at this person and does not repeat what was already covered. Subject keys,
@@ -107,8 +125,15 @@ class HostedMemory {
 }
 
 class HostedAiReply {
-  const HostedAiReply(this.text);
+  const HostedAiReply(this.text, {this.removed = 0, this.checked = false});
   final String text;
+
+  /// Sentences the service's second check took out because it could not
+  /// support them.
+  final int removed;
+
+  /// False when the second check could not run on this reply.
+  final bool checked;
 }
 
 /// The server refused because this user's cap is spent.
@@ -185,7 +210,10 @@ const bool kHostedSmallModelFirst = true;
 /// Hosted AI is for Islam-related questions only. Anything with no Islamic
 /// or app word in it is out of scope and never costs a call (the library's
 /// polite refusal is shown instead).
-bool isHostedScope(String question) => RegExp(
+bool isHostedScope(String question) =>
+    isComparativeReligion(question) || _islamicScope.hasMatch(question);
+
+final RegExp _islamicScope = RegExp(
       r'\b(?:allah|islam\w*|muslims?|quran\w*|qur.an|surah|ayah|ayat|verse|'
       r'hadiths?|sunnah|sunan|prophets?|rasul|messenger|muhammad|sahaba|'
       r'companions?|seerah|sirah|caliph\w*|imam|shaykh|sheikh|scholar|fiqh|'
@@ -199,7 +227,7 @@ bool isHostedScope(String question) => RegExp(
       r'revert|convert|shahada|shahadah|arabic|adam|ibrahim|abraham|musa|'
       r'moses|isa|jesus|yusuf|joseph|nuh|noah|maryam|mary|dawud|sulaiman)\b',
       caseSensitive: false,
-    ).hasMatch(question);
+    );
 
 /// True for a question that asks what is permitted, forbidden or required.
 /// Those go to a scholar, never to a hosted model, even when the library has
@@ -229,10 +257,14 @@ class HostedHadiProvider implements HadiProvider {
     this.cache,
     this.cacheKey = '',
     this.memory = const HostedMemory(),
+    this.mode = HostedMode.islam,
   });
 
   /// See [HostedAiRequest.memory].
   final HostedMemory memory;
+
+  /// See [HostedAiRequest.mode].
+  final HostedMode mode;
 
   final HostedAi backend;
   final UsageMeter meter;
@@ -247,9 +279,17 @@ class HostedHadiProvider implements HadiProvider {
   /// True when the last [ask] was served from the saved answers.
   bool servedFromCache = false;
 
+  /// What the service's second check did to the last live reply: how many
+  /// sentences it removed, and whether it ran at all. Zero and false for an
+  /// answer served from the saved ones (it was checked when first made).
+  int lastRemoved = 0;
+  bool lastChecked = false;
+
   @override
   Future<String> ask(String question, List<HadiMessage> history) async {
     servedFromCache = false;
+    lastRemoved = 0;
+    lastChecked = false;
     final String? saved = cache?.get(cacheKey);
     if (saved != null) {
       servedFromCache = true;
@@ -268,8 +308,11 @@ class HostedHadiProvider implements HadiProvider {
           package: package.name,
           maxReplyChars: limits.maxReplyChars,
           memory: memory,
+          mode: mode,
         ),
       );
+      lastRemoved = r.removed;
+      lastChecked = r.checked;
       await cache?.put(cacheKey, r.text);
       return r.text;
     } catch (_) {

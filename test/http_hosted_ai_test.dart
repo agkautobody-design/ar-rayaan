@@ -56,6 +56,35 @@ void main() {
     expect(seen.body.contains('a hard moment'), isFalse);
   });
 
+  test('the second check\'s result is read, and defaults to not checked', () async {
+    HttpHostedAi api(Map<String, Object> body) => HttpHostedAi(
+          baseUrl: 'https://api.example.test',
+          readToken: _token,
+          client: MockClient(
+              (http.Request r) async => http.Response(jsonEncode(body), 200)),
+        );
+    final HostedAiReply a = await api(<String, Object>{
+      'text': 'Hi',
+      'removed': 2,
+      'checked': true,
+    }).ask(_req());
+    expect(a.removed, 2);
+    expect(a.checked, isTrue);
+    // An older service that sends only text: nothing removed, not checked.
+    final HostedAiReply b =
+        await api(<String, Object>{'text': 'Hi'}).ask(_req());
+    expect(b.removed, 0);
+    expect(b.checked, isFalse);
+    // Nonsense is never trusted.
+    final HostedAiReply c = await api(<String, Object>{
+      'text': 'Hi',
+      'removed': -4,
+      'checked': 'yes',
+    }).ask(_req());
+    expect(c.removed, 0);
+    expect(c.checked, isFalse);
+  });
+
   test('a spent daily allowance becomes the cap exception', () async {
     final HttpHostedAi api = HttpHostedAi(
       baseUrl: 'https://api.example.test',

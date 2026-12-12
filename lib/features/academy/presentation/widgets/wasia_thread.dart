@@ -9,6 +9,7 @@ import '../../../../app/theme/widgets/speak_button.dart';
 import '../../../sakina/presentation/widgets/need_help_button.dart';
 import '../../application/family_service.dart';
 import '../../application/wasia_controller.dart';
+import '../../domain/lesson_grounding.dart' show kWasiaAiNotice;
 import 'parent_gate.dart';
 
 /// The Wasia conversation thread. A child's thread and the parent's own
@@ -87,19 +88,39 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                   color: AppColors.gold.withValues(alpha: 0.18)),
             ),
             child: m.fromHadi
-                ? Row(mainAxisSize: MainAxisSize.min, children: [
-                    Flexible(
-                        child: Text(m.text,
-                            style: AppText.body
-                                .copyWith(fontSize: 13, height: 1.5))),
-                    const SizedBox(width: 6),
-                    SpeakButton(
-                      profile: VoiceProfile.wasia,
-                      text: m.text,
-                      size: 18,
-                      minTapTarget: SpeakButton.minTarget,
-                    ),
-                  ])
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        Flexible(
+                            child: Text(m.text,
+                                style: AppText.body
+                                    .copyWith(fontSize: 13, height: 1.5))),
+                        const SizedBox(width: 6),
+                        SpeakButton(
+                          profile: VoiceProfile.wasia,
+                          text: m.text,
+                          size: 18,
+                          minTapTarget: SpeakButton.minTarget,
+                        ),
+                      ]),
+                      // An AI-written reply says so, and whose mistake a
+                      // mistake is.
+                      if (m.live)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            kWasiaAiNotice,
+                            key: const Key('wasia-ai-notice'),
+                            style: AppText.caption.copyWith(
+                                fontSize: 12,
+                                height: 1.4,
+                                color: AppColors.sand.withValues(alpha: 0.75)),
+                          ),
+                        ),
+                    ],
+                  )
                 : Text(m.text,
                     style: AppText.bodyMuted
                         .copyWith(fontSize: 13, height: 1.4)),
