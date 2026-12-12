@@ -104,6 +104,7 @@ jobs:
           --dart-define=FIREBASE_MEASUREMENT_ID=G-BT1R72F4W7
           --dart-define=PUSH_API_URL=https://ar-rayaan-api.onrender.com
           --dart-define=HADI_AI_URL=https://ar-rayaan-api.onrender.com
+          --dart-define=AR_VOICE_URL=https://ar-rayaan-voice.onrender.com
           --dart-define=GOOGLE_PLACES_KEY=${{ secrets.GOOGLE_PLACES_KEY }}
 
       - name: Deploy to render branch
