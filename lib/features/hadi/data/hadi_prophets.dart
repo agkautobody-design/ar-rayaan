@@ -52,6 +52,34 @@ abstract final class HadiProphets {
     r'prophets\s+(?:in\s+order|mentioned|named)|25\s+prophets|twenty\s*five\s+prophets)\b',
   );
 
+  /// "Show me the family tree from Adam through the prophets", "lineage of the
+  /// prophets". The app has a page for this, so the question goes there, not
+  /// to the plain list. Typing slips ("thebfamily tree") still match.
+  static final RegExp _treeAsk = RegExp(
+    r'(?:family\s*tree|famly\s*tree|lineage|genealog\w*|ancestry|ancestors|'
+    r'descend\w*|bloodline|tree\s+of\s+(?:the\s+)?(?:prophets|messengers|anbiya)|'
+    r'(?:prophets|messengers)\s+tree)',
+  );
+  static final RegExp _treeSubject = RegExp(
+    r'(?:prophet|messenger|nabi|rasul|anbiya|adam|ibrahim|abraham|nuh|noah|'
+    r'musa|moses|isa|jesus|muhammad|ismail|ishaq|yaqub|yusuf)',
+  );
+
+  /// True for a question that asks for the prophets' family tree or lineage.
+  static bool asksTree(String question) {
+    final String n = CrisisDetector.normalize(question);
+    return _treeAsk.hasMatch(n) && _treeSubject.hasMatch(n);
+  }
+
+  /// Points at the family-tree screen and says what is on it, no more.
+  static const String treeReply =
+      'The app has a page for exactly this: the Messengers\' family tree, '
+      'from Adam to the Prophet Muhammad, peace be upon them all. Tap a name '
+      'to see who he was and the source for the link. Where the sources name '
+      'a prophet but do not place him in a line (for example Hud, Salih, '
+      'Shu\'ayb, Lut, Idris and Dhul-Kifl), he is shown apart, not guessed '
+      'into a family.\n[GO:/family-tree]';
+
   /// "List all the prophets in order", "how many prophets are named".
   static bool asksList(String question) =>
       _listAsk.hasMatch(CrisisDetector.normalize(question));
@@ -137,6 +165,7 @@ abstract final class HadiProphets {
   /// The reply for [question], or null when it does not ask for a prophet's
   /// story or the story cannot be read.
   static Future<String?> reply(String question) async {
+    if (asksTree(question)) return treeReply;
     if (asksList(question)) return listReply;
     final String? id = storyIdFor(question);
     if (id == null) return null;
