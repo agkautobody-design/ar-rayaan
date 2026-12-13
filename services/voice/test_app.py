@@ -147,7 +147,7 @@ if __name__ == "__main__":
 
 def test_respell_alif_for_english_only():
     import app as relay
-    assert relay._respell("Today we meet Alif (ا).", "en") == "Today we meet Ah-lif (ا)."
-    assert relay._respell("alif", "en") == "Ah-lif"
+    assert relay._respell("Today we meet Alif (ا).", "en") == "Today we meet Ahlif (ا)."
+    assert relay._respell("alif", "en") == "Ahlif"
     assert relay._respell("Alif", "ar") == "Alif"
     assert relay._respell("Alifa", "en") == "Alifa"

@@ -146,7 +146,7 @@ def speak_options():
 
 # English voices misread some Arabic names ("Alif" comes out "aleef"). Respell
 # them for the English voice only; the text the person sees is untouched.
-RESPELL = [(re.compile(r"\bAlif\b", re.I), "Ah-lif")]
+RESPELL = [(re.compile(r"\bAlif\b", re.I), "Ahlif")]
 
 
 def _respell(text, lang):
