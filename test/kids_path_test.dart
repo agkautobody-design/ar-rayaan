@@ -138,7 +138,9 @@ void main() {
         final SharedPreferences sp = await SharedPreferences.getInstance();
         t.view.physicalSize = const Size(375, 812);
         t.view.devicePixelRatio = 1;
+        await t.pumpWidget(const SizedBox());
         await t.pumpWidget(ProviderScope(
+          key: UniqueKey(),
           overrides: <Override>[
             sharedPreferencesProvider.overrideWithValue(sp),
           ],
