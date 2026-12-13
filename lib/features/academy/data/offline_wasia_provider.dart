@@ -212,6 +212,16 @@ class OfflineWasiaProvider implements HadiProvider {
     r'(?:like|want to learn|want to do|want to read|enjoy) '
     r'(?:this|that|it|arabic|letters|lessons?|learning|school|studying) ',
   );
+  /// A child who feels unloved, friendless or wants to run away: the same
+  /// kind reply and trusted adult as other worries, not a shelf decline.
+  static final RegExp _lonelyKid = RegExp(
+    r' (?:nobody|no one|noone|nobody ever) (?:loves|likes|cares about|'
+    r'wants|listens to|plays with) me | everyone hates me | '
+    r'i (?:have|ve got|got) no (?:friends|one) | i hate myself | '
+    r'i wish i (?:was|were) never born | '
+    r'(?:i )?(?:want|wanna|going|gonna) to run away | '
+    r'i (?:want|wanna) to disappear | i have nobody ',
+  );
   static final RegExp _familySad = RegExp(
     r' (?:my )?(?:mom|mum|mother|dad|father|parents?|grandma|grandpa|'
     r'brother|sister|teacher)(?: and (?:my )?(?:mom|mum|mother|dad|father))? '
@@ -252,6 +262,7 @@ class OfflineWasiaProvider implements HadiProvider {
     final String q = normalisedQuestion;
     if (_examWord.hasMatch(q) && _scared.hasMatch(q)) return examNerves;
     if (_scared.hasMatch(q)) return trustedAdult;
+    if (_lonelyKid.hasMatch(q)) return trustedAdult;
     if (_discouraged.hasMatch(q)) return keepGoing;
     if (_dislike.hasMatch(q)) return notFun;
     if (_hardQ.hasMatch(q)) return isItHard;

@@ -19,6 +19,22 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia and a lonely child', () {
+    test('feeling unloved or wanting to run away goes to a trusted adult',
+        () async {
+      for (final String q in <String>[
+        'nobody loves me',
+        'i want to run away from home',
+        'everyone hates me',
+        'i have no friends',
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('Thank you for telling me'), reason: q);
+        expect(r.single, contains('grown-up'), reason: q);
+      }
+    });
+  });
+
   group('Wasia answers plainly', () {
     test('"how many letters" says 28 first', () async {
       final List<String> r =
