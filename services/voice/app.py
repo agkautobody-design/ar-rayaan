@@ -12,7 +12,7 @@ picks the voice; there is no field to swap them.
 
 Env (set in Render, never in git):
   ELEVENLABS_API_KEY   your ElevenLabs key. Unset = /speak answers 503.
-  HADI_VOICE_ID        optional ElevenLabs voice id for Hadi (default: George)
+  HADI_VOICE_ID        optional ElevenLabs voice id for Hadi (default: Eric)
   WASIA_VOICE_ID       optional ElevenLabs voice id for Wasia (default: Sarah)
   TTS_ORIGIN           the app's origin; other sites are refused
                        (default https://ar-rayaan.onrender.com)
@@ -32,10 +32,10 @@ ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
 OUTPUT_FORMAT = "mp3_44100_128"
 MODEL_ID = "eleven_multilingual_v2"
 
-# ElevenLabs premade voices (ids from their default-voices list): George is a
-# warm, gentle storyteller's man's voice; Sarah is a soft woman's voice.
+# ElevenLabs premade voices (ids from their default-voices list): Eric is a
+# smooth, friendly North American man's voice; Sarah is a soft woman's voice.
 DEFAULT_VOICES = {
-    "hadi": "JBFqnCBsd6RMkjVDRZzb",
+    "hadi": "cjVigY5qzO86Huf0OWal",
     "wasia": "EXAVITQu4vr4xnSDxMaL",
 }
 
