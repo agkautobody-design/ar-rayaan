@@ -301,6 +301,16 @@ class OfflineWasiaProvider implements HadiProvider {
     r'learn something|what can you teach|what can i learn|'
     r'what should i learn|i want to learn|i wanna learn|lets go|let s go) ',
   );
+  static final RegExp _playRe = RegExp(
+    r' (?:play|playing) (?:a |some |the |one )?(?:game|games) | '
+    r'play with me | (?:tell|tells) me (?:a )?(?:joke|story) | '
+    r'something fun | (?:do|have) something fun | i am bored | im bored ',
+  );
+  static const String playful =
+      'I am a computer program, so I cannot play or tell jokes, but we can '
+      'make a letter fun! Say its name out loud, trace it in the air with '
+      'your finger, then hunt for it on a sign or a book at home. Shall we '
+      'try the next letter?';
   static final RegExp _howAreYouRe = RegExp(
     r' (?:how are you|how r u|how are u|how do you feel|are you ok|'
     r'are you okay) ',
@@ -341,6 +351,7 @@ class OfflineWasiaProvider implements HadiProvider {
     final int words = q.trim().split(' ').length;
     final _Entry first = letters.first;
 
+    if (_playRe.hasMatch(q)) return playful;
     if (_howAreYouRe.hasMatch(q)) {
       return 'Alhamdulillah, thank you for asking! I am a computer program, '
           'so I do not have feelings like you do, but I am happy to be '
