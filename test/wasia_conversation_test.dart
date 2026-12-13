@@ -35,6 +35,32 @@ void main() {
     });
   });
 
+  group('Wasia round three', () {
+    test('dots, boat, two kinds of h, last letter, praise, skip', () async {
+      final Map<String, String> want = <String, String>{
+        'which letter has three dots on top': 'Thā',
+        'whats the letter with one dot below': 'Bā',
+        'which letter has two dots below': 'Yā',
+        'which letter looks like a boat': 'little boat',
+        'why are there two kinds of h': 'Ḥā',
+        'what is the last letter': 'The last letter is Yā',
+        'i got it right!!': 'well done',
+        'can i skip this lesson': 'take a break',
+        'what is a sukun': 'small circle',
+        'what is shaddah': 'doubled',
+        'what are the vowels': 'fatha',
+        'fatha kasra damma': 'short \'a\'',
+        'what is tanween': 'tanween',
+        'what is a kasra': 'short \'i\'',
+        'are you a boy or a girl': 'computer program',
+      };
+      for (final MapEntry<String, String> e in want.entries) {
+        final List<String> r = await _talk(<String>[e.key]);
+        expect(r.single, contains(e.value), reason: e.key);
+      }
+    });
+  });
+
   group('Wasia answers plainly', () {
     test('"how many letters" says 28 first', () async {
       final List<String> r =

@@ -237,6 +237,7 @@ class OfflineWasiaProvider implements HadiProvider {
     r' are you (?:an? )?(?:ai|a i|robot|real|human|person|computer|bot|'
     r'machine|alive|a teacher|chatgpt) | who are you | what are you | '
     r'what is your name | whats your name | who made you | '
+    r'are you a (?:boy|girl|man|woman|lady|male|female) | '
     r'is this a real person ',
   );
 
@@ -402,6 +403,53 @@ class OfflineWasiaProvider implements HadiProvider {
   static final RegExp _firstRe =
       RegExp(r' (?:first letter|the first one|very first) ');
   static final RegExp _howManyRe = RegExp(r' how many letters ');
+  static final RegExp _lastRe = RegExp(r' (?:last|final|very last) letter ');
+  static final RegExp _twoHRe = RegExp(
+    r' (?:two|2) (?:kinds|types|ways|different) (?:of )?(?:h|ha|haa)\b|'
+    r' why (?:are there|do we have|is there) (?:two|2) (?:h|ha|haa)\b|'
+    r' (?:two|2) (?:h|ha|haa) letters ',
+  );
+  static final RegExp _boatRe = RegExp(r' (?:boat|ship|canoe|bowl) ');
+  static final RegExp _praiseRe = RegExp(
+    r' (?:i got (?:it|them) (?:right|correct)|i did it|i passed|'
+    r'i finished|i know (?:it|them) now|i am (?:so )?proud|i learned|'
+    r'i learnt|i understand now) ',
+  );
+  static final RegExp _skipRe = RegExp(
+    r' (?:can i|may i|do i have to|i want to|let me) (?:skip|stop|quit|leave|'
+    r'go back|take a break) ',
+  );
+  static final RegExp _dotsRe = RegExp(
+    r' (one|1|two|2|three|3|1|no) dots? ',
+  );
+
+  /// Which letters carry [n] dots in a position, for "which letter has ...".
+  static String? dotsReply(String q) {
+    if (!(q.contains(' dot ') || q.contains(' dots '))) return null;
+    final Match? m = _dotsRe.firstMatch(q);
+    if (m == null) return null;
+    final String n = m.group(1)!;
+    final bool below = RegExp(r' (?:below|under|beneath|bottom|underneath) ')
+        .hasMatch(q);
+    final bool above =
+        RegExp(r' (?:above|top|over|on top|up) ').hasMatch(q);
+    String? names;
+    if ((n == 'one' || n == '1') && below && !above) {
+      names = 'Bā (ب) and Jīm (ج) have one dot below';
+    } else if ((n == 'two' || n == '2') && below && !above) {
+      names = 'Yā (ي) has two dots below';
+    } else if ((n == 'two' || n == '2') && above && !below) {
+      names = 'Tā (ت) and Qāf (ق) have two dots on top';
+    } else if ((n == 'three' || n == '3') && above && !below) {
+      names = 'Thā (ث) and Shīn (ش) have three dots on top';
+    } else if ((n == 'one' || n == '1') && above && !below) {
+      names = 'Khā (خ), Dhāl (ذ), Zāy (ز), Ghayn (غ), Fā (ف) and Nūn (ن) are '
+          'some of the letters with one dot on top';
+    }
+    if (names == null) return null;
+    return '$names. To see them, open the $_letterMarker and look at each '
+        'letter slowly. Which one would you like to hear about?';
+  }
   static final RegExp _moreRe =
       RegExp(r' (?:tell me more|more|something else|anything else|what else) ');
 
@@ -436,6 +484,34 @@ class OfflineWasiaProvider implements HadiProvider {
     final _Entry first = letters.first;
 
     if (_playRe.hasMatch(q)) return playful;
+    final String? dots = dotsReply(q);
+    if (dots != null) return dots;
+    if (_boatRe.hasMatch(q)) {
+      return 'Bā (ب) looks like a little boat, with one dot beneath it. Open '
+          'the $_letterMarker and start the lesson for Bā to see it. Shall we '
+          'look at it together?';
+    }
+    if (_twoHRe.hasMatch(q)) {
+      return 'Arabic has two different letters for the sound of h. Ḥā (ح) is '
+          'made deep in the middle of the throat, a strong breath. Hā (ه) is '
+          'made at the bottom of the throat, a light easy breath. They look '
+          'different too. Say each name slowly. Which one would you like to '
+          'hear about?';
+    }
+    if (_lastRe.hasMatch(q)) {
+      final _Entry l = letters.last;
+      return 'The last letter is ${_nameOf(l)}. ${l.answer}';
+    }
+    if (_praiseRe.hasMatch(q)) {
+      return 'Ma sha Allah, well done! Every letter you learn is a small '
+          'step you can be proud of. Shall we try the next letter together?';
+    }
+    if (_skipRe.hasMatch(q)) {
+      return 'You can take a break whenever you need one. Small steps are '
+          'best: just one short look at the next part, then rest. Your '
+          'lessons will be here when you come back. Would you like to try '
+          'one small step now?';
+    }
     if (_howAreYouRe.hasMatch(q)) {
       return 'Alhamdulillah, thank you for asking! I am a computer program, '
           'so I do not have feelings like you do, but I am happy to be '
@@ -624,6 +700,66 @@ const List<_Entry> _knowledge = <_Entry>[
     'Long Vowels”, Unit 6 “Sukun, Shaddah and Tanween” and Unit 7 “Joining '
     'Letters into Words”. One short lesson a day is a '
     'beautiful pace. Would you like to know what today’s lesson could be?',
+  ),
+  _Entry(<String>['vowels', 'short vowels', 'harakat', 'harakaat', 'haraka',
+      'fatha kasra damma', 'fatha kasra', 'kasra damma', 'fatha and kasra',
+      'the three marks', 'small marks'],
+    'Vowel marks are small marks that tell your mouth which sound to make. '
+    'The fatha is a small slanted stroke above a letter and gives a short '
+    '\'a\'. The kasra is the same stroke below the letter and gives a short '
+    '\'i\'. The damma is a small curl above the letter and gives a short '
+    '\'u\'. Lessons 29, 30 and 31 in the letters lessons teach them one at a '
+    'time. Which one shall we meet first?',
+  ),
+  _Entry(<String>['fatha', 'fatah', 'fatha mark'],
+    'The fatha is a small slanted stroke written above a letter. It gives the '
+    'short \'a\' sound, as in \'cat\', so Ba with a fatha is \'ba\'. Lesson 29 in '
+    'the letters lessons teaches it with cards you can listen to. Shall we '
+    'try the kasra next?',
+  ),
+  _Entry(<String>['kasra', 'kasrah'],
+    'The kasra is the same small slanted stroke, but written below the '
+    'letter. It gives the short \'i\' sound, as in \'sit\', so Ba with a kasra '
+    'is \'bi\'. Lesson 30 in the letters lessons teaches it step by step. '
+    'Shall we try the damma next?',
+  ),
+  _Entry(<String>['damma', 'dammah', 'dhamma'],
+    'The damma is a small curl, a little like a tiny waw, written above the '
+    'letter. It gives the short \'u\' sound, as in \'put\', so Ba with a damma '
+    'is \'bu\'. Lesson 31 in the letters lessons teaches it step by step.',
+  ),
+  _Entry(<String>['long vowels', 'long vowel', 'madd letters'],
+    'A short vowel can be stretched into a long one. A fatha followed by an '
+    'alif gives a long \'aa\'. A kasra followed by a ya gives \'ii\'. A damma '
+    'followed by a waw gives \'uu\'. Hold the sound for about two beats. '
+    'Lesson 32 in the letters lessons practises it.',
+  ),
+  _Entry(<String>['sukun', 'sukoon', 'sukon', 'sukuun'],
+    'Sometimes a letter carries no vowel at all. A small circle above it, '
+    'the sukun, tells you to stop on that sound and let the next letter '
+    'follow straight away. Ba with a sukun is just \'b\'. Lesson 33 in the '
+    'letters lessons teaches it with cards.',
+  ),
+  _Entry(<String>['shaddah', 'shadda', 'shadah', 'shaddha', 'tashdid'],
+    'The shaddah is a small mark above a letter that means the letter is '
+    'doubled: you press it once to end one sound and again to start the '
+    'next. It is read as if the letter were written twice. Lesson 34 in the '
+    'letters lessons teaches it with cards.',
+  ),
+  _Entry(<String>['tanween', 'tanwin', 'tanveen', 'tanween'],
+    'Doubling the vowel mark at the end of a word gives tanween: a short '
+    'vowel followed by an \'n\' sound that is not written as a letter. Two '
+    'fathas give \'an\', two kasras give \'in\', two dammas give \'un\'. It only '
+    'ever appears at the end of a word. Lesson 35 in the letters lessons '
+    'teaches it.',
+  ),
+  _Entry(<String>['letters join', 'joining letters', 'connect letters',
+      'letters change shape', 'letter shapes change', 'initial medial final'],
+    'In Arabic writing most letters join to the letter that follows them, so '
+    'a letter can look a little different at the start, middle or end of a '
+    'word, or on its own. The core of the shape stays the same: look for the '
+    'body and the dots. Lessons 37 and 38 in the letters lessons practise '
+    'this.',
   ),
   _Entry(<String>['unit 1', 'first letters', 'exam 1'],
     'Unit 1 — “The First Letters” — is the first 7 lessons of the letters '

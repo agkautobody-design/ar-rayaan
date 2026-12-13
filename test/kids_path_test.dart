@@ -122,6 +122,41 @@ void main() {
   });
 
   group('stories shelf filter', () {
+    testWidgets('ticks are the chosen child\'s own, not a sibling\'s', (t) async {
+      Future<void> as(String active) async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'ar.family.children':
+              '[{"id":"a","name":"A","createdAt":"2026-01-01"},'
+                  '{"id":"b","name":"B","createdAt":"2026-01-01"}]',
+          'ar.family.active': active,
+          'ar.family.kids_level.a': 'starting',
+          'ar.family.kids_level.b': 'starting',
+          'ar.family.progress.a':
+              '{"lessons":{"letters-01":{"at":"2026-01-01","quizCorrect":1}},'
+                  '"exams":{},"mastery":{}}',
+        });
+        final SharedPreferences sp = await SharedPreferences.getInstance();
+        t.view.physicalSize = const Size(375, 812);
+        t.view.devicePixelRatio = 1;
+        await t.pumpWidget(const SizedBox());
+        await t.pumpWidget(ProviderScope(
+          key: UniqueKey(),
+          overrides: <Override>[
+            sharedPreferencesProvider.overrideWithValue(sp),
+          ],
+          child: const MaterialApp(home: KidsPathScreen()),
+        ));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+      }
+
+      addTearDown(t.view.reset);
+      await as('a');
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      await as('b');
+      expect(find.byIcon(Icons.check_circle), findsNothing);
+    });
+
     testWidgets('?shelf= shows one shelf and a way back', (t) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
       final SharedPreferences sp = await SharedPreferences.getInstance();
