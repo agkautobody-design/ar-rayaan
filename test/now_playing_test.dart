@@ -219,5 +219,26 @@ void main() {
         '/',
       );
     });
+
+    testWidgets('sees a pushed screen and returns to it',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final (ProviderContainer c, GoRouter router) = await pump(tester);
+
+      unawaited(
+        c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
+      );
+      await tester.pump();
+      await tester.pump();
+      unawaited(router.push('/other'));
+      await tester.pumpAndSettle();
+      expect(find.text('Naat reading'), findsOneWidget);
+      await tester.tap(find.text('Naat reading'));
+      await tester.pumpAndSettle();
+      // Back on the screen that started it, and the chip steps aside.
+      expect(find.text('Naat reading'), findsNothing);
+    });
   });
 }
