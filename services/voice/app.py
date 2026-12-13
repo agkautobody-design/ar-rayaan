@@ -146,7 +146,19 @@ def speak_options():
 
 # English voices misread some Arabic names ("Alif" comes out "aleef"). Respell
 # them for the English voice only; the text the person sees is untouched.
-RESPELL = [(re.compile(r"\bAlif\b", re.I), "Ah-lif")]
+RESPELL = [(re.compile(r"\bAlif\b", re.I), "Allif")]
+
+
+# The voice model varies a little from one run to the next, so the same line
+# could come out "aleef" once and "allif" the next. A seed taken from the line
+# itself makes a line sound the same every time (and after a restart). If a
+# line ever comes out wrong, change SEED_SALT to re-roll every line.
+SEED_SALT = "1"
+
+
+def _seed(role, text, lang):
+    h = hashlib.sha256(f"{SEED_SALT}|{role}|{lang}|{text}".encode("utf-8")).digest()
+    return int.from_bytes(h[:4], "big")
 
 
 def _respell(text, lang):
@@ -198,6 +210,7 @@ def speak():
                 json={
                     "text": _respell(text, lang),
                     "model_id": MODEL_ID,
+                    "seed": _seed(role, text, lang),
                     "voice_settings": VOICE_SETTINGS[role],
                 },
                 timeout=UPSTREAM_TIMEOUT,

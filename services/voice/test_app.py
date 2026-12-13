@@ -147,7 +147,15 @@ if __name__ == "__main__":
 
 def test_respell_alif_for_english_only():
     import app as relay
-    assert relay._respell("Today we meet Alif (ا).", "en") == "Today we meet Ah-lif (ا)."
-    assert relay._respell("alif", "en") == "Ah-lif"
+    assert relay._respell("Today we meet Alif (ا).", "en") == "Today we meet Allif (ا)."
+    assert relay._respell("alif", "en") == "Allif"
     assert relay._respell("Alif", "ar") == "Alif"
     assert relay._respell("Alifa", "en") == "Alifa"
+
+
+def test_seed_is_stable_per_line_and_differs_between_lines():
+    import app as relay
+    assert relay._seed("wasia", "Alif", "en") == relay._seed("wasia", "Alif", "en")
+    assert relay._seed("wasia", "Alif", "en") != relay._seed("hadi", "Alif", "en")
+    assert relay._seed("wasia", "Alif", "en") != relay._seed("wasia", "Ba", "en")
+    assert 0 <= relay._seed("wasia", "x", "en") < 2**32
