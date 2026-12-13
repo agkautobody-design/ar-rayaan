@@ -194,6 +194,19 @@ class OfflineWasiaProvider implements HadiProvider {
       'letter, then a rest. If it still feels like too much, tell a grown-up '
       'you trust, and they can help make it easier.';
 
+  /// "Is Arabic hard?" A short honest answer, not the shelf decline.
+  static const String isItHard =
+      'Arabic is new, so it can feel tricky at first, and that is normal. '
+      'The alphabet is only 28 letters, and here you meet one at a time, '
+      'with a gentle question after each. Most children find it gets easier '
+      'every day. Shall we try the next letter together?';
+
+  static final RegExp _hardQ = RegExp(
+    r' (?:is|was|will) (?:arabic|it|this|reading arabic|learning arabic|'
+    r'the alphabet|the arabic alphabet) (?:going to be |gonna be )?'
+    r'(?:hard|difficult|tough|tricky|scary) | '
+    r'(?:is|are) (?:the )?(?:letters|lessons) (?:hard|difficult|tough) ',
+  );
   static final RegExp _dislike = RegExp(
     r' i (?:dont|do not|don t|didnt|did not|didn t) '
     r'(?:like|want to learn|want to do|want to read|enjoy) '
@@ -241,6 +254,7 @@ class OfflineWasiaProvider implements HadiProvider {
     if (_scared.hasMatch(q)) return trustedAdult;
     if (_discouraged.hasMatch(q)) return keepGoing;
     if (_dislike.hasMatch(q)) return notFun;
+    if (_hardQ.hasMatch(q)) return isItHard;
     if (_familySad.hasMatch(q)) return familyFeelings;
     if (_bigQ.hasMatch(q)) return bigQuestion;
     if (_identity.hasMatch(q)) return whoAmI;

@@ -26,6 +26,16 @@ void main() {
       expect(r.single, startsWith('The Arabic alphabet has 28 letters'));
     });
 
+    test('"is arabic hard" gets an honest, encouraging answer', () async {
+      for (final String q in <String>[
+        'is arabic hard',
+        'will it be difficult',
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('Arabic is new'), reason: q);
+      }
+    });
+
     test('"I dont like arabic" is met kindly', () async {
       for (final String q in <String>[
         'i dont like arabic',
