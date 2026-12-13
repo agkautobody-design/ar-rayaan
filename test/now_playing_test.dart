@@ -184,7 +184,7 @@ void main() {
       // On the screen that started it: no chip.
       expect(find.text('Naat reading'), findsNothing);
 
-      unawaited(router.push('/other'));
+      router.go('/other');
       await tester.pumpAndSettle();
       expect(find.text('Naat reading'), findsOneWidget);
       expect(find.bySemanticsLabel('Stop'), findsOneWidget);
@@ -206,7 +206,7 @@ void main() {
         c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
       );
       await tester.pump();
-      unawaited(router.push('/other'));
+      router.go('/other');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Naat reading'));
       await tester.pumpAndSettle();
