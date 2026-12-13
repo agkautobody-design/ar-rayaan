@@ -48,7 +48,7 @@ class NaturalVoiceClient {
   /// After this many failures in a row the relay is left alone for a while.
   static const int failuresBeforePause = 3;
   static const Duration pause = Duration(minutes: 5);
-  static const Duration requestTimeout = Duration(seconds: 15);
+  static const Duration requestTimeout = Duration(seconds: 25);
 
   int _failures = 0;
   DateTime? _pausedUntil;

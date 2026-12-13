@@ -245,6 +245,18 @@ void main() {
       expect(r.requests.single['role'], 'wasia');
     });
 
+    test('a mixed line is fetched ahead and played in order, all natural',
+        () async {
+      final _Relay r = _Relay();
+      final _FakeSink sink = _FakeSink();
+      final SpeechService s = await service(r, sink);
+      await s.speak('Meet Alif (ا) today, it is a door.',
+          profile: VoiceProfile.wasia, arabicNatural: true);
+      expect(r.requests.map((Map<String, dynamic> q) => q['lang']),
+          <Object?>['en', 'ar', 'en']);
+      expect(sink.played.length, 3);
+    });
+
     test('the person can turn it off', () async {
       final _Relay r = _Relay();
       final SpeechService s = await service(

@@ -475,14 +475,32 @@ class SpeechService {
         : <SpeechRun>[SpeechRun(t, false)];
     if (runs.isEmpty) runs = <SpeechRun>[SpeechRun(t, false)];
     bool stopped = false;
+    // The next run's first chunk is fetched while the current run plays, so
+    // the English and Arabic pieces of one line join without a wait.
+    final Map<int, Future<Uint8List?>> ahead = <int, Future<Uint8List?>>{};
+    void prefetch(int i) {
+      if (i >= runs.length || ahead.containsKey(i)) return;
+      final SpeechRun n = runs[i];
+      if ((n.arabic && !arabicNatural) || !natural || !naturalAvailable) return;
+      final List<String>? c = NaturalVoiceClient.chunks(n.text);
+      final NaturalVoiceClient? relay = naturalVoice;
+      if (relay == null || c == null || c.isEmpty) return;
+      ahead[i] = relay.fetch(profile, c.first, arabic: n.arabic);
+    }
+
     try {
-      for (final SpeechRun r in runs) {
+      prefetch(0);
+      for (int i = 0; i < runs.length; i++) {
+        final SpeechRun r = runs[i];
         if (gen != _gen) break;
+        prefetch(i + 1);
         String rest = r.text;
         if ((!r.arabic || arabicNatural) && natural && naturalAvailable) {
           _busy = true;
           try {
-            rest = await _speakNatural(r.text, profile, gen, arabic: r.arabic) ?? '';
+            rest = await _speakNatural(r.text, profile, gen,
+                    arabic: r.arabic, first: ahead[i]) ??
+                '';
           } catch (_) {
             rest = r.text;
           }
@@ -510,7 +528,7 @@ class SpeechService {
   /// read: nothing when all of it was spoken (or it was stopped), the whole
   /// text or the unread tail when the relay could not be used.
   Future<String?> _speakNatural(String t, VoiceProfile profile, int gen,
-      {bool arabic = false}) async {
+      {bool arabic = false, Future<Uint8List?>? first}) async {
     final NaturalVoiceClient? relay = naturalVoice;
     if (relay == null ||
         !NaturalVoiceClient.eligible(t, profile, allowArabic: arabic)) {
@@ -519,7 +537,8 @@ class SpeechService {
     final List<String>? parts = NaturalVoiceClient.chunks(t);
     if (parts == null || parts.isEmpty) return t;
     final NaturalAudioSink sink = _sink ??= _PlayerSink();
-    Future<Uint8List?> next = relay.fetch(profile, parts.first, arabic: arabic);
+    Future<Uint8List?> next =
+        first ?? relay.fetch(profile, parts.first, arabic: arabic);
     for (int i = 0; i < parts.length; i++) {
       final Uint8List? bytes = await next;
       if (gen != _gen) return null;
