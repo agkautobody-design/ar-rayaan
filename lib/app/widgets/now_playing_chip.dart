@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/elder/application/elder_mode.dart';
 import '../core/sound/now_playing.dart';
+import '../router.dart' show kShellTabPaths;
 import '../theme/app_colors.dart';
 
 /// Where the chip rests: 0..1 across and down the free area.
@@ -44,15 +45,25 @@ class NowPlayingChip extends ConsumerStatefulWidget {
 
 class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
   // Default: left edge, well above the bottom bar and the Ask Hādi pill.
-  ChipSpot _spot = const ChipSpot(0, 0.72);
+  ChipSpot _spot = const ChipSpot(0, 0.9);
   Offset? _drag; // pixel offset while the finger is down
   String? _origin; // where the current sound was started
   NowPlayingKind? _lastKind;
 
-  String get _here =>
-      widget.router.routerDelegate.currentConfiguration.uri.toString();
-  String get _herePath =>
-      widget.router.routerDelegate.currentConfiguration.uri.path;
+  /// Where the person is now. go_router's own `uri` ignores screens that
+  /// were pushed on top (a Qur'an reader, a guide), so the top pushed screen
+  /// is read first.
+  String get _here {
+    final dynamic cfg = widget.router.routerDelegate.currentConfiguration;
+    try {
+      final dynamic last = cfg.last;
+      return (last.matches.uri as Uri).toString();
+    } catch (_) {
+      return (cfg.uri as Uri).toString();
+    }
+  }
+
+  String get _herePath => Uri.parse(_here).path;
 
   @override
   void initState() {
@@ -113,8 +124,9 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
         const double edge = 8;
         const double top = 64;
         const double bottom = 170; // clears the bottom bar and Ask Hādi
-        final double maxW =
-            (box.maxWidth - edge * 2).clamp(160.0, 320.0).toDouble();
+        final double maxW = (elder ? 300.0 : 230.0)
+            .clamp(160.0, box.maxWidth - edge * 2)
+            .toDouble();
         final double freeH = (box.maxHeight - top - bottom - h).clamp(1.0, 4000.0).toDouble();
         double left = _spot.dx == 0 ? edge : box.maxWidth - edge - maxW;
         double topPx = top + _spot.dy * freeH;
@@ -150,7 +162,12 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
                   elder: elder,
                   canReturn: origin != null,
                   onReturn: () {
-                    if (origin != null) widget.router.go(origin);
+                    if (origin == null) return;
+                    if (kShellTabPaths.contains(Uri.parse(origin).path)) {
+                      widget.router.go(origin);
+                    } else {
+                      unawaited(widget.router.push(origin));
+                    }
                   },
                 ),
               ),
