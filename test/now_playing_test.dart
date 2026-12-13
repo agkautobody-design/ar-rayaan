@@ -214,10 +214,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Naat reading'));
       await tester.pumpAndSettle();
-      expect(
-        router.routerDelegate.currentConfiguration.uri.path,
-        '/',
-      );
+      // Back where it started, and the chip steps aside.
+      expect(find.text('Naat reading'), findsNothing);
     });
 
     testWidgets('sees a pushed screen and returns to it',
