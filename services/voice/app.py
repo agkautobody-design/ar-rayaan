@@ -12,7 +12,7 @@ picks the voice; there is no field to swap them.
 
 Env (set in Render, never in git):
   ELEVENLABS_API_KEY   your ElevenLabs key. Unset = /speak answers 503.
-  HADI_VOICE_ID        optional ElevenLabs voice id for Hadi (default: Brian)
+  HADI_VOICE_ID        optional ElevenLabs voice id for Hadi (default: George)
   WASIA_VOICE_ID       optional ElevenLabs voice id for Wasia (default: Sarah)
   TTS_ORIGIN           the app's origin; other sites are refused
                        (default https://ar-rayaan.onrender.com)
@@ -32,26 +32,29 @@ ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
 OUTPUT_FORMAT = "mp3_44100_128"
 MODEL_ID = "eleven_multilingual_v2"
 
-# ElevenLabs premade voices (ids from their default-voices list): Brian is a
-# deep, smooth man's voice; Sarah is a soft woman's voice.
+# ElevenLabs premade voices (ids from their default-voices list): George is a
+# warm, gentle storyteller's man's voice; Sarah is a soft woman's voice.
 DEFAULT_VOICES = {
-    "hadi": "nPczCjzI2devNBz1zQrb",
+    "hadi": "JBFqnCBsd6RMkjVDRZzb",
     "wasia": "EXAVITQu4vr4xnSDxMaL",
 }
 
-# Tuned for calm, soft, natural delivery: fairly high stability keeps the pace
-# even; low style avoids theatrics; the speaker boost keeps it clear on a phone.
+# Tuned for soft, natural, unhurried delivery: a little less stability lets the
+# voice breathe and vary like a person; no style exaggeration; a slightly slower
+# pace reads as gentle; the speaker boost keeps it clear on a phone.
 VOICE_SETTINGS = {
     "hadi": {
-        "stability": 0.62,
-        "similarity_boost": 0.75,
-        "style": 0.12,
+        "stability": 0.45,
+        "similarity_boost": 0.7,
+        "style": 0.0,
+        "speed": 0.92,
         "use_speaker_boost": True,
     },
     "wasia": {
-        "stability": 0.7,
-        "similarity_boost": 0.75,
-        "style": 0.08,
+        "stability": 0.5,
+        "similarity_boost": 0.7,
+        "style": 0.0,
+        "speed": 0.9,
         "use_speaker_boost": True,
     },
 }
