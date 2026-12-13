@@ -74,6 +74,27 @@ class OfflineWasiaProvider implements HadiProvider {
     return false;
   }
 
+  static final RegExp _compareRe = RegExp(
+    r' (?:apart|difference|different|differ|between|compare|versus|vs|'
+    r'same as|confuse|confused with|mix up|mixed up) ',
+  );
+
+  /// How many different letters [normalisedQuestion] names, guarded names
+  /// included.
+  static int namedLetterCount(String normalisedQuestion) {
+    int n = 0;
+    for (final _Entry e in _knowledge) {
+      if (!e.answer.contains(_letterMarker)) continue;
+      for (final String k in e.keywords) {
+        if (matches(normalisedQuestion, k)) {
+          n++;
+          break;
+        }
+      }
+    }
+    return n;
+  }
+
   /// A keyword that is a bare ambiguous letter name ("sin", "the sin").
   static bool isGuardedKeyword(String keyword) {
     final List<String> tokens = normalise(keyword).trim().split(' ');
@@ -146,6 +167,25 @@ class OfflineWasiaProvider implements HadiProvider {
     r'touch(?:ed|es)?) me | i (?:am|m) being (?:bullied|hurt)| '
     r'(?:i |im |i m )?(?:feel )?(?:scared|afraid|unsafe) ',
   );
+  /// For a child who feels slow or behind, or wants to quit. A kind word and
+  /// one small step: no comparing, no scolding, no lecture.
+  static const String keepGoing =
+      'Feeling that way is hard, and it does not mean you are not clever. '
+      'Everyone learns at their own speed, and nobody here is racing you. '
+      'One letter today is real progress. Rest if you need to, and come back '
+      'to the next lesson when you are ready. If the feeling stays, tell a '
+      'grown-up you trust.';
+
+  static final RegExp _discouraged = RegExp(
+    r' (?:i am|im|i m|i feel|i think i am|i think im) '
+    r'(?:so |very |really |too )?(?:stupid|dumb|slow|useless|behind|'
+    r'bad at this|hopeless) | everyone (?:is|are) (?:so |much )?'
+    r'(?:faster|better|smarter|ahead|quicker)(?: than me)? | '
+    r'(?:i )?(?:cant|can t|cannot|will never|never will) '
+    r'(?:do|learn|get|understand) (?:this|it|arabic|letters|them) | '
+    r'i (?:want to|wanna|will) (?:quit|give up|stop) | i give up | '
+    r'i hate (?:this|arabic|letters|learning) ',
+  );
   static final RegExp _familySad = RegExp(
     r' (?:my )?(?:mom|mum|mother|dad|father|parents?|grandma|grandpa|'
     r'brother|sister|teacher)(?: and (?:my )?(?:mom|mum|mother|dad|father))? '
@@ -186,6 +226,7 @@ class OfflineWasiaProvider implements HadiProvider {
     final String q = normalisedQuestion;
     if (_examWord.hasMatch(q) && _scared.hasMatch(q)) return examNerves;
     if (_scared.hasMatch(q)) return trustedAdult;
+    if (_discouraged.hasMatch(q)) return keepGoing;
     if (_familySad.hasMatch(q)) return familyFeelings;
     if (_bigQ.hasMatch(q)) return bigQuestion;
     if (_identity.hasMatch(q)) return whoAmI;
@@ -200,20 +241,37 @@ class OfflineWasiaProvider implements HadiProvider {
     final String q = normalise(question);
     final String? kind = care(q);
     if (kind != null) return kind;
-    final bool cue = hasLetterCue(q);
+    bool cue = hasLetterCue(q);
+    // "how do I tell ba ta and tha apart" has no cue word, and ba / ta are
+    // ordinary-looking words, but two letter names plus a comparing word is
+    // plainly about letters.
+    if (!cue && _compareRe.hasMatch(q) && namedLetterCount(q) >= 2) cue = true;
     int bestScore = 0;
     String bestAnswer = decline;
+    // Letters the question names, with where each is named, so "how do I
+    // tell ba ta and tha apart" is answered for all three, in the order
+    // asked, and not only for the longest name.
+    final List<MapEntry<int, _Entry>> named = <MapEntry<int, _Entry>>[];
     for (final _Entry e in _knowledge) {
       int score = 0;
+      int at = -1;
       for (final String k in e.keywords) {
         if (!cue && isGuardedKeyword(k)) continue;
-        if (matches(q, k)) score += k.trim().length;
+        if (matches(q, k)) {
+          score += k.trim().length;
+          final int pos = q.indexOf(' ${normalise(k).trim()} ');
+          if (at < 0 || pos < at) at = pos;
+        }
+      }
+      if (score > 0 && e.answer.contains(_letterMarker)) {
+        named.add(MapEntry<int, _Entry>(at, e));
       }
       if (score > bestScore) {
         bestScore = score;
         bestAnswer = e.answer;
       }
     }
+    if (named.length >= 2) return compareLetters(named);
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.
     if (bestScore == 0) {
@@ -221,6 +279,27 @@ class OfflineWasiaProvider implements HadiProvider {
       if (talk != null) return talk;
     }
     return bestAnswer;
+  }
+
+  /// One answer for two to four letters named together: each letter's own
+  /// description, in the order the child named them, then one way forward.
+  static String compareLetters(List<MapEntry<int, _Entry>> named) {
+    final List<MapEntry<int, _Entry>> list =
+        List<MapEntry<int, _Entry>>.of(named)
+          ..sort((MapEntry<int, _Entry> a, MapEntry<int, _Entry> b) =>
+              a.key.compareTo(b.key));
+    final List<String> parts = <String>[];
+    final List<String> names = <String>[];
+    for (final MapEntry<int, _Entry> m in list.take(4)) {
+      final String a = m.value.answer;
+      final int cut = a.indexOf(' Open the Letters school');
+      parts.add(cut > 0 ? a.substring(0, cut) : a);
+      names.add(_nameOf(m.value));
+    }
+    return '${parts.join('\n\n')}\n\nTo tell them apart, say each name '
+        'slowly and look at where the dots are. Open the $_letterMarker and '
+        'start the lesson for ${names.join(', ')}: you will see each letter '
+        'and answer a gentle question.';
   }
 
   // ── Keeping a conversation ──────────────────────────────────────────
@@ -247,6 +326,16 @@ class OfflineWasiaProvider implements HadiProvider {
     r'learn something|what can you teach|what can i learn|'
     r'what should i learn|i want to learn|i wanna learn|lets go|let s go) ',
   );
+  static final RegExp _playRe = RegExp(
+    r' (?:play|playing) (?:a |some |the |one )?(?:game|games) | '
+    r'play with me | (?:tell|tells) me (?:a )?(?:joke|story) | '
+    r'something fun | (?:do|have) something fun | i am bored | im bored ',
+  );
+  static const String playful =
+      'I am a computer program, so I cannot play or tell jokes, but we can '
+      'make a letter fun! Say its name out loud, trace it in the air with '
+      'your finger, then hunt for it on a sign or a book at home. Shall we '
+      'try the next letter?';
   static final RegExp _howAreYouRe = RegExp(
     r' (?:how are you|how r u|how are u|how do you feel|are you ok|'
     r'are you okay) ',
@@ -287,6 +376,7 @@ class OfflineWasiaProvider implements HadiProvider {
     final int words = q.trim().split(' ').length;
     final _Entry first = letters.first;
 
+    if (_playRe.hasMatch(q)) return playful;
     if (_howAreYouRe.hasMatch(q)) {
       return 'Alhamdulillah, thank you for asking! I am a computer program, '
           'so I do not have feelings like you do, but I am happy to be '

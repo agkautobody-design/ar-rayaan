@@ -19,6 +19,80 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia and a child who wants to play', () {
+    test('a game request is met kindly, not with the shelf decline', () async {
+      for (final String q in <String>[
+        'can we play a game',
+        'tell me a joke',
+        'I am bored',
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('I am a computer program'), reason: q);
+        expect(r.single, isNot(contains('beyond what I can teach')));
+      }
+    });
+
+    test('a letter question that mentions play still gets the letter',
+        () async {
+      final List<String> r =
+          await _talk(<String>['alif and can we play a game']);
+      expect(r.single, contains('Alif'));
+      expect(r.single, isNot(startsWith('I am a computer program')));
+    });
+  });
+
+  group('Wasia and a discouraged learner', () {
+    test('feeling slow gets a kind word, not the shelf decline', () async {
+      for (final String q in <String>[
+        'i feel stupid everyone is faster than me',
+        'I give up',
+        "I can't learn this",
+        'i want to quit',
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('Feeling that way is hard'), reason: q);
+        expect(r.single, isNot(contains('beyond what I can teach')));
+      }
+    });
+
+    test('a plain letter question is not mistaken for discouragement',
+        () async {
+      final List<String> r = await _talk(<String>['what is alif']);
+      expect(r.single, isNot(startsWith('Feeling that way')));
+    });
+  });
+
+  group('Wasia compares letters named together', () {
+    test('ba, ta and tha are all answered, in the order asked', () async {
+      final List<String> r =
+          await _talk(<String>['how do I tell ba ta and tha apart']);
+      final String a = r.single;
+      expect(a, contains('Bā'));
+      expect(a, contains('Tā'));
+      expect(a, contains('Thā'));
+      expect(a.indexOf('Bā'), lessThan(a.indexOf('Tā')));
+      expect(a.indexOf('Tā'), lessThan(a.indexOf('Thā')));
+      expect(a, contains('Letters school in the Academy'));
+    });
+
+    test('"difference between sin and shin" names both letters', () async {
+      final List<String> r =
+          await _talk(<String>['what is the difference between sin and shin']);
+      expect(r.single, contains('To tell them apart'));
+    });
+
+    test('"is it a sin" is still not a letter question', () async {
+      final List<String> r = await _talk(<String>['is it a sin to be late']);
+      expect(r.single, isNot(contains('To tell them apart')));
+    });
+
+    test('one named letter still gets its single answer', () async {
+      final List<String> r = await _talk(<String>['what is alif']);
+      expect(r.single, contains('Alif'));
+      expect(r.single, isNot(contains('To tell them apart')));
+    });
+  });
+
   group('Wasia keeps the thread', () {
     test('"say it again" repeats the letter just taught', () async {
       final List<String> r =
