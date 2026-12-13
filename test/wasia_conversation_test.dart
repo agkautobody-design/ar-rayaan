@@ -53,11 +53,33 @@ void main() {
         'what is tanween': 'tanween',
         'what is a kasra': 'short \'i\'',
         'are you a boy or a girl': 'computer program',
+        'tell me about ba': 'Bā',
+        'what is ta': 'Tā',
+        'how do i say sin': 'Sīn',
+        'how do i remember them all': 'one letter a day',
+        'wasia you are the best': 'very kind of you',
       };
       for (final MapEntry<String, String> e in want.entries) {
         final List<String> r = await _talk(<String>[e.key]);
         expect(r.single, contains(e.value), reason: e.key);
       }
+    });
+  });
+
+  group('Wasia remembers where the child is', () {
+    test('what comes before it uses the last letter taught', () async {
+      final List<String> r =
+          await _talk(<String>['what is thaa', 'what comes before it']);
+      expect(r.last, contains('The letter before'), reason: r.last);
+    });
+    test('before the first letter there is none', () async {
+      final List<String> r =
+          await _talk(<String>['what is alef', 'the letter before']);
+      expect(r.last, contains('none'), reason: r.last);
+    });
+    test('"is it a sin to be late" stays out of the letters', () async {
+      final List<String> r = await _talk(<String>['is it a sin to be late']);
+      expect(r.single, isNot(contains('Sīn')), reason: r.single);
     });
   });
 
