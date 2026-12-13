@@ -186,6 +186,19 @@ class OfflineWasiaProvider implements HadiProvider {
     r'i (?:want to|wanna|will) (?:quit|give up|stop) | i give up | '
     r'i hate (?:this|arabic|letters|learning) ',
   );
+  /// For a child who says they do not like Arabic or the lessons. Not the
+  /// same as feeling slow: no pressure, one small option.
+  static const String notFun =
+      'That is okay. Learning something new is not always fun, and you do '
+      'not have to like every minute of it. We can go very slowly: one short '
+      'letter, then a rest. If it still feels like too much, tell a grown-up '
+      'you trust, and they can help make it easier.';
+
+  static final RegExp _dislike = RegExp(
+    r' i (?:dont|do not|don t|didnt|did not|didn t) '
+    r'(?:like|want to learn|want to do|want to read|enjoy) '
+    r'(?:this|that|it|arabic|letters|lessons?|learning|school|studying) ',
+  );
   static final RegExp _familySad = RegExp(
     r' (?:my )?(?:mom|mum|mother|dad|father|parents?|grandma|grandpa|'
     r'brother|sister|teacher)(?: and (?:my )?(?:mom|mum|mother|dad|father))? '
@@ -227,6 +240,7 @@ class OfflineWasiaProvider implements HadiProvider {
     if (_examWord.hasMatch(q) && _scared.hasMatch(q)) return examNerves;
     if (_scared.hasMatch(q)) return trustedAdult;
     if (_discouraged.hasMatch(q)) return keepGoing;
+    if (_dislike.hasMatch(q)) return notFun;
     if (_familySad.hasMatch(q)) return familyFeelings;
     if (_bigQ.hasMatch(q)) return bigQuestion;
     if (_identity.hasMatch(q)) return whoAmI;
@@ -286,6 +300,12 @@ class OfflineWasiaProvider implements HadiProvider {
             longest[b.value]!.length > longest[a.value]!.length &&
             longest[b.value]!.contains(longest[a.value]!)));
     if (named.length >= 2) return compareLetters(named);
+    if (named.isEmpty && _howManyRe.hasMatch(q)) {
+      return 'The Arabic alphabet has ${_letters.length} letters. The '
+          'letters school teaches them one a day, in four units of seven, '
+          'then the vowels and joining. Shall we start with '
+          '${_nameOf(_letters.first)}?';
+    }
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.
     if (bestScore == 0) {

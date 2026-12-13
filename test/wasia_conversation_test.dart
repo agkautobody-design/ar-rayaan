@@ -19,6 +19,25 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia answers plainly', () {
+    test('"how many letters" says 28 first', () async {
+      final List<String> r =
+          await _talk(<String>['how many letters are there in arabic']);
+      expect(r.single, startsWith('The Arabic alphabet has 28 letters'));
+    });
+
+    test('"I dont like arabic" is met kindly', () async {
+      for (final String q in <String>[
+        'i dont like arabic',
+        "I don't want to learn this",
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('That is okay. Learning something new'),
+            reason: q);
+      }
+    });
+  });
+
   group('Wasia knows common spellings', () {
     test('alef, saad, daad, thaa and Arabic names find their letter', () async {
       final Map<String, String> want = <String, String>{
