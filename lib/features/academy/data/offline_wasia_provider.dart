@@ -402,6 +402,53 @@ class OfflineWasiaProvider implements HadiProvider {
   static final RegExp _firstRe =
       RegExp(r' (?:first letter|the first one|very first) ');
   static final RegExp _howManyRe = RegExp(r' how many letters ');
+  static final RegExp _lastRe = RegExp(r' (?:last|final|very last) letter ');
+  static final RegExp _twoHRe = RegExp(
+    r' (?:two|2) (?:kinds|types|ways|different) (?:of )?(?:h|ha|haa)\b|'
+    r' why (?:are there|do we have|is there) (?:two|2) (?:h|ha|haa)\b|'
+    r' (?:two|2) (?:h|ha|haa) letters ',
+  );
+  static final RegExp _boatRe = RegExp(r' (?:boat|ship|canoe|bowl) ');
+  static final RegExp _praiseRe = RegExp(
+    r' (?:i got (?:it|them) (?:right|correct)|i did it|i passed|'
+    r'i finished|i know (?:it|them) now|i am (?:so )?proud|i learned|'
+    r'i learnt|i understand now) ',
+  );
+  static final RegExp _skipRe = RegExp(
+    r' (?:can i|may i|do i have to|i want to|let me) (?:skip|stop|quit|leave|'
+    r'go back|take a break) ',
+  );
+  static final RegExp _dotsRe = RegExp(
+    r' (one|1|two|2|three|3|1|no) dots? ',
+  );
+
+  /// Which letters carry [n] dots in a position, for "which letter has ...".
+  static String? dotsReply(String q) {
+    if (!(q.contains(' dot ') || q.contains(' dots '))) return null;
+    final Match? m = _dotsRe.firstMatch(q);
+    if (m == null) return null;
+    final String n = m.group(1)!;
+    final bool below = RegExp(r' (?:below|under|beneath|bottom|underneath) ')
+        .hasMatch(q);
+    final bool above =
+        RegExp(r' (?:above|top|over|on top|up) ').hasMatch(q);
+    String? names;
+    if ((n == 'one' || n == '1') && below && !above) {
+      names = 'Bā (ب) and Jīm (ج) have one dot below';
+    } else if ((n == 'two' || n == '2') && below && !above) {
+      names = 'Yā (ي) has two dots below';
+    } else if ((n == 'two' || n == '2') && above && !below) {
+      names = 'Tā (ت) and Qāf (ق) have two dots on top';
+    } else if ((n == 'three' || n == '3') && above && !below) {
+      names = 'Thā (ث) and Shīn (ش) have three dots on top';
+    } else if ((n == 'one' || n == '1') && above && !below) {
+      names = 'Khā (خ), Dhāl (ذ), Zāy (ز), Ghayn (غ), Fā (ف) and Nūn (ن) are '
+          'some of the letters with one dot on top';
+    }
+    if (names == null) return null;
+    return '$names. To see them, open the $_letterMarker and look at each '
+        'letter slowly. Which one would you like to hear about?';
+  }
   static final RegExp _moreRe =
       RegExp(r' (?:tell me more|more|something else|anything else|what else) ');
 
@@ -436,6 +483,34 @@ class OfflineWasiaProvider implements HadiProvider {
     final _Entry first = letters.first;
 
     if (_playRe.hasMatch(q)) return playful;
+    final String? dots = dotsReply(q);
+    if (dots != null) return dots;
+    if (_boatRe.hasMatch(q)) {
+      return 'Bā (ب) looks like a little boat, with one dot beneath it. Open '
+          'the $_letterMarker and start the lesson for Bā to see it. Shall we '
+          'look at it together?';
+    }
+    if (_twoHRe.hasMatch(q)) {
+      return 'Arabic has two different letters for the sound of h. Ḥā (ح) is '
+          'made deep in the middle of the throat, a strong breath. Hā (ه) is '
+          'made at the bottom of the throat, a light easy breath. They look '
+          'different too. Say each name slowly. Which one would you like to '
+          'hear about?';
+    }
+    if (_lastRe.hasMatch(q)) {
+      final _Entry l = letters.last;
+      return 'The last letter is ${_nameOf(l)}. ${l.answer}';
+    }
+    if (_praiseRe.hasMatch(q)) {
+      return 'Ma sha Allah, well done! Every letter you learn is a small '
+          'step you can be proud of. Shall we try the next letter together?';
+    }
+    if (_skipRe.hasMatch(q)) {
+      return 'You can take a break whenever you need one. Small steps are '
+          'best: just one short look at the next part, then rest. Your '
+          'lessons will be here when you come back. Would you like to try '
+          'one small step now?';
+    }
     if (_howAreYouRe.hasMatch(q)) {
       return 'Alhamdulillah, thank you for asking! I am a computer program, '
           'so I do not have feelings like you do, but I am happy to be '
