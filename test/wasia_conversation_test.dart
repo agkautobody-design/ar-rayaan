@@ -19,6 +19,31 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia knows common spellings', () {
+    test('alef, saad, daad, thaa and Arabic names find their letter', () async {
+      final Map<String, String> want = <String, String>{
+        'wat is alef': 'Alif',
+        'WHAT IS BAA': 'Bā',
+        'what is saad': 'Saad',
+        'tell me about daad': 'Daad',
+        'what is thaa': 'Thā',
+        'ما هو حرف الباء': 'Bā',
+        'what is noon': 'Nūn',
+      };
+      for (final MapEntry<String, String> e in want.entries) {
+        final List<String> r = await _talk(<String>[e.key]);
+        expect(r.single, contains(e.value), reason: e.key);
+        expect(r.single, isNot(contains('To tell them apart')), reason: e.key);
+      }
+    });
+
+    test('"ta heavy" is Ṭā alone, not a comparison with Tā', () async {
+      final List<String> r = await _talk(<String>['what is ta heavy']);
+      expect(r.single, contains('Ṭā'));
+      expect(r.single, isNot(contains('To tell them apart')));
+    });
+  });
+
   group('Wasia and a child who wants to play', () {
     test('a game request is met kindly, not with the shelf decline', () async {
       for (final String q in <String>[

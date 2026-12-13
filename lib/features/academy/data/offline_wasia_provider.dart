@@ -53,7 +53,7 @@ class OfflineWasiaProvider implements HadiProvider {
   /// letter cue (see [hasLetterCue]); "letter sin" always works.
   static const Set<String> _ambiguousLetterNames = <String>{
     'ba', 'ta', 'ra', 'fa', 'ya', 'ha', 'sin', 'seen', 'ain', 'jim', 'nun',
-    'shin', 'dal', 'lam',
+    'shin', 'dal', 'lam', 'noon', 'haa', 'faa', 'raa', 'yaa',
   };
 
   /// Words that say the question is about the alphabet.
@@ -252,25 +252,39 @@ class OfflineWasiaProvider implements HadiProvider {
     // tell ba ta and tha apart" is answered for all three, in the order
     // asked, and not only for the longest name.
     final List<MapEntry<int, _Entry>> named = <MapEntry<int, _Entry>>[];
+    final Map<_Entry, String> longest = <_Entry, String>{};
     for (final _Entry e in _knowledge) {
       int score = 0;
       int at = -1;
+      String kw = '';
       for (final String k in e.keywords) {
         if (!cue && isGuardedKeyword(k)) continue;
         if (matches(q, k)) {
           score += k.trim().length;
-          final int pos = q.indexOf(' ${normalise(k).trim()} ');
+          final String nk = normalise(k).trim();
+          final int pos = q.indexOf(' $nk ');
           if (at < 0 || pos < at) at = pos;
+          if (nk.length > kw.length) kw = nk;
         }
       }
       if (score > 0 && e.answer.contains(_letterMarker)) {
         named.add(MapEntry<int, _Entry>(at, e));
+        longest[e] = kw;
       }
       if (score > bestScore) {
         bestScore = score;
         bestAnswer = e.answer;
       }
     }
+    // "ta heavy" names Ṭā only, not Tā as well: drop a letter whose matched
+    // name is just part of another letter's longer matched name.
+    final List<MapEntry<int, _Entry>> all =
+        List<MapEntry<int, _Entry>>.of(named);
+    named.removeWhere((MapEntry<int, _Entry> a) => all.any(
+        (MapEntry<int, _Entry> b) =>
+            !identical(a.value, b.value) &&
+            longest[b.value]!.length > longest[a.value]!.length &&
+            longest[b.value]!.contains(longest[a.value]!)));
     if (named.length >= 2) return compareLetters(named);
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.
@@ -435,115 +449,115 @@ const List<_Entry> _knowledge = <_Entry>[
   // heavy letters). Pending review by a qualified reader; the answer below
   // tells the learner to practise with a teacher.
   // Letter 1 of 28
-  _Entry(<String>['alif', 'letter alif', 'the alif'],
+  _Entry(<String>['alif', 'letter alif', 'the alif', 'alef', 'aleph', 'ا', 'ألف', 'الف', 'الألف'],
     'Alif (ا) — It is a tall, straight line. To say it, open your mouth wide and let a long, open \'aaa\' come out, like when you say \'aah\' for the doctor. Open the Letters school in the Academy and start the lesson for Alif: you will see the letter, practise it and answer a gentle question. Say its name slowly. Alif is the very first letter, so there is none before it.',
   ),
   // Letter 2 of 28
-  _Entry(<String>['ba', 'baa', 'letter ba', 'the ba'],
+  _Entry(<String>['ba', 'baa', 'letter ba', 'the ba', 'ب', 'باء', 'الباء'],
     'Bā (ب) — It is made with both lips together. Open the Letters school in the Academy and start the lesson for Bā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 3 of 28
-  _Entry(<String>['ta', 'taa', 'letter ta', 'the ta'],
+  _Entry(<String>['ta', 'taa', 'letter ta', 'the ta', 'ت', 'تاء', 'التاء'],
     'Tā (ت) — It is made with the tip of the tongue touching the gum just above the upper front teeth. Open the Letters school in the Academy and start the lesson for Tā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 4 of 28
-  _Entry(<String>['tha', 'letter tha', 'the tha'],
+  _Entry(<String>['tha', 'letter tha', 'the tha', 'thaa', 'ث', 'ثاء', 'الثاء'],
     'Thā (ث) — It is made with the tip of the tongue just touching the edge of the upper front teeth. Open the Letters school in the Academy and start the lesson for Thā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 5 of 28
-  _Entry(<String>['jim', 'jeem', 'letter jim', 'the jim'],
+  _Entry(<String>['jim', 'jeem', 'letter jim', 'the jim', 'jiim', 'ج', 'جيم', 'الجيم'],
     'Jīm (ج) — It is made with the middle of the tongue rising to the roof of the mouth. Open the Letters school in the Academy and start the lesson for Jīm: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 6 of 28
-  _Entry(<String>['ha deep', 'deep ha', 'ḥā', 'heavy ha', 'letter ḥā', 'the ḥā'],
+  _Entry(<String>['ha deep', 'deep ha', 'ḥā', 'heavy ha', 'letter ḥā', 'the ḥā', 'haa deep', 'ح', 'حاء', 'الحاء'],
     'Ḥā (ح) — It is made in the middle of the throat. Open the Letters school in the Academy and start the lesson for Ḥā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 7 of 28
-  _Entry(<String>['kha', 'letter kha', 'the kha'],
+  _Entry(<String>['kha', 'letter kha', 'the kha', 'khaa', 'خ', 'خاء', 'الخاء'],
     'Khā (خ) — It is made at the top of the throat, nearest the mouth, and it is a heavy letter. Open the Letters school in the Academy and start the lesson for Khā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 8 of 28
-  _Entry(<String>['dal', 'daal', 'letter dal', 'the dal'],
+  _Entry(<String>['dal', 'daal', 'letter dal', 'the dal', 'د', 'دال', 'الدال'],
     'Dāl (د) — It is made with the tip of the tongue touching the gum above the upper front teeth. Open the Letters school in the Academy and start the lesson for Dāl: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 9 of 28
-  _Entry(<String>['dhal', 'dhaal', 'letter dhal', 'the dhal'],
+  _Entry(<String>['dhal', 'dhaal', 'letter dhal', 'the dhal', 'thal', 'zal', 'ذ', 'ذال', 'الذال'],
     'Dhāl (ذ) — It is made with the tip of the tongue at the edge of the upper front teeth. Open the Letters school in the Academy and start the lesson for Dhāl: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 10 of 28
-  _Entry(<String>['ra', 'letter ra', 'the ra'],
+  _Entry(<String>['ra', 'letter ra', 'the ra', 'raa', 'ر', 'راء', 'الراء'],
     'Rā (ر) — It is made with the tip of the tongue touching the roof of the mouth a little behind the front teeth. Open the Letters school in the Academy and start the lesson for Rā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 11 of 28
-  _Entry(<String>['zay', 'zain', 'letter zay', 'the zay'],
+  _Entry(<String>['zay', 'zain', 'letter zay', 'the zay', 'zayn', 'zai', 'ز', 'زاي', 'الزاي'],
     'Zāy (ز) — It is made with the tip of the tongue near the lower front teeth, with a buzzing sound. Open the Letters school in the Academy and start the lesson for Zāy: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 12 of 28
-  _Entry(<String>['sin', 'seen', 'letter sin', 'the sin'],
+  _Entry(<String>['sin', 'seen', 'letter sin', 'the sin', 'siin', 'س', 'سين', 'السين'],
     'Sīn (س) — It is made with the tip of the tongue near the lower front teeth, with a hissing breath. Open the Letters school in the Academy and start the lesson for Sīn: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 13 of 28
-  _Entry(<String>['shin', 'sheen', 'letter shin', 'the shin'],
+  _Entry(<String>['shin', 'sheen', 'letter shin', 'the shin', 'shiin', 'ش', 'شين', 'الشين'],
     'Shīn (ش) — It is made with the middle of the tongue against the roof of the mouth, the breath spreading out. Open the Letters school in the Academy and start the lesson for Shīn: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 14 of 28
-  _Entry(<String>['sad heavy', 'heavy sad', 'ṣad', 'suad', 'letter ṣad', 'the ṣad'],
-    'Ṣād (ص) — It is a heavy letter: the back of the tongue rises towards the roof of the mouth, so the sound is full. Open the Letters school in the Academy and start the lesson for Ṣād: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
+  _Entry(<String>['sad heavy', 'heavy sad', 'ṣad', 'suad', 'letter ṣad', 'the ṣad', 'saad', 'saud', 'ص', 'صاد', 'الصاد'],
+    'Saad (ص) — It is a heavy letter: the back of the tongue rises towards the roof of the mouth, so the sound is full. Open the Letters school in the Academy and start the lesson for Saad: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 15 of 28
-  _Entry(<String>['dad heavy', 'heavy dad', 'ḍad', 'duad', 'letter ḍad', 'the ḍad'],
-    'Ḍād (ض) — It is a heavy letter, made with the side of the tongue against the upper molars. Open the Letters school in the Academy and start the lesson for Ḍād: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
+  _Entry(<String>['dad heavy', 'heavy dad', 'ḍad', 'duad', 'letter ḍad', 'the ḍad', 'daad', 'dhad', 'ض', 'ضاد', 'الضاد'],
+    'Daad (ض) — It is a heavy letter, made with the side of the tongue against the upper molars. Open the Letters school in the Academy and start the lesson for Daad: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 16 of 28
-  _Entry(<String>['ta heavy', 'heavy ta', 'ṭa', 'toa', 'letter ṭa', 'the ṭa'],
+  _Entry(<String>['ta heavy', 'heavy ta', 'ṭa', 'toa', 'letter ṭa', 'the ṭa', 'taa heavy', 'heavy taa', 'ط', 'طاء', 'الطاء'],
     'Ṭā (ط) — It is a heavy letter: the tongue tip touches where Tā does, but the tongue rises and the sound is full. Open the Letters school in the Academy and start the lesson for Ṭā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 17 of 28
-  _Entry(<String>['za heavy', 'dha heavy', 'ẓa', 'zoha', 'letter ẓa', 'the ẓa'],
+  _Entry(<String>['za heavy', 'dha heavy', 'ẓa', 'zoha', 'letter ẓa', 'the ẓa', 'zaa heavy', 'dhaa heavy', 'ظ', 'ظاء', 'الظاء'],
     'Ẓā (ظ) — It is a heavy letter: the tongue tip is at the edge of the upper front teeth and the tongue rises. Open the Letters school in the Academy and start the lesson for Ẓā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 18 of 28
-  _Entry(<String>['ayn', 'ain', 'letter ayn', 'the ayn'],
+  _Entry(<String>['ayn', 'ain', 'letter ayn', 'the ayn', 'aeen', 'ع', 'عين', 'العين'],
     'ʿAyn (ع) — It is made in the middle of the throat. Open the Letters school in the Academy and start the lesson for ʿAyn: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 19 of 28
-  _Entry(<String>['ghayn', 'ghain', 'letter ghayn', 'the ghayn'],
+  _Entry(<String>['ghayn', 'ghain', 'letter ghayn', 'the ghayn', 'gayn', 'غ', 'غين', 'الغين'],
     'Ghayn (غ) — It is made at the top of the throat, nearest the mouth, and it is a heavy letter. Open the Letters school in the Academy and start the lesson for Ghayn: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 20 of 28
-  _Entry(<String>['fa', 'letter fa', 'the fa'],
+  _Entry(<String>['fa', 'letter fa', 'the fa', 'faa', 'ف', 'فاء', 'الفاء'],
     'Fā (ف) — It is made with the upper front teeth touching the inside of the lower lip. Open the Letters school in the Academy and start the lesson for Fā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 21 of 28
-  _Entry(<String>['qaf', 'letter qaf', 'the qaf'],
+  _Entry(<String>['qaf', 'letter qaf', 'the qaf', 'qaaf', 'ق', 'قاف', 'القاف'],
     'Qāf (ق) — It is a heavy letter, made at the very back of the tongue against the soft palate. Open the Letters school in the Academy and start the lesson for Qāf: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 22 of 28
-  _Entry(<String>['kaf', 'letter kaf', 'the kaf'],
+  _Entry(<String>['kaf', 'letter kaf', 'the kaf', 'kaaf', 'ك', 'كاف', 'الكاف'],
     'Kāf (ك) — It is made with the back of the tongue, a little further forward than Qāf. Open the Letters school in the Academy and start the lesson for Kāf: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 23 of 28
-  _Entry(<String>['lam', 'laam', 'letter lam', 'the lam'],
+  _Entry(<String>['lam', 'laam', 'letter lam', 'the lam', 'ل', 'لام', 'اللام'],
     'Lām (ل) — It is made with the edge of the tongue against the gum above the upper front teeth. Open the Letters school in the Academy and start the lesson for Lām: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 24 of 28
-  _Entry(<String>['mim', 'meem', 'letter mim', 'the mim'],
+  _Entry(<String>['mim', 'meem', 'letter mim', 'the mim', 'miim', 'م', 'ميم', 'الميم'],
     'Mīm (م) — It is made with both lips together, with a hum through the nose. Open the Letters school in the Academy and start the lesson for Mīm: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 25 of 28
-  _Entry(<String>['nun', 'letter nun', 'the nun'],
+  _Entry(<String>['nun', 'letter nun', 'the nun', 'noon', 'ن', 'نون', 'النون'],
     'Nūn (ن) — It is made with the tip of the tongue touching the gum above the upper front teeth, with a hum through the nose. Open the Letters school in the Academy and start the lesson for Nūn: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 26 of 28
-  _Entry(<String>['ha light', 'light ha', 'soft ha', 'hā'],
+  _Entry(<String>['ha light', 'light ha', 'soft ha', 'hā', 'haa light', 'ه', 'هاء', 'الهاء'],
     'Hā (ه) — It is made at the bottom of the throat, a light easy breath. Open the Letters school in the Academy and start the lesson for Hā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 27 of 28
-  _Entry(<String>['waw', 'waww', 'letter waw', 'the waw'],
+  _Entry(<String>['waw', 'waww', 'letter waw', 'the waw', 'waaw', 'و', 'واو', 'الواو'],
     'Wāw (و) — It is made by rounding the lips. Open the Letters school in the Academy and start the lesson for Wāw: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
   // Letter 28 of 28
-  _Entry(<String>['ya', 'letter ya', 'the ya'],
+  _Entry(<String>['ya', 'letter ya', 'the ya', 'yaa', 'ي', 'ياء', 'الياء'],
     'Yā (ي) — It is made with the middle of the tongue rising towards the roof of the mouth. Open the Letters school in the Academy and start the lesson for Yā: you will see the letter, practise it and answer a gentle question. Say its name slowly. Which letter did you learn just before this one?',
   ),
 
