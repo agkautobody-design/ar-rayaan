@@ -483,17 +483,17 @@
     },
     {
      "id": "letters-14",
-     "title": "Lesson 14: Sad — ص",
+     "title": "Lesson 14: Saad — ص",
      "arabic": "ص",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Sad (ص). A heavy 's': the back of the tongue rises towards the roof of the mouth, so the sound is full. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Saad (ص). A heavy 's': the back of the tongue rises towards the roof of the mouth, so the sound is full. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ص",
-       "translit": "Sad",
+       "translit": "Saad",
        "note": "You will see ص in words like صَدَقَة (sadaqah), which means charity."
       },
       {
@@ -509,7 +509,7 @@
         "ن"
        ],
        "answer": 1,
-       "why": "Today was Sad — ص. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Saad — ص. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -526,17 +526,17 @@
    "lessons": [
     {
      "id": "letters-15",
-     "title": "Lesson 15: Dad — ض",
+     "title": "Lesson 15: Daad — ض",
      "arabic": "ض",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Dad (ض). The famous deep Arabic sound. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Daad (ض). The famous deep Arabic sound. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ض",
-       "translit": "Dad",
+       "translit": "Daad",
        "note": "You will see ض in words like ضَيْف (dayf), which means guest."
       },
       {
@@ -552,7 +552,7 @@
         "ض"
        ],
        "answer": 2,
-       "why": "Today was Dad — ض. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Daad — ض. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -1214,14 +1214,14 @@
      "why": "Sheen is ش — as in شَمْس."
     },
     {
-     "q": "Which letter is Sad?",
+     "q": "Which letter is Saad?",
      "options": [
       "ص",
       "ض",
       "ه"
      ],
      "answer": 0,
-     "why": "Sad is ص — as in صَدَقَة."
+     "why": "Saad is ص — as in صَدَقَة."
     },
     {
      "q": "The word دِين begins with which letter?",
@@ -1262,14 +1262,14 @@
    "pass": 7,
    "questions": [
     {
-     "q": "Which letter is Dad?",
+     "q": "Which letter is Daad?",
      "options": [
       "ط",
       "و",
       "ض"
      ],
      "answer": 2,
-     "why": "Dad is ض — as in ضَيْف."
+     "why": "Daad is ض — as in ضَيْف."
     },
     {
      "q": "Which letter is Ta (deep)?",
@@ -1339,7 +1339,7 @@
       "ا"
      ],
      "answer": 0,
-     "why": "ضَيْف opens with ض (Dad)."
+     "why": "ضَيْف opens with ض (Daad)."
     },
     {
      "q": "The word طَهْ begins with which letter?",
