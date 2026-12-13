@@ -8,6 +8,7 @@ import 'package:ar_rayaan/features/noor/application/noor_providers.dart';
 import 'package:ar_rayaan/features/noor/data/bundled_noor_repository.dart';
 import 'package:ar_rayaan/features/noor/domain/noor_entry.dart';
 import 'package:ar_rayaan/features/noor/presentation/noor_screen.dart';
+import 'package:ar_rayaan/features/noor/presentation/reflections_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,6 +95,97 @@ void main() {
       expect(state.length, 50);
       expect(state.first, 'reflection 55');
       expect(state.last, 'reflection 6');
+    });
+  });
+
+  group('reflection dates, sources and editing', () {
+    Future<ProviderContainer> fresh([Map<String, Object>? seed]) async {
+      SharedPreferences.setMockInitialValues(seed ?? <String, Object>{});
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final ProviderContainer c = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    test('keeps the date and source with each reflection, across containers',
+        () async {
+      final ProviderContainer c = await fresh();
+      final NoorReflectionsController ctrl =
+          c.read(noorReflectionsProvider.notifier);
+      await ctrl.add(
+        'light',
+        meta: ReflectionMeta(
+          at: DateTime(2026, 12, 13, 9),
+          source: "Qur'an 13:28",
+          prompt: 'What calms your heart?',
+        ),
+      );
+      expect(ctrl.metaAt(0)!.source, "Qur'an 13:28");
+      final ProviderContainer c2 = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(
+            c.read(sharedPreferencesProvider),
+          ),
+        ],
+      );
+      addTearDown(c2.dispose);
+      expect(c2.read(noorReflectionsProvider), <String>['light']);
+      final ReflectionMeta m =
+          c2.read(noorReflectionsProvider.notifier).metaAt(0)!;
+      expect(m.at, DateTime(2026, 12, 13, 9));
+      expect(m.prompt, 'What calms your heart?');
+    });
+
+    test('older reflections with no dates still load', () async {
+      final ProviderContainer c = await fresh(<String, Object>{
+        'ar.noor.reflections': jsonEncode(<String>['old one', 'older']),
+      });
+      expect(c.read(noorReflectionsProvider), <String>['old one', 'older']);
+      expect(c.read(noorReflectionsProvider.notifier).metaAt(0), isNull);
+      // A new one goes in front and the old ones keep their (empty) meta.
+      await c.read(noorReflectionsProvider.notifier).add('new');
+      expect(c.read(noorReflectionsProvider).first, 'new');
+      expect(c.read(noorReflectionsProvider.notifier).metaAt(1), isNull);
+    });
+
+    test('update changes the text, keeps the date, ignores blanks', () async {
+      final ProviderContainer c = await fresh();
+      final NoorReflectionsController ctrl =
+          c.read(noorReflectionsProvider.notifier);
+      final DateTime t = DateTime(2026, 12, 1);
+      await ctrl.add('a', meta: ReflectionMeta(at: t));
+      await ctrl.add('b', meta: ReflectionMeta(at: DateTime(2026, 12, 2)));
+      await ctrl.update(1, '  a, rewritten ');
+      await ctrl.update(0, '   ');
+      await ctrl.update(9, 'nope');
+      expect(c.read(noorReflectionsProvider), <String>['b', 'a, rewritten']);
+      expect(ctrl.metaAt(1)!.at, t);
+    });
+
+    test('deleting one keeps the other dates lined up', () async {
+      final ProviderContainer c = await fresh();
+      final NoorReflectionsController ctrl =
+          c.read(noorReflectionsProvider.notifier);
+      await ctrl.add('x', meta: ReflectionMeta(at: DateTime(2026, 1, 1)));
+      await ctrl.add('y', meta: ReflectionMeta(at: DateTime(2026, 2, 1)));
+      await ctrl.add('z', meta: ReflectionMeta(at: DateTime(2026, 3, 1)));
+      await ctrl.removeAt(1);
+      expect(c.read(noorReflectionsProvider), <String>['z', 'x']);
+      expect(ctrl.metaAt(0)!.at, DateTime(2026, 3, 1));
+      expect(ctrl.metaAt(1)!.at, DateTime(2026, 1, 1));
+    });
+
+    test('date labels', () {
+      final DateTime now = DateTime(2026, 12, 13, 18);
+      expect(reflectionDateLabel(null, now), '');
+      expect(reflectionDateLabel(DateTime(2026, 12, 13, 1), now), 'Today');
+      expect(reflectionDateLabel(DateTime(2026, 12, 12, 23), now), 'Yesterday');
+      expect(
+        reflectionDateLabel(DateTime(2026, 12, 6), now),
+        'Sun 6 Dec 2026',
+      );
     });
   });
 

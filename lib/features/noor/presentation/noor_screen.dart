@@ -20,9 +20,9 @@ import '../../share/application/share_service.dart';
 import '../../share/presentation/share_actions.dart';
 import '../application/noor_providers.dart';
 import '../domain/noor_entry.dart';
+import 'reflection_editor.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
 import '../../../app/theme/widgets/focus_safe_semantics.dart';
-import '../../../app/theme/widgets/named_sheet.dart';
 
 /// Screen 7 · Today's NOOR — daily ayah/hadith + reflection.
 ///
@@ -64,99 +64,21 @@ class _NoorScreenState extends ConsumerState<NoorScreen>
   }
 
   Future<void> _openReflectionSheet() async {
-    final TextEditingController controller = TextEditingController();
-    final ValueNotifier<String?> emptyHint = ValueNotifier<String?>(null);
-    final String? saved = await showNamedSheet<String>(
-      label: 'Your reflection',
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
-          ),
-          child: GlassCard(
-            strong: true,
-            borderRadius: 24,
-            margin: const EdgeInsets.all(12),
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Your Reflection',
-                        style: AppText.titleMedium,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Close',
-                      onPressed: () => Navigator.of(sheetContext).pop(),
-                      icon: Icon(
-                        Icons.close,
-                        size: 20,
-                        color: AppColors.sand.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                ValueListenableBuilder<String?>(
-                  valueListenable: emptyHint,
-                  builder: (BuildContext _, String? hint, Widget? _) =>
-                      Semantics(label: 'What did this NOOR stir in your heart?', child: TextField(
-                  controller: controller,
-                  autofocus: true,
-                  maxLines: 4,
-                  style: AppText.body,
-                  onChanged: (_) => emptyHint.value = null,
-                  decoration: InputDecoration(
-                    errorText: hint,
-                    hintText: 'What did this NOOR stir in your heart?',
-                    hintStyle: AppText.bodyMuted.copyWith(
-                      color: AppColors.textFaint,
-                    ),
-                    filled: true,
-                    fillColor: AppColors.night.withValues(alpha: 0.5),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: AppColors.gold.withValues(alpha: 0.2),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: AppColors.gold.withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ),
-                  )),
-                ),
-                const SizedBox(height: 12),
-                GoldButton(
-                  label: 'Save Reflection',
-                  onPressed: () {
-                    final String text = controller.text.trim();
-                    if (text.isEmpty) {
-                      emptyHint.value = 'Write a few words first';
-                      return;
-                    }
-                    Navigator.of(sheetContext).pop(text);
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    final NoorEntry? entry = ref.read(todayNoorProvider).valueOrNull;
+    final String? saved = await showReflectionEditor(
+      context,
+      about: entry?.source,
+      prompt: entry?.prompt ?? 'What did this NOOR stir in your heart?',
     );
     if (saved != null && saved.isNotEmpty) {
-      await ref.read(noorReflectionsProvider.notifier).add(saved);
+      await ref.read(noorReflectionsProvider.notifier).add(
+        saved,
+        meta: ReflectionMeta(
+          at: DateTime.now(),
+          source: entry?.source,
+          prompt: entry?.prompt,
+        ),
+      );
     }
   }
 
