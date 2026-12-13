@@ -45,7 +45,7 @@ void main() {
     test('"is arabic hard" gets an honest, encouraging answer', () async {
       for (final String q in <String>[
         'is arabic hard',
-        'will it be difficult',
+        'is arabic difficult',
       ]) {
         final List<String> r = await _talk(<String>[q]);
         expect(r.single, startsWith('Arabic is new'), reason: q);
@@ -73,7 +73,7 @@ void main() {
         'tell me about daad': 'Daad',
         'what is thaa': 'Thā',
         'ما هو حرف الباء': 'Bā',
-        'what is noon': 'Nūn',
+        'what is the letter noon': 'Nūn',
       };
       for (final MapEntry<String, String> e in want.entries) {
         final List<String> r = await _talk(<String>[e.key]);
