@@ -56,6 +56,15 @@ class OfflineWasiaProvider implements HadiProvider {
     'shin', 'dal', 'lam', 'noon', 'haa', 'faa', 'raa', 'yaa',
   };
 
+  /// Phrasings a child uses to ask about one thing by name: "tell me about
+  /// ba", "what is ta", "how do I say sin". Enough to treat a guarded letter
+  /// name as a letter ("is it a sin to be late" matches none of these).
+  static final RegExp _askingAboutRe = RegExp(
+    r' (?:tell me about|teach me|show me|explain|what is|what s|whats|'
+    r'who is|how do (?:i|you) (?:say|read|write|pronounce|spell)|'
+    r'how to (?:say|read|write|pronounce)) ',
+  );
+
   /// Words that say the question is about the alphabet.
   static const List<String> _letterCues = <String>[
     'letter', 'letters', 'harf', 'huruf', 'alphabet', 'arabic', 'pronounce',
@@ -71,7 +80,7 @@ class OfflineWasiaProvider implements HadiProvider {
     for (final String c in _letterCues) {
       if (normalisedQuestion.contains(' $c ')) return true;
     }
-    return false;
+    return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
   static final RegExp _compareRe = RegExp(
@@ -403,6 +412,20 @@ class OfflineWasiaProvider implements HadiProvider {
   static final RegExp _firstRe =
       RegExp(r' (?:first letter|the first one|very first) ');
   static final RegExp _howManyRe = RegExp(r' how many letters ');
+  static final RegExp _beforeRe = RegExp(
+    r' (?:what|which) (?:letter |one )?(?:comes|came|is|was) before | '
+    r'(?:the )?(?:one|letter) before | previous letter | letter before ',
+  );
+  static final RegExp _rememberRe = RegExp(
+    r' (?:how (?:do|can|should) i|help me|tips (?:to|for)|ways to|'
+    r'what is the best way to) (?:remember|memorise|memorize|learn|'
+    r'not forget|practise|practice) ',
+  );
+  static final RegExp _complimentRe = RegExp(
+    r' (?:you are|youre|you re|ur) (?:so |very |really )?(?:the )?'
+    r'(?:best|great|nice|kind|smart|clever|amazing|good|helpful|awesome) | '
+    r'i love you | i like you | i like learning ',
+  );
   static final RegExp _lastRe = RegExp(r' (?:last|final|very last) letter ');
   static final RegExp _twoHRe = RegExp(
     r' (?:two|2) (?:kinds|types|ways|different) (?:of )?(?:h|ha|haa)\b|'
@@ -497,6 +520,32 @@ class OfflineWasiaProvider implements HadiProvider {
           'made at the bottom of the throat, a light easy breath. They look '
           'different too. Say each name slowly. Which one would you like to '
           'hear about?';
+    }
+    if (_beforeRe.hasMatch(q)) {
+      if (last == null) {
+        return 'Which letter do you mean? Type its name, for example Alif '
+            'or Baa, and I will tell you the one before it.';
+      }
+      final int at = letters.indexOf(last);
+      if (at <= 0) {
+        return '${_nameOf(last)} is the very first letter, so there is none '
+            'before it. Shall we meet the next one?';
+      }
+      final _Entry prev = letters[at - 1];
+      return 'The letter before ${_nameOf(last)} is ${_nameOf(prev)}. '
+          '${prev.answer}';
+    }
+    if (_rememberRe.hasMatch(q)) {
+      return 'Here is a gentle way: learn one letter a day, say its name '
+          'out loud, trace it in the air with your finger, then look for it '
+          'on a sign or a book at home. Come back to old letters for a '
+          'minute each day. Small and often beats long and rare. Which '
+          'letter shall we practise now?';
+    }
+    if (_complimentRe.hasMatch(q)) {
+      return 'That is very kind of you, thank you! I am a computer program, '
+          'but I am glad learning with you feels good. You are doing well. '
+          'Shall we try the next letter?';
     }
     if (_lastRe.hasMatch(q)) {
       final _Entry l = letters.last;
