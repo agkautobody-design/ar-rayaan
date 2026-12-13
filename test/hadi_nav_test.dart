@@ -58,6 +58,56 @@ void main() {
       expect(HadiTokens.routeOf('no token here'), isNull);
     });
 
+    test('a how-to question opens the guide the app has for it', () {
+      const String wudu = '/huda/guide?id=huda-wudu';
+      expect(
+          HadiTokens.autoOpenFor('How do I make wudu?', <String>[wudu],
+              plain: true),
+          wudu);
+      expect(
+          HadiTokens.autoOpenFor('Take me to prayer times', <String>['/prayer'],
+              plain: true),
+          '/prayer');
+    });
+
+    test('nothing opens on its own for support, distress or refusals', () {
+      const String wudu = '/huda/guide?id=huda-wudu';
+      expect(
+          HadiTokens.autoOpenFor('How do I make wudu?', <String>[wudu],
+              plain: false),
+          isNull);
+      expect(
+          HadiTokens.autoOpenFor('How do I cope with anxiety?',
+              <String>['/sakina'],
+              plain: true),
+          isNull);
+      expect(
+          HadiTokens.autoOpenFor('How do I cope with illness?',
+              <String>['/huda/guide?id=huda-illness'],
+              plain: true),
+          isNull);
+    });
+
+    test('an explain-it question that mentions how does not open anything',
+        () {
+      expect(
+          HadiTokens.autoOpenFor(
+              'What is Ramadan and how does fasting work?',
+              <String>['/huda/guide?id=huda-fasting'],
+              plain: true),
+          isNull);
+    });
+
+    test('a plain statement or a ruling question does not open anything', () {
+      const String wudu = '/huda/guide?id=huda-wudu';
+      expect(
+          HadiTokens.autoOpenFor('What breaks wudu?', <String>[wudu],
+              plain: true),
+          isNull);
+      expect(HadiTokens.autoOpenFor('How do I make wudu?', <String>[],
+          plain: true), isNull);
+    });
+
     test('routesOf keeps order, drops repeats and strangers, and caps at two',
         () {
       expect(

@@ -23,6 +23,7 @@ class HadiMessage {
     this.helpScope,
     this.checkin = false,
     this.trust,
+    this.autoOpen,
   });
 
   final bool fromHadi;
@@ -51,6 +52,12 @@ class HadiMessage {
   /// Screens this reply offers, as app routes. The screen shows each as an
   /// "Open …" button under the reply; the app never moves on its own.
   final List<String> routes;
+
+  /// A screen the app opens by itself when this reply arrives: the guide or
+  /// page that teaches what the person just asked how to do. Set only for a
+  /// how-to or "take me" question with a plain answer, never for support,
+  /// distress or refusals. The button stays under the reply too.
+  final String? autoOpen;
 
   /// True for a line shown for this visit only (for example "Welcome
   /// back"). It is never saved and never sent to a live provider.
