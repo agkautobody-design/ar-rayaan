@@ -40,19 +40,22 @@ class _SilentTts implements TtsEngine {
   Future<void> stop() async {}
 }
 
-/// A voice that keeps saying the first line until released.
+/// A voice that keeps saying a line until stop() interrupts it.
 class _HeldVoice implements RecitalVoice {
-  final Completer<void> hold = Completer<void>();
+  Completer<void>? _hold;
 
   @override
   Future<bool> speak(String text, {required String lang, required double rate}) async {
-    await hold.future;
+    _hold = Completer<void>();
+    await _hold!.future;
     return true;
   }
 
   @override
   Future<void> stop() async {
-    if (!hold.isCompleted) hold.complete();
+    final Completer<void>? h = _hold;
+    _hold = null;
+    if (h != null && !h.isCompleted) h.complete();
   }
 }
 
