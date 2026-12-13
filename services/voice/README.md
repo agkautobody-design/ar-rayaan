@@ -17,7 +17,7 @@ The relay keeps it secret and speaks on the app's behalf.
    · `ELEVENLABS_API_KEY` = your ElevenLabs key (required; unset = 503)
    · `TTS_ORIGIN` = `https://ar-rayaan.onrender.com`
    · `HADI_VOICE_ID`, `WASIA_VOICE_ID` = optional ElevenLabs voice ids
-     (defaults: George for Hadi, Sarah for Wasia)
+     (defaults: Eric for Hadi, Sarah for Wasia)
    · `RATE_PER_MINUTE` = optional, default 20 per address
 4. Check `https://<relay>.onrender.com/health` answers `{"ok":true,"ready":true}`.
 5. Build flag for the app: `--dart-define=AR_VOICE_URL=https://<relay>.onrender.com`
