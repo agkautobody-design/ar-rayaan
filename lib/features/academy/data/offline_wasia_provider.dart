@@ -62,7 +62,10 @@ class OfflineWasiaProvider implements HadiProvider {
   static final RegExp _askingAboutRe = RegExp(
     r' (?:tell me about|teach me|show me|explain|what is|what s|whats|'
     r'who is|how do (?:i|you) (?:say|read|write|pronounce|spell)|'
-    r'how to (?:say|read|write|pronounce)) ',
+    r'how to (?:say|read|write|pronounce)) (?:the )?'
+    r'(?:ba|baa|ta|taa|tha|thaa|jim|jeem|sin|seen|noon|nun|ra|zay|dal|dhal|'
+    r'ha|kha|ain|ayn|ghain|ghayn|fa|qaf|kaf|lam|mim|meem|waw|ya|yaa|alif|'
+    r'alef|sad|saad|dad|daad|ta|za|zaa|hamza|hamzah)(?: letter)?\s*$',
   );
 
   /// Words that say the question is about the alphabet.
