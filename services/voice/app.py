@@ -20,6 +20,7 @@ Env (set in Render, never in git):
 """
 import hashlib
 import os
+import re
 import time
 from collections import OrderedDict, defaultdict, deque
 
@@ -143,6 +144,19 @@ def speak_options():
     return ("", 204)
 
 
+# English voices misread some Arabic names ("Alif" comes out "aleef"). Respell
+# them for the English voice only; the text the person sees is untouched.
+RESPELL = [(re.compile(r"\bAlif\b", re.I), "Ah-lif")]
+
+
+def _respell(text, lang):
+    if lang != "en":
+        return text
+    for pattern, spoken in RESPELL:
+        text = pattern.sub(spoken, text)
+    return text
+
+
 @app.post("/speak")
 def speak():
     origin = request.headers.get("Origin")
@@ -182,7 +196,7 @@ def speak():
                     "Accept": "audio/mpeg",
                 },
                 json={
-                    "text": text,
+                    "text": _respell(text, lang),
                     "model_id": MODEL_ID,
                     "voice_settings": VOICE_SETTINGS[role],
                 },
