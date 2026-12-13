@@ -141,7 +141,7 @@ class RecitalState {
   );
 }
 
-class NaatRecital extends AutoDisposeNotifier<RecitalState> {
+class NaatRecital extends Notifier<RecitalState> {
   late RecitalVoice _voice;
   List<String> _lines = const <String>[];
   String _lang = 'ar';
@@ -202,6 +202,13 @@ class NaatRecital extends AutoDisposeNotifier<RecitalState> {
 
   Future<void> resume() => _run(state.index < 0 ? 0 : state.index);
 
+  /// Stops and forgets the place (used by the floating stop button).
+  Future<void> stop() async {
+    _gen++;
+    state = RecitalState(slow: state.slow);
+    await _voice.stop();
+  }
+
   Future<void> next() => _run((state.index < 0 ? 0 : state.index + 1));
 
   Future<void> previous() => _run((state.index <= 0 ? 0 : state.index - 1));
@@ -209,6 +216,7 @@ class NaatRecital extends AutoDisposeNotifier<RecitalState> {
   void toggleSlow() => state = state.copyWith(slow: !state.slow);
 }
 
-final AutoDisposeNotifierProvider<NaatRecital, RecitalState>
-naatRecitalProvider =
-    NotifierProvider.autoDispose<NaatRecital, RecitalState>(NaatRecital.new);
+/// Kept alive on purpose: the reading carries on when the person leaves the
+/// screen, and the floating "now playing" chip can pause or stop it.
+final NotifierProvider<NaatRecital, RecitalState> naatRecitalProvider =
+    NotifierProvider<NaatRecital, RecitalState>(NaatRecital.new);
