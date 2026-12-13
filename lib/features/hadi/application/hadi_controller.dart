@@ -335,9 +335,12 @@ abstract final class HadiTokens {
     return out;
   }
 
+  // Only when the question BEGINS as a how-to or a take-me request. "What is
+  // Ramadan and how does fasting work?" is a request to explain, not to go.
   static final RegExp _howTo = RegExp(
-      r'\b(how (do|can|should|to|does)|teach me|show me|steps? (to|for)|'
-      r'learn|take me|go to|open|where (is|can i|do i)|find the)\b');
+      r'^\s*(?:(?:please|hadi|hi|salaam|assalamu alaikum)[ ,]+)*'
+      r'(?:how (?:do|can|should) (?:i|we|you)|how to|teach me|show me|'
+      r'take me|go to|open|where (?:is|can i|do i)|find the)\b');
 
   /// Places that are never opened on their own: support and comfort screens
   /// are the person's choice.

@@ -88,6 +88,16 @@ void main() {
           isNull);
     });
 
+    test('an explain-it question that mentions how does not open anything',
+        () {
+      expect(
+          HadiTokens.autoOpenFor(
+              'What is Ramadan and how does fasting work?',
+              <String>['/huda/guide?id=huda-fasting'],
+              plain: true),
+          isNull);
+    });
+
     test('a plain statement or a ruling question does not open anything', () {
       const String wudu = '/huda/guide?id=huda-wudu';
       expect(
