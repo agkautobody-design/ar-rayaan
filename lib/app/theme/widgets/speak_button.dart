@@ -22,11 +22,17 @@ class SpeakButton extends ConsumerWidget {
     super.key,
     this.profile = VoiceProfile.neutral,
     this.natural = true,
+    this.arabicNatural = false,
   });
 
   /// Whether the natural (online) voice may read this. Pass false for words
   /// that must stay on the device, such as a child's conversation with Wasia.
   final bool natural;
+
+  /// Whether Arabic words in [text] may use the natural voice too (lessons and
+  /// the guides' replies). The Qur'an is never read by an AI voice, so the
+  /// default keeps Arabic on the device's Arabic voice.
+  final bool arabicNatural;
 
   /// Whose voice reads this: Hādi (a man), Wasia (a gentle woman) or neutral.
   final VoiceProfile profile;
@@ -46,7 +52,10 @@ class SpeakButton extends ConsumerWidget {
       if (speech.isSpeaking) {
         speech.stop();
       } else {
-        speech.speak(text, profile: profile, natural: natural);
+        speech.speak(text,
+            profile: profile,
+            natural: natural,
+            arabicNatural: arabicNatural);
       }
     }
     final Widget circle = Container(
