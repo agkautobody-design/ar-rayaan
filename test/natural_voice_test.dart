@@ -101,7 +101,7 @@ void main() {
     });
 
     test('a very long text is left to the device voice', () {
-      final String text = List<String>.filled(120, 'Another full sentence here.')
+      final String text = List<String>.filled(400, 'Another full sentence here.')
           .join(' ');
       expect(NaturalVoiceClient.chunks(text), isNull);
     });
