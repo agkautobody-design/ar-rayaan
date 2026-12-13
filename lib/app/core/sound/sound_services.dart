@@ -462,36 +462,42 @@ class SpeechService {
   /// conversation) passes `natural: false`.
   Future<void> speak(String text,
       {VoiceProfile profile = VoiceProfile.neutral,
-      bool natural = true}) async {
+      bool natural = true,
+      bool arabicNatural = false}) async {
     final String t = clean(text);
     if (t.isEmpty) return;
     final int gen = ++_gen;
-    String rest = t;
-    if (natural && naturalAvailable) {
-      _busy = true;
-      try {
-        rest = await _speakNatural(t, profile, gen) ?? '';
-      } catch (_) {
-        rest = t;
-      }
-      if (rest.isEmpty || gen != _gen) {
-        if (gen == _gen) _busy = false;
-        return;
-      }
-    }
+    // Arabic stretches go to an Arabic device voice; only the English runs may
+    // go to the natural voice. Lessons mix the two ("Alif (ا) is a door"), so
+    // the English around the Arabic still sounds natural.
+    List<SpeechRun> runs = book.readArabic
+        ? SpeechRuns.split(t)
+        : <SpeechRun>[SpeechRun(t, false)];
+    if (runs.isEmpty) runs = <SpeechRun>[SpeechRun(t, false)];
+    bool stopped = false;
     try {
-      final FlutterTts tts = _engine;
-      await tts.awaitSpeakCompletion(true);
-      if (_busy) await tts.stop();
-      _busy = true;
-      final List<SpeechRun> runs = book.readArabic
-          ? SpeechRuns.split(rest)
-          : <SpeechRun>[SpeechRun(rest, false)];
       for (final SpeechRun r in runs) {
         if (gen != _gen) break;
+        String rest = r.text;
+        if ((!r.arabic || arabicNatural) && natural && naturalAvailable) {
+          _busy = true;
+          try {
+            rest = await _speakNatural(r.text, profile, gen, arabic: r.arabic) ?? '';
+          } catch (_) {
+            rest = r.text;
+          }
+          if (rest.isEmpty || gen != _gen) continue;
+        }
+        final FlutterTts tts = _engine;
+        await tts.awaitSpeakCompletion(true);
+        if (!stopped) {
+          if (_busy) await tts.stop();
+          stopped = true;
+        }
+        _busy = true;
         final bool ok = await book.apply(tts, profile, arabic: r.arabic);
         if (!ok || gen != _gen) continue;
-        await tts.speak(r.text);
+        await tts.speak(rest);
       }
     } catch (_) {
       // No voice engine here: stay quiet rather than fail.
@@ -503,19 +509,23 @@ class SpeechService {
   /// Reads [t] with the relay. Returns what is left for the device voice to
   /// read: nothing when all of it was spoken (or it was stopped), the whole
   /// text or the unread tail when the relay could not be used.
-  Future<String?> _speakNatural(String t, VoiceProfile profile, int gen) async {
+  Future<String?> _speakNatural(String t, VoiceProfile profile, int gen,
+      {bool arabic = false}) async {
     final NaturalVoiceClient? relay = naturalVoice;
-    if (relay == null || !NaturalVoiceClient.eligible(t, profile)) return t;
+    if (relay == null ||
+        !NaturalVoiceClient.eligible(t, profile, allowArabic: arabic)) {
+      return t;
+    }
     final List<String>? parts = NaturalVoiceClient.chunks(t);
     if (parts == null || parts.isEmpty) return t;
     final NaturalAudioSink sink = _sink ??= _PlayerSink();
-    Future<Uint8List?> next = relay.fetch(profile, parts.first);
+    Future<Uint8List?> next = relay.fetch(profile, parts.first, arabic: arabic);
     for (int i = 0; i < parts.length; i++) {
       final Uint8List? bytes = await next;
       if (gen != _gen) return null;
       if (bytes == null) return parts.sublist(i).join(' ');
       // The next chunk is fetched while this one plays.
-      if (i + 1 < parts.length) next = relay.fetch(profile, parts[i + 1]);
+      if (i + 1 < parts.length) next = relay.fetch(profile, parts[i + 1], arabic: arabic);
       final bool ok = await sink.play(bytes);
       if (gen != _gen) return null;
       if (!ok) return parts.sublist(i).join(' ');

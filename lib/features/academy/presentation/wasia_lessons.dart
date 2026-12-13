@@ -422,6 +422,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                         Expanded(child: Text('WASIA \u00b7 YOUR TEACHER', style: AppText.eyebrow)),
                         SpeakButton(
                           profile: VoiceProfile.wasia,
+                          arabicNatural: true,
                           text: current.text ?? '',
                           minTapTarget: SpeakButton.minTarget,
                         ),

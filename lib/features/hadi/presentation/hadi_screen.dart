@@ -1627,6 +1627,7 @@ class _Bubble extends ConsumerWidget {
                               ),
                               SpeakButton(
                                 profile: VoiceProfile.hadi,
+                                arabicNatural: true,
                                 text: HadiMarkdown.plain(shown),
                                 minTapTarget: 48,
                                 semanticLabel: 'Read this reply aloud',

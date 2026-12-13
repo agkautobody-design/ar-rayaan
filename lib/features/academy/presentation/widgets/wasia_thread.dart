@@ -106,6 +106,7 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                           // can echo what a child typed: the device voice
                           // reads that one, never the natural-voice service.
                           natural: !m.live,
+                          arabicNatural: !m.live,
                           text: m.text,
                           size: 18,
                           minTapTarget: SpeakButton.minTarget,

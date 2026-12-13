@@ -73,12 +73,15 @@ class NaturalVoiceClient {
   }
 
   /// Whether [text] may go to the relay in [profile]'s voice.
-  static bool eligible(String text, VoiceProfile profile) {
+  ///
+  /// Arabic script is only eligible when the caller says so ([allowArabic]):
+  /// lesson words and guide replies may, but the Qur'an is never read by an AI
+  /// voice, so every other caller keeps Arabic on the device's Arabic voice.
+  static bool eligible(String text, VoiceProfile profile,
+      {bool allowArabic = false}) {
     if (profile == VoiceProfile.neutral) return false;
     if (text.trim().isEmpty) return false;
-    // Arabic script stays with the device's Arabic voice: never an AI voice
-    // for the Qur'an or for a du'a.
-    if (text.runes.any(SpeechRuns.isArabicRune)) return false;
+    if (!allowArabic && text.runes.any(SpeechRuns.isArabicRune)) return false;
     return true;
   }
 
@@ -122,8 +125,11 @@ class NaturalVoiceClient {
 
   /// The audio for [text] in [profile]'s voice, or null on any problem (no
   /// error is raised and nothing is logged).
-  Future<Uint8List?> fetch(VoiceProfile profile, String text) async {
-    if (!available || !eligible(text, profile)) return null;
+  Future<Uint8List?> fetch(VoiceProfile profile, String text,
+      {bool arabic = false}) async {
+    if (!available || !eligible(text, profile, allowArabic: arabic)) {
+      return null;
+    }
     if (text.length > relayLimit) return null;
     try {
       final http.Response r = await _client
@@ -133,7 +139,7 @@ class NaturalVoiceClient {
             body: jsonEncode(<String, String>{
               'role': role(profile),
               'text': text,
-              'lang': 'en',
+              'lang': arabic ? 'ar' : 'en',
             }),
           )
           .timeout(requestTimeout);
