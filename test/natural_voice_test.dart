@@ -39,6 +39,7 @@ class _Relay {
   int status = 200;
 
   MockClient get client => MockClient((http.Request r) async {
+        if (r.url.path == '/health') return http.Response('{"ok":true}', 200);
         expect(r.url.path, '/speak');
         requests.add(jsonDecode(r.body) as Map<String, dynamic>);
         return http.Response.bytes(
@@ -48,9 +49,8 @@ class _Relay {
       });
 }
 
-NaturalVoiceClient _client(_Relay r, {DateTime Function()? now}) =>
-    NaturalVoiceClient(
-        baseUrl: 'https://relay.example/', client: r.client, now: now);
+NaturalVoiceClient _client(_Relay r) =>
+    NaturalVoiceClient(baseUrl: 'https://relay.example/', client: r.client);
 
 void main() {
   group('who may be sent to the relay', () {
@@ -132,21 +132,41 @@ void main() {
           <String, dynamic>{'role': 'wasia', 'text': 'Peace.', 'lang': 'en'});
     });
 
-    test('a failure is quiet, and repeated failures pause the relay', () async {
+    test('a failure is retried, then quiet; the relay is never paused', () async {
       final _Relay r = _Relay()..status = 502;
-      DateTime now = DateTime(2026, 12, 12, 12);
-      final NaturalVoiceClient c = _client(r, now: () => now);
-      for (int i = 0; i < NaturalVoiceClient.failuresBeforePause; i++) {
-        expect(await c.fetch(VoiceProfile.hadi, 'Hello $i.'), isNull);
-      }
-      expect(c.available, isFalse);
-      final int before = r.requests.length;
-      expect(await c.fetch(VoiceProfile.hadi, 'Again.'), isNull);
-      expect(r.requests.length, before, reason: 'paused: nothing sent');
-      now = now.add(NaturalVoiceClient.pause + const Duration(seconds: 1));
+      final NaturalVoiceClient c = _client(r);
+      expect(await c.fetch(VoiceProfile.hadi, 'Hello.'), isNull);
+      expect(r.requests.length, NaturalVoiceClient.attempts);
       expect(c.available, isTrue);
       r.status = 200;
       expect(await c.fetch(VoiceProfile.hadi, 'Back.'), isNotNull);
+    });
+
+    test('a sleeping relay that answers on the second try is used', () async {
+      int calls = 0;
+      final NaturalVoiceClient c = NaturalVoiceClient(
+        baseUrl: 'https://relay.example',
+        client: MockClient((http.Request q) async {
+          calls++;
+          if (calls == 1) return http.Response('', 503);
+          return http.Response.bytes(<int>[1, 2, 3], 200);
+        }),
+      );
+      expect(await c.fetch(VoiceProfile.wasia, 'Peace.'), isNotNull);
+      expect(calls, 2);
+    });
+
+    test('a refused request is not asked again', () async {
+      int calls = 0;
+      final NaturalVoiceClient c = NaturalVoiceClient(
+        baseUrl: 'https://relay.example',
+        client: MockClient((http.Request q) async {
+          calls++;
+          return http.Response('', 403);
+        }),
+      );
+      expect(await c.fetch(VoiceProfile.wasia, 'Peace.'), isNull);
+      expect(calls, 1);
     });
 
     test('a network error is swallowed', () async {
@@ -275,7 +295,7 @@ void main() {
       expect(r.requests, isEmpty);
     });
 
-    test('a relay failure falls back quietly (no error is raised)', () async {
+    test('a relay failure stays silent: no robotic voice, no error', () async {
       final _Relay r = _Relay()..status = 503;
       final _FakeSink sink = _FakeSink();
       final SpeechService s = await service(r, sink);
@@ -284,7 +304,7 @@ void main() {
       expect(s.isSpeaking, isFalse);
     });
 
-    test('a player that cannot play falls back quietly', () async {
+    test('a player that cannot play stays silent', () async {
       final _Relay r = _Relay();
       final _FakeSink sink = _FakeSink()..canPlay = false;
       final SpeechService s = await service(r, sink);

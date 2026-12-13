@@ -26,14 +26,11 @@ class NaturalVoiceClient {
   NaturalVoiceClient({
     String? baseUrl,
     http.Client? client,
-    DateTime Function()? now,
   })  : _base = _trim(baseUrl ?? kVoiceRelayUrl),
-        _client = client ?? http.Client(),
-        _now = now ?? DateTime.now;
+        _client = client ?? http.Client();
 
   final String _base;
   final http.Client _client;
-  final DateTime Function() _now;
 
   /// The relay accepts at most this many characters in one request.
   static const int relayLimit = 1000;
@@ -43,15 +40,14 @@ class NaturalVoiceClient {
 
   /// Longer than this many chunks is read by the device voice instead, so one
   /// tap can never run up a large bill.
-  static const int maxChunks = 4;
+  static const int maxChunks = 8;
 
-  /// After this many failures in a row the relay is left alone for a while.
-  static const int failuresBeforePause = 3;
-  static const Duration pause = Duration(minutes: 5);
-  static const Duration requestTimeout = Duration(seconds: 25);
-
-  int _failures = 0;
-  DateTime? _pausedUntil;
+  /// A sleeping relay (free hosting) needs a few seconds to wake, so a line is
+  /// tried a few times before it is given up on. A line the relay could not
+  /// speak is left silent: it is never handed to the robotic device voice.
+  static const int attempts = 3;
+  static const Duration requestTimeout = Duration(seconds: 20);
+  static const Duration retryDelay = Duration(seconds: 1);
 
   static String _trim(String s) {
     final String t = s.trim();
@@ -61,16 +57,8 @@ class NaturalVoiceClient {
   /// True when a relay address was built in.
   bool get configured => _base.isNotEmpty;
 
-  /// False while the relay is being left alone after repeated failures.
-  bool get available {
-    if (!configured) return false;
-    final DateTime? until = _pausedUntil;
-    if (until == null) return true;
-    if (_now().isBefore(until)) return false;
-    _pausedUntil = null;
-    _failures = 0;
-    return true;
-  }
+  /// True when the relay can be used.
+  bool get available => configured;
 
   /// Whether [text] may go to the relay in [profile]'s voice.
   ///
@@ -131,26 +119,38 @@ class NaturalVoiceClient {
       return null;
     }
     if (text.length > relayLimit) return null;
-    try {
-      final http.Response r = await _client
-          .post(
-            Uri.parse('$_base/speak'),
-            headers: const <String, String>{'Content-Type': 'application/json'},
-            body: jsonEncode(<String, String>{
-              'role': role(profile),
-              'text': text,
-              'lang': arabic ? 'ar' : 'en',
-            }),
-          )
-          .timeout(requestTimeout);
-      if (r.statusCode == 200 && r.bodyBytes.isNotEmpty) {
-        _failures = 0;
-        return r.bodyBytes;
-      }
-    } catch (_) {}
-    _failures++;
-    if (_failures >= failuresBeforePause) _pausedUntil = _now().add(pause);
+    for (int i = 0; i < attempts; i++) {
+      try {
+        final http.Response r = await _client
+            .post(
+              Uri.parse('$_base/speak'),
+              headers: const <String, String>{
+                'Content-Type': 'application/json'
+              },
+              body: jsonEncode(<String, String>{
+                'role': role(profile),
+                'text': text,
+                'lang': arabic ? 'ar' : 'en',
+              }),
+            )
+            .timeout(requestTimeout);
+        if (r.statusCode == 200 && r.bodyBytes.isNotEmpty) return r.bodyBytes;
+        // A bad request will not get better by asking again.
+        if (r.statusCode >= 400 && r.statusCode < 500 && r.statusCode != 429) {
+          return null;
+        }
+      } catch (_) {}
+      if (i + 1 < attempts) await Future<void>.delayed(retryDelay);
+    }
     return null;
+  }
+
+  /// Wakes a sleeping relay ahead of the first line. Never throws.
+  Future<void> warmUp() async {
+    if (!configured) return;
+    try {
+      await _client.get(Uri.parse('$_base/health')).timeout(requestTimeout);
+    } catch (_) {}
   }
 }
 

@@ -467,6 +467,7 @@ class SpeechService {
     final String t = clean(text);
     if (t.isEmpty) return;
     final int gen = ++_gen;
+    if (natural && naturalAvailable) unawaited(naturalVoice?.warmUp() ?? Future<void>.value());
     // Arabic stretches go to an Arabic device voice; only the English runs may
     // go to the natural voice. Lessons mix the two ("Alif (ا) is a door"), so
     // the English around the Arabic still sounds natural.
@@ -524,9 +525,11 @@ class SpeechService {
     }
   }
 
-  /// Reads [t] with the relay. Returns what is left for the device voice to
-  /// read: nothing when all of it was spoken (or it was stopped), the whole
-  /// text or the unread tail when the relay could not be used.
+  /// Reads [t] with the relay. Returns null when it was handled (spoken, or
+  /// the relay tried and failed: then it stays silent, because a natural voice
+  /// that has been asked for is never swapped for the robotic one). Returns
+  /// the text only when the relay was never meant for it (neutral voice,
+  /// Arabic not allowed, or too long), so the device voice reads it.
   Future<String?> _speakNatural(String t, VoiceProfile profile, int gen,
       {bool arabic = false, Future<Uint8List?>? first}) async {
     final NaturalVoiceClient? relay = naturalVoice;
@@ -542,12 +545,12 @@ class SpeechService {
     for (int i = 0; i < parts.length; i++) {
       final Uint8List? bytes = await next;
       if (gen != _gen) return null;
-      if (bytes == null) return parts.sublist(i).join(' ');
+      // The relay was tried and could not speak: stay quiet, never robotic.
+      if (bytes == null) return null;
       // The next chunk is fetched while this one plays.
       if (i + 1 < parts.length) next = relay.fetch(profile, parts[i + 1], arabic: arabic);
-      final bool ok = await sink.play(bytes);
+      await sink.play(bytes);
       if (gen != _gen) return null;
-      if (!ok) return parts.sublist(i).join(' ');
     }
     return null;
   }
@@ -577,6 +580,8 @@ final Provider<SpeechService> speechServiceProvider = Provider<SpeechService>((
     prefs,
     kVoiceRelayUrl.isEmpty ? null : NaturalVoiceClient(),
   );
+  // A free relay sleeps when idle: wake it as soon as speech is first wanted.
+  unawaited(service.naturalVoice?.warmUp() ?? Future<void>.value());
   ref.onDispose(() => service.stop());
   return service;
 });
