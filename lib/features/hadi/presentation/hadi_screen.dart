@@ -226,6 +226,16 @@ class _HadiScreenState extends ConsumerState<HadiScreen> {
       _scrollToEnd();
       return;
     }
+    // A how-to question the app has a page for: take the person there. Only
+    // for a reply that has just arrived (never when a saved chat is shown).
+    final String? auto = now.messages.last.autoOpen;
+    if (auto != null &&
+        before != null &&
+        now.messages.length > before.messages.length) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.open(auto);
+      });
+    }
     // With little room the question and its reply do not fit together:
     // show the reply itself, from its first line.
     final int asked = !_tight &&

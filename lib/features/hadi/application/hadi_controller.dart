@@ -335,6 +335,36 @@ abstract final class HadiTokens {
     return out;
   }
 
+  static final RegExp _howTo = RegExp(
+      r'\b(how (do|can|should|to|does)|teach me|show me|steps? (to|for)|'
+      r'learn|take me|go to|open|where (is|can i|do i)|find the)\b');
+
+  /// Places that are never opened on their own: support and comfort screens
+  /// are the person's choice.
+  static const Set<String> _neverAuto = <String>{
+    '/sakina',
+    '/support',
+    '/sources',
+    '/sources/policy',
+    '/huda/guide?id=huda-illness',
+  };
+
+  /// The screen to open by itself for [question], or null. The app has a page
+  /// that teaches it, so the person is taken there (it also helps Hādi use
+  /// the app's own lessons instead of repeating them). Only when the reply
+  /// is a plain answer ([plain]: no crisis, grief, refusal or support).
+  static String? autoOpenFor(
+    String question,
+    List<String> routes, {
+    required bool plain,
+  }) {
+    if (!plain || routes.isEmpty) return null;
+    if (!_howTo.hasMatch(question.toLowerCase())) return null;
+    final String route = routes.first;
+    if (_neverAuto.contains(route) || !isAllowed(route)) return null;
+    return route;
+  }
+
   /// Button text for [route], for example "Open Prayer Times".
   static String labelFor(String route) {
     final RegExpMatch? g = _guideRoute.firstMatch(route);
@@ -2477,6 +2507,14 @@ class HadiController extends Notifier<HadiState> {
           live: usedLive,
           notes: notes,
           routes: routes,
+          autoOpen: HadiTokens.autoOpenFor(
+            q,
+            routes,
+            plain: crisis == null &&
+                !grief &&
+                !failedLive &&
+                !HadiRouting.isRefusal(clean),
+          ),
           retryQuestion: failedLive ? q : null,
           trust: trust,
         ),
