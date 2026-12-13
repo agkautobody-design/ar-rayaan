@@ -146,6 +146,25 @@ class OfflineWasiaProvider implements HadiProvider {
     r'touch(?:ed|es)?) me | i (?:am|m) being (?:bullied|hurt)| '
     r'(?:i |im |i m )?(?:feel )?(?:scared|afraid|unsafe) ',
   );
+  /// For a child who feels slow or behind, or wants to quit. A kind word and
+  /// one small step: no comparing, no scolding, no lecture.
+  static const String keepGoing =
+      'Feeling that way is hard, and it does not mean you are not clever. '
+      'Everyone learns at their own speed, and nobody here is racing you. '
+      'One letter today is real progress. Rest if you need to, and come back '
+      'to the next lesson when you are ready. If the feeling stays, tell a '
+      'grown-up you trust.';
+
+  static final RegExp _discouraged = RegExp(
+    r' (?:i am|im|i m|i feel|i think i am|i think im) '
+    r'(?:so |very |really |too )?(?:stupid|dumb|slow|useless|behind|'
+    r'bad at this|hopeless) | everyone (?:is|are) (?:so |much )?'
+    r'(?:faster|better|smarter|ahead|quicker)(?: than me)? | '
+    r'(?:i )?(?:cant|can t|cannot|will never|never will) '
+    r'(?:do|learn|get|understand) (?:this|it|arabic|letters|them) | '
+    r'i (?:want to|wanna|will) (?:quit|give up|stop) | i give up | '
+    r'i hate (?:this|arabic|letters|learning) ',
+  );
   static final RegExp _familySad = RegExp(
     r' (?:my )?(?:mom|mum|mother|dad|father|parents?|grandma|grandpa|'
     r'brother|sister|teacher)(?: and (?:my )?(?:mom|mum|mother|dad|father))? '
@@ -186,6 +205,7 @@ class OfflineWasiaProvider implements HadiProvider {
     final String q = normalisedQuestion;
     if (_examWord.hasMatch(q) && _scared.hasMatch(q)) return examNerves;
     if (_scared.hasMatch(q)) return trustedAdult;
+    if (_discouraged.hasMatch(q)) return keepGoing;
     if (_familySad.hasMatch(q)) return familyFeelings;
     if (_bigQ.hasMatch(q)) return bigQuestion;
     if (_identity.hasMatch(q)) return whoAmI;

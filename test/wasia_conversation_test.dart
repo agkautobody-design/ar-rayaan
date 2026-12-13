@@ -19,6 +19,27 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia and a discouraged learner', () {
+    test('feeling slow gets a kind word, not the shelf decline', () async {
+      for (final String q in <String>[
+        'i feel stupid everyone is faster than me',
+        'I give up',
+        "I can't learn this",
+        'i want to quit',
+      ]) {
+        final List<String> r = await _talk(<String>[q]);
+        expect(r.single, startsWith('Feeling that way is hard'), reason: q);
+        expect(r.single, isNot(contains('beyond what I can teach')));
+      }
+    });
+
+    test('a plain letter question is not mistaken for discouragement',
+        () async {
+      final List<String> r = await _talk(<String>['what is alif']);
+      expect(r.single, isNot(startsWith('Feeling that way')));
+    });
+  });
+
   group('Wasia compares letters named together', () {
     test('ba, ta and tha are all answered, in the order asked', () async {
       final List<String> r =
