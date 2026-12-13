@@ -44,11 +44,11 @@ DEFAULT_VOICES = {
 # pace reads as gentle; the speaker boost keeps it clear on a phone.
 VOICE_SETTINGS = {
     "hadi": {
-        "stability": 0.45,
-        "similarity_boost": 0.7,
-        "style": 0.0,
-        "speed": 0.92,
-        "use_speaker_boost": True,
+        "stability": 0.34,
+        "similarity_boost": 0.6,
+        "style": 0.18,
+        "speed": 0.95,
+        "use_speaker_boost": False,
     },
     "wasia": {
         "stability": 0.5,
