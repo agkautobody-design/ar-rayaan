@@ -2328,7 +2328,31 @@ const List<_Entry> _knowledge = <_Entry>[
     'from the curated shelf.\n[GO:/settings]',
   ),
   _Entry(
-    <String>['masajid', 'masjid', 'mosque', 'halal food', 'restaurants'],
+    // Finder phrases only: the bare word "masjid" must not send a question
+    // about people or manners at the masjid to a map of places.
+    <String>[
+      'masajid',
+      'halal food',
+      'restaurants',
+      'masjid near me',
+      'mosque near me',
+      'masjid nearby',
+      'mosque nearby',
+      'nearby masjid',
+      'nearby mosque',
+      'nearest masjid',
+      'nearest mosque',
+      'closest masjid',
+      'closest mosque',
+      'local masjid',
+      'local mosque',
+      'find a masjid',
+      'find a mosque',
+      'where is the masjid',
+      'where is the mosque',
+      'prayer space',
+      'prayer spaces',
+    ],
     'Here is Masajid & Halal - prayer spaces and halal food near '
     'you.\n[GO:/masajid]',
   ),
