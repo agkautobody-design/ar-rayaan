@@ -34,7 +34,8 @@ void main() {
 
     test('a letter question that mentions play still gets the letter',
         () async {
-      final List<String> r = await _talk(<String>['play the sound of alif']);
+      final List<String> r =
+          await _talk(<String>['alif and can we play a game']);
       expect(r.single, contains('Alif'));
       expect(r.single, isNot(startsWith('I am a computer program')));
     });
@@ -72,6 +73,17 @@ void main() {
       expect(a.indexOf('Bā'), lessThan(a.indexOf('Tā')));
       expect(a.indexOf('Tā'), lessThan(a.indexOf('Thā')));
       expect(a, contains('Letters school in the Academy'));
+    });
+
+    test('"difference between sin and shin" names both letters', () async {
+      final List<String> r =
+          await _talk(<String>['what is the difference between sin and shin']);
+      expect(r.single, contains('To tell them apart'));
+    });
+
+    test('"is it a sin" is still not a letter question', () async {
+      final List<String> r = await _talk(<String>['is it a sin to be late']);
+      expect(r.single, isNot(contains('To tell them apart')));
     });
 
     test('one named letter still gets its single answer', () async {

@@ -74,6 +74,27 @@ class OfflineWasiaProvider implements HadiProvider {
     return false;
   }
 
+  static final RegExp _compareRe = RegExp(
+    r' (?:apart|difference|different|differ|between|compare|versus|vs|'
+    r'same as|confuse|confused with|mix up|mixed up) ',
+  );
+
+  /// How many different letters [normalisedQuestion] names, guarded names
+  /// included.
+  static int namedLetterCount(String normalisedQuestion) {
+    int n = 0;
+    for (final _Entry e in _knowledge) {
+      if (!e.answer.contains(_letterMarker)) continue;
+      for (final String k in e.keywords) {
+        if (matches(normalisedQuestion, k)) {
+          n++;
+          break;
+        }
+      }
+    }
+    return n;
+  }
+
   /// A keyword that is a bare ambiguous letter name ("sin", "the sin").
   static bool isGuardedKeyword(String keyword) {
     final List<String> tokens = normalise(keyword).trim().split(' ');
@@ -220,7 +241,11 @@ class OfflineWasiaProvider implements HadiProvider {
     final String q = normalise(question);
     final String? kind = care(q);
     if (kind != null) return kind;
-    final bool cue = hasLetterCue(q);
+    bool cue = hasLetterCue(q);
+    // "how do I tell ba ta and tha apart" has no cue word, and ba / ta are
+    // ordinary-looking words, but two letter names plus a comparing word is
+    // plainly about letters.
+    if (!cue && _compareRe.hasMatch(q) && namedLetterCount(q) >= 2) cue = true;
     int bestScore = 0;
     String bestAnswer = decline;
     // Letters the question names, with where each is named, so "how do I
