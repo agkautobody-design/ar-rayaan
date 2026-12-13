@@ -13,6 +13,7 @@ import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../application/academy_providers.dart';
+import '../application/child_progress.dart';
 import '../application/word_deck_provider.dart';
 import '../application/academy_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -947,7 +948,7 @@ class _LettersHero extends ConsumerWidget {
     final List<Lesson> list =
         ref.watch(lettersLessonsProvider).valueOrNull ?? const <Lesson>[];
     final Map<String, LessonProgress> progress =
-        ref.watch(academyProgressProvider);
+        ref.watch(activeLessonProgressProvider);
     final String? nextId = firstUnfinishedLetterLesson(
       <String>[for (final Lesson l in list) l.id],
       progress,
