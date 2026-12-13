@@ -47,6 +47,7 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
   ChipSpot _spot = const ChipSpot(0, 0.72);
   Offset? _drag; // pixel offset while the finger is down
   String? _origin; // where the current sound was started
+  NowPlayingKind? _lastKind;
 
   String get _here =>
       widget.router.routerDelegate.currentConfiguration.uri.toString();
@@ -91,12 +92,13 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<NowPlaying?>(nowPlayingProvider, (NowPlaying? a, NowPlaying? b) {
-      // A new sound started: remember the screen it came from.
-      if (b != null && (a == null || a.kind != b.kind)) _origin = _here;
-      if (b == null) _origin = null;
-    });
     final NowPlaying? now = ref.watch(nowPlayingProvider);
+    // A new sound started: remember the screen it came from.
+    final NowPlayingKind? kind = now?.kind;
+    if (kind != _lastKind) {
+      _origin = kind == null ? null : _here;
+      _lastKind = kind;
+    }
     if (now == null) return const SizedBox.shrink();
     // Already on the screen that started it (its own controls are there).
     final String? origin = _origin;

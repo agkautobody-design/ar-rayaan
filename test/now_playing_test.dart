@@ -181,6 +181,8 @@ void main() {
         c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
       );
       await tester.pump();
+      await tester.pump();
+      expect(c.read(nowPlayingProvider), isNotNull);
       // On the screen that started it: no chip.
       expect(find.text('Naat reading'), findsNothing);
 
@@ -206,6 +208,8 @@ void main() {
         c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
       );
       await tester.pump();
+      await tester.pump();
+      expect(c.read(nowPlayingProvider), isNotNull);
       router.go('/other');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Naat reading'));
