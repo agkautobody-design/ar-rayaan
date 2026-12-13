@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-14-29",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Knowledge",
+    "kicker": "HADITHS FOR OUR TIMES · KNOWLEDGE",
+    "subtitle": "A reflection on knowledge for December 14, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 20:114"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "وَقُلْ رَبِّ زِدْنِي عِلْمًا\n\nAnd say, 'My Lord, increase me in knowledge.'\n\n— Qur'an 20:114"
+      }
+    ],
+    "familyQuestion": "How can you practice knowledge in your life today?",
+    "date": "2026-12-14",
+    "published_at": "2026-12-13T22:30:22.537886+00:00",
+    "bank_id": 29,
+    "theme": "Knowledge"
   }
 ]
