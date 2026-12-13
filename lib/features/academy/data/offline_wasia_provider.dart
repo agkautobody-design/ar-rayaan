@@ -203,17 +203,30 @@ class OfflineWasiaProvider implements HadiProvider {
     final bool cue = hasLetterCue(q);
     int bestScore = 0;
     String bestAnswer = decline;
+    // Letters the question names, with where each is named, so "how do I
+    // tell ba ta and tha apart" is answered for all three, in the order
+    // asked, and not only for the longest name.
+    final List<MapEntry<int, _Entry>> named = <MapEntry<int, _Entry>>[];
     for (final _Entry e in _knowledge) {
       int score = 0;
+      int at = -1;
       for (final String k in e.keywords) {
         if (!cue && isGuardedKeyword(k)) continue;
-        if (matches(q, k)) score += k.trim().length;
+        if (matches(q, k)) {
+          score += k.trim().length;
+          final int pos = q.indexOf(' ${normalise(k).trim()} ');
+          if (at < 0 || pos < at) at = pos;
+        }
+      }
+      if (score > 0 && e.answer.contains(_letterMarker)) {
+        named.add(MapEntry<int, _Entry>(at, e));
       }
       if (score > bestScore) {
         bestScore = score;
         bestAnswer = e.answer;
       }
     }
+    if (named.length >= 2) return compareLetters(named);
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.
     if (bestScore == 0) {
@@ -221,6 +234,27 @@ class OfflineWasiaProvider implements HadiProvider {
       if (talk != null) return talk;
     }
     return bestAnswer;
+  }
+
+  /// One answer for two to four letters named together: each letter's own
+  /// description, in the order the child named them, then one way forward.
+  static String compareLetters(List<MapEntry<int, _Entry>> named) {
+    final List<MapEntry<int, _Entry>> list =
+        List<MapEntry<int, _Entry>>.of(named)
+          ..sort((MapEntry<int, _Entry> a, MapEntry<int, _Entry> b) =>
+              a.key.compareTo(b.key));
+    final List<String> parts = <String>[];
+    final List<String> names = <String>[];
+    for (final MapEntry<int, _Entry> m in list.take(4)) {
+      final String a = m.value.answer;
+      final int cut = a.indexOf(' Open the Letters school');
+      parts.add(cut > 0 ? a.substring(0, cut) : a);
+      names.add(_nameOf(m.value));
+    }
+    return '${parts.join('\n\n')}\n\nTo tell them apart, say each name '
+        'slowly and look at where the dots are. Open the $_letterMarker and '
+        'start the lesson for ${names.join(', ')}: you will see each letter '
+        'and answer a gentle question.';
   }
 
   // ── Keeping a conversation ──────────────────────────────────────────

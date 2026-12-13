@@ -19,6 +19,26 @@ Future<List<String>> _talk(List<String> questions) async {
 }
 
 void main() {
+  group('Wasia compares letters named together', () {
+    test('ba, ta and tha are all answered, in the order asked', () async {
+      final List<String> r =
+          await _talk(<String>['how do I tell ba ta and tha apart']);
+      final String a = r.single;
+      expect(a, contains('Bā'));
+      expect(a, contains('Tā'));
+      expect(a, contains('Thā'));
+      expect(a.indexOf('Bā'), lessThan(a.indexOf('Tā')));
+      expect(a.indexOf('Tā'), lessThan(a.indexOf('Thā')));
+      expect(a, contains('Letters school in the Academy'));
+    });
+
+    test('one named letter still gets its single answer', () async {
+      final List<String> r = await _talk(<String>['what is alif']);
+      expect(r.single, contains('Alif'));
+      expect(r.single, isNot(contains('To tell them apart')));
+    });
+  });
+
   group('Wasia keeps the thread', () {
     test('"say it again" repeats the letter just taught', () async {
       final List<String> r =
