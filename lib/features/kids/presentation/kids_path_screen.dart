@@ -146,10 +146,27 @@ class _KidsPathScreenState extends ConsumerState<KidsPathScreen> {
   @override
   Widget build(BuildContext context) {
     final progress = ref.watch(academyProgressProvider);
+    // With a child chosen, only THAT child's finished letter lessons count,
+    // so a sibling's progress never shows as done for them. With nobody
+    // chosen the device-wide record is used.
+    Set<String>? childLetters;
+    if (_childId != null) {
+      try {
+        final Map<String, dynamic>? p =
+            ref.watch(progressProvider(_childId!)).valueOrNull;
+        childLetters = <String>{
+          for (final Object? k in ((p?['lessons'] as Map?) ?? const {}).keys)
+            if ('$k'.startsWith('letters-')) '$k',
+        };
+      } catch (_) {}
+    }
     final Set<String> done = <String>{
       ..._done,
-      for (final e in progress.entries)
-        if (e.key.startsWith('letters-') && e.value.completed) e.key,
+      if (childLetters != null)
+        ...childLetters
+      else
+        for (final e in progress.entries)
+          if (e.key.startsWith('letters-') && e.value.completed) e.key,
     };
     final KidsPathView view = kidsPathView(_level, done);
     return ScenicScaffold.pattern(
