@@ -150,7 +150,7 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
                   elder: elder,
                   canReturn: origin != null,
                   onReturn: () {
-                    if (origin != null) unawaited(widget.router.push(origin));
+                    if (origin != null) widget.router.go(origin);
                   },
                 ),
               ),
