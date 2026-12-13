@@ -180,7 +180,7 @@ class NarratorState {
   );
 }
 
-class StoryNarrator extends AutoDisposeNotifier<NarratorState> {
+class StoryNarrator extends Notifier<NarratorState> {
   late TtsEngine _engine;
   List<String> _chunks = const <String>[];
   int _gen = 0;
@@ -288,8 +288,8 @@ class StoryNarrator extends AutoDisposeNotifier<NarratorState> {
   }
 }
 
-final AutoDisposeNotifierProvider<StoryNarrator, NarratorState>
-storyNarratorProvider =
-    NotifierProvider.autoDispose<StoryNarrator, NarratorState>(
-      StoryNarrator.new,
-    );
+/// Kept alive on purpose: the reading (khutbah, hadith, story) carries on when
+/// the person leaves the screen, and the floating "now playing" chip can
+/// pause or stop it.
+final NotifierProvider<StoryNarrator, NarratorState> storyNarratorProvider =
+    NotifierProvider<StoryNarrator, NarratorState>(StoryNarrator.new);

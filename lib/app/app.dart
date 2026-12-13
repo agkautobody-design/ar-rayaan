@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'widgets/now_playing_chip.dart';
 
 import 'core/accessibility_scope.dart';
 import 'core/env_config.dart';
@@ -166,16 +167,25 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
                             ? 780
                             : 960,
                   ),
-                  child: ClipRect(
-                    // The "Ask Hādi" pill is drawn by each page itself (see
-                    // _fade in router.dart), so dialogs and sheets stay on
-                    // top of it.
-                    child: PrivacyShield(
-                      router: _router,
-                      child: OfflineBanner(
-                        child: child ?? const SizedBox.shrink(),
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned.fill(
+                        child: ClipRect(
+                          // The "Ask Hādi" pill is drawn by each page itself
+                          // (see _fade in router.dart), so dialogs and sheets
+                          // stay on top of it.
+                          child: PrivacyShield(
+                            router: _router,
+                            child: OfflineBanner(
+                              child: child ?? const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      // Stop / pause / go back, on every screen, while
+                      // anything is playing.
+                      Positioned.fill(child: NowPlayingChip(router: _router)),
+                    ],
                   ),
                 ),
               ),

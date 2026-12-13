@@ -119,11 +119,23 @@ class PlayerQueue {
     this.tracks = const <Track>[],
     this.index = -1,
     this.playlistName,
+    this.playing = false,
   });
 
   final List<Track> tracks;
   final int index;
   final String? playlistName;
+
+  /// True while the current track is sounding. Set by the player notifier
+  /// (the pure queue operations below never change it).
+  final bool playing;
+
+  PlayerQueue withPlaying(bool value) => PlayerQueue(
+        tracks: tracks,
+        index: index,
+        playlistName: playlistName,
+        playing: value,
+      );
 
   Track? get current => index >= 0 && index < tracks.length ? tracks[index] : null;
   bool get isEmpty => tracks.isEmpty;
