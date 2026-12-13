@@ -147,6 +147,13 @@ List<Lesson> withLetterDrills(List<Lesson> lessons) {
 }
 
 /// The School of Letters — a path of lessons, each taught by Wasia.
+/// Whether lesson [id] shows a tick in the letters list. With a child chosen
+/// ([childDone] non-null) only THAT child's finished lessons count; with
+/// nobody chosen the device-wide record is used.
+bool lessonTicked(String id, Set<String>? childDone,
+        Map<String, LessonProgress> device) =>
+    childDone != null ? childDone.contains(id) : (device[id]?.completed ?? false);
+
 class LettersLessonsScreen extends ConsumerWidget {
   const LettersLessonsScreen({super.key});
 
@@ -161,6 +168,23 @@ class LettersLessonsScreen extends ConsumerWidget {
     try {
       progress = ref.watch(academyProgressProvider);
     } catch (_) {}
+    // With a child chosen ("Saving to ..."), the ticks are THAT child's, so
+    // a sibling's finished lessons never show as done for them. With nobody
+    // chosen they stay device-wide, as above.
+    Set<String>? childDone;
+    try {
+      final Map<String, dynamic>? child =
+          ref.watch(activeChildProvider).valueOrNull;
+      if (child != null) {
+        final Map<String, dynamic>? p =
+            ref.watch(progressProvider('${child['id']}')).valueOrNull;
+        childDone = <String>{
+          for (final Object? k in ((p?['lessons'] as Map?) ?? const {}).keys)
+            '$k',
+        };
+      }
+    } catch (_) {}
+    bool tickFor(String id) => lessonTicked(id, childDone, progress);
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: lessons.when(
@@ -234,7 +258,7 @@ class LettersLessonsScreen extends ConsumerWidget {
                             const SizedBox(width: 12),
                             Expanded(child: arabicAwareText(lesson.title, AppText.body.copyWith(
                                 fontSize: 13.5, fontWeight: FontWeight.w600))),
-                            if (progress[lesson.id]?.completed ?? false)
+                            if (tickFor(lesson.id))
                               const Padding(
                                 padding: EdgeInsetsDirectional.only(end: 6),
                                 child: Icon(Icons.check_circle_outline,
