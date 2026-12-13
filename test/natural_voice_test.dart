@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:ar_rayaan/app/core/sound/natural_voice.dart';
 import 'package:ar_rayaan/app/core/sound/sound_services.dart';
+import 'package:ar_rayaan/app/core/sound/voice_book.dart' show SpeechRuns;
 import 'package:ar_rayaan/app/core/sound/voice_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -215,6 +216,21 @@ void main() {
           profile: VoiceProfile.hadi);
       await s.speak('Hello there.');
       expect(r.requests, isEmpty);
+    });
+
+    test('English around Arabic is natural; the Arabic never leaves the device',
+        () async {
+      final _Relay r = _Relay();
+      final _FakeSink sink = _FakeSink();
+      final SpeechService s = await service(r, sink);
+      await s.speak('Today we meet Alif (ا), a deep open sound. Take your time.',
+          profile: VoiceProfile.wasia);
+      expect(r.requests, isNotEmpty);
+      for (final Map<String, dynamic> req in r.requests) {
+        final String text = req['text'] as String;
+        expect(text.runes.any(SpeechRuns.isArabicRune), isFalse);
+        expect(req['role'], 'wasia');
+      }
     });
 
     test('the person can turn it off', () async {
