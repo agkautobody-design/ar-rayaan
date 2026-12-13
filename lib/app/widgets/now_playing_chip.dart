@@ -103,6 +103,7 @@ class _NowPlayingChipState extends ConsumerState<NowPlayingChip> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(soundCoordinatorProvider); // one sound at a time
     final NowPlaying? now = ref.watch(nowPlayingProvider);
     // A new sound started: remember the screen it came from.
     final NowPlayingKind? kind = now?.kind;

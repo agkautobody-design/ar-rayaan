@@ -167,3 +167,65 @@ Future<void> stopEverything(WidgetRef ref) async {
     ref.read(adhanServiceProvider.notifier).stop(),
   ].map((Future<void> f) => f.catchError((_) {})));
 }
+
+/// One sound at a time, across every kind: when one starts, the others stop.
+/// (Read-aloud and recitation already hand over to each other by pausing; this
+/// covers nasheeds, naat readings, streams and the adhan.) Watched by the
+/// floating chip, so it is alive for the whole app.
+final Provider<void> soundCoordinatorProvider = Provider<void>((Ref ref) {
+  Future<void> stopOthers(NowPlayingKind started) async {
+    final List<Future<void>> stops = <Future<void>>[
+      if (started != NowPlayingKind.recitation &&
+          started != NowPlayingKind.reading)
+        ref.read(recitationPlayerProvider.notifier).stop(),
+      if (started != NowPlayingKind.nasheed)
+        ref.read(playerQueueProvider.notifier).stop(),
+      if (started != NowPlayingKind.naat)
+        ref.read(naatRecitalProvider.notifier).stop(),
+      if (started != NowPlayingKind.reading &&
+          started != NowPlayingKind.recitation)
+        ref.read(storyNarratorProvider.notifier).stop(),
+      if (started != NowPlayingKind.stream)
+        Future<void>.sync(() => ref.read(streamQueueProvider.notifier).stop()),
+      if (started != NowPlayingKind.adhan)
+        ref.read(adhanServiceProvider.notifier).stop(),
+    ];
+    await Future.wait(stops.map((Future<void> f) => f.catchError((_) {})));
+  }
+
+  ref.listen<RecitationPlaybackState>(recitationPlayerProvider, (
+    RecitationPlaybackState? a,
+    RecitationPlaybackState b,
+  ) {
+    if (b.playing && !(a?.playing ?? false)) {
+      unawaited(stopOthers(NowPlayingKind.recitation));
+    }
+  });
+  ref.listen<PlayerQueue>(playerQueueProvider, (PlayerQueue? a, PlayerQueue b) {
+    if (b.playing && !(a?.playing ?? false)) {
+      unawaited(stopOthers(NowPlayingKind.nasheed));
+    }
+  });
+  ref.listen<RecitalState>(naatRecitalProvider, (RecitalState? a, RecitalState b) {
+    if (b.playing && !(a?.playing ?? false)) {
+      unawaited(stopOthers(NowPlayingKind.naat));
+    }
+  });
+  ref.listen<NarratorState>(storyNarratorProvider, (
+    NarratorState? a,
+    NarratorState b,
+  ) {
+    final bool was = a?.status == NarratorStatus.playing;
+    if (b.status == NarratorStatus.playing && !was) {
+      unawaited(stopOthers(NowPlayingKind.reading));
+    }
+  });
+  ref.listen<StreamQueue>(streamQueueProvider, (StreamQueue? a, StreamQueue b) {
+    if (!b.isEmpty && (a == null || a.isEmpty)) {
+      unawaited(stopOthers(NowPlayingKind.stream));
+    }
+  });
+  ref.listen<bool>(adhanServiceProvider, (bool? a, bool b) {
+    if (b && !(a ?? false)) unawaited(stopOthers(NowPlayingKind.adhan));
+  });
+});

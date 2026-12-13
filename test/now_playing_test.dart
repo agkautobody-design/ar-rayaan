@@ -141,6 +141,45 @@ void main() {
     });
   });
 
+  group('one sound at a time', () {
+    test('a nasheed starting stops a naat reading', () async {
+      final ProviderContainer c = await _container(_HeldVoice());
+      final ProviderSubscription<NowPlaying?> keep =
+          c.listen(nowPlayingProvider, (_, _) {});
+      c.listen(soundCoordinatorProvider, (_, _) {});
+      unawaited(
+        c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(keep.read()?.kind, NowPlayingKind.naat);
+      unawaited(
+        c.read(playerQueueProvider.notifier).playQueue(<Track>[_track('a')]),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(keep.read()?.kind, NowPlayingKind.nasheed);
+      expect(c.read(naatRecitalProvider).playing, isFalse);
+      expect(c.read(naatRecitalProvider).index, -1);
+    });
+
+    test('a naat reading starting stops a nasheed', () async {
+      final ProviderContainer c = await _container(_HeldVoice());
+      final ProviderSubscription<NowPlaying?> keep =
+          c.listen(nowPlayingProvider, (_, _) {});
+      c.listen(soundCoordinatorProvider, (_, _) {});
+      unawaited(
+        c.read(playerQueueProvider.notifier).playQueue(<Track>[_track('a')]),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(keep.read()?.kind, NowPlayingKind.nasheed);
+      unawaited(
+        c.read(naatRecitalProvider.notifier).play(<String>['a', 'b'], 'ar'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(keep.read()?.kind, NowPlayingKind.naat);
+      expect(c.read(playerQueueProvider).playing, isFalse);
+    });
+  });
+
   group('the floating chip', () {
     Future<(ProviderContainer, GoRouter)> pump(WidgetTester tester) async {
       final _HeldVoice v = _HeldVoice();
