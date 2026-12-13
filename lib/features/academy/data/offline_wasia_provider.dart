@@ -237,6 +237,7 @@ class OfflineWasiaProvider implements HadiProvider {
     r' are you (?:an? )?(?:ai|a i|robot|real|human|person|computer|bot|'
     r'machine|alive|a teacher|chatgpt) | who are you | what are you | '
     r'what is your name | whats your name | who made you | '
+    r'are you a (?:boy|girl|man|woman|lady|male|female) | '
     r'is this a real person ',
   );
 
@@ -699,6 +700,66 @@ const List<_Entry> _knowledge = <_Entry>[
     'Long Vowels”, Unit 6 “Sukun, Shaddah and Tanween” and Unit 7 “Joining '
     'Letters into Words”. One short lesson a day is a '
     'beautiful pace. Would you like to know what today’s lesson could be?',
+  ),
+  _Entry(<String>['vowels', 'short vowels', 'harakat', 'harakaat', 'haraka',
+      'fatha kasra damma', 'fatha kasra', 'kasra damma', 'fatha and kasra',
+      'the three marks', 'small marks'],
+    'Vowel marks are small marks that tell your mouth which sound to make. '
+    'The fatha is a small slanted stroke above a letter and gives a short '
+    '\'a\'. The kasra is the same stroke below the letter and gives a short '
+    '\'i\'. The damma is a small curl above the letter and gives a short '
+    '\'u\'. Lessons 29, 30 and 31 in the letters lessons teach them one at a '
+    'time. Which one shall we meet first?',
+  ),
+  _Entry(<String>['fatha', 'fatah', 'fatha mark'],
+    'The fatha is a small slanted stroke written above a letter. It gives the '
+    'short \'a\' sound, as in \'cat\', so Ba with a fatha is \'ba\'. Lesson 29 in '
+    'the letters lessons teaches it with cards you can listen to. Shall we '
+    'try the kasra next?',
+  ),
+  _Entry(<String>['kasra', 'kasrah'],
+    'The kasra is the same small slanted stroke, but written below the '
+    'letter. It gives the short \'i\' sound, as in \'sit\', so Ba with a kasra '
+    'is \'bi\'. Lesson 30 in the letters lessons teaches it step by step. '
+    'Shall we try the damma next?',
+  ),
+  _Entry(<String>['damma', 'dammah', 'dhamma'],
+    'The damma is a small curl, a little like a tiny waw, written above the '
+    'letter. It gives the short \'u\' sound, as in \'put\', so Ba with a damma '
+    'is \'bu\'. Lesson 31 in the letters lessons teaches it step by step.',
+  ),
+  _Entry(<String>['long vowels', 'long vowel', 'madd letters'],
+    'A short vowel can be stretched into a long one. A fatha followed by an '
+    'alif gives a long \'aa\'. A kasra followed by a ya gives \'ii\'. A damma '
+    'followed by a waw gives \'uu\'. Hold the sound for about two beats. '
+    'Lesson 32 in the letters lessons practises it.',
+  ),
+  _Entry(<String>['sukun', 'sukoon', 'sukon', 'sukuun'],
+    'Sometimes a letter carries no vowel at all. A small circle above it, '
+    'the sukun, tells you to stop on that sound and let the next letter '
+    'follow straight away. Ba with a sukun is just \'b\'. Lesson 33 in the '
+    'letters lessons teaches it with cards.',
+  ),
+  _Entry(<String>['shaddah', 'shadda', 'shadah', 'shaddha', 'tashdid'],
+    'The shaddah is a small mark above a letter that means the letter is '
+    'doubled: you press it once to end one sound and again to start the '
+    'next. It is read as if the letter were written twice. Lesson 34 in the '
+    'letters lessons teaches it with cards.',
+  ),
+  _Entry(<String>['tanween', 'tanwin', 'tanveen', 'tanween'],
+    'Doubling the vowel mark at the end of a word gives tanween: a short '
+    'vowel followed by an \'n\' sound that is not written as a letter. Two '
+    'fathas give \'an\', two kasras give \'in\', two dammas give \'un\'. It only '
+    'ever appears at the end of a word. Lesson 35 in the letters lessons '
+    'teaches it.',
+  ),
+  _Entry(<String>['letters join', 'joining letters', 'connect letters',
+      'letters change shape', 'letter shapes change', 'initial medial final'],
+    'In Arabic writing most letters join to the letter that follows them, so '
+    'a letter can look a little different at the start, middle or end of a '
+    'word, or on its own. The core of the shape stays the same: look for the '
+    'body and the dots. Lessons 37 and 38 in the letters lessons practise '
+    'this.',
   ),
   _Entry(<String>['unit 1', 'first letters', 'exam 1'],
     'Unit 1 — “The First Letters” — is the first 7 lessons of the letters '

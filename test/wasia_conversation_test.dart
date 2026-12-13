@@ -46,6 +46,13 @@ void main() {
         'what is the last letter': 'The last letter is Yā',
         'i got it right!!': 'well done',
         'can i skip this lesson': 'take a break',
+        'what is a sukun': 'small circle',
+        'what is shaddah': 'doubled',
+        'what are the vowels': 'fatha',
+        'fatha kasra damma': 'short \'a\'',
+        'what is tanween': 'tanween',
+        'what is a kasra': 'short \'i\'',
+        'are you a boy or a girl': 'computer program',
       };
       for (final MapEntry<String, String> e in want.entries) {
         final List<String> r = await _talk(<String>[e.key]);
