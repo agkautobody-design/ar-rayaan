@@ -100,9 +100,12 @@ class _WasiaThreadState extends ConsumerState<WasiaThread> {
                         const SizedBox(width: 6),
                         SpeakButton(
                           profile: VoiceProfile.wasia,
-                          // A child may be in this talk: never sent to the
-                          // natural-voice service, the device voice reads it.
-                          natural: false,
+                          // Wasia's own library answers are fixed text that
+                          // never carries a child's words, so they may use
+                          // the natural voice. An AI-written reply (m.live)
+                          // can echo what a child typed: the device voice
+                          // reads that one, never the natural-voice service.
+                          natural: !m.live,
                           text: m.text,
                           size: 18,
                           minTapTarget: SpeakButton.minTarget,

@@ -232,7 +232,7 @@ class _VoiceSettingsCardState extends ConsumerState<VoiceSettingsCard> {
                 subtitle: Text(
                     'Hādi and Wasia speak with natural, soft voices. Their '
                     'words are read by an online voice service. The Qur’an '
-                    'and anything in Arabic, and a child’s talk with Wasia, '
+                    'and anything in Arabic, and any reply Wasia writes live with AI, '
                     'are always read by this phone’s own voice. Turn this '
                     'off to use only this phone’s voices.',
                     style: AppText.bodyMuted),
