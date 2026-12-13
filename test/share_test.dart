@@ -137,4 +137,11 @@ void main() {
       // reproduce it locally. The data behaviour of this screen (cards, QR
       // origin provider) is covered by the tests above.
       skip: true);
+
+  test('stepCardIndex wraps both ways and ignores a single card', () {
+    expect(stepCardIndex(0, 1, 5), 1);
+    expect(stepCardIndex(4, 1, 5), 0);
+    expect(stepCardIndex(0, -1, 5), 4);
+    expect(stepCardIndex(2, 1, 1), 2);
+  });
 }

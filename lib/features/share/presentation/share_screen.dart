@@ -32,6 +32,10 @@ class ShareCard {
 
 /// VERSE CARDS - shareable light. A Qur'anic verse or hadith, framed in
 /// gold, one tap to send it down any road a message can travel.
+/// Next card index when swiping or tapping: wraps around at both ends.
+int stepCardIndex(int current, int by, int count) =>
+    count < 2 ? current : (current + by + count) % count;
+
 class ShareScreen extends StatefulWidget {
   const ShareScreen({super.key});
   @override
@@ -53,6 +57,12 @@ class _ShareState extends State<ShareScreen> {
     final d = json.decode(raw) as Map<String, dynamic>;
     setState(() => _cards = (d['cards'] as List<dynamic>)
         .map((e) => ShareCard.fromJson(e as Map<String, dynamic>)).toList());
+  }
+
+  void _step(int by) {
+    final int n = _cards?.length ?? 0;
+    if (n < 2) return;
+    setState(() => _i = stepCardIndex(_i, by, n));
   }
 
   static final RegExp _quranRef = RegExp(r'^Qur.an (\d+):(\d+)(?:-(\d+))?$');
@@ -156,7 +166,18 @@ class _ShareState extends State<ShareScreen> {
               const SizedBox(height: 16),
               Center(child: Text('LIGHT, SHARED', style: AppText.eyebrow)),
               const SizedBox(height: 16),
-              Container(
+              GestureDetector(
+                key: const Key('share-card-swipe'),
+                behavior: HitTestBehavior.opaque,
+                // Tap or swipe the card itself; the dots only show where you
+                // are. Swipe left = next, swipe right = back, tap = next.
+                onTap: () => _step(1),
+                onHorizontalDragEnd: (d) {
+                  final double v = d.primaryVelocity ?? 0;
+                  if (v < -150) _step(1);
+                  if (v > 150) _step(-1);
+                },
+                child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 34, horizontal: 20),
                 decoration: BoxDecoration(
@@ -176,7 +197,7 @@ class _ShareState extends State<ShareScreen> {
                   const SizedBox(height: 10),
                   Text('— ${c.ref}', style: AppText.eyebrow),
                 ]),
-              ),
+              )),
               const SizedBox(height: 16),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 for (var i = 0; i < _cards!.length; i++)
@@ -228,7 +249,7 @@ class _ShareState extends State<ShareScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              Center(child: Text('Swipe the dots \u00b7 send one to someone tonight',
+              Center(child: Text('Swipe or tap the card \u00b7 send one to someone tonight',
                   style: AppText.bodyMuted.copyWith(fontSize: 12))),
             ],
           ),
