@@ -44,17 +44,17 @@
     },
     {
      "id": "letters-02",
-     "title": "Lesson 2: Ba — ب",
+     "title": "Lesson 2: Baa — ب",
      "arabic": "ب",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ba (ب). A gentle 'b', as in the English word 'book'; one dot beneath its boat. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Baa (ب). A gentle 'b', as in the English word 'book'; one dot beneath its boat. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ب",
-       "translit": "Ba",
+       "translit": "Baa",
        "note": "You will see ب in words like بَاب (baab), which means door."
       },
       {
@@ -70,7 +70,7 @@
         "ش"
        ],
        "answer": 1,
-       "why": "Today was Ba — ب. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Baa — ب. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -80,17 +80,17 @@
     },
     {
      "id": "letters-03",
-     "title": "Lesson 3: Ta — ت",
+     "title": "Lesson 3: Taa — ت",
      "arabic": "ت",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ta (ت). Two dots; a soft 't'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Taa (ت). Two dots; a soft 't'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ت",
-       "translit": "Ta",
+       "translit": "Taa",
        "note": "You will see ت in words like تَوْبَة (tawbah), which means turning back to Allah in repentance."
       },
       {
@@ -106,7 +106,7 @@
         "ت"
        ],
        "answer": 2,
-       "why": "Today was Ta — ت. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Taa — ت. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -116,17 +116,17 @@
     },
     {
      "id": "letters-04",
-     "title": "Lesson 4: Tha — ث",
+     "title": "Lesson 4: Thaa — ث",
      "arabic": "ث",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Tha (ث). Three dots; say it between the teeth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Thaa (ث). Three dots; say it between the teeth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ث",
-       "translit": "Tha",
+       "translit": "Thaa",
        "note": "You will see ث in words like ثَوْب (thawb), which means a garment."
       },
       {
@@ -142,7 +142,7 @@
         "ض"
        ],
        "answer": 0,
-       "why": "Today was Tha — ث. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Thaa — ث. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -188,17 +188,17 @@
     },
     {
      "id": "letters-06",
-     "title": "Lesson 6: Ha (deep) — ح",
+     "title": "Lesson 6: Haa (deep) — ح",
      "arabic": "ح",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ha (deep) (ح). From the throat — breathe the 'h' deep. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Haa (deep) (ح). From the throat — breathe the 'h' deep. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ح",
-       "translit": "Ha (deep)",
+       "translit": "Haa (deep)",
        "note": "You will see ح in words like حَقّ (haqq), which means truth."
       },
       {
@@ -214,7 +214,7 @@
         "ح"
        ],
        "answer": 2,
-       "why": "Today was Ha (deep) — ح. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Haa (deep) — ح. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -224,17 +224,17 @@
     },
     {
      "id": "letters-07",
-     "title": "Lesson 7: Kha — خ",
+     "title": "Lesson 7: Khaa — خ",
      "arabic": "خ",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Kha (خ). A raspy 'kh', like the end of 'loch'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Khaa (خ). A raspy 'kh', like the end of 'loch'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "خ",
-       "translit": "Kha",
+       "translit": "Khaa",
        "note": "You will see خ in words like خَيْر (khayr), which means good."
       },
       {
@@ -250,7 +250,7 @@
         "ع"
        ],
        "answer": 0,
-       "why": "Today was Kha — خ. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Khaa — خ. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -267,17 +267,17 @@
    "lessons": [
     {
      "id": "letters-08",
-     "title": "Lesson 8: Dal — د",
+     "title": "Lesson 8: Daal — د",
      "arabic": "د",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Dal (د). A clean 'd': the tip of the tongue touches the gum behind the upper front teeth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Daal (د). A clean 'd': the tip of the tongue touches the gum behind the upper front teeth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "د",
-       "translit": "Dal",
+       "translit": "Daal",
        "note": "You will see د in words like دِين (deen), which means religion, a way of life."
       },
       {
@@ -293,7 +293,7 @@
         "غ"
        ],
        "answer": 1,
-       "why": "Today was Dal — د. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Daal — د. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -303,17 +303,17 @@
     },
     {
      "id": "letters-09",
-     "title": "Lesson 9: Dhal — ذ",
+     "title": "Lesson 9: Dhaal — ذ",
      "arabic": "ذ",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Dhal (ذ). Like 'th' in 'this'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Dhaal (ذ). Like 'th' in 'this'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ذ",
-       "translit": "Dhal",
+       "translit": "Dhaal",
        "note": "You will see ذ in words like ذِكْرى (dhikraa), which means a reminder."
       },
       {
@@ -329,7 +329,7 @@
         "ذ"
        ],
        "answer": 2,
-       "why": "Today was Dhal — ذ. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Dhaal — ذ. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -339,17 +339,17 @@
     },
     {
      "id": "letters-10",
-     "title": "Lesson 10: Ra — ر",
+     "title": "Lesson 10: Raa — ر",
      "arabic": "ر",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ra (ر). A light 'r': the tip of the tongue taps the roof of the mouth once. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Raa (ر). A light 'r': the tip of the tongue taps the roof of the mouth once. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ر",
-       "translit": "Ra",
+       "translit": "Raa",
        "note": "You will see ر in words like رَبّ (Rabb), which means Lord."
       },
       {
@@ -365,7 +365,7 @@
         "ق"
        ],
        "answer": 0,
-       "why": "Today was Ra — ر. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Raa — ر. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -562,17 +562,17 @@
     },
     {
      "id": "letters-16",
-     "title": "Lesson 16: Ta (deep) — ط",
+     "title": "Lesson 16: Taa (deep) — ط",
      "arabic": "ط",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ta (deep) (ط). A strong 't' with depth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Taa (deep) (ط). A strong 't' with depth. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ط",
-       "translit": "Ta (deep)",
+       "translit": "Taa (deep)",
        "note": "You will see ط in words like طَهْ (Taa Haa), which means the letters that open Surah Ta-Ha (20)."
       },
       {
@@ -588,7 +588,7 @@
         "و"
        ],
        "answer": 0,
-       "why": "Today was Ta (deep) — ط. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Taa (deep) — ط. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -598,17 +598,17 @@
     },
     {
      "id": "letters-17",
-     "title": "Lesson 17: Za — ظ",
+     "title": "Lesson 17: Zaa — ظ",
      "arabic": "ظ",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Za (ظ). Like 'th' in 'this' but heavier. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Zaa (ظ). Like 'th' in 'this' but heavier. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ظ",
-       "translit": "Za",
+       "translit": "Zaa",
        "note": "You will see ظ in words like ظِلّ (zill), which means shade."
       },
       {
@@ -624,7 +624,7 @@
         "ي"
        ],
        "answer": 1,
-       "why": "Today was Za — ظ. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Zaa — ظ. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -706,17 +706,17 @@
     },
     {
      "id": "letters-20",
-     "title": "Lesson 20: Fa — ف",
+     "title": "Lesson 20: Faa — ف",
      "arabic": "ف",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Fa (ف). A light 'f'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Faa (ف). A light 'f'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ف",
-       "translit": "Fa",
+       "translit": "Faa",
        "note": "You will see ف in words like فَجْر (fajr), which means dawn."
       },
       {
@@ -732,7 +732,7 @@
         "ت"
        ],
        "answer": 1,
-       "why": "Today was Fa — ف. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Faa — ف. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -742,17 +742,17 @@
     },
     {
      "id": "letters-21",
-     "title": "Lesson 21: Qaf — ق",
+     "title": "Lesson 21: Qaaf — ق",
      "arabic": "ق",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Qaf (ق). From the back of the tongue. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Qaaf (ق). From the back of the tongue. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ق",
-       "translit": "Qaf",
+       "translit": "Qaaf",
        "note": "You will see ق in words like قَلْب (qalb), which means heart."
       },
       {
@@ -768,7 +768,7 @@
         "ق"
        ],
        "answer": 2,
-       "why": "Today was Qaf — ق. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Qaaf — ق. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -785,17 +785,17 @@
    "lessons": [
     {
      "id": "letters-22",
-     "title": "Lesson 22: Kaf — ك",
+     "title": "Lesson 22: Kaaf — ك",
      "arabic": "ك",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Kaf (ك). A clean 'k'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Kaaf (ك). A clean 'k'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ك",
-       "translit": "Kaf",
+       "translit": "Kaaf",
        "note": "You will see ك in words like كِتَاب (kitaab), which means book."
       },
       {
@@ -811,7 +811,7 @@
         "ج"
        ],
        "answer": 0,
-       "why": "Today was Kaf — ك. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Kaaf — ك. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -821,17 +821,17 @@
     },
     {
      "id": "letters-23",
-     "title": "Lesson 23: Lam — ل",
+     "title": "Lesson 23: Laam — ل",
      "arabic": "ل",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Lam (ل). A flowing 'l'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Laam (ل). A flowing 'l'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ل",
-       "translit": "Lam",
+       "translit": "Laam",
        "note": "You will see ل in words like لَيْل (layl), which means night."
       },
       {
@@ -847,7 +847,7 @@
         "ح"
        ],
        "answer": 1,
-       "why": "Today was Lam — ل. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Laam — ل. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -929,17 +929,17 @@
     },
     {
      "id": "letters-26",
-     "title": "Lesson 26: Ha — ه",
+     "title": "Lesson 26: Haa (light) — ه",
      "arabic": "ه",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ha (ه). A light, easy 'h'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Haa (light) (ه). A light, easy 'h'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ه",
-       "translit": "Ha",
+       "translit": "Haa (light)",
        "note": "You will see ه in words like هُدى (hudaa), which means guidance."
       },
       {
@@ -955,7 +955,7 @@
         "ذ"
        ],
        "answer": 1,
-       "why": "Today was Ha — ه. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Haa (light) — ه. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -1001,17 +1001,17 @@
     },
     {
      "id": "letters-28",
-     "title": "Lesson 28: Ya — ي",
+     "title": "Lesson 28: Yaa — ي",
      "arabic": "ي",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Ya (ي). A soft 'y'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
+       "text": "Assalamu alaikum, my student. Today we meet a new friend of the alphabet: Yaa (ي). A soft 'y'. Take your time — every letter of the Qur'an is a door, and doors open slowly and surely."
       },
       {
        "type": "card",
        "arabic": "ي",
-       "translit": "Ya",
+       "translit": "Yaa",
        "note": "You will see ي in words like يَوْم (yawm), which means day."
       },
       {
@@ -1027,7 +1027,7 @@
         "ز"
        ],
        "answer": 0,
-       "why": "Today was Ya — ي. Review the card above and it will settle, in shaa Allah."
+       "why": "Today was Yaa — ي. Review the card above and it will settle, in shaa Allah."
       },
       {
        "type": "teach",
@@ -1056,34 +1056,34 @@
      "why": "Alif is ا — as in آدَم."
     },
     {
-     "q": "Which letter is Ba?",
+     "q": "Which letter is Baa?",
      "options": [
       "ت",
       "ب",
       "ص"
      ],
      "answer": 1,
-     "why": "Ba is ب — as in بَاب."
+     "why": "Baa is ب — as in بَاب."
     },
     {
-     "q": "Which letter is Ta?",
+     "q": "Which letter is Taa?",
      "options": [
       "ث",
       "ض",
       "ت"
      ],
      "answer": 2,
-     "why": "Ta is ت — as in تَوْبَة."
+     "why": "Taa is ت — as in تَوْبَة."
     },
     {
-     "q": "Which letter is Tha?",
+     "q": "Which letter is Thaa?",
      "options": [
       "ج",
       "ث",
       "ط"
      ],
      "answer": 1,
-     "why": "Tha is ث — as in ثَوْب."
+     "why": "Thaa is ث — as in ثَوْب."
     },
     {
      "q": "Which letter is Jeem?",
@@ -1096,24 +1096,24 @@
      "why": "Jeem is ج — as in جَنَّة."
     },
     {
-     "q": "Which letter is Ha (deep)?",
+     "q": "Which letter is Haa (deep)?",
      "options": [
       "ح",
       "خ",
       "ع"
      ],
      "answer": 0,
-     "why": "Ha (deep) is ح — as in حَقّ."
+     "why": "Haa (deep) is ح — as in حَقّ."
     },
     {
-     "q": "Which letter is Kha?",
+     "q": "Which letter is Khaa?",
      "options": [
       "د",
       "غ",
       "خ"
      ],
      "answer": 2,
-     "why": "Kha is خ — as in خَيْر."
+     "why": "Khaa is خ — as in خَيْر."
     },
     {
      "q": "The word آدَم begins with which letter?",
@@ -1133,7 +1133,7 @@
       "ط"
      ],
      "answer": 1,
-     "why": "بَاب opens with ب (Ba)."
+     "why": "بَاب opens with ب (Baa)."
     },
     {
      "q": "The word تَوْبَة begins with which letter?",
@@ -1143,7 +1143,7 @@
       "ظ"
      ],
      "answer": 0,
-     "why": "تَوْبَة opens with ت (Ta)."
+     "why": "تَوْبَة opens with ت (Taa)."
     }
    ]
   },
@@ -1154,34 +1154,34 @@
    "pass": 7,
    "questions": [
     {
-     "q": "Which letter is Dal?",
+     "q": "Which letter is Daal?",
      "options": [
       "ذ",
       "د",
       "ف"
      ],
      "answer": 1,
-     "why": "Dal is د — as in دِين."
+     "why": "Daal is د — as in دِين."
     },
     {
-     "q": "Which letter is Dhal?",
+     "q": "Which letter is Dhaal?",
      "options": [
       "ر",
       "ق",
       "ذ"
      ],
      "answer": 2,
-     "why": "Dhal is ذ — as in ذِكْرى."
+     "why": "Dhaal is ذ — as in ذِكْرى."
     },
     {
-     "q": "Which letter is Ra?",
+     "q": "Which letter is Raa?",
      "options": [
       "ز",
       "ر",
       "ك"
      ],
      "answer": 1,
-     "why": "Ra is ر — as in رَبّ."
+     "why": "Raa is ر — as in رَبّ."
     },
     {
      "q": "Which letter is Zay?",
@@ -1231,7 +1231,7 @@
       "ك"
      ],
      "answer": 1,
-     "why": "دِين opens with د (Dal)."
+     "why": "دِين opens with د (Daal)."
     },
     {
      "q": "The word ذِكْرى begins with which letter?",
@@ -1241,7 +1241,7 @@
       "ل"
      ],
      "answer": 0,
-     "why": "ذِكْرى opens with ذ (Dhal)."
+     "why": "ذِكْرى opens with ذ (Dhaal)."
     },
     {
      "q": "The word رَبّ begins with which letter?",
@@ -1251,7 +1251,7 @@
       "م"
      ],
      "answer": 1,
-     "why": "رَبّ opens with ر (Ra)."
+     "why": "رَبّ opens with ر (Raa)."
     }
    ]
   },
@@ -1272,24 +1272,24 @@
      "why": "Daad is ض — as in ضَيْف."
     },
     {
-     "q": "Which letter is Ta (deep)?",
+     "q": "Which letter is Taa (deep)?",
      "options": [
       "ظ",
       "ط",
       "ي"
      ],
      "answer": 1,
-     "why": "Ta (deep) is ط — as in طَهْ."
+     "why": "Taa (deep) is ط — as in طَهْ."
     },
     {
-     "q": "Which letter is Za?",
+     "q": "Which letter is Zaa?",
      "options": [
       "ع",
       "ا",
       "ظ"
      ],
      "answer": 2,
-     "why": "Za is ظ — as in ظِلّ."
+     "why": "Zaa is ظ — as in ظِلّ."
     },
     {
      "q": "Which letter is Ayn?",
@@ -1312,24 +1312,24 @@
      "why": "Ghayn is غ — as in غَفُور."
     },
     {
-     "q": "Which letter is Fa?",
+     "q": "Which letter is Faa?",
      "options": [
       "ف",
       "ق",
       "ث"
      ],
      "answer": 0,
-     "why": "Fa is ف — as in فَجْر."
+     "why": "Faa is ف — as in فَجْر."
     },
     {
-     "q": "Which letter is Qaf?",
+     "q": "Which letter is Qaaf?",
      "options": [
       "ك",
       "ق",
       "ج"
      ],
      "answer": 1,
-     "why": "Qaf is ق — as in قَلْب."
+     "why": "Qaaf is ق — as in قَلْب."
     },
     {
      "q": "The word ضَيْف begins with which letter?",
@@ -1349,7 +1349,7 @@
       "ب"
      ],
      "answer": 1,
-     "why": "طَهْ opens with ط (Ta (deep))."
+     "why": "طَهْ opens with ط (Taa (deep))."
     },
     {
      "q": "The word ظِلّ begins with which letter?",
@@ -1359,7 +1359,7 @@
       "ظ"
      ],
      "answer": 2,
-     "why": "ظِلّ opens with ظ (Za)."
+     "why": "ظِلّ opens with ظ (Zaa)."
     }
    ]
   },
@@ -1370,24 +1370,24 @@
    "pass": 7,
    "questions": [
     {
-     "q": "Which letter is Kaf?",
+     "q": "Which letter is Kaaf?",
      "options": [
       "ل",
       "ك",
       "ح"
      ],
      "answer": 1,
-     "why": "Kaf is ك — as in كِتَاب."
+     "why": "Kaaf is ك — as in كِتَاب."
     },
     {
-     "q": "Which letter is Lam?",
+     "q": "Which letter is Laam?",
      "options": [
       "م",
       "خ",
       "ل"
      ],
      "answer": 2,
-     "why": "Lam is ل — as in لَيْل."
+     "why": "Laam is ل — as in لَيْل."
     },
     {
      "q": "Which letter is Meem?",
@@ -1410,14 +1410,14 @@
      "why": "Noon is ن — as in نُور."
     },
     {
-     "q": "Which letter is Ha?",
+     "q": "Which letter is Haa (light)?",
      "options": [
       "ه",
       "و",
       "ر"
      ],
      "answer": 0,
-     "why": "Ha is ه — as in هُدى."
+     "why": "Haa (light) is ه — as in هُدى."
     },
     {
      "q": "Which letter is Waw?",
@@ -1430,14 +1430,14 @@
      "why": "Waw is و — as in وَحْي."
     },
     {
-     "q": "Which letter is Ya?",
+     "q": "Which letter is Yaa?",
      "options": [
       "ي",
       "ا",
       "س"
      ],
      "answer": 0,
-     "why": "Ya is ي — as in يَوْم."
+     "why": "Yaa is ي — as in يَوْم."
     },
     {
      "q": "The word كِتَاب begins with which letter?",
@@ -1447,7 +1447,7 @@
       "د"
      ],
      "answer": 1,
-     "why": "كِتَاب opens with ك (Kaf)."
+     "why": "كِتَاب opens with ك (Kaaf)."
     },
     {
      "q": "The word لَيْل begins with which letter?",
@@ -1457,7 +1457,7 @@
       "ل"
      ],
      "answer": 2,
-     "why": "لَيْل opens with ل (Lam)."
+     "why": "لَيْل opens with ل (Laam)."
     },
     {
      "q": "The word مَاء begins with which letter?",
