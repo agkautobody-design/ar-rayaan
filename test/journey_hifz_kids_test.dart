@@ -251,6 +251,51 @@ void main() {
       expect(find.text('ARABIC'), findsOneWidget);
     });
 
+    testWidgets('an empty journal still lets you write, and says where it stays',
+        (t) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final ProviderContainer c = ProviderContainer(
+        overrides: <Override>[sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
+      addTearDown(c.dispose);
+      await t.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: const MaterialApp(home: ReflectionsScreen()),
+        ),
+      );
+      expect(find.byKey(const Key('reflections-empty')), findsOneWidget);
+      expect(find.byKey(const Key('reflection-new')), findsOneWidget);
+      expect(find.byKey(const Key('reflection-search')), findsNothing);
+    });
+
+    testWidgets('search appears with five and filters the list', (t) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final ProviderContainer c = ProviderContainer(
+        overrides: <Override>[sharedPreferencesProvider.overrideWithValue(prefs)],
+      );
+      addTearDown(c.dispose);
+      for (final String s in <String>[
+        'patience', 'gratitude', 'family', 'prayer', 'mercy',
+      ]) {
+        await c.read(noorReflectionsProvider.notifier).add(s);
+      }
+      await t.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: const MaterialApp(home: ReflectionsScreen()),
+        ),
+      );
+      expect(find.byKey(const Key('reflection-search')), findsOneWidget);
+      expect(find.text('5 of 50 saved'), findsOneWidget);
+      await t.enterText(find.byKey(const Key('reflection-search')), 'merc');
+      await t.pump();
+      expect(find.text('mercy'), findsOneWidget);
+      expect(find.text('patience'), findsNothing);
+    });
+
     testWidgets('reflections list shows saved ones, newest first', (t) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
       final SharedPreferences prefs = await SharedPreferences.getInstance();
