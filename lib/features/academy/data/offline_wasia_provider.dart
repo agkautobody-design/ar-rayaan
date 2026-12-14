@@ -389,7 +389,9 @@ class OfflineWasiaProvider implements HadiProvider {
       final String? talk = conversationReply(q, history);
       if (talk != null) return talk;
     }
-    return bestAnswer;
+    // A direct question about a letter is answered, not turned into a quiz.
+    return bestAnswer
+        .replaceAll(' Which letter did you learn just before this one?', '');
   }
 
   /// One answer for two to four letters named together: each letter's own
