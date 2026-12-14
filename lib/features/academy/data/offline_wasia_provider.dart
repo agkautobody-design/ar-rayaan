@@ -86,6 +86,11 @@ class OfflineWasiaProvider implements HadiProvider {
     return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
+  static final RegExp _sameAsRe = RegExp(
+    r'^ ?(?:is|are|does|do) (?:this|that|it) (?:the )?(?:same|like|different)'
+    r'(?: letter)? (?:as|to|from|with) ',
+  );
+
   static final RegExp _compareRe = RegExp(
     r' (?:apart|difference|different|differ|between|compare|versus|vs|'
     r'same as|confuse|confused with|mix up|mixed up) ',
@@ -338,6 +343,13 @@ class OfflineWasiaProvider implements HadiProvider {
             longest[b.value]!.length > longest[a.value]!.length &&
             longest[b.value]!.contains(longest[a.value]!)));
     if (named.length >= 2) return compareLetters(named);
+    // "is this the same as sheen": one letter named against the one on the
+    // page. Say plainly that each letter is its own, then describe it.
+    if (named.length == 1 && _sameAsRe.hasMatch(q)) {
+      final _Entry only = named.first.value;
+      return 'Each letter is its own letter: ${_nameOf(only)} has its own '
+          'sound and its own shape. ${only.answer}';
+    }
     if (named.isEmpty && _howManyRe.hasMatch(q)) {
       return 'The Arabic alphabet has ${_letters.length} letters. The '
           'letters school teaches them one a day, in four units of seven, '
@@ -441,6 +453,10 @@ class OfflineWasiaProvider implements HadiProvider {
     r'i finished|i know (?:it|them) now|i am (?:so )?proud|i learned|'
     r'i learnt|i understand now) ',
   );
+  static final RegExp _skipOnlyRe = RegExp(
+    r' (?:can i|may i|do i have to|i want to|let me) skip '
+    r'(?:this|the|a|it|ahead)?(?: lesson| letter| one| part)? ?(?:ahead )?$',
+  );
   static final RegExp _skipRe = RegExp(
     r' (?:can i|may i|do i have to|i want to|let me) (?:skip|stop|quit|leave|'
     r'go back|take a break) ',
@@ -535,8 +551,11 @@ class OfflineWasiaProvider implements HadiProvider {
             'before it. Shall we meet the next one?';
       }
       final _Entry prev = letters[at - 1];
-      return 'The letter before ${_nameOf(last)} is ${_nameOf(prev)}. '
-          '${prev.answer}';
+      // The letter's own answer ends by asking which letter came before it,
+      // which is the very thing just answered: drop that line.
+      final String body = prev.answer
+          .replaceAll(' Which letter did you learn just before this one?', '');
+      return 'The letter before ${_nameOf(last)} is ${_nameOf(prev)}. $body';
     }
     if (_rememberRe.hasMatch(q)) {
       return 'Here is a gentle way: learn one letter a day, say its name '
@@ -557,6 +576,13 @@ class OfflineWasiaProvider implements HadiProvider {
     if (_praiseRe.hasMatch(q)) {
       return 'Ma sha Allah, well done! Every letter you learn is a small '
           'step you can be proud of. Shall we try the next letter together?';
+    }
+    if (_skipOnlyRe.hasMatch(q)) {
+      return 'You can move on with Next whenever you like, but each letter '
+          'helps with the next one, so I would stay with this one a little '
+          'longer: say its name slowly, then try the question. If it is '
+          'hard today, we can go one small step at a time, and your '
+          'lessons will be here when you come back.';
     }
     if (_skipRe.hasMatch(q)) {
       return 'You can take a break whenever you need one. Small steps are '
@@ -752,6 +778,46 @@ const List<_Entry> _knowledge = <_Entry>[
     'Long Vowels”, Unit 6 “Sukun, Shaddah and Tanween” and Unit 7 “Joining '
     'Letters into Words”. One short lesson a day is a '
     'beautiful pace. Would you like to know what today’s lesson could be?',
+  ),
+  _Entry(<String>['difference between fatha', 'difference between kasra',
+      'difference between damma', 'fatha and damma', 'damma and fatha',
+      'kasra and damma', 'damma and kasra', 'fatha or damma',
+      'fatha or kasra', 'kasra or damma', 'fatha vs', 'fatha versus',
+      'damma vs', 'kasra vs'],
+    'The three marks differ in where they sit and what they sound like. The '
+    'fatha is a small slanted stroke above the letter: a short \'a\', so Ba '
+    'is \'ba\'. The kasra is the same stroke below the letter: a short \'i\', '
+    'so Ba is \'bi\'. The damma is a small curl above the letter: a short '
+    '\'u\', so Ba is \'bu\'. Same letter, three sounds. Lessons 29, 30 and 31 '
+    'teach them one at a time.',
+  ),
+  _Entry(<String>['why do we need these marks', 'why do we need the marks',
+      'why do we need vowels', 'why do we need harakat', 'why marks',
+      'why these marks', 'why the marks', 'why vowels', 'why harakat',
+      'what are the marks for', 'what are these marks for',
+      'what are marks for'],
+    'Arabic letters on their own show the consonants. The little marks tell '
+    'you which vowel sound goes with each one, so you read the word the way '
+    'it is meant to be said. Learners use them to read correctly, and the '
+    'Qur\'an is written with them for exactly that reason. Lessons 29 to 31 '
+    'in the letters lessons teach the three short ones.',
+  ),
+  _Entry(<String>['an example', 'example please', 'another example',
+      'show me an example', 'give me an example', 'give an example'],
+    'Here is one with Ba. With a fatha it is \'ba\', with a kasra \'bi\', and '
+    'with a damma \'bu\': the letter stays the same and the little mark '
+    'changes the sound. Would you like an example with another letter? Just '
+    'type its name.',
+  ),
+  _Entry(<String>['do i have to learn this to read', 'do i need to learn this to read',
+      'do i have to learn arabic', 'do i need to learn arabic',
+      'do i need arabic to read', 'learn this to read the quran',
+      'need letters to read the quran', 'need to learn letters to read'],
+    'To read the Qur\'an in Arabic yourself, yes: you learn the letters, '
+    'then the vowel marks, then how letters join into words. That is what '
+    'this school teaches, one small lesson at a time. Until then you can '
+    'still listen to it and read a translation, and Hādi in the app can '
+    'help with that. A teacher is the best person to check your recitation.',
   ),
   _Entry(<String>['vowels', 'short vowels', 'harakat', 'harakaat', 'haraka',
       'fatha kasra damma', 'fatha kasra', 'kasra damma', 'fatha and kasra',

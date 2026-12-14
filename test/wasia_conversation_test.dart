@@ -45,7 +45,7 @@ void main() {
         'why are there two kinds of h': 'Ḥā',
         'what is the last letter': 'The last letter is Yā',
         'i got it right!!': 'well done',
-        'can i skip this lesson': 'take a break',
+        'can i take a break': 'take a break',
         'what is a sukun': 'small circle',
         'what is shaddah': 'doubled',
         'what are the vowels': 'fatha',
@@ -254,6 +254,45 @@ void main() {
     test('a question outside the shelf is still declined honestly', () async {
       final List<String> r = await _talk(<String>['what is the capital of france']);
       expect(r.single, equals(OfflineWasiaProvider.decline));
+    });
+
+    test('vowel marks: compared, explained, with an example', () async {
+      final List<String> r = await _talk(<String>[
+        'what is the difference between fatha and damma',
+        'why do we need these marks',
+        'can you give me an example',
+      ]);
+      expect(r[0], contains('The three marks differ'));
+      expect(r[0], contains('damma is a small curl'));
+      expect(r[1], contains('tell you which vowel sound'));
+      expect(r[2], contains('Ba. With a fatha it is'));
+    });
+
+    test('"do i have to learn this to read the quran" gets a real answer',
+        () async {
+      final List<String> r = await _talk(
+          <String>['do i have to learn this to read the quran']);
+      expect(r.single, contains('learn the letters'));
+      expect(r.single, isNot(equals(OfflineWasiaProvider.decline)));
+    });
+
+    test('"what comes before it" does not end by asking the same thing',
+        () async {
+      final List<String> r =
+          await _talk(<String>['what is thaa', 'what comes before it']);
+      expect(r[1], contains('The letter before Thā is Tā'));
+      expect(r[1], isNot(contains('just before this one')));
+    });
+
+    test('"is this the same as sheen" says each letter is its own', () async {
+      final List<String> r =
+          await _talk(<String>['is this the same as sheen']);
+      expect(r.single, startsWith('Each letter is its own letter: Shīn has'));
+    });
+
+    test('"can i skip this lesson" is answered, not met with a break', () async {
+      final List<String> r = await _talk(<String>['can i skip this lesson']);
+      expect(r.single, contains('each letter helps with the next one'));
     });
   });
 }
