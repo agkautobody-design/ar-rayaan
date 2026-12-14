@@ -12794,11 +12794,12 @@ if(!r.a)continue
 for(q=l.length,p=r.b,o=0;o<l.length;l.length===q||(0,A.m)(l),++o){n=l[o]
 m=A.aj(n.b,u.q,"")
 if(A.d5(p,m,0))return n}}return null},
-dBg(a,b){var s,r,q,p,o,n,m,l,k=" (",j=A.azg()
-if(j.length===0)return null
+dBg(a,b,c){var s,r,q,p,o,n,m,l,k,j=" (",i=u.q,h=A.azg()
+if(h.length===0)return null
 s=A.dBd(b)
+if(s==null)s=c!=null&&c>=1&&c<=h.length?h[c-1]:null
 r=B.d.G(a).split(" ").length
-q=B.c.ga_(j)
+q=B.c.ga_(h)
 p=$.dlf()
 if(p.b.test(a))return"I am a computer program, so I cannot play or tell jokes, but we can make a letter fun! Say its name out loud, trace it in the air with your finger, then hunt for it on a sign or a book at home. Shall we try the next letter?"
 o=A.dBh(a)
@@ -12809,17 +12810,17 @@ p=$.dlo()
 if(p.b.test(a))return"Arabic has two different letters for the sound of h. \u1e24\u0101 (\u062d) is made deep in the middle of the throat, a strong breath. H\u0101 (\u0647) is made at the bottom of the throat, a light easy breath. They look different too. Say each name slowly. Which one would you like to hear about?"
 p=$.d_O()
 if(p.b.test(a)){if(s==null)return"Which letter do you mean? Type its name, for example Alif or Baa, and I will tell you the one before it."
-n=B.c.dF(j,s)
-if(n<=0)return B.c.ga_(s.b.split(k))+u.js
-p=j[n-1].b
-m=A.aj(p,u.q,"")
-return"The letter before "+B.c.ga_(s.b.split(k))+" is "+B.c.ga_(p.split(k))+". "+m}p=$.dlh()
+n=B.c.dF(h,s)
+if(n<=0)return B.c.ga_(s.b.split(j))+u.js
+p=h[n-1].b
+m=A.aj(p,i,"")
+return"The letter before "+B.c.ga_(s.b.split(j))+" is "+B.c.ga_(p.split(j))+". "+m}p=$.dlh()
 if(p.b.test(a))return"Here is a gentle way: learn one letter a day, say its name out loud, trace it in the air with your finger, then look for it on a sign or a book at home. Come back to old letters for a minute each day. Small and often beats long and rare. Which letter shall we practise now?"
 p=$.dl_()
 if(p.b.test(a))return"That is very kind of you, thank you! I am a computer program, but I am glad learning with you feels good. You are doing well. Shall we try the next letter?"
 p=$.dlb()
-if(p.b.test(a)){p=B.c.gai(j).b
-return"The last letter is "+B.c.ga_(p.split(k))+". "+p}p=$.dlg()
+if(p.b.test(a)){p=B.c.gai(h).b
+return"The last letter is "+B.c.ga_(p.split(j))+". "+p}p=$.dlg()
 if(p.b.test(a))return"Ma sha Allah, well done! Every letter you learn is a small step you can be proud of. Shall we try the next letter together?"
 p=$.dlj()
 if(p.b.test(a))return"You can move on with Next whenever you like, but each letter helps with the next one, so I would stay with this one a little longer: say its name slowly, then try the question. If it is hard today, we can go one small step at a time, and your lessons will be here when you come back."
@@ -12828,24 +12829,25 @@ if(p.b.test(a))return"You can take a break whenever you need one. Small steps ar
 p=$.dl9()
 if(p.b.test(a))return"Alhamdulillah, thank you for asking! I am a computer program, so I do not have feelings like you do, but I am happy to be learning with you. Would you like to learn a letter today?"
 p=$.dl0()
-if(p.b.test(a))return"That is okay. Nobody learns a new letter all at once, and saying you do not understand is a brave thing to do. Let us go slowly, one small thing at a time. Here it is again. "+(s==null?q:s).b
-p=$.dkU()
+if(p.b.test(a)){l=s==null?q:s
+return"That is okay. Nobody learns a new letter all at once, and saying you do not understand is a brave thing to do. Let us go slowly, one small thing at a time. Here it is again. "+A.aj(l.b,i,"")}p=$.dkU()
 if(p.b.test(a)){if(s==null)return"Which letter would you like me to say? Type its name, for example Alif or Baa."
-return"Of course! "+s.b}p=$.dle()
+p=s.b
+return"Of course! "+A.aj(p,i,"")}p=$.dle()
 if(!p.b.test(a)){p=$.dll()
 p=p.b.test(a)}else p=!0
 if(p){if(s==null)return"Let us start at the very beginning. "+q.b
-p=B.c.dF(j,s)+1
-l=j.length
-if(p>=l)return"That was the last of the "+l+" letters. Well done! You can practise any of them again: just type its name."
-p=j[p].b
-return"The next letter is "+B.c.ga_(p.split(k))+". "+p}p=$.dl6()
+p=B.c.dF(h,s)+1
+k=h.length
+if(p>=k)return"That was the last of the "+k+" letters. Well done! You can practise any of them again: just type its name."
+p=h[p].b
+return"The next letter is "+B.c.ga_(p.split(j))+". "+p}p=$.dl6()
 if(p.b.test(a)){p=q.b
-return"The first letter is "+B.c.ga_(p.split(k))+". "+p}p=$.d_P()
-if(p.b.test(a))return"The Arabic alphabet has "+j.length+" letters. Shall we start with "+B.c.ga_(q.b.split(k))+"?"
+return"The first letter is "+B.c.ga_(p.split(j))+". "+p}p=$.d_P()
+if(p.b.test(a))return"The Arabic alphabet has "+h.length+" letters. Shall we start with "+B.c.ga_(q.b.split(j))+"?"
 if(r<=4){p=$.dld()
 p=p.b.test(a)&&s!=null}else p=!1
-if(p)return"That is everything I know about "+B.c.ga_(s.b.split(k))+" on my shelf. The best next step is its lesson in the Letters school in the Academy: you will see the letter, practise it and answer a gentle question. Shall we try the next letter?"
+if(p)return"That is everything I know about "+B.c.ga_(s.b.split(j))+" on my shelf. The best next step is its lesson in the Letters school in the Academy: you will see the letter, practise it and answer a gentle question. Shall we try the next letter?"
 return null},
 azf:function azf(){},
 bvJ:function bvJ(a,b){this.a=a
@@ -94700,7 +94702,7 @@ if(B.d.j(b4," dot ")||B.d.j(b4," dots ")){q=B.c.ga_(b0.split(" ("))+" has "+B.b2
 s=1
 break}q=b2
 s=1
-break}}if(k===0){b3=A.dBg(b4,b7)
+break}}if(k===0){b3=A.dBg(b4,b7,b8)
 if(b3!=null){q=b3
 s=1
 break}}q=A.aj(j,u.q,"")
