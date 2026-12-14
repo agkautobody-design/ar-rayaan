@@ -692,13 +692,13 @@ void main() {
     test('a letter question with a cue, or just the name, still works',
         () async {
       expect(await p.ask('what is the letter sin', const <HadiMessage>[]),
-          contains('Sīn'));
-      expect(await p.ask('sin', const <HadiMessage>[]), contains('Sīn'));
+          contains('Seen'));
+      expect(await p.ask('sin', const <HadiMessage>[]), contains('Seen'));
       expect(
           await p.ask('how do I pronounce ta', const <HadiMessage>[]),
-          contains('Tā'));
+          contains('Taa'));
       expect(await p.ask('tell me about the letter ba', const <HadiMessage>[]),
-          contains('Bā'));
+          contains('Baa'));
     });
 
     test('the cue helper', () {
