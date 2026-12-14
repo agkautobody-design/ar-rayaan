@@ -416,7 +416,8 @@ class OfflineWasiaProvider implements HadiProvider {
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.
     if (bestScore == 0) {
-      final String? talk = conversationReply(q, history);
+      final String? talk =
+          conversationReply(q, history, hereLesson: hereLesson);
       if (talk != null) return talk;
     }
     // A direct question about a letter is answered, not turned into a quiz.
@@ -581,10 +582,16 @@ class OfflineWasiaProvider implements HadiProvider {
   /// A kind, simple reply to a short follow-up that names no letter, using
   /// the letter taught last. Null when [q] (already [normalise]d) is none of
   /// these, so the caller falls back to the lesson-shelf decline.
-  static String? conversationReply(String q, List<HadiMessage> history) {
+  static String? conversationReply(String q, List<HadiMessage> history,
+      {int? hereLesson}) {
     final List<_Entry> letters = _letters;
     if (letters.isEmpty) return null;
-    final _Entry? last = _lastLetter(history);
+    // With nothing taught yet in this conversation, "say it again" in a
+    // lesson means the letter on the page.
+    final _Entry? last = _lastLetter(history) ??
+        ((hereLesson != null && hereLesson >= 1 && hereLesson <= letters.length)
+            ? letters[hereLesson - 1]
+            : null);
     final int words = q.trim().split(' ').length;
     final _Entry first = letters.first;
 
@@ -662,14 +669,14 @@ class OfflineWasiaProvider implements HadiProvider {
       final _Entry e = last ?? first;
       return 'That is okay. Nobody learns a new letter all at once, and '
           'saying you do not understand is a brave thing to do. Let us go '
-          'slowly, one small thing at a time. Here it is again. ${e.answer}';
+          'slowly, one small thing at a time. Here it is again. ${_bare(e.answer)}';
     }
     if (_againRe.hasMatch(q)) {
       if (last == null) {
         return 'Which letter would you like me to say? Type its name, for '
             'example Alif or Baa.';
       }
-      return 'Of course! ${last.answer}';
+      return 'Of course! ${_bare(last.answer)}';
     }
     if (_nextRe.hasMatch(q) || _teachRe.hasMatch(q)) {
       if (last == null) {

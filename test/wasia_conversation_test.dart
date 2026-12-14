@@ -323,6 +323,17 @@ void main() {
           startsWith('After '));
     });
 
+    test('"say it again slowly" in a lesson repeats the letter on the page',
+        () async {
+      final String a = await const OfflineWasiaProvider().ask(
+        'can you say it again slowly',
+        <HadiMessage>[],
+        hereLesson: 3,
+      );
+      expect(a, startsWith('Of course! Tā'));
+      expect(a, isNot(contains('Which letter')));
+    });
+
     test('"this one" with no lesson on the page is still declined kindly',
         () async {
       final List<String> r =
