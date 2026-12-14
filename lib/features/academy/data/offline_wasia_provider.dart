@@ -535,8 +535,11 @@ class OfflineWasiaProvider implements HadiProvider {
             'before it. Shall we meet the next one?';
       }
       final _Entry prev = letters[at - 1];
-      return 'The letter before ${_nameOf(last)} is ${_nameOf(prev)}. '
-          '${prev.answer}';
+      // The letter's own answer ends by asking which letter came before it,
+      // which is the very thing just answered: drop that line.
+      final String body = prev.answer
+          .replaceAll(' Which letter did you learn just before this one?', '');
+      return 'The letter before ${_nameOf(last)} is ${_nameOf(prev)}. $body';
     }
     if (_rememberRe.hasMatch(q)) {
       return 'Here is a gentle way: learn one letter a day, say its name '
@@ -752,6 +755,46 @@ const List<_Entry> _knowledge = <_Entry>[
     'Long Vowels”, Unit 6 “Sukun, Shaddah and Tanween” and Unit 7 “Joining '
     'Letters into Words”. One short lesson a day is a '
     'beautiful pace. Would you like to know what today’s lesson could be?',
+  ),
+  _Entry(<String>['difference between fatha', 'difference between kasra',
+      'difference between damma', 'fatha and damma', 'damma and fatha',
+      'kasra and damma', 'damma and kasra', 'fatha or damma',
+      'fatha or kasra', 'kasra or damma', 'fatha vs', 'fatha versus',
+      'damma vs', 'kasra vs'],
+    'The three marks differ in where they sit and what they sound like. The '
+    'fatha is a small slanted stroke above the letter: a short \'a\', so Ba '
+    'is \'ba\'. The kasra is the same stroke below the letter: a short \'i\', '
+    'so Ba is \'bi\'. The damma is a small curl above the letter: a short '
+    '\'u\', so Ba is \'bu\'. Same letter, three sounds. Lessons 29, 30 and 31 '
+    'teach them one at a time.',
+  ),
+  _Entry(<String>['why do we need these marks', 'why do we need the marks',
+      'why do we need vowels', 'why do we need harakat', 'why marks',
+      'why these marks', 'why the marks', 'why vowels', 'why harakat',
+      'what are the marks for', 'what are these marks for',
+      'what are marks for'],
+    'Arabic letters on their own show the consonants. The little marks tell '
+    'you which vowel sound goes with each one, so you read the word the way '
+    'it is meant to be said. Learners use them to read correctly, and the '
+    'Qur\'an is written with them for exactly that reason. Lessons 29 to 31 '
+    'in the letters lessons teach the three short ones.',
+  ),
+  _Entry(<String>['an example', 'example please', 'another example',
+      'show me an example', 'give me an example', 'give an example'],
+    'Here is one with Ba. With a fatha it is \'ba\', with a kasra \'bi\', and '
+    'with a damma \'bu\': the letter stays the same and the little mark '
+    'changes the sound. Would you like an example with another letter? Just '
+    'type its name.',
+  ),
+  _Entry(<String>['do i have to learn this to read', 'do i need to learn this to read',
+      'do i have to learn arabic', 'do i need to learn arabic',
+      'do i need arabic to read', 'learn this to read the quran',
+      'need letters to read the quran', 'need to learn letters to read'],
+    'To read the Qur\'an in Arabic yourself, yes: you learn the letters, '
+    'then the vowel marks, then how letters join into words. That is what '
+    'this school teaches, one small lesson at a time. Until then you can '
+    'still listen to it and read a translation, and Hādi in the app can '
+    'help with that. A teacher is the best person to check your recitation.',
   ),
   _Entry(<String>['vowels', 'short vowels', 'harakat', 'harakaat', 'haraka',
       'fatha kasra damma', 'fatha kasra', 'kasra damma', 'fatha and kasra',

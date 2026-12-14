@@ -255,5 +255,33 @@ void main() {
       final List<String> r = await _talk(<String>['what is the capital of france']);
       expect(r.single, equals(OfflineWasiaProvider.decline));
     });
+
+    test('vowel marks: compared, explained, with an example', () async {
+      final List<String> r = await _talk(<String>[
+        'what is the difference between fatha and damma',
+        'why do we need these marks',
+        'can you give me an example',
+      ]);
+      expect(r[0], contains('The three marks differ'));
+      expect(r[0], contains('damma is a small curl'));
+      expect(r[1], contains('tell you which vowel sound'));
+      expect(r[2], contains('Ba. With a fatha it is'));
+    });
+
+    test('"do i have to learn this to read the quran" gets a real answer',
+        () async {
+      final List<String> r = await _talk(
+          <String>['do i have to learn this to read the quran']);
+      expect(r.single, contains('learn the letters'));
+      expect(r.single, isNot(equals(OfflineWasiaProvider.decline)));
+    });
+
+    test('"what comes before it" does not end by asking the same thing',
+        () async {
+      final List<String> r =
+          await _talk(<String>['what is thaa', 'what comes before it']);
+      expect(r[1], contains('The letter before Thā is Tā'));
+      expect(r[1], isNot(contains('just before this one')));
+    });
   });
 }
