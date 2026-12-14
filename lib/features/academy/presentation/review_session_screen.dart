@@ -181,6 +181,9 @@ class _ReviewCardView extends StatelessWidget {
             children: <Widget>[
               SelectableText(
                 card.arabic,
+                // The word takes the tap itself (to select), so it must flip
+                // the card too, or tapping the word does nothing.
+                onTap: onFlip,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: 'Amiri',
