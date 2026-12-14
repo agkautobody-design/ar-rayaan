@@ -301,7 +301,7 @@ void main() {
         <HadiMessage>[],
         hereLesson: 3,
       );
-      expect(a, startsWith('Tā'));
+      expect(a, startsWith('Tā has two dots above.'));
       expect(a, isNot(equals(OfflineWasiaProvider.decline)));
       expect(a, isNot(contains('Open the Letters school')));
     });
@@ -311,6 +311,13 @@ void main() {
       final List<String> r =
           await _talk(<String>['how many dots does this one have']);
       expect(r.single, isNotEmpty);
+    });
+
+    test('a direct question about a letter does not end with a quiz question',
+        () async {
+      final List<String> r = await _talk(<String>['what is ta']);
+      expect(r.single, startsWith('Tā'));
+      expect(r.single, isNot(contains('just before this one')));
     });
   });
 }

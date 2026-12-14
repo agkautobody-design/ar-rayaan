@@ -86,6 +86,15 @@ class OfflineWasiaProvider implements HadiProvider {
     return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
+  /// How each of the 28 letters is dotted, in alphabet (lesson) order.
+  static const List<String> _dotsOf = <String>[
+    'no dots', 'one dot below', 'two dots above', 'three dots above',
+    'one dot below', 'no dots', 'one dot above', 'no dots', 'one dot above',
+    'no dots', 'one dot above', 'no dots', 'three dots above', 'no dots',
+    'one dot above', 'no dots', 'one dot above', 'no dots', 'one dot above',
+    'one dot above', 'two dots above', 'no dots', 'no dots', 'no dots',
+    'one dot above', 'no dots', 'no dots', 'two dots below',
+  ];
   static final RegExp _thisLetterRe =
       RegExp(r' (?:this|that|the|current) (?:one|letter) ');
   static final RegExp _sameAsRe = RegExp(
@@ -364,9 +373,14 @@ class OfflineWasiaProvider implements HadiProvider {
     if (named.isEmpty && hereLesson != null && _thisLetterRe.hasMatch(q)) {
       final List<_Entry> ls = _letters;
       if (hereLesson >= 1 && hereLesson <= ls.length) {
-        final String a = ls[hereLesson - 1].answer;
+        final _Entry here = ls[hereLesson - 1];
+        final String a = here.answer;
         final int cut = a.indexOf(' Open the Letters school');
-        return cut > 0 ? a.substring(0, cut) : a;
+        final String body = cut > 0 ? a.substring(0, cut) : a;
+        if (q.contains(' dot ') || q.contains(' dots ')) {
+          return '${_nameOf(here)} has ${_dotsOf[hereLesson - 1]}. $body';
+        }
+        return body;
       }
     }
     // No letter was named: this may be a follow-up ("say it again", "next",
@@ -375,7 +389,8 @@ class OfflineWasiaProvider implements HadiProvider {
       final String? talk = conversationReply(q, history);
       if (talk != null) return talk;
     }
-    return bestAnswer;
+    // A direct question about a letter is answered, not turned into a quiz.
+    return _bare(bestAnswer);
   }
 
   /// One answer for two to four letters named together: each letter's own
@@ -513,6 +528,10 @@ class OfflineWasiaProvider implements HadiProvider {
           if (e.answer.contains(_letterMarker)) e,
       ];
 
+  static const String _tailQuestion =
+      ' Which letter did you learn just before this one?';
+  static String _bare(String a) => a.replaceAll(_tailQuestion, '');
+
   static String _nameOf(_Entry e) => e.answer.split(' (').first;
 
   /// The letter Wasia taught last in [history], or null.
@@ -522,7 +541,8 @@ class OfflineWasiaProvider implements HadiProvider {
       final HadiMessage m = history[i];
       if (!m.fromHadi) continue;
       for (final _Entry e in letters) {
-        if (m.text.contains(e.answer)) return e;
+        // Compare without the closing question, which direct answers drop.
+        if (m.text.contains(_bare(e.answer))) return e;
       }
     }
     return null;
