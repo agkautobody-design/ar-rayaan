@@ -45,7 +45,7 @@ void main() {
         'why are there two kinds of h': 'Ḥā',
         'what is the last letter': 'The last letter is Yā',
         'i got it right!!': 'well done',
-        'can i skip this lesson': 'take a break',
+        'can i take a break': 'take a break',
         'what is a sukun': 'small circle',
         'what is shaddah': 'doubled',
         'what are the vowels': 'fatha',
@@ -287,7 +287,7 @@ void main() {
     test('"is this the same as sheen" says each letter is its own', () async {
       final List<String> r =
           await _talk(<String>['is this the same as sheen']);
-      expect(r.single, startsWith('Each letter is its own letter: Shin has'));
+      expect(r.single, startsWith('Each letter is its own letter: Shīn has'));
     });
 
     test('"can i skip this lesson" is answered, not met with a break', () async {
