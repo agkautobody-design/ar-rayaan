@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/material.dart' hide Text;
 import 'app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/analytics.dart';
@@ -43,6 +44,11 @@ import 'features/auth/data/firebase_auth_repository.dart';
 void main() {
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // The address bar (and tab title) follow push, replace and pushReplacement
+    // too. Without this, "Finish and go to the next lesson" showed Lesson 3
+    // while the address still said the letters list, so a refresh or a shared
+    // link went to the wrong place.
+    GoRouter.optionURLReflectsImperativeAPIs = true;
     // The bundled Bangla font is SIL OFL: list its licence on the licences page.
     LicenseRegistry.addLicense(() async* {
       yield LicenseEntryWithLineBreaks(<String>['Noto Sans Bengali (font)'],
