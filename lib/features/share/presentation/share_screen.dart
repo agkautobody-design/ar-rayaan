@@ -32,6 +32,14 @@ class ShareCard {
 
 /// VERSE CARDS - shareable light. A Qur'anic verse or hadith, framed in
 /// gold, one tap to send it down any road a message can travel.
+/// +1 (next) for a leftward flick or drag, -1 (back) for a rightward one,
+/// 0 when it was too small or slow to mean anything.
+int swipeStep({required double velocity, required double distance}) {
+  if (velocity < -150 || (velocity.abs() <= 150 && distance < -40)) return 1;
+  if (velocity > 150 || (velocity.abs() <= 150 && distance > 40)) return -1;
+  return 0;
+}
+
 /// Next card index when swiping or tapping: wraps around at both ends.
 int stepCardIndex(int current, int by, int count) =>
     count < 2 ? current : (current + by + count) % count;
@@ -45,6 +53,7 @@ class ShareScreen extends StatefulWidget {
 class _ShareState extends State<ShareScreen> {
   List<ShareCard>? _cards;
   int _i = 0;
+  double _dragDx = 0;
 
   @override
   void initState() {
@@ -172,10 +181,17 @@ class _ShareState extends State<ShareScreen> {
                 // Tap or swipe the card itself; the dots only show where you
                 // are. Swipe left = next, swipe right = back, tap = next.
                 onTap: () => _step(1),
+                onHorizontalDragStart: (_) => _dragDx = 0,
+                onHorizontalDragUpdate: (d) => _dragDx += d.primaryDelta ?? 0,
                 onHorizontalDragEnd: (d) {
-                  final double v = d.primaryVelocity ?? 0;
-                  if (v < -150) _step(1);
-                  if (v > 150) _step(-1);
+                  // A flick (speed) or a slow drag (distance) both count, so a
+                  // mouse or a slow finger works as well as a quick swipe.
+                  final int by = swipeStep(
+                    velocity: d.primaryVelocity ?? 0,
+                    distance: _dragDx,
+                  );
+                  _dragDx = 0;
+                  if (by != 0) _step(by);
                 },
                 child: Container(
                 width: double.infinity,

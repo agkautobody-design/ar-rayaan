@@ -144,4 +144,13 @@ void main() {
     expect(stepCardIndex(0, -1, 5), 4);
     expect(stepCardIndex(2, 1, 1), 2);
   });
+
+  test('swipeStep reads speed or distance, left is next, right is back', () {
+    expect(swipeStep(velocity: -400, distance: -10), 1);
+    expect(swipeStep(velocity: 400, distance: 10), -1);
+    expect(swipeStep(velocity: 0, distance: -120), 1);
+    expect(swipeStep(velocity: 0, distance: 120), -1);
+    expect(swipeStep(velocity: 20, distance: 15), 0);
+    expect(swipeStep(velocity: 0, distance: 0), 0);
+  });
 }
