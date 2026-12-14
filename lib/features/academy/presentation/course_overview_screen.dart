@@ -9,7 +9,6 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
-import '../application/academy_providers.dart';
 import '../application/child_progress.dart';
 import '../application/academy_strings.dart';
 import '../domain/academy_entry.dart';
