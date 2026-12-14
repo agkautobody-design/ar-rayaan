@@ -27,6 +27,7 @@ Future<String?> showReflectionEditor(
   bool editing = false,
 }) {
   final TextEditingController controller = TextEditingController(text: initial);
+  final FocusNode focus = FocusNode();
   final ValueNotifier<String?> hint = ValueNotifier<String?>(null);
   return showNamedSheet<String>(
     label: editing ? 'Edit your reflection' : 'Your reflection',
@@ -80,6 +81,7 @@ Future<String?> showReflectionEditor(
                   builder: (BuildContext _, String? h, Widget? _) => TextField(
                     key: const Key('reflection-field'),
                     controller: controller,
+                    focusNode: focus,
                     autofocus: true,
                     minLines: 4,
                     maxLines: 8,
@@ -126,6 +128,8 @@ Future<String?> showReflectionEditor(
                             controller.selection = TextSelection.collapsed(
                               offset: controller.text.length,
                             );
+                            // Back into the box so the person can keep typing.
+                            focus.requestFocus();
                           },
                         ),
                     ],

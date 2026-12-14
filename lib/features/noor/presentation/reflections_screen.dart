@@ -10,6 +10,7 @@ import '../../../app/theme/widgets/gold_button.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../application/noor_providers.dart';
+import '../domain/noor_entry.dart';
 import 'reflection_editor.dart';
 
 const List<String> _days = <String>[
@@ -47,7 +48,15 @@ class _ReflectionsState extends ConsumerState<ReflectionsScreen> {
 
   /// Write a new one, tied to today's NOOR when it has loaded.
   Future<void> _write() async {
-    final noor = ref.read(todayNoorProvider).valueOrNull;
+    // Wait for today's NOOR (it is bundled, so this is quick) so the
+    // reflection is tied to the verse or hadith of the day.
+    NoorEntry? noor;
+    try {
+      noor = await ref.read(todayNoorProvider.future);
+    } catch (_) {
+      noor = null;
+    }
+    if (!mounted) return;
     final String? text = await showReflectionEditor(
       context,
       about: noor?.source,
