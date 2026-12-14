@@ -390,8 +390,7 @@ class OfflineWasiaProvider implements HadiProvider {
       if (talk != null) return talk;
     }
     // A direct question about a letter is answered, not turned into a quiz.
-    return bestAnswer
-        .replaceAll(' Which letter did you learn just before this one?', '');
+    return _bare(bestAnswer);
   }
 
   /// One answer for two to four letters named together: each letter's own
@@ -529,6 +528,10 @@ class OfflineWasiaProvider implements HadiProvider {
           if (e.answer.contains(_letterMarker)) e,
       ];
 
+  static const String _tailQuestion =
+      ' Which letter did you learn just before this one?';
+  static String _bare(String a) => a.replaceAll(_tailQuestion, '');
+
   static String _nameOf(_Entry e) => e.answer.split(' (').first;
 
   /// The letter Wasia taught last in [history], or null.
@@ -538,7 +541,8 @@ class OfflineWasiaProvider implements HadiProvider {
       final HadiMessage m = history[i];
       if (!m.fromHadi) continue;
       for (final _Entry e in letters) {
-        if (m.text.contains(e.answer)) return e;
+        // Compare without the closing question, which direct answers drop.
+        if (m.text.contains(_bare(e.answer))) return e;
       }
     }
     return null;
