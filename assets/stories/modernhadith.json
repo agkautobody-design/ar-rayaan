@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-15-30",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Success",
+    "kicker": "HADITHS FOR OUR TIMES · SUCCESS",
+    "subtitle": "A reflection on success for December 15, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 22:77"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "وَاعْبُدُوا رَبَّكُمْ وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ\n\nWorship your Lord and do good that you may succeed.\n\n— Qur'an 22:77"
+      }
+    ],
+    "familyQuestion": "How can you practice success in your life today?",
+    "date": "2026-12-15",
+    "published_at": "2026-12-14T22:31:34.944093+00:00",
+    "bank_id": 30,
+    "theme": "Success"
   }
 ]
