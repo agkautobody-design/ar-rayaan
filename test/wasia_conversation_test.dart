@@ -289,5 +289,10 @@ void main() {
           await _talk(<String>['is this the same as sheen']);
       expect(r.single, startsWith('Each letter is its own letter: Shin has'));
     });
+
+    test('"can i skip this lesson" is answered, not met with a break', () async {
+      final List<String> r = await _talk(<String>['can i skip this lesson']);
+      expect(r.single, contains('each letter helps with the next one'));
+    });
   });
 }

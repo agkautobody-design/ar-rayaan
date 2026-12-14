@@ -453,6 +453,10 @@ class OfflineWasiaProvider implements HadiProvider {
     r'i finished|i know (?:it|them) now|i am (?:so )?proud|i learned|'
     r'i learnt|i understand now) ',
   );
+  static final RegExp _skipOnlyRe = RegExp(
+    r' (?:can i|may i|do i have to|i want to|let me) skip '
+    r'(?:this|the|a|it|ahead)?(?: lesson| letter| one| part)? ?(?:ahead )?$',
+  );
   static final RegExp _skipRe = RegExp(
     r' (?:can i|may i|do i have to|i want to|let me) (?:skip|stop|quit|leave|'
     r'go back|take a break) ',
@@ -572,6 +576,13 @@ class OfflineWasiaProvider implements HadiProvider {
     if (_praiseRe.hasMatch(q)) {
       return 'Ma sha Allah, well done! Every letter you learn is a small '
           'step you can be proud of. Shall we try the next letter together?';
+    }
+    if (_skipOnlyRe.hasMatch(q)) {
+      return 'You can move on with Next whenever you like, but each letter '
+          'helps with the next one, so I would stay with this one a little '
+          'longer: say its name slowly, then try the question. If it is '
+          'hard today, we can go one small step at a time, and your '
+          'lessons will be here when you come back.';
     }
     if (_skipRe.hasMatch(q)) {
       return 'You can take a break whenever you need one. Small steps are '
