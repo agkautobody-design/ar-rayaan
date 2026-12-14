@@ -86,6 +86,8 @@ class OfflineWasiaProvider implements HadiProvider {
     return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
+  static final RegExp _thisLetterRe =
+      RegExp(r' (?:this|that|the|current) (?:one|letter) ');
   static final RegExp _sameAsRe = RegExp(
     r'^ ?(?:is|are|does|do) (?:this|that|it) (?:the )?(?:same|like|different)'
     r'(?: letter)? (?:as|to|from|with) ',
@@ -294,7 +296,8 @@ class OfflineWasiaProvider implements HadiProvider {
   }
 
   @override
-  Future<String> ask(String question, List<HadiMessage> history) async {
+  Future<String> ask(String question, List<HadiMessage> history,
+      {int? hereLesson}) async {
     final String q = normalise(question);
     final String? kind = care(q);
     if (kind != null) return kind;
@@ -355,6 +358,16 @@ class OfflineWasiaProvider implements HadiProvider {
           'letters school teaches them one a day, in four units of seven, '
           'then the vowels and joining. Shall we start with '
           '${_nameOf(_letters.first)}?';
+    }
+    // "how many dots does this one have": the child means the letter on the
+    // page. Answer about it, without the pointer back to the letters school.
+    if (named.isEmpty && hereLesson != null && _thisLetterRe.hasMatch(q)) {
+      final List<_Entry> ls = _letters;
+      if (hereLesson >= 1 && hereLesson <= ls.length) {
+        final String a = ls[hereLesson - 1].answer;
+        final int cut = a.indexOf(' Open the Letters school');
+        return cut > 0 ? a.substring(0, cut) : a;
+      }
     }
     // No letter was named: this may be a follow-up ("say it again", "next",
     // "I do not understand") about the letter just taught.

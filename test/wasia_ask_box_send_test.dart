@@ -17,6 +17,7 @@ class _Fake extends WasiaController {
   Future<String> ask(String question,
       {WasiaPersona persona = WasiaPersona.student,
       bool parentVerified = false,
+      int? hereLetterLesson,
       dynamic lesson}) async {
     asked.add(question);
     return 'ok';

@@ -642,7 +642,7 @@ class _LessonRunnerState extends ConsumerState<LessonRunnerScreen> {
                         Text('ASK WASIA', style: AppText.eyebrow),
                         const SizedBox(height: 6),
                         const WasiaAiCaption(),
-                        const WasiaAskBox(),
+                        WasiaAskBox(lessonId: widget.lessonId),
                       ],
                     ),
                   ),
@@ -761,7 +761,10 @@ TextStyle quizOptionStyle(String option) => _arabicScript.hasMatch(option)
     : AppText.body.copyWith(fontSize: 18, fontWeight: FontWeight.w600);
 
 class WasiaAskBox extends ConsumerStatefulWidget {
-  const WasiaAskBox({super.key});
+  const WasiaAskBox({super.key, this.lessonId});
+
+  /// The letters lesson on screen (`letters-03`), so "this one" means it.
+  final String? lessonId;
   @override
   ConsumerState<WasiaAskBox> createState() => WasiaAskBoxState();
 }
@@ -776,6 +779,11 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
     super.dispose();
   }
 
+  static int? _lessonNumber(String? id) {
+    final Match? m = RegExp(r'^letters-(\d+)$').firstMatch(id ?? '');
+    return m == null ? null : int.parse(m.group(1)!);
+  }
+
   Future<void> _send() async {
     // One send at a time: Enter and the button share this guard.
     if (_sending || ref.read(wasiaControllerProvider).isLoading) return;
@@ -783,7 +791,8 @@ class WasiaAskBoxState extends ConsumerState<WasiaAskBox> {
     if (q.isEmpty) return;
     _sending = true;
     try {
-      await ref.read(wasiaControllerProvider.notifier).ask(q);
+      await ref.read(wasiaControllerProvider.notifier).ask(q,
+          hereLetterLesson: _lessonNumber(widget.lessonId));
       // The answer, or the reason there is none, is in the thread below.
       // Keep the words only when Wasia could not answer, so a retry is one tap.
       if (!mounted) return;

@@ -294,5 +294,23 @@ void main() {
       final List<String> r = await _talk(<String>['can i skip this lesson']);
       expect(r.single, contains('each letter helps with the next one'));
     });
+
+    test('"this one" means the letter on the page', () async {
+      final String a = await const OfflineWasiaProvider().ask(
+        'how many dots does this one have',
+        <HadiMessage>[],
+        hereLesson: 3,
+      );
+      expect(a, startsWith('Tā'));
+      expect(a, isNot(equals(OfflineWasiaProvider.decline)));
+      expect(a, isNot(contains('Open the Letters school')));
+    });
+
+    test('"this one" with no lesson on the page is still declined kindly',
+        () async {
+      final List<String> r =
+          await _talk(<String>['how many dots does this one have']);
+      expect(r.single, isNotEmpty);
+    });
   });
 }

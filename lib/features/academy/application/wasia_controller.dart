@@ -496,6 +496,7 @@ class WasiaController extends StateNotifier<WasiaState> {
   Future<String> ask(String question,
       {WasiaPersona persona = WasiaPersona.student,
       bool parentVerified = false,
+      int? hereLetterLesson,
       LessonGrounding? lesson}) async {
     final q = question.trim();
     if (q.isEmpty || state.isLoading) return '';
@@ -763,7 +764,8 @@ class WasiaController extends StateNotifier<WasiaState> {
           ? (ruled
               ? kWasiaNoRulings
               : LessonAnswerer.answer(q, lesson.text) ?? kWasiaNotInLesson)
-          : await const OfflineWasiaProvider().ask(q, state.messages);
+          : await const OfflineWasiaProvider()
+              .ask(q, state.messages, hereLesson: hereLetterLesson);
       offline = offline.replaceAll(RegExp(r'\[GO:[^\]]+\]'), '').trim();
       // A parent is never told "get back to your letters".
       if (persona == WasiaPersona.parent &&
