@@ -38,12 +38,12 @@ void main() {
   group('Wasia round three', () {
     test('dots, boat, two kinds of h, last letter, praise, skip', () async {
       final Map<String, String> want = <String, String>{
-        'which letter has three dots on top': 'Thā',
-        'whats the letter with one dot below': 'Bā',
-        'which letter has two dots below': 'Yā',
+        'which letter has three dots on top': 'Thaa',
+        'whats the letter with one dot below': 'Baa',
+        'which letter has two dots below': 'Yaa',
         'which letter looks like a boat': 'little boat',
-        'why are there two kinds of h': 'Ḥā',
-        'what is the last letter': 'The last letter is Yā',
+        'why are there two kinds of h': 'Haa (deep)',
+        'what is the last letter': 'The last letter is Yaa',
         'i got it right!!': 'well done',
         'can i take a break': 'take a break',
         'what is a sukun': 'small circle',
@@ -53,9 +53,9 @@ void main() {
         'what is tanween': 'tanween',
         'what is a kasra': 'short \'i\'',
         'are you a boy or a girl': 'computer program',
-        'tell me about ba': 'Bā',
-        'what is ta': 'Tā',
-        'how do i say sin': 'Sīn',
+        'tell me about ba': 'Baa',
+        'what is ta': 'Taa',
+        'how do i say sin': 'Seen',
         'how do i remember them all': 'one letter a day',
         'wasia you are the best': 'very kind of you',
       };
@@ -79,7 +79,7 @@ void main() {
     });
     test('"is it a sin to be late" stays out of the letters', () async {
       final List<String> r = await _talk(<String>['is it a sin to be late']);
-      expect(r.single, isNot(contains('Sīn')), reason: r.single);
+      expect(r.single, isNot(contains('Seen')), reason: r.single);
     });
   });
 
@@ -116,12 +116,12 @@ void main() {
     test('alef, saad, daad, thaa and Arabic names find their letter', () async {
       final Map<String, String> want = <String, String>{
         'wat is alef': 'Alif',
-        'WHAT IS BAA': 'Bā',
+        'WHAT IS BAA': 'Baa',
         'what is saad': 'Saad',
         'tell me about daad': 'Daad',
-        'what is thaa': 'Thā',
-        'ما هو حرف الباء': 'Bā',
-        'what is the letter noon': 'Nūn',
+        'what is thaa': 'Thaa',
+        'ما هو حرف الباء': 'Baa',
+        'what is the letter noon': 'Noon',
       };
       for (final MapEntry<String, String> e in want.entries) {
         final List<String> r = await _talk(<String>[e.key]);
@@ -130,9 +130,9 @@ void main() {
       }
     });
 
-    test('"ta heavy" is Ṭā alone, not a comparison with Tā', () async {
+    test('"ta heavy" is Taa (deep) alone, not a comparison with Taa', () async {
       final List<String> r = await _talk(<String>['what is ta heavy']);
-      expect(r.single, contains('Ṭā'));
+      expect(r.single, contains('Taa (deep)'));
       expect(r.single, isNot(contains('To tell them apart')));
     });
   });
@@ -185,11 +185,11 @@ void main() {
       final List<String> r =
           await _talk(<String>['how do I tell ba ta and tha apart']);
       final String a = r.single;
-      expect(a, contains('Bā'));
-      expect(a, contains('Tā'));
-      expect(a, contains('Thā'));
-      expect(a.indexOf('Bā'), lessThan(a.indexOf('Tā')));
-      expect(a.indexOf('Tā'), lessThan(a.indexOf('Thā')));
+      expect(a, contains('Baa'));
+      expect(a, contains('Taa'));
+      expect(a, contains('Thaa'));
+      expect(a.indexOf('Baa'), lessThan(a.indexOf('Taa')));
+      expect(a.indexOf('Taa'), lessThan(a.indexOf('Thaa')));
       expect(a, contains('Letters school in the Academy'));
     });
 
@@ -223,15 +223,15 @@ void main() {
       final List<String> r =
           await _talk(<String>['what is baa', 'I dont understand']);
       expect(r[1], contains('That is okay'));
-      expect(r[1], contains('Bā'));
+      expect(r[1], contains('Baa'));
       expect(r[1], isNot(contains('beyond what I can teach')));
     });
 
     test('"next" goes to the following letter, in order', () async {
       final List<String> r =
           await _talk(<String>['what is alif', 'next', 'next']);
-      expect(r[1], contains('The next letter is Bā'));
-      expect(r[2], contains('The next letter is Tā'));
+      expect(r[1], contains('The next letter is Baa'));
+      expect(r[2], contains('The next letter is Taa'));
     });
 
     test('"teach me something" starts at the first letter', () async {
@@ -248,7 +248,7 @@ void main() {
     test('a letter named in the question still wins over the thread', () async {
       final List<String> r =
           await _talk(<String>['what is alif', 'what is kaf']);
-      expect(r[1], contains('Kāf'));
+      expect(r[1], contains('Kaaf'));
     });
 
     test('a question outside the shelf is still declined honestly', () async {
@@ -280,14 +280,14 @@ void main() {
         () async {
       final List<String> r =
           await _talk(<String>['what is thaa', 'what comes before it']);
-      expect(r[1], contains('The letter before Thā is Tā'));
+      expect(r[1], contains('The letter before Thaa is Taa'));
       expect(r[1], isNot(contains('just before this one')));
     });
 
     test('"is this the same as sheen" says each letter is its own', () async {
       final List<String> r =
           await _talk(<String>['is this the same as sheen']);
-      expect(r.single, startsWith('Each letter is its own letter: Shīn has'));
+      expect(r.single, startsWith('Each letter is its own letter: Sheen has'));
     });
 
     test('"can i skip this lesson" is answered, not met with a break', () async {
@@ -301,7 +301,7 @@ void main() {
         <HadiMessage>[],
         hereLesson: 3,
       );
-      expect(a, startsWith('Tā has two dots above.'));
+      expect(a, startsWith('Taa has two dots above.'));
       expect(a, isNot(equals(OfflineWasiaProvider.decline)));
       expect(a, isNot(contains('Open the Letters school')));
     });
@@ -312,9 +312,9 @@ void main() {
           const OfflineWasiaProvider()
               .ask(q, <HadiMessage>[], hereLesson: lesson);
       expect(await ask('what letter comes after this one', 12),
-          startsWith('After Sīn comes Shīn.'));
+          startsWith('After Seen comes Sheen.'));
       expect(await ask('what comes before this one', 3),
-          startsWith('Before Tā comes Bā.'));
+          startsWith('Before Taa comes Baa.'));
       expect(await ask('what comes before this one', 1),
           contains('very first letter'));
       expect(await ask('what letter comes after this one', 28),
@@ -330,7 +330,7 @@ void main() {
         <HadiMessage>[],
         hereLesson: 3,
       );
-      expect(a, startsWith('Of course! Tā'));
+      expect(a, startsWith('Of course! Taa'));
       expect(a, isNot(contains('Which letter')));
     });
 
@@ -344,7 +344,7 @@ void main() {
     test('a direct question about a letter does not end with a quiz question',
         () async {
       final List<String> r = await _talk(<String>['what is ta']);
-      expect(r.single, startsWith('Tā'));
+      expect(r.single, startsWith('Taa'));
       expect(r.single, isNot(contains('just before this one')));
     });
   });

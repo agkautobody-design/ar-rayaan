@@ -19,13 +19,13 @@
        "type": "card",
        "arabic": "بَ",
        "translit": "ba",
-       "note": "Ba with a fatha on top: say 'ba'."
+       "note": "Baa with a fatha on top: say 'ba'."
       },
       {
        "type": "card",
        "arabic": "تَ",
        "translit": "ta",
-       "note": "Ta with a fatha: 'ta'."
+       "note": "Taa with a fatha: 'ta'."
       },
       {
        "type": "card",
@@ -81,13 +81,13 @@
        "type": "card",
        "arabic": "بِ",
        "translit": "bi",
-       "note": "Ba with a kasra under it: 'bi'."
+       "note": "Baa with a kasra under it: 'bi'."
       },
       {
        "type": "card",
        "arabic": "تِ",
        "translit": "ti",
-       "note": "Ta with a kasra: 'ti'."
+       "note": "Taa with a kasra: 'ti'."
       },
       {
        "type": "card",
@@ -143,19 +143,19 @@
        "type": "card",
        "arabic": "بُ",
        "translit": "bu",
-       "note": "Ba with a damma: 'bu'."
+       "note": "Baa with a damma: 'bu'."
       },
       {
        "type": "card",
        "arabic": "كُ",
        "translit": "ku",
-       "note": "Kaf with a damma: 'ku'."
+       "note": "Kaaf with a damma: 'ku'."
       },
       {
        "type": "card",
        "arabic": "لُ",
        "translit": "lu",
-       "note": "Lam with a damma: 'lu'."
+       "note": "Laam with a damma: 'lu'."
       },
       {
        "type": "card",
@@ -278,7 +278,7 @@
        "type": "card",
        "arabic": "بْ",
        "translit": "b",
-       "note": "Ba with a sukun: just 'b', with no vowel after it."
+       "note": "Baa with a sukun: just 'b', with no vowel after it."
       },
       {
        "type": "card",
@@ -348,7 +348,7 @@
        "type": "card",
        "arabic": "بَّ",
        "translit": "bba",
-       "note": "Ba doubled with a fatha: 'b-ba'."
+       "note": "Baa doubled with a fatha: 'b-ba'."
       },
       {
        "type": "card",
@@ -567,25 +567,25 @@
        "type": "card",
        "arabic": "ب",
        "translit": "ba",
-       "note": "Ba alone."
+       "note": "Baa alone."
       },
       {
        "type": "card",
        "arabic": "بـ",
        "translit": "ba (start)",
-       "note": "Ba at the start of a word: the body is shortened and it reaches toward the next letter."
+       "note": "Baa at the start of a word: the body is shortened and it reaches toward the next letter."
       },
       {
        "type": "card",
        "arabic": "ـبـ",
        "translit": "ba (middle)",
-       "note": "Ba in the middle: it joins on both sides."
+       "note": "Baa in the middle: it joins on both sides."
       },
       {
        "type": "card",
        "arabic": "ـب",
        "translit": "ba (end)",
-       "note": "Ba at the end: it joins from the right and ends with its full tail."
+       "note": "Baa at the end: it joins from the right and ends with its full tail."
       },
       {
        "type": "quiz",
@@ -634,19 +634,19 @@
        "type": "card",
        "arabic": "د",
        "translit": "dal",
-       "note": "Dal - does not join forward."
+       "note": "Daal - does not join forward."
       },
       {
        "type": "card",
        "arabic": "ذ",
        "translit": "dhal",
-       "note": "Dhal - does not join forward."
+       "note": "Dhaal - does not join forward."
       },
       {
        "type": "card",
        "arabic": "ر",
        "translit": "ra",
-       "note": "Ra - does not join forward."
+       "note": "Raa - does not join forward."
       },
       {
        "type": "card",
@@ -669,7 +669,7 @@
         "ن"
        ],
        "answer": 1,
-       "why": "Dal never joins forward. Ba and noon do."
+       "why": "Daal never joins forward. Baa and noon do."
       },
       {
        "type": "quiz",
@@ -680,7 +680,7 @@
         "م"
        ],
        "answer": 0,
-       "why": "Ra never joins forward."
+       "why": "Raa never joins forward."
       },
       {
        "type": "quiz",
@@ -701,7 +701,7 @@
     },
     {
      "id": "letters-39",
-     "title": "Lesson 39: Lam-alif",
+     "title": "Lesson 39: Laam-alif",
      "arabic": "لا",
      "steps": [
       {
@@ -712,7 +712,7 @@
        "type": "card",
        "arabic": "لا",
        "translit": "laa",
-       "note": "Lam-alif: lam then alif, read 'laa'."
+       "note": "Laam-alif: lam then alif, read 'laa'."
       },
       {
        "type": "card",
@@ -722,14 +722,14 @@
       },
       {
        "type": "quiz",
-       "question": "Lam-alif is read as:",
+       "question": "Laam-alif is read as:",
        "options": [
         "laa",
         "alla",
         "ala"
        ],
        "answer": 0,
-       "why": "Lam followed by alif is 'laa'."
+       "why": "Laam followed by alif is 'laa'."
       },
       {
        "type": "quiz",
@@ -767,7 +767,7 @@
        "type": "card",
        "arabic": "كَتَبَ",
        "translit": "kataba",
-       "note": "Seen in the Qur'an at 2:187. Kaf, ta, ba, with fathas.",
+       "note": "Seen in the Qur'an at 2:187. Kaaf, ta, ba, with fathas.",
        "ref": "2:187"
       },
       {
@@ -781,7 +781,7 @@
        "type": "card",
        "arabic": "كَفَرَ",
        "translit": "kafara",
-       "note": "Seen in the Qur'an at 2:102. Kaf, fa, ra, with fathas.",
+       "note": "Seen in the Qur'an at 2:102. Kaaf, fa, ra, with fathas.",
        "ref": "2:102"
       },
       {
@@ -890,7 +890,7 @@
       "ا"
      ],
      "answer": 0,
-     "why": "Ya after a kasra makes 'ii'."
+     "why": "Yaa after a kasra makes 'ii'."
     },
     {
      "q": "Read: كُتِبَ",
@@ -1006,7 +1006,7 @@
       "ت"
      ],
      "answer": 1,
-     "why": "Ra does not join forward."
+     "why": "Raa does not join forward."
     },
     {
      "q": "Which letter does NOT join to the one after it?",
@@ -1016,7 +1016,7 @@
       "ن"
      ],
      "answer": 1,
-     "why": "Dal does not join forward."
+     "why": "Daal does not join forward."
     },
     {
      "q": "How many letters never join forward?",
@@ -1029,7 +1029,7 @@
      "why": "Six."
     },
     {
-     "q": "Lam-alif is read:",
+     "q": "Laam-alif is read:",
      "options": [
       "laa",
       "ila",
@@ -1066,7 +1066,7 @@
       "ت"
      ],
      "answer": 0,
-     "why": "Kaf, on the right."
+     "why": "Kaaf, on the right."
     },
     {
      "q": "Is lam-alif a new letter?",
