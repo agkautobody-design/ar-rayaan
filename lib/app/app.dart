@@ -67,7 +67,10 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
     if (!kIsWeb) return;
     String path;
     try {
-      path = _router.routerDelegate.currentConfiguration.uri.path;
+      // The location the address bar shows. After a push/replace the
+      // delegate's configuration still names the screen underneath, so the
+      // title read from it stayed one screen behind.
+      path = _router.routeInformationProvider.value.uri.path;
     } catch (_) {
       return;
     }
@@ -97,6 +100,7 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
     // router notifies before its new location is in place, which left the tab
     // title one screen behind.
     _router.routerDelegate.addListener(_onRouteChanged);
+    _router.routeInformationProvider.addListener(_onRouteChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _updateTitle());
     if (_introOverHome) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -114,6 +118,7 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
   @override
   void dispose() {
     _router.routerDelegate.removeListener(_onRouteChanged);
+    _router.routeInformationProvider.removeListener(_onRouteChanged);
     _router.dispose();
     super.dispose();
   }
