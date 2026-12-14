@@ -86,6 +86,11 @@ class OfflineWasiaProvider implements HadiProvider {
     return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
+  static final RegExp _sameAsRe = RegExp(
+    r'^ ?(?:is|are|does|do) (?:this|that|it) (?:the )?(?:same|like|different)'
+    r'(?: letter)? (?:as|to|from|with) ',
+  );
+
   static final RegExp _compareRe = RegExp(
     r' (?:apart|difference|different|differ|between|compare|versus|vs|'
     r'same as|confuse|confused with|mix up|mixed up) ',
@@ -338,6 +343,13 @@ class OfflineWasiaProvider implements HadiProvider {
             longest[b.value]!.length > longest[a.value]!.length &&
             longest[b.value]!.contains(longest[a.value]!)));
     if (named.length >= 2) return compareLetters(named);
+    // "is this the same as sheen": one letter named against the one on the
+    // page. Say plainly that each letter is its own, then describe it.
+    if (named.length == 1 && _sameAsRe.hasMatch(q)) {
+      final _Entry only = named.first.value;
+      return 'Each letter is its own letter: ${_nameOf(only)} has its own '
+          'sound and its own shape. ${only.answer}';
+    }
     if (named.isEmpty && _howManyRe.hasMatch(q)) {
       return 'The Arabic alphabet has ${_letters.length} letters. The '
           'letters school teaches them one a day, in four units of seven, '

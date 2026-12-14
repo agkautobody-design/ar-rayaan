@@ -283,5 +283,11 @@ void main() {
       expect(r[1], contains('The letter before Thā is Tā'));
       expect(r[1], isNot(contains('just before this one')));
     });
+
+    test('"is this the same as sheen" says each letter is its own', () async {
+      final List<String> r =
+          await _talk(<String>['is this the same as sheen']);
+      expect(r.single, startsWith('Each letter is its own letter: Shin has'));
+    });
   });
 }
