@@ -301,7 +301,7 @@ void main() {
         <HadiMessage>[],
         hereLesson: 3,
       );
-      expect(a, startsWith('Tā'));
+      expect(a, startsWith('Tā has two dots above.'));
       expect(a, isNot(equals(OfflineWasiaProvider.decline)));
       expect(a, isNot(contains('Open the Letters school')));
     });

@@ -86,6 +86,15 @@ class OfflineWasiaProvider implements HadiProvider {
     return _askingAboutRe.hasMatch(normalisedQuestion);
   }
 
+  /// How each of the 28 letters is dotted, in alphabet (lesson) order.
+  static const List<String> _dotsOf = <String>[
+    'no dots', 'one dot below', 'two dots above', 'three dots above',
+    'one dot below', 'no dots', 'one dot above', 'no dots', 'one dot above',
+    'no dots', 'one dot above', 'no dots', 'three dots above', 'no dots',
+    'one dot above', 'no dots', 'one dot above', 'no dots', 'one dot above',
+    'one dot above', 'two dots above', 'no dots', 'no dots', 'no dots',
+    'one dot above', 'no dots', 'no dots', 'two dots below',
+  ];
   static final RegExp _thisLetterRe =
       RegExp(r' (?:this|that|the|current) (?:one|letter) ');
   static final RegExp _sameAsRe = RegExp(
@@ -364,9 +373,14 @@ class OfflineWasiaProvider implements HadiProvider {
     if (named.isEmpty && hereLesson != null && _thisLetterRe.hasMatch(q)) {
       final List<_Entry> ls = _letters;
       if (hereLesson >= 1 && hereLesson <= ls.length) {
-        final String a = ls[hereLesson - 1].answer;
+        final _Entry here = ls[hereLesson - 1];
+        final String a = here.answer;
         final int cut = a.indexOf(' Open the Letters school');
-        return cut > 0 ? a.substring(0, cut) : a;
+        final String body = cut > 0 ? a.substring(0, cut) : a;
+        if (q.contains(' dot ') || q.contains(' dots ')) {
+          return '${_nameOf(here)} has ${_dotsOf[hereLesson - 1]}. $body';
+        }
+        return body;
       }
     }
     // No letter was named: this may be a follow-up ("say it again", "next",
