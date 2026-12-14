@@ -10,6 +10,7 @@ import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/scenic_background.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../application/academy_providers.dart';
+import '../application/child_progress.dart';
 import '../application/academy_strings.dart';
 import '../domain/academy_entry.dart';
 import '../domain/academy_models.dart';
@@ -80,7 +81,7 @@ class CourseOverviewScreen extends ConsumerWidget {
     }
 
     final Map<String, LessonProgress> progress =
-        ref.watch(academyProgressProvider);
+        ref.watch(activeLessonProgressProvider);
     final List<AcademyLesson> all = <AcademyLesson>[
       for (final AcademyUnit u in course.units) ...u.lessons,
     ];

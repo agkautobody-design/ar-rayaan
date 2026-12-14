@@ -7,6 +7,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../app/theme/widgets/glass_card.dart';
 import '../../application/academy_providers.dart';
+import '../../application/child_progress.dart';
 import '../../application/academy_strings.dart';
 import '../../domain/academy_models.dart';
 import '../../../../app/theme/widgets/focus_ring.dart';
@@ -27,7 +28,7 @@ class CourseBrowser extends ConsumerWidget {
         .where((AcademyCourse c) => c.hasLessons)
         .toList();
     final Map<String, LessonProgress> progress =
-        ref.watch(academyProgressProvider);
+        ref.watch(activeLessonProgressProvider);
     return Column(
       children: <Widget>[
         for (final AcademyCourse c in courses)
