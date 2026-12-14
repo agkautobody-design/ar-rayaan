@@ -97,6 +97,12 @@ class OfflineWasiaProvider implements HadiProvider {
   ];
   static final RegExp _thisLetterRe =
       RegExp(r' (?:this|that|the|current) (?:one|letter) ');
+  // "what letter comes after this one", "which is the next letter".
+  static final RegExp _afterRe = RegExp(
+    r' (?:what|which) (?:letter |one )?(?:comes|come|is|follows|goes) '
+    r'(?:right |just )?(?:after|next) | (?:the )?(?:next|following) '
+    r'letter | letter (?:after|following) ',
+  );
   static final RegExp _sameAsRe = RegExp(
     r'^ ?(?:is|are|does|do) (?:this|that|it) (?:the )?(?:same|like|different)'
     r'(?: letter)? (?:as|to|from|with) ',
@@ -370,10 +376,34 @@ class OfflineWasiaProvider implements HadiProvider {
     }
     // "how many dots does this one have": the child means the letter on the
     // page. Answer about it, without the pointer back to the letters school.
-    if (named.isEmpty && hereLesson != null && _thisLetterRe.hasMatch(q)) {
+    if (named.isEmpty &&
+        hereLesson != null &&
+        (_thisLetterRe.hasMatch(q) || _afterRe.hasMatch(q))) {
       final List<_Entry> ls = _letters;
       if (hereLesson >= 1 && hereLesson <= ls.length) {
         final _Entry here = ls[hereLesson - 1];
+        // "what comes after / before this one": the neighbour of the letter
+        // on the page, not the letter itself.
+        final bool wantAfter = _afterRe.hasMatch(q);
+        final bool wantBefore = !wantAfter && _beforeRe.hasMatch(q);
+        if (wantAfter || wantBefore) {
+          final int at = hereLesson - 1 + (wantAfter ? 1 : -1);
+          if (at < 0) {
+            return '${_nameOf(here)} is the very first letter, so there is '
+                'none before it. Shall we meet the next one?';
+          }
+          if (at >= ls.length) {
+            return '${_nameOf(here)} is the last letter of the alphabet, so '
+                'there is none after it. Well done for coming this far!';
+          }
+          final _Entry n = ls[at];
+          final String nb = _bare(n.answer);
+          final int ncut = nb.indexOf(' Open the Letters school');
+          final String nbody = ncut > 0 ? nb.substring(0, ncut) : nb;
+          return wantAfter
+              ? 'After ${_nameOf(here)} comes ${_nameOf(n)}. $nbody'
+              : 'Before ${_nameOf(here)} comes ${_nameOf(n)}. $nbody';
+        }
         final String a = here.answer;
         final int cut = a.indexOf(' Open the Letters school');
         final String body = cut > 0 ? a.substring(0, cut) : a;

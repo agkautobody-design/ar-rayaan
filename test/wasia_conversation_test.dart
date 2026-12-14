@@ -306,6 +306,23 @@ void main() {
       expect(a, isNot(contains('Open the Letters school')));
     });
 
+    test('"after this one" and "before this one" name the neighbour letter',
+        () async {
+      Future<String> ask(String q, int lesson) =>
+          const OfflineWasiaProvider()
+              .ask(q, <HadiMessage>[], hereLesson: lesson);
+      expect(await ask('what letter comes after this one', 12),
+          startsWith('After Sīn comes Shīn.'));
+      expect(await ask('what comes before this one', 3),
+          startsWith('Before Tā comes Bā.'));
+      expect(await ask('what comes before this one', 1),
+          contains('very first letter'));
+      expect(await ask('what letter comes after this one', 28),
+          contains('last letter'));
+      expect(await ask('what is the next letter', 5),
+          startsWith('After '));
+    });
+
     test('"this one" with no lesson on the page is still declined kindly',
         () async {
       final List<String> r =
