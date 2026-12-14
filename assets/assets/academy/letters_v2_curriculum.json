@@ -194,12 +194,12 @@
     },
     {
      "id": "letters-32",
-     "title": "Lesson 32: Long vowels - alif, waw, ya",
+     "title": "Lesson 32: Long vowels - alif, waw, yaa",
      "arabic": "ا",
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. A short vowel can be stretched into a long one. A fatha followed by an alif gives 'aa'. A kasra followed by a ya gives 'ii'. A damma followed by a waw gives 'uu'. Hold the sound for about two beats."
+       "text": "Assalamu alaikum, my student. A short vowel can be stretched into a long one. A fatha followed by an alif gives 'aa'. A kasra followed by a yaa gives 'ii'. A damma followed by a waw gives 'uu'. Hold the sound for about two beats."
       },
       {
        "type": "card",
@@ -211,7 +211,7 @@
        "type": "card",
        "arabic": "بِي",
        "translit": "bii",
-       "note": "Kasra plus ya: a long 'ii'."
+       "note": "Kasra plus yaa: a long 'ii'."
       },
       {
        "type": "card",
@@ -250,7 +250,7 @@
         "kuu"
        ],
        "answer": 1,
-       "why": "Kasra plus ya: a long 'ii', so kii."
+       "why": "Kasra plus yaa: a long 'ii', so kii."
       },
       {
        "type": "teach",
@@ -290,14 +290,14 @@
        "type": "card",
        "arabic": "قُلۡ",
        "translit": "qul",
-       "note": "Seen in the Qur'an at 2:80. The lam has a sukun, so the word stops on 'l'.",
+       "note": "Seen in the Qur'an at 2:80. The laam has a sukun, so the word stops on 'l'.",
        "ref": "2:80"
       },
       {
        "type": "card",
        "arabic": "هَلۡ",
        "translit": "hal",
-       "note": "Seen in the Qur'an at 2:210. Again the lam stops: 'hal'.",
+       "note": "Seen in the Qur'an at 2:210. Again the laam stops: 'hal'.",
        "ref": "2:210"
       },
       {
@@ -327,7 +327,7 @@
         "hali"
        ],
        "answer": 1,
-       "why": "The lam carries a sukun, so it is just 'l': hal."
+       "why": "The laam carries a sukun, so it is just 'l': hal."
       },
       {
        "type": "teach",
@@ -361,14 +361,14 @@
        "type": "card",
        "arabic": "رَبِّ",
        "translit": "rabbi",
-       "note": "Seen in the Qur'an at 1:2. The ba is doubled: 'rab-bi'.",
+       "note": "Seen in the Qur'an at 1:2. The baa is doubled: 'rab-bi'.",
        "ref": "1:2"
       },
       {
        "type": "card",
        "arabic": "كُلِّ",
        "translit": "kulli",
-       "note": "Seen in the Qur'an at 2:20. The lam is doubled: 'kul-li'.",
+       "note": "Seen in the Qur'an at 2:20. The laam is doubled: 'kul-li'.",
        "ref": "2:20"
       },
       {
@@ -391,14 +391,14 @@
       },
       {
        "type": "quiz",
-       "question": "How many sounds does رَبِّ have when the ba is doubled?",
+       "question": "How many sounds does رَبِّ have when the baa is doubled?",
        "options": [
         "ra-bi (two beats)",
         "rab-bi (the ba is pressed twice)",
         "raa-bii (long vowels)"
        ],
        "answer": 1,
-       "why": "The doubled ba is pressed twice: rab-bi."
+       "why": "The doubled baa is pressed twice: rab-bi."
       },
       {
        "type": "teach",
@@ -528,7 +528,7 @@
         "bali"
        ],
        "answer": 1,
-       "why": "Fatha then a lam with sukun: bal."
+       "why": "Fatha then a laam with sukun: bal."
       },
       {
        "type": "quiz",
@@ -539,7 +539,7 @@
         "kadhiba"
        ],
        "answer": 1,
-       "why": "The dhal carries a shaddah, so it is doubled: kadh-dha-ba."
+       "why": "The dhaal carries a shaddah, so it is doubled: kadh-dha-ba."
       },
       {
        "type": "teach",
@@ -622,7 +622,7 @@
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. Six letters join to the letter before them but never to the letter after them: alif, dal, dhal, ra, zay and waw. After one of them, the next letter starts fresh, as if a new word began, even though it is the same word."
+       "text": "Assalamu alaikum, my student. Six letters join to the letter before them but never to the letter after them: alif, daal, dhaal, raa, zay and waw. After one of them, the next letter starts fresh, as if a new word began, even though it is the same word."
       },
       {
        "type": "card",
@@ -691,7 +691,7 @@
         "Twelve"
        ],
        "answer": 1,
-       "why": "Six: alif, dal, dhal, ra, zay and waw."
+       "why": "Six: alif, daal, dhaal, raa, zay and waw."
       },
       {
        "type": "teach",
@@ -706,19 +706,19 @@
      "steps": [
       {
        "type": "teach",
-       "text": "Assalamu alaikum, my student. When a lam is followed by an alif they are written together as one crossed shape, called lam-alif. It is not a new letter; it is still lam then alif, read 'laa'."
+       "text": "Assalamu alaikum, my student. When a laam is followed by an alif they are written together as one crossed shape, called laam-alif. It is not a new letter; it is still laam then alif, read 'laa'."
       },
       {
        "type": "card",
        "arabic": "لا",
        "translit": "laa",
-       "note": "Laam-alif: lam then alif, read 'laa'."
+       "note": "Laam-alif: laam then alif, read 'laa'."
       },
       {
        "type": "card",
        "arabic": "لَا",
        "translit": "laa",
-       "note": "With a fatha on the lam: 'laa'."
+       "note": "With a fatha on the laam: 'laa'."
       },
       {
        "type": "quiz",
@@ -733,13 +733,13 @@
       },
       {
        "type": "quiz",
-       "question": "Is lam-alif a twenty-ninth letter?",
+       "question": "Is laam-alif a twenty-ninth letter?",
        "options": [
         "Yes, a new letter",
         "No, it is lam and alif joined"
        ],
        "answer": 1,
-       "why": "It is lam and alif written together; the alphabet stays twenty-eight letters."
+       "why": "It is laam and alif written together; the alphabet stays twenty-eight letters."
       },
       {
        "type": "teach",
@@ -767,21 +767,21 @@
        "type": "card",
        "arabic": "كَتَبَ",
        "translit": "kataba",
-       "note": "Seen in the Qur'an at 2:187. Kaaf, ta, ba, with fathas.",
+       "note": "Seen in the Qur'an at 2:187. Kaaf, taa, baa, with fathas.",
        "ref": "2:187"
       },
       {
        "type": "card",
        "arabic": "جَعَلَ",
        "translit": "jaʿala",
-       "note": "Seen in the Qur'an at 2:22. Jeem, ain, lam, with fathas.",
+       "note": "Seen in the Qur'an at 2:22. Jeem, ayn, laam, with fathas.",
        "ref": "2:22"
       },
       {
        "type": "card",
        "arabic": "كَفَرَ",
        "translit": "kafara",
-       "note": "Seen in the Qur'an at 2:102. Kaaf, fa, ra, with fathas.",
+       "note": "Seen in the Qur'an at 2:102. Kaaf, faa, raa, with fathas.",
        "ref": "2:102"
       },
       {
@@ -793,7 +793,7 @@
         "ب"
        ],
        "answer": 0,
-       "why": "Arabic is read right to left; the kaf is first."
+       "why": "Arabic is read right to left; the kaaf is first."
       },
       {
        "type": "quiz",
@@ -938,7 +938,7 @@
       "quli"
      ],
      "answer": 1,
-     "why": "Sukun on the lam: qul."
+     "why": "Sukun on the laam: qul."
     },
     {
      "q": "Read: ثُمَّ",
@@ -978,7 +978,7 @@
       "rubbi"
      ],
      "answer": 1,
-     "why": "Doubled ba: rab-bi."
+     "why": "Doubled baa: rab-bi."
     },
     {
      "q": "Where does tanween appear?",
@@ -1069,13 +1069,13 @@
      "why": "Kaaf, on the right."
     },
     {
-     "q": "Is lam-alif a new letter?",
+     "q": "Is laam-alif a new letter?",
      "options": [
       "No, lam and alif joined",
       "Yes"
      ],
      "answer": 0,
-     "why": "Still lam and alif."
+     "why": "Still laam and alif."
     }
    ]
   }
