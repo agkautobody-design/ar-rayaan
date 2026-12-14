@@ -85,10 +85,18 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
     }
   }
 
+  void _onRouteChanged() {
+    _updateTitle();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateTitle());
+  }
+
   @override
   void initState() {
     super.initState();
-    _router.routerDelegate.addListener(_updateTitle);
+    // Read the title once the frame has settled: after a push/replace the
+    // router notifies before its new location is in place, which left the tab
+    // title one screen behind.
+    _router.routerDelegate.addListener(_onRouteChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _updateTitle());
     if (_introOverHome) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -105,7 +113,7 @@ class _ArRayaanAppState extends ConsumerState<ArRayaanApp> {
 
   @override
   void dispose() {
-    _router.routerDelegate.removeListener(_updateTitle);
+    _router.routerDelegate.removeListener(_onRouteChanged);
     _router.dispose();
     super.dispose();
   }
