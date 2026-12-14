@@ -45761,7 +45761,7 @@ this.b=b},
 aSE:function aSE(){},
 dc0(a){var s=a.vI(!1)
 return new A.aUm(a,new A.dY(s,B.cW,B.bu),$.ar())},
-yb(a,b,c,d,e){return new A.UH(a,null,c,d,e,b)},
+yb(a,b,c,d,e,f){return new A.UH(a,null,d,e,f,c,b)},
 dE1(a,b){return A.cTO(b)},
 aUm:function aUm(a,b,c){var _=this
 _.ax=a
@@ -45777,13 +45777,14 @@ _.d=!1
 _.f=_.e=0
 _.r=null
 _.w=!1},
-UH:function UH(a,b,c,d,e,f){var _=this
+UH:function UH(a,b,c,d,e,f,g){var _=this
 _.c=a
 _.d=b
 _.f=c
 _.w=d
 _.x=e
-_.a=f},
+_.go=f
+_.a=g},
 air:function air(a){var _=this
 _.d=$
 _.e=null
@@ -99653,17 +99654,17 @@ $0(){var s=this.a
 s.x=!1;++s.w},
 $S:0}
 A.aS0.prototype={
-u(a){var s,r=null,q=this.c,p=t.p,o=A.a([A.yb(q.b,r,B.cGG,B.x,r),B.G],p),n=q.w,m=n!=null
-if(m)o.push(A.b("Qur\u2019an "+n.a+":"+n.b,r,r,r,r,r,r,B.f,r,r,r))
-if(this.d){s=A.a([B.JV],p)
-if(q.gO7())s.push(A.b(q.c,r,r,r,r,r,r,B.z,B.x,r,r))
-else s.push(A.b(m?"Meaning not verified yet \u2014 read this word in its verse ("+n.a+":"+n.b+").":"Meaning not verified yet.",r,r,r,r,r,r,B.f,B.x,r,r))
-n=q.d
-if(n!=null&&q.gazO())B.c.v(s,A.a([B.p,A.b("Root: "+n,r,r,r,r,r,r,B.f,B.x,r,r)],p))
-q=q.f
-s.push(A.b(q>1?"Appears "+q+" times in the Qur\u2019an":"Unique in the Qur\u2019an",r,r,r,r,r,r,B.f,B.x,r,r))
-B.c.v(o,s)}else B.c.v(o,A.a([B.w,A.b("Tap to reveal meaning",r,r,r,r,r,r,B.f,B.x,r,r)],p))
-return A.ew(r,new A.K(A.aZV(B.K,A.q(o,B.l,r,B.e,B.h,0,B.j),B.aJ,B.hg),r,r,!0,r,20,!0,r,r),B.O,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,this.e,r,r,r,r,r,r)}}
+u(a){var s,r=null,q=this.e,p=this.c,o=t.p,n=A.a([A.yb(p.b,r,q,B.cGG,B.x,r),B.G],o),m=p.w,l=m!=null
+if(l)n.push(A.b("Qur\u2019an "+m.a+":"+m.b,r,r,r,r,r,r,B.f,r,r,r))
+if(this.d){s=A.a([B.JV],o)
+if(p.gO7())s.push(A.b(p.c,r,r,r,r,r,r,B.z,B.x,r,r))
+else s.push(A.b(l?"Meaning not verified yet \u2014 read this word in its verse ("+m.a+":"+m.b+").":"Meaning not verified yet.",r,r,r,r,r,r,B.f,B.x,r,r))
+m=p.d
+if(m!=null&&p.gazO())B.c.v(s,A.a([B.p,A.b("Root: "+m,r,r,r,r,r,r,B.f,B.x,r,r)],o))
+p=p.f
+s.push(A.b(p>1?"Appears "+p+" times in the Qur\u2019an":"Unique in the Qur\u2019an",r,r,r,r,r,r,B.f,B.x,r,r))
+B.c.v(n,s)}else B.c.v(n,A.a([B.w,A.b("Tap to reveal meaning",r,r,r,r,r,r,B.f,B.x,r,r)],o))
+return A.ew(r,new A.K(A.aZV(B.K,A.q(n,B.l,r,B.e,B.h,0,B.j),B.aJ,B.hg),r,r,!0,r,20,!0,r,r),B.O,!1,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,q,r,r,r,r,r,r)}}
 A.aek.prototype={
 u(a){var s=null
 return new A.Jp(B.a9K,!1,this.e,s,s,s,A.jl(s,s,B.jJ,B.aE7,s),B.q,s,!1,s,!0,s,A.q(A.a([A.aS(this.d,s,s,s,s,18),B.aI,A.b(this.c,s,s,s,s,s,s,B.iB,s,s,s)],t.p),B.l,s,B.e,B.R,0,B.j),s)}}
@@ -106191,7 +106192,7 @@ A.c8k.prototype={
 $2(a,b){var s=null,r=this.a,q=r.gN().B($.aYO(),t.ya),p=A.b("Send a link to someone you know. It works once and stops working after three days.",s,s,s,s,s,s,B.f,s,s,s),o=r.z?s:r.gaZN(),n=t.p
 o=A.a([p,B.w,new A.dw("Make an invite",o,s,!0,s)],n)
 p=r.x
-if(p!=null)B.c.v(o,A.a([B.w,new A.K(A.q(A.a([A.b("Your code",s,s,s,s,s,s,B.aS,s,s,s),A.yb(p.b,s,B.z.aav(3),s,s),B.D,A.yb(r.x.c,s,B.f.S(12),s,s),B.p,A.eW(B.aMY,s,B.cM7,new A.c8h(r,this.b),s),A.b("This code is shown only once.",s,s,s,s,s,s,B.f.S(12),s,s,s)],n),B.o,s,B.e,B.h,0,B.j),B.bb,s,!0,s,20,!0,s,s)],n))
+if(p!=null)B.c.v(o,A.a([B.w,new A.K(A.q(A.a([A.b("Your code",s,s,s,s,s,s,B.aS,s,s,s),A.yb(p.b,s,s,B.z.aav(3),s,s),B.D,A.yb(r.x.c,s,s,B.f.S(12),s,s),B.p,A.eW(B.aMY,s,B.cM7,new A.c8h(r,this.b),s),A.b("This code is shown only once.",s,s,s,s,s,s,B.f.S(12),s,s,s)],n),B.o,s,B.e,B.h,0,B.j),B.bb,s,!0,s,20,!0,s,s)],n))
 o.push(B.cl)
 o.push(A.b("Have a code?",s,s,s,s,s,s,B.z,s,s,s))
 o.push(B.p)
@@ -114219,7 +114220,7 @@ k=o.w
 if(k!=null)s.push(new A.n(B.b2,A.b(k,B.cRf,n,n,n,n,n,B.f.Z(B.fS),n,n,n),n))
 for(k=t.O,q=0;q<4;++q){p=B.RC[q]
 s.push(new A.n(B.a5,new A.K(A.h0(!1,B.B,n,n,o.r==null,n,n,n,!0,n,new A.x("invite-pick-"+p.c,k),n,n,n,12,n,new A.c4b(o,p),!1,n,n,n,n,n,new A.u(n,"Two players, one table",n,B.f,n,n,n,n,n,n,n,n,n),n,new A.u(n,p.d,n,B.z,n,n,n,n,n,n,n,n,n),n,B.c2,n),n,n,!1,n,20,!0,n,n),n))}B.c.v(j,s)}else{s=m.d
-B.c.v(j,A.a([new A.K(A.q(A.a([A.b("YOUR TABLE: "+s.toUpperCase(),n,n,n,n,n,n,B.r,n,n,n),B.p,A.yb(l,B.cSr,B.z.xo(32,6),B.x,n),B.G,A.b("This is exactly what your friend gets:",n,n,n,n,n,n,B.f.S(13),n,n,n),B.D,A.yb("Come and play "+s+u.Y+("https://ar-rayaan.onrender.com/#/games/"+m.c+"?room="+l+"&side=guest")+u.J+l+".",B.cSm,B.n.a8(14,1.5),n,n)],k),B.aH,n,B.e,B.h,0,B.j),n,n,!1,n,20,!0,n,n),B.w,new A.dw("Send the invite",o.gaZW(),n,!0,n),B.p,A.hz(B.cLB,n,B.cSs,new A.c4c(a,m,l),A.eK(n,n,n,n,n,n,n,n,n,n,n,B.ak,n,n,n,n,n,n,n,n)),B.p,A.hz(B.cMW,n,B.cWF,o.gaYp(),A.eK(n,n,n,n,n,n,n,n,n,n,n,B.ak,n,n,n,n,n,n,n,n)),B.G,A.b("No name is shared. The table closes when someone leaves, and after six hours.",n,n,n,n,n,n,B.f.S(12),n,n,n)],k))}return A.b_(n,B.H,A.b6(new A.by(B.lU,A.aN(n,j,n,n,B.ao,n,B.v,!1),n),n,n,n),n,n,n)}}
+B.c.v(j,A.a([new A.K(A.q(A.a([A.b("YOUR TABLE: "+s.toUpperCase(),n,n,n,n,n,n,B.r,n,n,n),B.p,A.yb(l,B.cSr,n,B.z.xo(32,6),B.x,n),B.G,A.b("This is exactly what your friend gets:",n,n,n,n,n,n,B.f.S(13),n,n,n),B.D,A.yb("Come and play "+s+u.Y+("https://ar-rayaan.onrender.com/#/games/"+m.c+"?room="+l+"&side=guest")+u.J+l+".",B.cSm,n,B.n.a8(14,1.5),n,n)],k),B.aH,n,B.e,B.h,0,B.j),n,n,!1,n,20,!0,n,n),B.w,new A.dw("Send the invite",o.gaZW(),n,!0,n),B.p,A.hz(B.cLB,n,B.cSs,new A.c4c(a,m,l),A.eK(n,n,n,n,n,n,n,n,n,n,n,B.ak,n,n,n,n,n,n,n,n)),B.p,A.hz(B.cMW,n,B.cWF,o.gaYp(),A.eK(n,n,n,n,n,n,n,n,n,n,n,B.ak,n,n,n,n,n,n,n,n)),B.G,A.b("No name is shared. The table closes when someone leaves, and after six hours.",n,n,n,n,n,n,B.f.S(12),n,n,n)],k))}return A.b_(n,B.H,A.b6(new A.by(B.lU,A.aN(n,j,n,n,B.ao,n,B.v,!1),n),n,n,n),n,n,n)}}
 A.c4d.prototype={
 $1(a){this.a.DA(this.b)
 return null},
@@ -118839,7 +118840,7 @@ return A.j($async$Vf,r)},
 u(a){var s=this,r=null,q=s.f,p=t.p,o=A.a([A.fE(B.P,!0,r,!1,s.a.e==null?"Play with a friend":"Joining a friend",2)],p),n=s.r
 if(n!=null)o.push(new A.n(B.b2,A.b(n,B.cQR,r,r,r,r,r,B.f.Z(B.fS),r,r,r),r))
 else{n=s.w
-if(n.length!==0)o.push(new A.n(B.b2,A.N(A.a([B.F8,B.b1,A.a2(A.b(n,r,r,r,r,r,r,B.f,r,r,r),1,r)],p),B.l,r,B.e,B.h,0,r),r))}if(s.a.e==null&&q!=null&&s.r==null)B.c.v(o,A.a([new A.K(A.q(A.a([A.b("YOUR TABLE: "+s.ga7i().toUpperCase(),r,r,r,r,r,r,B.r,r,r,r),B.p,A.yb(q,B.cW8,B.z.xo(32,6),B.x,r),B.G,A.yb("Come and play "+s.ga7i()+u.q5+(u.Bu+q)+u.vx+q+".",B.cWo,B.n.a8(14,1.5),r,r)],p),B.aH,r,B.e,B.h,0,B.j),r,r,!1,r,20,!0,r,r),B.w,new A.dw("Send the invite",s.gbdT(),r,!0,r),B.G,A.b("The game starts for both of you as soon as your friend opens the link. You answer the same questions and see each other\u2019s score as you go. No name is shared.",r,r,r,r,r,r,B.f.S(13),r,r,r)],p))
+if(n.length!==0)o.push(new A.n(B.b2,A.N(A.a([B.F8,B.b1,A.a2(A.b(n,r,r,r,r,r,r,B.f,r,r,r),1,r)],p),B.l,r,B.e,B.h,0,r),r))}if(s.a.e==null&&q!=null&&s.r==null)B.c.v(o,A.a([new A.K(A.q(A.a([A.b("YOUR TABLE: "+s.ga7i().toUpperCase(),r,r,r,r,r,r,B.r,r,r,r),B.p,A.yb(q,B.cW8,r,B.z.xo(32,6),B.x,r),B.G,A.yb("Come and play "+s.ga7i()+u.q5+(u.Bu+q)+u.vx+q+".",B.cWo,r,B.n.a8(14,1.5),r,r)],p),B.aH,r,B.e,B.h,0,B.j),r,r,!1,r,20,!0,r,r),B.w,new A.dw("Send the invite",s.gbdT(),r,!0,r),B.G,A.b("The game starts for both of you as soon as your friend opens the link. You answer the same questions and see each other\u2019s score as you go. No name is shared.",r,r,r,r,r,r,B.f.S(13),r,r,r)],p))
 return A.b_(r,B.H,A.b6(new A.by(B.lU,A.aN(r,o,r,r,B.ao,r,B.v,!1),r),r,r,r),r,r,r)}}
 A.coV.prototype={
 $1(a){this.a.E6()
@@ -125399,7 +125400,7 @@ f=A.ak(g,g,g,new A.K(A.q(l,B.o,g,B.e,B.R,0,B.j),B.j3,g,!1,g,20,!0,g,g),!0,g,g,g,
 else f=A.cRp(e)?B.M:g
 if(A.bjq(e))c=B.at
 else c=A.cRp(e)?B.M:g
-f=A.aB(g,A.ak(g,g,g,new A.cU(!0,A.yb(e,g,B.n.kp(B.ae,1.4),g,c),g),!0,g,g,g,g,!1,g,!1,g,g,g,g,g,g,g,g,g,g,g,"You: "+e,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,f,g,g,g,B.u,g),B.q,g,g,new A.ao(g,g,g,B.akr,g,B.u7,B.I),g,g,g,g,B.j3,g,g,g)}m.push(new A.dW(1,B.aV,f,g))
+f=A.aB(g,A.ak(g,g,g,new A.cU(!0,A.yb(e,g,g,B.n.kp(B.ae,1.4),g,c),g),!0,g,g,g,g,!1,g,!1,g,g,g,g,g,g,g,g,g,g,g,"You: "+e,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,g,f,g,g,g,B.u,g),B.q,g,g,new A.ao(g,g,g,B.akr,g,B.u7,B.I),g,g,g,g,B.j3,g,g,g)}m.push(new A.dW(1,B.aV,f,g))
 return new A.n(B.b2,A.N(m,B.o,g,s,B.h,0,g),g)}}
 A.bTT.prototype={
 $0(){return this.a.x.$1(this.b)},
@@ -125498,7 +125499,7 @@ if(A.bjq(o))s=B.at
 else s=A.cRp(o)?B.M:p
 r=A.cVo(o)
 q=this.d
-return A.ak(p,p,p,new A.cU(!0,new A.UH(p,A.eX(A.dxz(o,q),p,p,p,p,p,p,p,p,q,p),p,p,s,p),p),!0,p,p,p,p,!1,p,!1,p,p,p,p,p,p,p,p,p,p,p,r,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,s,p,p,p,B.u,p)}}
+return A.ak(p,p,p,new A.cU(!0,new A.UH(p,A.eX(A.dxz(o,q),p,p,p,p,p,p,p,p,q,p),p,p,s,p,p),p),!0,p,p,p,p,!1,p,!1,p,p,p,p,p,p,p,p,p,p,p,r,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,s,p,p,p,B.u,p)}}
 A.a32.prototype={
 U(){return new A.aLU(null,null)}}
 A.aLU.prototype={
@@ -130191,7 +130192,7 @@ s.push(n)}o.push(new A.n(B.a_,A.b(B.c.ad(s," \xb7 "),q,q,q,q,q,q,B.f.S(12),q,q,q
 if((n==null?q:n.c)!=null){n=n.c
 n.toString
 o.push(new A.n(B.a_,A.b(n,q,q,q,q,q,q,B.f.aaL(12,B.cA),q,q,q),q))}n=r.d
-o.push(A.yb(n,q,q,q,q))
+o.push(A.yb(n,q,q,q,q,q))
 o=A.eD(A.q(o,B.o,q,B.e,B.R,0,B.j),q,q,q,q,B.v)
 m=r.a
 s=r.e
@@ -138394,7 +138395,7 @@ $1(a){return new A.UU(this.a,null)},
 $S:954}
 A.UU.prototype={
 aD(a,b){var s,r,q,p=null,o=b.B($.iQ(),t.y),n=o?64:48,m=A.d9f(this.e,A.z2(a)),l=A.cZR(),k=A.aU(a,p,t.l).w,j=A.b("PREVIEW",p,p,p,p,p,p,B.r,p,p,p),i=A.aI(16),h=A.bb(B.i.I(0.5),1)
-i=A.aB(p,A.yb(m,B.cY7,B.n.a8(o?20:15,1.6),p,p),B.q,p,p,new A.ao(B.ae,p,h,i,p,p,B.I),p,p,B.cU1,p,B.a6,p,p,p)
+i=A.aB(p,A.yb(m,B.cY7,p,B.n.a8(o?20:15,1.6),p,p),B.q,p,p,new A.ao(B.ae,p,h,i,p,p,B.I),p,p,B.cU1,p,B.a6,p,p,p)
 h=A.b(u.pB,B.cVD,p,p,p,p,p,B.f.a8(12,1.5),p,p,p)
 s=A.aS(l?B.tE:B.tD,p,p,p,p,p)
 r=l?"Share":"Copy to share"
@@ -167310,9 +167311,11 @@ A.aUm.prototype={
 awo(a,b,c){var s=null
 return A.eX(A.a([this.ax],t.Ne),s,s,s,s,s,s,s,s,b,s)}}
 A.aSJ.prototype={
-a_F(a){if(!this.a.glW())return
+a_F(a){var s
+if(!this.a.glW())return
 this.aNK(a)
-this.x.a.toString}}
+s=this.x.a.go
+if(s!=null)s.$0()}}
 A.UH.prototype={
 U(){return new A.air(new A.cj(null,t.NE))},
 dM(){return this.c.$0()}}
@@ -219038,7 +219041,7 @@ A.Ll.prototype={}
 A.T0.prototype={
 u(a){var s=null,r=A.rL(s,s,s,!0,!0,s,s,1,s,s,s,!1,s,!1,s,s,s,s,!0,s,s,s,s,s,B.cMT,s,s,s,1,s,!0),q=this.c
 q=q==null?s:"GoException: "+q.a
-return A.b_(r,s,A.b6(A.q(A.a([A.yb(q==null?"page not found":q,s,s,s,s),A.aw(B.cLj,s,new A.bso(a),s)],t.p),B.l,s,B.bc,B.h,0,B.j),s,s,s),s,s,s)}}
+return A.b_(r,s,A.b6(A.q(A.a([A.yb(q==null?"page not found":q,s,s,s,s,s),A.aw(B.cLj,s,new A.bso(a),s)],t.p),B.l,s,B.bc,B.h,0,B.j),s,s,s),s,s,s)}}
 A.bso.prototype={
 $0(){return A.as(this.a).bb("/",null)},
 $S:0}
