@@ -715,27 +715,5 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
-  },
-  {
-    "id": "mh-daily-2026-12-16-31",
-    "collection": "modernhadith",
-    "title": "Daily Hadith — Perseverance",
-    "kicker": "HADITHS FOR OUR TIMES · PERSEVERANCE",
-    "subtitle": "A reflection on perseverance for December 16, 2026",
-    "sourceLabel": "Established",
-    "sources": [
-      "Qur'an 2:153"
-    ],
-    "chapters": [
-      {
-        "heading": "",
-        "body": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ\n\nIndeed, Allah is with the patient.\n\n— Qur'an 2:153"
-      }
-    ],
-    "familyQuestion": "How can you practice perseverance in your life today?",
-    "date": "2026-12-16",
-    "published_at": "2026-12-15T22:31:18.333852+00:00",
-    "bank_id": 31,
-    "theme": "Perseverance"
   }
 ]
