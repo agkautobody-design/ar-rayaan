@@ -715,5 +715,27 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
+  },
+  {
+    "id": "mh-daily-2026-12-17-32",
+    "collection": "modernhadith",
+    "title": "Daily Hadith — Cooperation",
+    "kicker": "HADITHS FOR OUR TIMES · COOPERATION",
+    "subtitle": "A reflection on cooperation for December 17, 2026",
+    "sourceLabel": "Established",
+    "sources": [
+      "Qur'an 5:2"
+    ],
+    "chapters": [
+      {
+        "heading": "",
+        "body": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى\n\nAnd cooperate in righteousness and piety.\n\n— Qur'an 5:2"
+      }
+    ],
+    "familyQuestion": "How can you practice cooperation in your life today?",
+    "date": "2026-12-17",
+    "published_at": "2026-12-16T22:31:40.867639+00:00",
+    "bank_id": 32,
+    "theme": "Cooperation"
   }
 ]
