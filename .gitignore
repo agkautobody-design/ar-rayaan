@@ -5,3 +5,8 @@ build/
 *.gz
 .DS_Store
 __pycache__/
+
+# Android release signing (never commit)
+android/key.properties
+*.jks
+*.keystore

@@ -453,7 +453,7 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
                       TileLayer(
                         urlTemplate:
                             'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                        userAgentPackageName: 'com.arrayaan.app',
+                        userAgentPackageName: 'com.rhwktech.arrayaan',
                       ),
                       // Required by the OpenStreetMap tile and data licence.
                       const SimpleAttributionWidget(

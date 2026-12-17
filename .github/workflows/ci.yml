@@ -50,10 +50,16 @@ jobs:
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter build apk --release
+      # Google Play takes an app bundle, not an APK.
+      - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
           name: android-release
           path: build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-bundle
+          path: build/app/outputs/bundle/release/app-release.aab
 
   build-ios:
     name: Build iOS

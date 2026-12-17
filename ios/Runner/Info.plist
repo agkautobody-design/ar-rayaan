@@ -55,6 +55,10 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Ar-Rayaan turns your voice into text so you can ask Hadi a question by speaking.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Ar-Rayaan uses the microphone so you can speak to Hadi.</string>
 	<key>UIBackgroundModes</key>
