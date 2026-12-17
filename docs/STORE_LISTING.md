@@ -9,7 +9,7 @@ the owner is marked **[OWNER]**. Last updated: 2026-11-06.
 |---|---|
 | App name | Ar-Rayaan: Calm & Care |
 | Short name (iOS subtitle, 30 chars) | Faith, family & calm |
-| Package / bundle id | com.arrayaan.app (already in the Android config) |
+| Package / bundle id | com.rhwktech.arrayaan (Android applicationId and iOS bundle id, set 17 Dec 2026; permanent once uploaded) |
 | Version at listing | 0.8.0+8 (pubspec.yaml) |
 
 ## Short description (Google Play, 80 chars)
