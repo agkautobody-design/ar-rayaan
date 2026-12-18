@@ -19,7 +19,7 @@ class FinderIntent {
 final RegExp _nearMe = RegExp(
     r'\b(near me|nearby|near by|around me|close to me|closest|nearest|in my area|around here|near here|close by)\b');
 final RegExp _food = RegExp(
-    r'\b(halal|food|foods|restaurant|restaurants|eat|eats|eating|cafe|cafes|dining|dinner|lunch|breakfast|takeout|take-out)\b');
+    r'\b(halal|food|foods|restaurant|restaurants|eat|eats|eating|dining|dinner|lunch|breakfast|takeout|take-out)\b');
 final RegExp _mosque = RegExp(
     r"\b(masjid|masjids|masajid|mosque|mosques|musalla|jummah|jumuah|jumu'ah)\b");
 final RegExp _filler = RegExp(
