@@ -5,6 +5,7 @@ library;
 
 import '../../downloads/domain/download_catalog.dart' show kNasheedNoDownloadNote;
 import 'package:flutter/material.dart' hide Text;
+import '../domain/track_search.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -277,6 +278,20 @@ class _NowPlayingCard extends ConsumerWidget {
                 ),
               ],
             ),
+            TextButton.icon(
+              key: const Key('now-playing-add-to-playlist'),
+              onPressed: () => showAddToPlaylistSheet(
+                context,
+                ref,
+                catalogId: t.id,
+                title: t.title,
+                artist: t.artist,
+              ),
+              icon: const Icon(Icons.playlist_add,
+                  color: AppColors.gold, size: 20),
+              label: const Text('Add this to a playlist',
+                  style: TextStyle(color: AppColors.gold)),
+            ),
             if (queue.playlistName != null)
               Text('Playlist: ${queue.playlistName}',
                   style: AppText.caption),
@@ -453,7 +468,8 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
       'artists' => catalog.artists,
       _ => catalog.poets,
     };
-    final List<Track> faceted = facetValue == null
+    final bool searching = _query.trim().isNotEmpty;
+    final List<Track> faceted = (facetValue == null || searching)
         ? catalog.tracks
         : switch (facet) {
             'themes' => catalog.byTheme(facetValue),
@@ -475,8 +491,7 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
       if (_occasion != null && t.occasion != _occasion) return false;
       if (_vocalsOnly && !t.isVocalsOnly) return false;
       if (q.isEmpty) return true;
-      return t.title.toLowerCase().contains(q) ||
-          t.artist.toLowerCase().contains(q);
+      return trackMatchesQuery(q, <String?>[t.title, t.artist, t.poet, t.theme]);
     }).toList();
     final Map<String, TrackSources> sources =
         ref.watch(playerSourcesProvider).valueOrNull ??
@@ -484,7 +499,9 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
     bool playsHere(Track t) => t.hasAudio || sources[t.id]?.preferred != null;
     final int playableCount = catalog.tracks.where(playsHere).length;
     final int playableInView = filtered.where(playsHere).length;
-    final bool onlyHere = _onlyHere ?? playableCount > 0;
+    // While searching, nothing is hidden: a name that matches must show up
+    // even when it only opens YouTube.
+    final bool onlyHere = !searching && (_onlyHere ?? playableCount > 0);
     // Tracks the app can play come first (own audio, then approved
     // YouTube / Spotify sources); the rest open a YouTube search.
     final List<Track> ordered = <Track>[
@@ -567,6 +584,7 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
               prefixIcon: Icon(Icons.search),
               hintText: 'Search title or artist',
             ),
+            textInputAction: TextInputAction.search,
             onChanged: (String v) => setState(() {
               _query = v;
               _limit = _page;
@@ -594,7 +612,11 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
               ),
           ]),
           const Divider(height: 16),
-          if (shown.isEmpty)
+          if (searching) ...<Widget>[
+            _OutsideSearchRows(query: _query, found: shown.length),
+            const Divider(height: 16),
+          ],
+          if (shown.isEmpty && !searching)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
@@ -679,6 +701,79 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Shown whenever something is typed: search the same words on YouTube or
+/// Spotify, so a name the catalogue does not hold is still one tap away.
+class _OutsideSearchRows extends StatelessWidget {
+  const _OutsideSearchRows({required this.query, required this.found});
+
+  final String query;
+  final int found;
+
+  Future<void> _open(BuildContext context, Uri uri, String where) async {
+    final ScaffoldMessengerState m = ScaffoldMessenger.of(context);
+    m
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Opening $where\u2026')));
+    bool ok = false;
+    try {
+      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok) {
+      m.showSnackBar(SnackBar(
+          content: Text('Could not open $where. If your browser blocked the '
+              'new tab, allow pop-ups for this site.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String what = outsideSearchText(query);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          found == 0
+              ? 'Nothing in the Ar-Rayaan list matches \u201c$what\u201d. '
+                  'Search it outside:'
+              : '$found in the Ar-Rayaan list. Or search \u201c$what\u201d '
+                  'outside:',
+          key: const Key('player-outside-note'),
+          style: AppText.caption,
+        ),
+        ListTile(
+          key: const Key('player-search-youtube'),
+          dense: true,
+          leading: const Icon(Icons.smart_display_outlined,
+              color: AppColors.gold),
+          title: Text('Search \u201c$what\u201d on YouTube',
+              style: AppText.body),
+          trailing: const Icon(Icons.open_in_new,
+              color: AppColors.gold, size: 20),
+          onTap: () => _open(context, youtubeSearchUri(query), 'YouTube'),
+        ),
+        ListTile(
+          key: const Key('player-search-spotify'),
+          dense: true,
+          leading: const Icon(Icons.library_music_outlined,
+              color: AppColors.gold),
+          title: Text('Search \u201c$what\u201d on Spotify',
+              style: AppText.body),
+          trailing: const Icon(Icons.open_in_new,
+              color: AppColors.gold, size: 20),
+          onTap: () => _open(context, spotifySearchUri(query), 'Spotify'),
+        ),
+        Text(
+          'Found a link you like? Paste it in My Playlists \u2192 Add a link '
+          'and it plays here.',
+          style: AppText.caption,
+        ),
+      ],
     );
   }
 }

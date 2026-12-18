@@ -1,0 +1,43 @@
+import 'package:ar_rayaan/features/academy/domain/track_search.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const List<String> junaid = <String>['Mere Nabi', 'Junaid Jamshed', 'Urdu'];
+
+  test('a different spelling of the name still finds the artist', () {
+    expect(trackMatchesQuery('junaid jamshaid', junaid), isTrue);
+    expect(trackMatchesQuery('Junaid Jamshed', junaid), isTrue);
+    expect(trackMatchesQuery('junaid jamshad', junaid), isTrue);
+    expect(trackMatchesQuery('jamshaid', junaid), isTrue);
+  });
+
+  test('filler words are ignored', () {
+    expect(trackMatchesQuery('naats by junaid jamshaid', junaid), isTrue);
+    expect(trackMatchesQuery('find nasheeds by junaid', junaid), isTrue);
+    expect(searchWords('naats by junaid jamshaid'), <String>['junaid', 'jamshaid']);
+    expect(searchWords('naats'), <String>['naats']);
+  });
+
+  test('a title word matches, and unrelated words do not', () {
+    expect(trackMatchesQuery('mere nabi', junaid), isTrue);
+    expect(trackMatchesQuery('sami yusuf', junaid), isFalse);
+    expect(trackMatchesQuery('zzzz', junaid), isFalse);
+    expect(trackMatchesQuery('', junaid), isTrue);
+  });
+
+  test('accents in the catalogue do not get in the way', () {
+    expect(trackMatchesQuery('hasbi rabbi', <String>['Ḥasbī Rabbī']), isTrue);
+    expect(trackMatchesQuery('tala al badru', <String>['Ṭalaʿa al-Badru']), isTrue);
+  });
+
+  test('outside search uses fixed hosts and the cleaned words', () {
+    final Uri y = youtubeSearchUri('naats by junaid jamshaid');
+    expect(y.host, 'www.youtube.com');
+    expect(y.queryParameters['search_query'], 'junaid jamshaid naat');
+    final Uri s = spotifySearchUri('junaid jamshaid');
+    expect(s.host, 'open.spotify.com');
+    expect(s.pathSegments, <String>['search', 'junaid jamshaid']);
+    expect(youtubeSearchUri('x' * 300).queryParameters['search_query']!.length,
+        lessThan(90));
+  });
+}

@@ -12,6 +12,8 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../application/player_queue_provider.dart';
 import '../application/stream_player_provider.dart';
+import '../application/user_playlist_provider.dart';
+import 'add_to_playlist_sheet.dart';
 import '../domain/personal_library.dart';
 import '../domain/stream_link.dart';
 import 'stream_embed.dart';
@@ -99,6 +101,27 @@ class StreamPlayerPanel extends ConsumerWidget {
                 onPressed: notifier.stop,
               ),
             ],
+          ),
+          TextButton.icon(
+            key: const Key('stream-add-to-playlist'),
+            onPressed: () async {
+              final ScaffoldMessengerState messenger =
+                  ScaffoldMessenger.of(context);
+              final String? target = await pickPlaylist(context, ref,
+                  heading: 'Add \u201c${e.title}\u201d to\u2026');
+              if (target == null) return;
+              final bool added = await ref
+                  .read(userPlaylistsProvider.notifier)
+                  .addLink(target, title: e.title, link: e.link);
+              messenger.showSnackBar(SnackBar(
+                  content: Text(added
+                      ? 'Added to your playlist.'
+                      : 'Already in that playlist, or it is full.')));
+            },
+            icon: const Icon(Icons.playlist_add,
+                color: AppColors.gold, size: 18),
+            label: const Text('Add this to a playlist',
+                style: TextStyle(color: AppColors.gold)),
           ),
           TextButton.icon(
             onPressed: () => openLinkWithFeedback(context, e.link.openUri),
