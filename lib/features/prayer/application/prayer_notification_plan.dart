@@ -100,14 +100,15 @@ List<PlannedPrayerNotification> planPrayerNotifications({
   return plan.length <= maxCount ? plan : plan.sublist(0, maxCount);
 }
 
+/// True on Android, which has no 64-notification limit.
+bool get androidLongHorizon =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
 /// Keeps the OS notification plan in step with the alert toggles, the
 /// location, the calculation settings, the lead time and the calendar day
 /// (so the horizon rolls forward every day). A no-op on platforms whose
 /// scheduler is unsupported (web, desktop, tests); the app shell
 /// (`WorshipBoot`) keeps it alive from launch and re-runs it on resume.
-bool get androidLongHorizon =>
-    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-
 final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
   final PrayerNotificationScheduler scheduler = ref.watch(
     prayerNotificationSchedulerProvider,
