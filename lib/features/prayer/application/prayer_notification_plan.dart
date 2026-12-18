@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/core/notifications/notification_ids.dart';
@@ -98,6 +100,10 @@ List<PlannedPrayerNotification> planPrayerNotifications({
   return plan.length <= maxCount ? plan : plan.sublist(0, maxCount);
 }
 
+/// True on Android, which has no 64-notification limit.
+bool get androidLongHorizon =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
 /// Keeps the OS notification plan in step with the alert toggles, the
 /// location, the calculation settings, the lead time and the calendar day
 /// (so the horizon rolls forward every day). A no-op on platforms whose
@@ -130,6 +136,11 @@ final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
     enabled: enabled,
     now: DateTime.now(),
     leadMinutes: lead,
+    // Android has no 64-notification limit, so it is given a month ahead:
+    // the adhan keeps sounding even if the app is not opened for weeks.
+    // iOS keeps only 64, so it stays on the rolling week.
+    days: androidLongHorizon ? 30 : 7,
+    maxCount: androidLongHorizon ? 300 : kMaxPrayerNotifications,
   );
   unawaited(scheduler.replaceAll(plan));
   unawaited(WebPush.sync(plan));

@@ -4,6 +4,7 @@ Status 17 Dec 2026. The code side is done (this change). What follows needs
 the owner's accounts and keys. Nothing here has been built on a phone yet.
 
 ## Done in the repo
+- Android schedules the adhan a month ahead (iOS a rolling week, the OS keeps 64), so it does not run out if the app is not opened.
 - One id for both stores: `com.rhwktech.arrayaan` (Android applicationId, iOS bundle id). Permanent after the first upload.
 - Android release signing reads `android/key.properties` (git-ignored). Without it the build still works with the debug key but Play refuses it.
 - CI also builds the Play bundle (`.aab`, artifact `android-bundle`).
