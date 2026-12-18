@@ -101,7 +101,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                         const Icon(Icons.favorite_border, color: AppColors.gold),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text('Request a Nasheed',
+                          child: Text('Find a Nasheed',
                               style: AppText.titleMedium),
                         ),
                         const Icon(Icons.chevron_right, color: AppColors.gold),

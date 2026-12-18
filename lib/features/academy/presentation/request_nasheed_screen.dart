@@ -8,6 +8,7 @@ library;
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/core/open_link.dart';
 import '../../../app/theme/app_colors.dart';
@@ -32,10 +33,19 @@ class _RequestNasheedScreenState extends ConsumerState<RequestNasheedScreen> {
   final TextEditingController _artist = TextEditingController();
   final TextEditingController _url = TextEditingController();
   final TextEditingController _note = TextEditingController();
+  final TextEditingController _find = TextEditingController();
   bool _sent = false;
+  bool _showForm = false;
+
+  void _findIt() {
+    final String q = _find.text.trim();
+    if (q.isEmpty) return;
+    context.push(Uri(path: '/player', queryParameters: <String, String>{'q': q}).toString());
+  }
 
   @override
   void dispose() {
+    _find.dispose();
     _title.dispose();
     _artist.dispose();
     _url.dispose();
@@ -86,7 +96,51 @@ class _RequestNasheedScreenState extends ConsumerState<RequestNasheedScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             children: <Widget>[
-              const ScreenHeader(title: 'Request a Nasheed'),
+              const ScreenHeader(title: 'Find a Nasheed'),
+              GlassCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text('Type a name or an artist', style: AppText.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Ar-Rayaan looks through the catalogue and also lines up '
+                      'YouTube and Spotify for you.',
+                      style: AppText.bodyMuted,
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      key: const Key('request-find-field'),
+                      controller: _find,
+                      style: AppText.body,
+                      textInputAction: TextInputAction.search,
+                      onSubmitted: (_) => _findIt(),
+                      decoration: const InputDecoration(
+                          labelText: 'Name or artist',
+                          prefixIcon: Icon(Icons.search)),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      key: const Key('request-find-button'),
+                      style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.gold),
+                      onPressed: _findIt,
+                      child: Text('Find it',
+                          style: AppText.titleMedium
+                              .copyWith(color: AppColors.navy)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextButton(
+                key: const Key('request-show-form'),
+                onPressed: () => setState(() => _showForm = !_showForm),
+                child: Text(_showForm
+                    ? 'Hide the request form'
+                    : 'Still not there? Ask us to add it'),
+              ),
+              if (_showForm)
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
