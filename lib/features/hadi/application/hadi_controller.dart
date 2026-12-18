@@ -295,7 +295,8 @@ const Map<String, String> kHadiGuideNames = <String, String>{
 /// without a controller.
 abstract final class HadiTokens {
   static final RegExp _go =
-      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?id=[a-z0-9\-]+)?)\]');
+      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?(?:id|q)=[a-z0-9\-]+)?)\]');
+  static final RegExp _playerSearch = RegExp(r'^/player\?q=[a-z0-9\-]{1,60}$');
   static final RegExp _guideRoute = RegExp(r'^/huda/guide\?id=([a-z0-9\-]+)$');
 
   /// True when [route] is a whitelisted screen, or a Huda guide on
@@ -306,6 +307,7 @@ abstract final class HadiTokens {
   static bool isAllowed(String route) {
     if (kHadiNavWhitelist.contains(route)) return true;
     if (_storyRoute.hasMatch(route)) return true;
+    if (_playerSearch.hasMatch(route)) return true;
     final RegExpMatch? g = _guideRoute.firstMatch(route);
     return g != null && kHadiGuideNames.containsKey(g.group(1));
   }

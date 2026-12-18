@@ -28,7 +28,10 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
-  const PlayerScreen({super.key});
+  const PlayerScreen({super.key, this.initialQuery = ''});
+
+  /// Search text to start with (Hadi's "find naats by …" hand-off).
+  final String initialQuery;
 
   @override
   ConsumerState<PlayerScreen> createState() => _PlayerScreenState();
@@ -98,7 +101,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                         const Icon(Icons.favorite_border, color: AppColors.gold),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text('Request a Nasheed',
+                          child: Text('Find a Nasheed',
                               style: AppText.titleMedium),
                         ),
                         const Icon(Icons.chevron_right, color: AppColors.gold),
@@ -186,6 +189,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       );
                     }
                     return _BrowseSection(
+                      initialQuery: widget.initialQuery,
                       catalog: catalog,
                       facet: _facet,
                       facetValue: _facetValue,
@@ -356,12 +360,14 @@ class _MixesRow extends ConsumerWidget {
 
 class _BrowseSection extends ConsumerStatefulWidget {
   const _BrowseSection({
+    required this.initialQuery,
     required this.catalog,
     required this.facet,
     required this.facetValue,
     required this.onFacet,
   });
 
+  final String initialQuery;
   final Catalog catalog;
   final String facet;
   final String? facetValue;
@@ -385,8 +391,22 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
 
   /// Search text, occasion and voice-only filters for the larger catalogue.
   String _query = '';
+  late final TextEditingController _searchCtl;
   String? _occasion;
   bool _vocalsOnly = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _query = widget.initialQuery;
+    _searchCtl = TextEditingController(text: widget.initialQuery);
+  }
+
+  @override
+  void dispose() {
+    _searchCtl.dispose();
+    super.dispose();
+  }
 
   void _say(String message) {
     ScaffoldMessenger.maybeOf(context)
@@ -579,6 +599,7 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
           const SizedBox(height: 8),
           Semantics(label: 'Search title or artist', child: TextField(
             key: const Key('player-search'),
+            controller: _searchCtl,
             decoration: const InputDecoration(
               isDense: true,
               prefixIcon: Icon(Icons.search),

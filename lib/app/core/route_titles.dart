@@ -71,7 +71,7 @@ abstract final class RouteTitles {
     '/player': 'Nasheed Player',
     '/player/my-additions': 'My Additions',
     '/player/playlists': 'My Playlists',
-    '/player/request': 'Request a Nasheed',
+    '/player/request': 'Find a Nasheed',
     '/player/words': 'Naat Words',
     '/player/downloads': 'Free downloads',
     '/player/words/add': 'Add a poem',
