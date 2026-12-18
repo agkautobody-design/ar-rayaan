@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/core/notifications/notification_ids.dart';
@@ -103,6 +105,9 @@ List<PlannedPrayerNotification> planPrayerNotifications({
 /// (so the horizon rolls forward every day). A no-op on platforms whose
 /// scheduler is unsupported (web, desktop, tests); the app shell
 /// (`WorshipBoot`) keeps it alive from launch and re-runs it on resume.
+bool get androidLongHorizon =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
 final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
   final PrayerNotificationScheduler scheduler = ref.watch(
     prayerNotificationSchedulerProvider,
@@ -130,6 +135,11 @@ final Provider<void> prayerNotificationSyncProvider = Provider<void>((ref) {
     enabled: enabled,
     now: DateTime.now(),
     leadMinutes: lead,
+    // Android has no 64-notification limit, so it is given a month ahead:
+    // the adhan keeps sounding even if the app is not opened for weeks.
+    // iOS keeps only 64, so it stays on the rolling week.
+    days: androidLongHorizon ? 30 : 7,
+    maxCount: androidLongHorizon ? 300 : kMaxPrayerNotifications,
   );
   unawaited(scheduler.replaceAll(plan));
   unawaited(WebPush.sync(plan));

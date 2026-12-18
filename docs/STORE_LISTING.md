@@ -58,6 +58,15 @@ device unless you choose to share it. Free, made with love for the ummah.
   prayer times or the masjid finder; sent to OpenStreetMap for search.
 - Family wing: children's nicknames and learning progress, visible only to
   the family's parents and invited teachers.
+- Hosted AI (Hadi, Wasia): the questions a user types are sent to the
+  Ar-Rayaan service and an AI provider to write the answer. **[OWNER: name
+  the provider in the privacy policy]**
+- Voice: spoken questions and read-aloud text go to the Ar-Rayaan voice
+  service (speech recognition on the device where the OS provides it).
+- Community (masjid additions, reports): what the user submits is visible
+  to other users after review; users can report and block; account deletion
+  is in Settings.
+- Crash reports and diagnostics: Firebase Crashlytics (if kept on).
 - No data sold, no ads, no third-party analytics beyond Firebase
   (analytics/crashlytics) — **[OWNER: decide whether to keep Firebase
   Analytics on; if yes, declare it]**.
