@@ -29,6 +29,7 @@ import '../../places/presentation/jumuah_line.dart';
 import '../../places/presentation/report_place_sheet.dart';
 import '../../../app/router.dart';
 import '../domain/google_places_service.dart';
+import '../domain/finder_intent.dart';
 import '../domain/masjid_search_service.dart';
 import '../domain/masjid_search_state.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
@@ -122,8 +123,23 @@ class _MasjidState extends ConsumerState<MasjidFinderScreen> {
   }
 
   Future<void> _searchCity() async {
-    final q = _search.text.trim();
+    String q = _search.text.trim();
     if (q.isEmpty) return;
+    final FinderIntent intent = parseFinderIntent(q);
+    if (intent.tab != null && intent.tab != _tab && _tab != 2) {
+      setState(() => _tab = intent.tab!);
+    } else if (intent.tab != null && _tab == 2) {
+      setState(() => _tab = intent.tab!);
+    }
+    if (intent.useCurrent) {
+      if (_hasPlace) {
+        await _fetch();
+      } else {
+        await _locate();
+      }
+      return;
+    }
+    q = intent.query;
     setState(() {
       _loading = true;
       _error = null;
