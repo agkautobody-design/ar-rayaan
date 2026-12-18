@@ -9,7 +9,7 @@ library;
 
 const Set<String> _filler = <String>{
   'naat', 'naats', 'naate', 'nat', 'nats', 'nasheed', 'nasheeds', 'nashid',
-  'nasheeds', 'by', 'of', 'the', 'a', 'an', 'find', 'play', 'search', 'songs',
+  'by', 'of', 'the', 'a', 'an', 'find', 'play', 'search', 'songs',
   'song', 'me', 'some', 'for', 'from', 'please', 'show', 'sharif', 'kalam',
 };
 
