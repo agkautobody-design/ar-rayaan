@@ -705,7 +705,10 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         ),
         GoRoute(
           path: AppRoutes.player,
-          pageBuilder: (context, state) => _fade(const PlayerScreen()),
+          pageBuilder: (context, state) => _fade(PlayerScreen(
+            key: ValueKey<String>('player-${state.uri.queryParameters['q'] ?? ''}'),
+            initialQuery: (state.uri.queryParameters['q'] ?? '').replaceAll('-', ' '),
+          )),
         ),
         GoRoute(
           path: AppRoutes.academyGate,
