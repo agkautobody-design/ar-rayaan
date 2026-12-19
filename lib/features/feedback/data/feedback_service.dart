@@ -85,7 +85,7 @@ class FeedbackService {
         .take(maxErrors)
         .toList();
     final String e = (email ?? '').trim();
-    await _db.collection('app_feedback').add(<String, dynamic>{
+    final Map<String, dynamic> doc = <String, dynamic>{
       'body': message.trim(),
       if (e.isNotEmpty) 'email': e,
       'errors': safeErrors,
@@ -94,7 +94,27 @@ class FeedbackService {
       'kind': kind.id,
       'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
+    };
+    await _addWithFallback(doc, () {
+      // Rules published before the "kind" field existed refuse it: send the
+      // type inside the text instead so the message is never lost.
+      return <String, dynamic>{
+        ...doc,
+        'body': '[${kind.label}] ${message.trim()}',
+      }..remove('kind');
     });
+  }
+
+  Future<void> _addWithFallback(
+    Map<String, dynamic> doc,
+    Map<String, dynamic> Function() legacy,
+  ) async {
+    try {
+      await _db.collection('app_feedback').add(doc);
+    } on FirebaseException catch (ex) {
+      if (ex.code != 'permission-denied') rethrow;
+      await _db.collection('app_feedback').add(legacy());
+    }
   }
 
   /// 1 to 5 stars, with an optional sentence. Goes to the founders only.
@@ -117,7 +137,7 @@ class FeedbackService {
           'That email address does not look right \u2014 or leave it empty.');
     }
     final String uid = await _uid();
-    await _db.collection('app_feedback').add(<String, dynamic>{
+    final Map<String, dynamic> doc = <String, dynamic>{
       'body': c.isEmpty ? '(rating only)' : c,
       if (e.isNotEmpty) 'email': e,
       'errors': const <String>[],
@@ -127,6 +147,14 @@ class FeedbackService {
       'stars': stars,
       'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
+    };
+    await _addWithFallback(doc, () {
+      return <String, dynamic>{
+        ...doc,
+        'body': '[Rating: $stars of 5 stars] ${c.isEmpty ? '' : c}'.trim(),
+      }
+        ..remove('kind')
+        ..remove('stars');
     });
   }
 
