@@ -212,6 +212,40 @@ class CommunityPlacesService {
     return ref.id;
   }
 
+  /// Corrects a place the signed-in person added. Only the details change;
+  /// the rules refuse anyone else and any other field.
+  Future<void> updatePlace({
+    required String placeId,
+    required String name,
+    required double lat,
+    required double lon,
+    String? address,
+    String? phone,
+    String? website,
+    String? note,
+  }) async {
+    final String? problem = PlacesPolicy.validatePlace(
+      name: name,
+      lat: lat,
+      lon: lon,
+      address: address,
+      phone: phone,
+      website: website,
+      note: note,
+    );
+    if (problem != null) throw PlacesRejected(problem);
+    _requireAccount();
+    await _places.doc(placeId).update(<String, dynamic>{
+      'name': name.trim(),
+      'lat': lat,
+      'lon': lon,
+      'address': _clean(address) ?? FieldValue.delete(),
+      'phone': _clean(phone) ?? FieldValue.delete(),
+      'website': _clean(website) ?? FieldValue.delete(),
+      'note': _clean(note) ?? FieldValue.delete(),
+    });
+  }
+
   /// Adds (or updates) this person's Jumu'ah time for a masjid. [key] is
   /// [PlacesPolicy.osmTargetId] for a map result or the place id for a
   /// community masjid. One entry per person per masjid.

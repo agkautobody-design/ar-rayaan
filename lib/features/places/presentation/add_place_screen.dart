@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:convert';
+
 import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
@@ -21,7 +24,15 @@ import '../domain/community_place.dart';
 /// shown with what they add, it simply keeps the map honest. Submissions
 /// appear immediately, labelled "unverified".
 class AddPlaceScreen extends ConsumerStatefulWidget {
-  const AddPlaceScreen({super.key, this.initialType = 'mosque', this.lat, this.lon});
+  const AddPlaceScreen(
+      {super.key,
+      this.initialType = 'mosque',
+      this.lat,
+      this.lon,
+      this.existing});
+
+  /// When set, the screen corrects this place instead of adding a new one.
+  final CommunityPlace? existing;
 
   /// 'mosque', 'halal' or 'event'.
   final String initialType;
@@ -62,6 +73,43 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
     super.initState();
     _lat = widget.lat;
     _lon = widget.lon;
+    final CommunityPlace? e = widget.existing;
+    if (e != null) {
+      _type = e.type == CommunityPlaceType.halalFood ? 'halal' : 'mosque';
+      _name.text = e.name;
+      _address.text = e.address ?? '';
+      _phone.text = e.phone ?? '';
+      _website.text = e.website ?? '';
+      _note.text = e.note ?? '';
+      _lat = e.lat;
+      _lon = e.lon;
+    }
+  }
+
+  /// The street address at the pin, from OpenStreetMap, so "Use my
+  /// location" fills it in. Best effort: a failure leaves the field alone.
+  Future<String?> _addressAt(double lat, double lon) async {
+    try {
+      final http.Response res = await http
+          .get(Uri.parse('https://nominatim.openstreetmap.org/reverse'
+              '?format=jsonv2&addressdetails=1&lat=$lat&lon=$lon'))
+          .timeout(const Duration(seconds: 8));
+      final Map<String, dynamic> a =
+          ((json.decode(res.body) as Map<String, dynamic>)['address']
+                  as Map<String, dynamic>?) ??
+              const <String, dynamic>{};
+      final String street = <String?>[
+        a['house_number'] as String?,
+        a['road'] as String?,
+      ].whereType<String>().join(' ');
+      final String city = (a['city'] ?? a['town'] ?? a['village'] ?? '')
+          .toString();
+      final String out =
+          <String>[street, city].where((String x) => x.isNotEmpty).join(', ');
+      return out.isEmpty ? null : out;
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -91,6 +139,10 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
           _lat = pos.latitude;
           _lon = pos.longitude;
         });
+        final String? found = await _addressAt(pos.latitude, pos.longitude);
+        if (found != null && mounted) {
+          setState(() => _address.text = found);
+        }
         return;
       }
       if (!mounted) return;
@@ -141,6 +193,17 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
           startsAt: _startsAt ?? DateTime(2000),
           details: _details.text,
         );
+      } else if (widget.existing != null) {
+        await svc.updatePlace(
+          placeId: widget.existing!.id,
+          name: _name.text,
+          lat: _lat ?? 0,
+          lon: _lon ?? 0,
+          address: _address.text,
+          phone: _phone.text,
+          website: _website.text,
+          note: _note.text,
+        );
       } else {
         await svc.submitPlace(
           type: _type == 'halal'
@@ -156,6 +219,12 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
         );
       }
       if (!mounted) return;
+      if (widget.existing != null) {
+        messenger.showSnackBar(
+            const SnackBar(content: Text('Saved — the details are updated.')));
+        Navigator.of(context).pop();
+        return;
+      }
       messenger.showSnackBar(const SnackBar(
           content: Text('Added — jazakAllahu khairan. It shows as '
               '"unverified" until the community confirms it.')));
@@ -181,7 +250,9 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: Column(children: [
-            const ScreenHeader(title: 'Add to the map', close: true),
+            ScreenHeader(
+                title: widget.existing != null ? 'Edit this place' : 'Add to the map',
+                close: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -222,7 +293,7 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
                       ),
                     )
                   else ...[
-                    _typePicker(),
+                    if (widget.existing == null) _typePicker(),
                     const SizedBox(height: 10),
                     GlassCard(
                       child: Column(
