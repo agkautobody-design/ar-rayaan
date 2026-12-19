@@ -284,9 +284,9 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       GlassCard(
                         key: const Key('settings-feedback'),
-                        onTap: () => context.open(AppRoutes.feedback),
-                        semanticsLabel: 'Send feedback. Report a problem or '
-                            'suggest something to the founders.',
+                        onTap: () => context.open(AppRoutes.helpImprove),
+                        semanticsLabel: 'Help improve. Rate the app, suggest something or '
+                            'report a problem.',
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         child: Row(
                           children: [
@@ -296,9 +296,9 @@ class SettingsScreen extends ConsumerWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Send feedback', style: AppText.body.copyWith(fontSize: 14)),
+                                  Text('Help improve', style: AppText.body.copyWith(fontSize: 14)),
                                   Text(
-                                    'Broken, missing or confusing? A sentence is enough.',
+                                    'Rate the app, suggest something, or report a mistake.',
                                     style: AppText.bodyMuted.copyWith(fontSize: 12),
                                   ),
                                 ],

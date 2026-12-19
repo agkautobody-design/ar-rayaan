@@ -10,13 +10,17 @@ import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/gold_button.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../application/feedback_providers.dart';
+import '../domain/feedback_kinds.dart';
 import '../data/feedback_service.dart';
 
 /// Send feedback to the founders: a problem, something missing, something
 /// confusing. The app's recent error notes (type and message only — never
 /// user data) can ride along so a bug report explains itself.
 class FeedbackScreen extends ConsumerStatefulWidget {
-  const FeedbackScreen({super.key});
+  const FeedbackScreen({super.key, this.initialKind});
+
+  /// Pre-selected type, e.g. from "Report a mistake in the content".
+  final FeedbackKind? initialKind;
 
   @override
   ConsumerState<FeedbackScreen> createState() => _FeedbackScreenState();
@@ -27,6 +31,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final _email = TextEditingController();
   bool _attachErrors = true;
   bool _sending = false;
+  late FeedbackKind _kind = widget.initialKind == null ||
+          widget.initialKind == FeedbackKind.rating
+      ? FeedbackKind.idea
+      : widget.initialKind!;
 
   @override
   void dispose() {
@@ -48,6 +56,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             ? List<String>.of(AppErrorHandling.recent)
             : const <String>[],
         platform: kIsWeb ? 'web' : defaultTargetPlatform.name,
+        kind: _kind,
       );
       if (!mounted) return;
       messenger.showSnackBar(const SnackBar(
@@ -74,7 +83,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: Column(children: [
-            const ScreenHeader(title: 'Send feedback', close: true),
+            const ScreenHeader(title: 'Suggest or report', close: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -95,20 +104,36 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                       style: AppText.bodyMuted.copyWith(height: 1.45),
                     ),
                     const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final FeedbackKind k in FeedbackKind.values
+                            .where((FeedbackKind k) =>
+                                k != FeedbackKind.rating))
+                          ChoiceChip(
+                            key: Key('feedback-kind-${k.id}'),
+                            label: Text(k.label),
+                            selected: _kind == k,
+                            onSelected: (_) => setState(() => _kind = k),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
                     GlassCard(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Semantics(
-                            label: 'What happened, or what is missing?',
+                            label: _kind.hint,
                             child: TextField(
                               key: const Key('feedback-message'),
                               controller: _message,
                               style: AppText.body,
                               maxLines: 5,
                               maxLength: FeedbackService.messageMax,
-                              decoration: const InputDecoration(
-                                hintText: 'What happened, or what is missing?',
+                              decoration: InputDecoration(
+                                hintText: _kind.hint,
                                 counterText: '',
                               ),
                             ),

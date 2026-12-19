@@ -10,6 +10,8 @@ import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/router.dart';
 import '../../feedback/application/feedback_providers.dart';
+import '../../feedback/data/feedback_service.dart';
+import '../../feedback/domain/feedback_kinds.dart';
 import '../../majlis/application/majlis_providers.dart';
 import '../../majlis/data/majlis_service.dart';
 import '../../majlis/domain/majlis_policy.dart';
@@ -387,25 +389,104 @@ class _ModerationBody extends ConsumerWidget {
   }
 }
 
-/// Newest beta feedback, founders only.
-class _FeedbackList extends ConsumerWidget {
+/// Newest feedback, ratings and content reports, founders only. Each message
+/// can be moved along (seen, planned, done, won't do) or published to the
+/// ideas list that everyone can back.
+class _FeedbackList extends ConsumerStatefulWidget {
   const _FeedbackList();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_FeedbackList> createState() => _FeedbackListState();
+}
+
+class _FeedbackListState extends ConsumerState<_FeedbackList> {
+  String _filter = 'new';
+
+  Future<void> _publish(
+      FeedbackService svc, String id, Map<String, dynamic> data) async {
+    final String body = (data['body'] as String? ?? '').trim();
+    final TextEditingController title = TextEditingController(
+        text: body.length > 80 ? body.substring(0, 80) : body);
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Publish as an idea'),
+        content: TextField(
+          key: const Key('publish-idea-title'),
+          controller: title,
+          maxLength: 80,
+          decoration: const InputDecoration(hintText: 'Short title'),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Publish')),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await svc.publishIdea(
+          title: title.text,
+          body: body.length > 400 ? body.substring(0, 400) : body,
+          fromFeedback: id);
+      await svc.setFeedbackStatus(id, 'planned');
+    } on FeedbackRejected catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final svc = ref.watch(feedbackServiceProvider);
     if (svc == null) return const SizedBox.shrink();
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: svc.feedback(),
       builder: (context, snap) {
-        final docs = snap.data?.docs ?? const [];
-        if (docs.isEmpty) {
-          return GlassCard(
-            child: Text('No feedback yet.',
-                style: AppText.bodyMuted.copyWith(fontSize: 12)),
-          );
-        }
-        return Column(children: [
+        final List<QueryDocumentSnapshot<Map<String, dynamic>>> all =
+            snap.data?.docs ?? const [];
+        String statusOf(Map<String, dynamic> d) =>
+            (d['status'] as String?) ?? 'new';
+        final int fresh = all.where((d) => statusOf(d.data()) == 'new').length;
+        final docs = _filter == 'all'
+            ? all
+            : all.where((d) => statusOf(d.data()) == _filter).toList();
+        final List<int> stars = <int>[
+          for (final d in all)
+            if (d.data()['stars'] is int) d.data()['stars'] as int
+        ];
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(
+            [
+              '$fresh new',
+              '${all.length} in total',
+              if (stars.isNotEmpty)
+                'average ${(stars.reduce((a, b) => a + b) / stars.length).toStringAsFixed(1)} stars from ${stars.length}',
+            ].join(' \u00b7 '),
+            key: const Key('feedback-summary'),
+            style: AppText.bodyMuted.copyWith(fontSize: 12),
+          ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final String f in <String>['new', ...kFeedbackStatuses.skip(1), 'all'])
+              ChoiceChip(
+                label: Text(f == 'all' ? 'All' : feedbackStatusLabel(f)),
+                selected: _filter == f,
+                onSelected: (_) => setState(() => _filter = f),
+              ),
+          ]),
+          const SizedBox(height: 8),
+          if (docs.isEmpty)
+            GlassCard(
+              child: Text('Nothing here.',
+                  style: AppText.bodyMuted.copyWith(fontSize: 12)),
+            ),
           for (final d in docs)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -413,6 +494,17 @@ class _FeedbackList extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(
+                      [
+                        if (d.data()['stars'] is int)
+                          '\u2605' * (d.data()['stars'] as int),
+                        FeedbackKindInfo.fromId(d.data()['kind'] as String?)
+                                ?.label ??
+                            'Feedback',
+                      ].join('  '),
+                      style: AppText.eyebrow,
+                    ),
+                    const SizedBox(height: 4),
                     Text(d.data()['body'] as String? ?? '',
                         style: AppText.body.copyWith(fontSize: 13)),
                     const SizedBox(height: 4),
@@ -436,6 +528,22 @@ class _FeedbackList extends ConsumerWidget {
                           style: AppText.bodyMuted.copyWith(fontSize: 12),
                         ),
                       ),
+                    const SizedBox(height: 6),
+                    Wrap(spacing: 8, runSpacing: 4, children: [
+                      for (final String s in kFeedbackStatuses)
+                        ChoiceChip(
+                          key: Key('fb-${d.id}-$s'),
+                          label: Text(feedbackStatusLabel(s)),
+                          selected: statusOf(d.data()) == s,
+                          onSelected: (_) => svc.setFeedbackStatus(d.id, s),
+                        ),
+                      if (d.data()['kind'] != 'rating')
+                        TextButton(
+                          key: Key('fb-${d.id}-publish'),
+                          onPressed: () => _publish(svc, d.id, d.data()),
+                          child: const Text('Publish as idea'),
+                        ),
+                    ]),
                   ],
                 ),
               ),
