@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../domain/feedback_kinds.dart';
+
 /// A feedback message the policy refused before it left the device.
 /// [message] is safe to show to the person.
 class FeedbackRejected implements Exception {
@@ -73,6 +75,7 @@ class FeedbackService {
     String? email,
     required List<String> errors,
     required String platform,
+    FeedbackKind kind = FeedbackKind.idea,
   }) async {
     final String? problem = validate(message, email);
     if (problem != null) throw FeedbackRejected(problem);
@@ -88,8 +91,106 @@ class FeedbackService {
       'errors': safeErrors,
       'platform': platform,
       'appVersion': appVersion,
+      'kind': kind.id,
       'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
+
+  /// 1 to 5 stars, with an optional sentence. Goes to the founders only.
+  Future<void> rate({
+    required int stars,
+    String? comment,
+    String? email,
+    required String platform,
+  }) async {
+    if (stars < 1 || stars > 5) {
+      throw const FeedbackRejected('Choose 1 to 5 stars.');
+    }
+    final String c = (comment ?? '').trim();
+    if (c.length > messageMax) {
+      throw const FeedbackRejected('Messages can be at most 2000 characters.');
+    }
+    final String e = (email ?? '').trim();
+    if (e.isNotEmpty && (e.length > emailMax || !e.contains('@'))) {
+      throw const FeedbackRejected(
+          'That email address does not look right \u2014 or leave it empty.');
+    }
+    final String uid = await _uid();
+    await _db.collection('app_feedback').add(<String, dynamic>{
+      'body': c.isEmpty ? '(rating only)' : c,
+      if (e.isNotEmpty) 'email': e,
+      'errors': const <String>[],
+      'platform': platform,
+      'appVersion': appVersion,
+      'kind': FeedbackKind.rating.id,
+      'stars': stars,
+      'uid': uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  // ---- ideas people can back ------------------------------------------------
+
+  /// Ideas the founders chose to publish, newest first. Everyone can read.
+  Stream<QuerySnapshot<Map<String, dynamic>>> ideas() => _db
+      .collection('ideas')
+      .orderBy('createdAt', descending: true)
+      .limit(100)
+      .snapshots();
+
+  /// Every vote (idea id and voter) so the screen can count and mark mine.
+  Stream<QuerySnapshot<Map<String, dynamic>>> votes() =>
+      _db.collection('idea_votes').limit(5000).snapshots();
+
+  /// Adds or removes the signed-in person's "I want this too".
+  Future<void> setVote(String ideaId, {required bool wanted}) async {
+    final String uid = await _uid();
+    final DocumentReference<Map<String, dynamic>> ref =
+        _db.collection('idea_votes').doc('${ideaId}__$uid');
+    if (wanted) {
+      await ref.set(<String, dynamic>{
+        'ideaId': ideaId,
+        'uid': uid,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } else {
+      await ref.delete();
+    }
+  }
+
+  // ---- founders only (the rules refuse anyone else) -------------------------
+
+  Future<void> setFeedbackStatus(String id, String status) => _db
+      .collection('app_feedback')
+      .doc(id)
+      .update(<String, dynamic>{'status': status});
+
+  /// Publishes an idea to the list everyone sees.
+  Future<void> publishIdea({
+    required String title,
+    String body = '',
+    String? fromFeedback,
+  }) {
+    final String t = title.trim();
+    if (t.length < 3 || t.length > 80) {
+      throw const FeedbackRejected('A title of 3 to 80 characters, please.');
+    }
+    return _db.collection('ideas').add(<String, dynamic>{
+      'title': t,
+      'body': body.trim().length > 400
+          ? body.trim().substring(0, 400)
+          : body.trim(),
+      'status': 'review',
+      if (fromFeedback != null) 'fromFeedback': fromFeedback,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  Future<void> setIdeaStatus(String id, String status) => _db
+      .collection('ideas')
+      .doc(id)
+      .update(<String, dynamic>{'status': status});
+
+  Future<void> deleteIdea(String id) => _db.collection('ideas').doc(id).delete();
 }

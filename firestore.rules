@@ -633,7 +633,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(
              ['body', 'email', 'errors', 'platform', 'appVersion',
-              'uid', 'createdAt'])
+              'kind', 'stars', 'uid', 'createdAt'])
         && request.resource.data.keys().hasAll(
              ['body', 'errors', 'platform', 'appVersion', 'uid', 'createdAt'])
         && request.resource.data.body is string
@@ -648,9 +648,60 @@ service cloud.firestore {
         && request.resource.data.platform.size() <= 20
         && request.resource.data.appVersion is string
         && request.resource.data.appVersion.size() <= 20
+        && (!('kind' in request.resource.data)
+            || request.resource.data.kind in
+               ['idea', 'broken', 'confusing', 'content', 'praise', 'rating'])
+        && (!('stars' in request.resource.data)
+            || (request.resource.data.kind == 'rating'
+                && request.resource.data.stars is int
+                && request.resource.data.stars >= 1
+                && request.resource.data.stars <= 5))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time;
-      allow update, delete: if false;
+      // Founders triage: the only thing they may change is the status.
+      allow update: if isFounder()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status'])
+        && request.resource.data.status in
+             ['new', 'seen', 'planned', 'done', 'declined'];
+      allow delete: if false;
+    }
+
+    // ── Help improve: ideas everyone can back ─────────────────────────────
+    // Founders publish an idea (often from a feedback message) and set where
+    // it stands. Everyone reads. People back an idea with one vote document
+    // each (id = ideaId + '__' + uid), which they can take back.
+    match /ideas/{id} {
+      allow read: if true;
+      allow create: if isFounder()
+        && request.resource.data.keys().hasOnly(
+             ['title', 'body', 'status', 'fromFeedback', 'createdAt'])
+        && request.resource.data.keys().hasAll(
+             ['title', 'body', 'status', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 400
+        && request.resource.data.status in ['review', 'planned', 'done']
+        && request.resource.data.createdAt == request.time;
+      allow update: if isFounder()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status'])
+        && request.resource.data.status in ['review', 'planned', 'done'];
+      allow delete: if isFounder();
+    }
+
+    match /idea_votes/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ideaId', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ideaId is string
+        && id == request.resource.data.ideaId + '__' + request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
     // Founder documents are created by hand in the Firebase console (see

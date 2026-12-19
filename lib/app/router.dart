@@ -106,7 +106,9 @@ import '../features/share/presentation/handout_screen.dart';
 import '../features/share/presentation/share_app_screen.dart';
 import '../features/places/presentation/add_place_screen.dart';
 import '../features/places/presentation/places_moderation_screen.dart';
+import '../features/feedback/domain/feedback_kinds.dart';
 import '../features/feedback/presentation/feedback_screen.dart';
+import '../features/feedback/presentation/help_improve_screens.dart';
 import '../features/share/presentation/share_screen.dart';
 import '../features/tracking/presentation/tracking_screen.dart';
 import '../features/sources/presentation/content_policy_screen.dart';
@@ -300,6 +302,9 @@ abstract final class AppRoutes {
   static const String placesAdmin = '/places-admin';
   /// Beta feedback to the founders.
   static const String feedback = '/feedback';
+  static const String helpImprove = '/help-improve';
+  static const String helpImproveRate = '/help-improve/rate';
+  static const String helpImproveIdeas = '/help-improve/ideas';
   /// My log: private totals and a calendar of what the person logged.
   static const String tracking = '/my-log';
   static const String settings = '/settings';
@@ -1324,7 +1329,21 @@ GoRouter buildRouter({String initialLocation = '/'}) {
       ),
       GoRoute(
         path: AppRoutes.feedback,
-        pageBuilder: (c, s) => _fade(const FeedbackScreen()),
+        pageBuilder: (c, s) => _fade(FeedbackScreen(
+            initialKind: FeedbackKindInfo.fromId(
+                s.uri.queryParameters['kind']))),
+      ),
+      GoRoute(
+        path: AppRoutes.helpImprove,
+        pageBuilder: (c, s) => _fade(const HelpImproveScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.helpImproveRate,
+        pageBuilder: (c, s) => _fade(const RateAppScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.helpImproveIdeas,
+        pageBuilder: (c, s) => _fade(const IdeasScreen()),
       ),
       GoRoute(
         path: AppRoutes.tracking,
