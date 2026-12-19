@@ -12,6 +12,7 @@ import '../../masjid/domain/masjid_search_service.dart';
 import '../application/places_providers.dart';
 import '../data/community_places_service.dart';
 import '../domain/community_place.dart';
+import 'add_place_screen.dart';
 import 'jumuah_line.dart';
 import 'report_place_sheet.dart';
 
@@ -90,6 +91,21 @@ class CommunityPlaceCard extends ConsumerWidget {
             JumuahLine(masjidKey: place.id, name: place.name),
           const SizedBox(height: 6),
           Wrap(spacing: 4, children: [
+            if (ref.watch(authStateProvider).value?.uid == place.uid &&
+                place.uid.isNotEmpty)
+              TextButton.icon(
+                key: Key('edit-${place.id}'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => AddPlaceScreen(existing: place),
+                  ),
+                ),
+                icon: const Icon(Icons.edit_outlined,
+                    size: 14, color: AppColors.goldLight),
+                label: const Text('Edit',
+                    style:
+                        TextStyle(color: AppColors.goldLight, fontSize: 12)),
+              ),
             TextButton(
               key: Key('directions-${place.id}'),
               onPressed: () => showDirectionsSheet(context,
