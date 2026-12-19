@@ -250,7 +250,7 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: Column(children: [
-            const ScreenHeader(
+            ScreenHeader(
                 title: widget.existing != null ? 'Edit this place' : 'Add to the map',
                 close: true),
             Expanded(
