@@ -9,6 +9,7 @@ import 'hadi_game_ask.dart';
 import 'hadi_game_help.dart';
 import 'hadi_learned.dart';
 import 'hadi_multipart.dart';
+import 'hadi_naat.dart';
 import 'hadi_prophets.dart';
 import 'hadi_routing.dart';
 
@@ -1155,6 +1156,15 @@ class OfflineHadiProvider implements HadiProvider {
     if (newcomerStart && _distress.hasMatch(n)) {
       return 'Feeling overwhelmed at the start is normal, and you do not need '
           'to learn it all at once.\n\n${HadiRouting.beginnerReply}';
+    }
+
+    // "Find me Tajdar-e-Haram", "naats by X", or just a track's name: open
+    // the Player with the search filled in. This runs before the topic
+    // answers so that a title holding a word such as "haram" is not taken for
+    // a question about a ruling.
+    if (!heavy) {
+      final String? naat = await HadiNaat.replyFor(asked);
+      if (naat != null) return naat;
     }
 
     // "…close to me" for a masjid, Friday prayer or halal food is a request
