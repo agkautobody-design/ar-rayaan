@@ -74,9 +74,9 @@ abstract final class HadiNaat {
   static const Set<String> _wantFiller = <String>{
     'find', 'play', 'open', 'search', 'listen', 'put', 'on', 'show', 'want',
     'need', 'looking', 'look', 'get', 'sing', 'to', 'i', 'can', 'you',
-    'please', 'hadi', 'me', 'my', 'this', 'that', 'it', 'where', 'how', 'what',
-    'do', 'does', 'is', 'are', 'there', 'any', 'some', 'good', 'best', 'new',
-    'at', 'have', 'in', 'app', 'here', 'hear', 'watch', 'listen', 'a', 'the',
+    'please', 'hadi', 'me', 'my', 'this', 'that', 'it', 'where', 'how',
+    'what', 'do', 'does', 'is', 'are', 'there', 'any', 'some', 'good', 'best',
+    'new', 'at', 'have', 'in', 'app', 'here', 'hear', 'watch', 'a', 'the',
     'for', 'of', 'by', 'with', 'and', 'ar', 'rayaan', 'arrayaan', 'player',
   };
 
