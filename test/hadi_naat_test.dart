@@ -52,6 +52,11 @@ void main() {
     expect(r, contains('[GO:/player?q=madina-ke-sultan]'));
   });
 
+  test('a general "where can I listen" opens the player without a search', () {
+    final String r = HadiNaat.replyWith('where can i listen to nasheeds', tracks)!;
+    expect(r, contains('[GO:/player]'));
+  });
+
   test('real questions are left to the other answers', () {
     for (final String q in <String>[
       'is music haram',
