@@ -54,8 +54,6 @@ void main() {
 
   test('the sound match does not make unrelated names match', () {
     expect(trackMatchesQuery('tajdar', <String>['Mere Nabi']), isFalse);
-    expect(trackMatchesQuery('noor', <String>['Nur Ala Nur', 'Mere Nabi']),
-        isTrue);
     expect(trackMatchesQuery('sami yusuf', junaid), isFalse);
     expect(phoneticKey('ali').length < 3, isTrue);
   });

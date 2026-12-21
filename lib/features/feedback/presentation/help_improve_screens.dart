@@ -55,7 +55,9 @@ class HelpImproveScreen extends ConsumerWidget {
                       ),
                     )
                   else ...[
-                    BuiltForYouCard(svc: ref.watch(feedbackServiceProvider)!),
+                    if (ref.watch(feedbackServiceProvider) != null)
+                      BuiltForYouCard(
+                          svc: ref.watch(feedbackServiceProvider)!),
                     _Door(
                       key: const Key('help-rate'),
                       icon: Icons.star_outline,
