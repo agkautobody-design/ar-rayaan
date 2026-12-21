@@ -186,13 +186,22 @@ class _BuiltForYouCardState extends ConsumerState<BuiltForYouCard> {
           builder: (context, votesSnap) {
             final Map<String, String> status = <String, String>{};
             final Map<String, String> titles = <String, String>{};
-            for (final d in ideasSnap.data?.docs ?? const []) {
+            final List<QueryDocumentSnapshot<Map<String, dynamic>>> ideaDocs =
+                ideasSnap.data?.docs ??
+                    const <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+            final List<QueryDocumentSnapshot<Map<String, dynamic>>> voteDocs =
+                votesSnap.data?.docs ??
+                    const <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+            for (final QueryDocumentSnapshot<Map<String, dynamic>> d
+                in ideaDocs) {
               status[d.id] = (d.data()['status'] as String?) ?? 'review';
               titles[d.id] = (d.data()['title'] as String?) ?? '';
             }
             final Set<String> mine = <String>{
-              for (final d in votesSnap.data?.docs ?? const [])
-                if (d.data()['uid'] == uid) d.data()['ideaId'] as String,
+              for (final QueryDocumentSnapshot<Map<String, dynamic>> d
+                  in voteDocs)
+                if (d.data()['uid'] == uid && d.data()['ideaId'] is String)
+                  d.data()['ideaId'] as String,
             };
             final List<String> ids = builtForYou(
               ideaStatusById: status,

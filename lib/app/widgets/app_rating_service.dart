@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 import 'package:in_app_review/in_app_review.dart';
@@ -105,7 +107,7 @@ class AppRatingService {
         } catch (_) {}
       case _Answer.better:
         await prefs.setInt(_lastPromptKey, now);
-        if (context.mounted) context.push('/feedback');
+        if (context.mounted) unawaited(context.push('/feedback'));
       case _Answer.later:
       case null:
         await prefs.setInt(
