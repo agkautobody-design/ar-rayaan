@@ -29,6 +29,7 @@ class _DailyHadithBannerState extends State<DailyHadithBanner> {
   Map<String, dynamic>? _entry;
   bool _on = true;
   bool _shownToday = false;
+  bool _expanded = false;
 
   /// Today's entry: Jumu'ah entries on Fridays only, the rest in daily turn.
   static int _indexFor(List<dynamic> l) => dailyEntryIndex(<String>[
@@ -100,12 +101,20 @@ class _DailyHadithBannerState extends State<DailyHadithBanner> {
     if (!_on || _shownToday || _entry == null) return const SizedBox.shrink();
     final body = _bodyOf(_entry!);
     final kicker = _entry!['kicker'] as String? ?? 'HADITH FOR TODAY';
-    final snippet = body.length > 190 ? '${body.substring(0, 190)}\u2026' : body;
+    final snippet = _expanded || body.length <= 190
+        ? body
+        : '${body.substring(0, 190)}\u2026';
+    final String title = _entry!['title'] as String? ?? '';
+    final String id = _entry!['id'] as String? ?? '';
+    final List<String> sources = <String>[
+      for (final dynamic x in (_entry!['sources'] as List<dynamic>? ?? const <dynamic>[]))
+        x.toString(),
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
       child: GlassCard(
         strong: true,
-        onTap: () => context.go(AppRoutes.stories),
+        onTap: () => setState(() => _expanded = !_expanded),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -140,9 +149,28 @@ class _DailyHadithBannerState extends State<DailyHadithBanner> {
               ),
             ]),
             const SizedBox(height: 6),
+            if (_expanded && title.isNotEmpty) ...[
+              Text(title, style: AppText.body.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+            ],
             Text(snippet, style: AppText.body.copyWith(height: 1.55, fontSize: 13)),
+            if (_expanded && sources.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              for (final String src in sources)
+                Text(src, style: AppText.bodyMuted.copyWith(fontSize: 12)),
+            ],
             const SizedBox(height: 4),
-            Text('tap for the full entry and its sources',
+            if (_expanded && id.isNotEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key('daily-hadith-open'),
+                  onPressed: () => context.push(
+                      '${AppRoutes.storyReader}?id=${Uri.encodeQueryComponent(id)}'),
+                  child: const Text('Read the full entry'),
+                ),
+              ),
+            Text(_expanded ? 'tap to close' : 'tap to read it all',
                 style: AppText.bodyMuted.copyWith(fontSize: 12)),
             const SizedBox(height: 4),
             ScholarReviewNote(
