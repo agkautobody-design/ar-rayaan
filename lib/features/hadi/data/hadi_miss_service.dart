@@ -76,6 +76,28 @@ class HadiMissService {
     );
   }
 
+  /// A person tapped "Can't find it? Tell us" in the Player. That tap is their
+  /// own yes for this one search, so it does not depend on the general sharing
+  /// switch. Same collection, same anonymous id, nothing else attached.
+  /// Returns true when it was sent (or had already been sent: the same search
+  /// twice is one document, and the rules refuse the second write).
+  static Future<bool> reportNaat(String search) async {
+    final String q = search.trim();
+    if (q.length < 2 ||
+        q.length > 80 ||
+        RegExp(r'https?://|www\.|@').hasMatch(q)) {
+      return false;
+    }
+    try {
+      await _send('naat: $q');
+      return true;
+    } on FirebaseException catch (e) {
+      return e.code == 'permission-denied';
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Records an unanswered question when sharing is on. Never throws.
   Future<void> record(String question) async {
     try {

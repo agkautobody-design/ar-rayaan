@@ -26,6 +26,7 @@ import 'add_to_playlist_sheet.dart';
 import 'stream_player_panel.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
+import '../../hadi/data/hadi_miss_service.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
   const PlayerScreen({super.key, this.initialQuery = ''});
@@ -752,6 +753,17 @@ class _OutsideSearchRows extends StatelessWidget {
     }
   }
 
+  Future<void> _report(BuildContext context, String what) async {
+    final ScaffoldMessengerState m = ScaffoldMessenger.of(context);
+    final bool sent = await HadiMissService.reportNaat(what);
+    m
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+          content: Text(sent
+              ? 'Thank you. We will look for \u201c$what\u201d.'
+              : 'Could not send that just now. Try again in a moment.')));
+  }
+
   @override
   Widget build(BuildContext context) {
     final String what = outsideSearchText(query);
@@ -793,6 +805,12 @@ class _OutsideSearchRows extends StatelessWidget {
           'Found a link you like? Paste it in My Playlists \u2192 Add a link '
           'and it plays here.',
           style: AppText.caption,
+        ),
+        TextButton.icon(
+          key: const Key('player-cant-find'),
+          icon: const Icon(Icons.flag_outlined, size: 18),
+          label: const Text('Can\u2019t find it? Tell us which one'),
+          onPressed: () => _report(context, what),
         ),
       ],
     );

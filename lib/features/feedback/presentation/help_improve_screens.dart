@@ -17,6 +17,7 @@ import '../../places/application/places_providers.dart';
 import '../application/feedback_providers.dart';
 import '../data/feedback_service.dart';
 import '../domain/feedback_kinds.dart';
+import 'my_feedback_screen.dart';
 
 /// "Help improve": one door for rating the app, suggesting something,
 /// reporting a mistake in the content, and backing ideas other people sent.
@@ -54,6 +55,9 @@ class HelpImproveScreen extends ConsumerWidget {
                       ),
                     )
                   else ...[
+                    if (ref.watch(feedbackServiceProvider) != null)
+                      BuiltForYouCard(
+                          svc: ref.watch(feedbackServiceProvider)!),
                     _Door(
                       key: const Key('help-rate'),
                       icon: Icons.star_outline,
@@ -83,6 +87,13 @@ class HelpImproveScreen extends ConsumerWidget {
                       subtitle: 'Back what you want too, and see what is '
                           'planned or done.',
                       onTap: () => context.push('/help-improve/ideas'),
+                    ),
+                    _Door(
+                      key: const Key('help-mine'),
+                      icon: Icons.inbox_outlined,
+                      title: 'What I sent',
+                      subtitle: 'See what you sent and what became of it.',
+                      onTap: () => context.push('/help-improve/mine'),
                     ),
                   ],
                 ],

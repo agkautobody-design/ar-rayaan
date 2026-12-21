@@ -40,4 +40,21 @@ void main() {
     expect(youtubeSearchUri('x' * 300).queryParameters['search_query']!.length,
         lessThan(90));
   });
+
+  test('spelling variants of a name meet at one sound', () {
+    expect(phoneticKey('tajdar'), phoneticKey('tajdaar'));
+    expect(phoneticKey('rehmat'), phoneticKey('rahmat'));
+    expect(phoneticKey('muhammad'), phoneticKey('mohammed'));
+    expect(phoneticKey('qasida'), phoneticKey('kasida'));
+    expect(trackMatchesQuery('tajdaar e haram', <String>['Tajdar-e-Haram']),
+        isTrue);
+    expect(trackMatchesQuery('rahmat', <String>['Rehmat-e-Alam']), isTrue);
+    expect(trackMatchesQuery('mohammed', <String>['Muhammad ﷺ']), isTrue);
+  });
+
+  test('the sound match does not make unrelated names match', () {
+    expect(trackMatchesQuery('tajdar', <String>['Mere Nabi']), isFalse);
+    expect(trackMatchesQuery('sami yusuf', junaid), isFalse);
+    expect(phoneticKey('ali').length < 3, isTrue);
+  });
 }

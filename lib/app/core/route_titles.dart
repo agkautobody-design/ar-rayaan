@@ -112,6 +112,7 @@ abstract final class RouteTitles {
     '/help-improve': 'Help improve',
     '/help-improve/rate': 'Rate Ar-Rayaan',
     '/help-improve/ideas': 'Ideas people want',
+    '/help-improve/mine': 'What I sent',
     '/my-log': 'My log',
     '/sources': 'Sources',
     '/sources/policy': 'Content Policy',

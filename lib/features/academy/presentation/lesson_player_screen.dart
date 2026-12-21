@@ -1,6 +1,7 @@
 import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart' hide Text;
+import '../../../app/widgets/app_rating_service.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -119,6 +120,7 @@ class _LessonPlayerScreenState
       ));
       ref.read(reviewQueueProvider.notifier).addLesson(_lesson.id);
       unawaited(noteReturn(ref, ReturnAct.lesson));
+      unawaited(AppRatingService.happyMoment());
       final bool firstLesson = ref.read(lessonsDoneProvider) == 1;
       if (mounted) {
         final AcademyLesson? next = nextLessonAfter(_lesson.id);
