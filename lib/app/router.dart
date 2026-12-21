@@ -187,6 +187,8 @@ import '../features/quran/presentation/surah_reader_screen.dart';
 import 'theme/widgets/app_bottom_nav.dart';
 import 'theme/widgets/ask_hadi_pill.dart';
 import 'theme/widgets/not_found_view.dart';
+import 'core/last_screen.dart';
+import '../features/feedback/presentation/my_feedback_screen.dart';
 
 /// Application routes (GoRouter) — Master Build Sheet §5.
 /// Developer and founder tools are compiled into release builds only when
@@ -305,6 +307,7 @@ abstract final class AppRoutes {
   static const String helpImprove = '/help-improve';
   static const String helpImproveRate = '/help-improve/rate';
   static const String helpImproveIdeas = '/help-improve/ideas';
+  static const String helpImproveMine = '/help-improve/mine';
   /// My log: private totals and a calendar of what the person logged.
   static const String tracking = '/my-log';
   static const String settings = '/settings';
@@ -578,7 +581,7 @@ CustomTransitionPage<void> _fade(Widget child, {bool pill = true}) {
 }
 
 GoRouter buildRouter({String initialLocation = '/'}) {
-  return GoRouter(
+  final GoRouter router = GoRouter(
     initialLocation: initialLocation,
     // Child mode: every address that is not for children goes to Kids Corner,
     // including links typed or restored from history. Turning child mode on or
@@ -1346,6 +1349,10 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         pageBuilder: (c, s) => _fade(const IdeasScreen()),
       ),
       GoRoute(
+        path: AppRoutes.helpImproveMine,
+        pageBuilder: (c, s) => _fade(const MyFeedbackScreen()),
+      ),
+      GoRoute(
         path: AppRoutes.tracking,
         pageBuilder: (c, s) => _fade(const TrackingScreen()),
       ),
@@ -1878,4 +1885,9 @@ GoRouter buildRouter({String initialLocation = '/'}) {
       ),
     ],
   );
+  // Remember the last real screen, for "where were you?" in Help improve.
+  router.routerDelegate.addListener(() {
+    LastScreen.note(router.routerDelegate.currentConfiguration.uri.path);
+  });
+  return router;
 }

@@ -64,8 +64,41 @@ int _distance(String a, String b) {
   return prev[b.length];
 }
 
+/// How a name sounds, not how it was typed. Roman-Urdu and Arabic names are
+/// spelled many ways (tajdar / tajdaar, rehmat / rahmat, muhammad / mohammed,
+/// junaid / junaed), mostly in the vowels and in a few letter pairs. This keeps
+/// the consonants, folds the pairs that sound alike, and drops vowels, h and
+/// doubled letters, so those spellings meet at one key.
+String phoneticKey(String word) {
+  String s = normaliseForSearch(word).replaceAll(' ', '');
+  for (final List<String> p in const <List<String>>[
+    <String>['kh', 'k'],
+    <String>['gh', 'g'],
+    <String>['ph', 'f'],
+    <String>['sh', 's'],
+    <String>['th', 't'],
+    <String>['dh', 'd'],
+  ]) {
+    s = s.replaceAll(p[0], p[1]);
+  }
+  s = s.replaceAll('q', 'k').replaceAll('w', 'v');
+  final StringBuffer b = StringBuffer();
+  String last = '';
+  for (final int r in s.runes) {
+    final String c = String.fromCharCode(r);
+    if ('aeiouyh'.contains(c) || c == last) continue;
+    b.write(c);
+    last = c;
+  }
+  return b.toString();
+}
+
 bool _wordMatches(String want, String have) {
   if (have.contains(want)) return true;
+  if (want.length >= 4 && have.length >= 4) {
+    final String k = phoneticKey(want);
+    if (k.length >= 3 && k == phoneticKey(have)) return true;
+  }
   if (want.length >= 3 && have.startsWith(want.substring(0, 3)) &&
       want.length <= have.length + 1 && _distance(want, have) <= 1) {
     return true;

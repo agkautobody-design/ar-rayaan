@@ -514,6 +514,8 @@ class _FeedbackListState extends ConsumerState<_FeedbackList> {
                           d.data()['email'] as String,
                         '${d.data()['platform'] ?? '?'} · '
                             'v${d.data()['appVersion'] ?? '?'}',
+                        if ((d.data()['screen'] as String?) != null)
+                          'on ${d.data()['screen']}',
                         _fmtTime(d.data()['createdAt']),
                         if ((d.data()['errors'] as List?)?.isNotEmpty == true)
                           '${(d.data()['errors'] as List).length} error notes',

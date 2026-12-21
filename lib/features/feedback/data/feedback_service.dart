@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../../app/core/last_screen.dart';
 import '../domain/feedback_kinds.dart';
 
 /// A feedback message the policy refused before it left the device.
@@ -92,6 +93,7 @@ class FeedbackService {
       'platform': platform,
       'appVersion': appVersion,
       'kind': kind.id,
+      if (LastScreen.value != null) 'screen': LastScreen.value,
       'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
     };
@@ -100,8 +102,11 @@ class FeedbackService {
       // type inside the text instead so the message is never lost.
       return <String, dynamic>{
         ...doc,
-        'body': '[${kind.label}] ${message.trim()}',
-      }..remove('kind');
+        'body': '[${kind.label}] ${message.trim()}'
+            '${LastScreen.value == null ? '' : ' (on ${LastScreen.value})'}',
+      }
+        ..remove('kind')
+        ..remove('screen');
     });
   }
 
@@ -145,6 +150,7 @@ class FeedbackService {
       'appVersion': appVersion,
       'kind': FeedbackKind.rating.id,
       'stars': stars,
+      if (LastScreen.value != null) 'screen': LastScreen.value,
       'uid': uid,
       'createdAt': FieldValue.serverTimestamp(),
     };
@@ -154,8 +160,35 @@ class FeedbackService {
         'body': '[Rating: $stars of 5 stars] ${c.isEmpty ? '' : c}'.trim(),
       }
         ..remove('kind')
-        ..remove('stars');
+        ..remove('stars')
+        ..remove('screen');
     });
+  }
+
+  /// What this person has sent, newest first, with where each one stands.
+  /// Sorted here, not in the query, so no extra index has to exist.
+  Future<List<MyFeedback>> mine() async {
+    final String uid = await _uid();
+    final QuerySnapshot<Map<String, dynamic>> snap = await _db
+        .collection('app_feedback')
+        .where('uid', isEqualTo: uid)
+        .limit(50)
+        .get();
+    final List<MyFeedback> out = <MyFeedback>[
+      for (final QueryDocumentSnapshot<Map<String, dynamic>> d in snap.docs)
+        MyFeedback(
+          id: d.id,
+          kind: FeedbackKindInfo.fromId(d.data()['kind'] as String?) ??
+              FeedbackKind.idea,
+          body: (d.data()['body'] as String?) ?? '',
+          status: (d.data()['status'] as String?) ?? 'new',
+          stars: d.data()['stars'] as int?,
+          at: (d.data()['createdAt'] as Timestamp?)?.toDate(),
+        ),
+    ];
+    out.sort((MyFeedback a, MyFeedback b) =>
+        (b.at ?? DateTime(2000)).compareTo(a.at ?? DateTime(2000)));
+    return out;
   }
 
   // ---- ideas people can back ------------------------------------------------
@@ -221,4 +254,23 @@ class FeedbackService {
       .update(<String, dynamic>{'status': status});
 
   Future<void> deleteIdea(String id) => _db.collection('ideas').doc(id).delete();
+}
+
+/// One message the person sent, as they see it in "What I sent".
+class MyFeedback {
+  const MyFeedback({
+    required this.id,
+    required this.kind,
+    required this.body,
+    required this.status,
+    this.stars,
+    this.at,
+  });
+
+  final String id;
+  final FeedbackKind kind;
+  final String body;
+  final String status;
+  final int? stars;
+  final DateTime? at;
 }

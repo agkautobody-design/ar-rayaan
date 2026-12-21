@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Text;
+import '../../../app/widgets/app_rating_service.dart';
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,6 +59,7 @@ class _TasbeehScreenState extends ConsumerState<TasbeehScreen>
   void _onTap() {
     final bool reached = ref.read(tasbeehControllerProvider.notifier).tap();
     unawaited(_haptic(strong: reached));
+    if (reached) unawaited(AppRatingService.happyMoment());
     unawaited(noteTracking(ref, TrackingAct.dhikr));
   }
 
