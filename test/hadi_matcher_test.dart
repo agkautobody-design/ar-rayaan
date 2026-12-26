@@ -244,7 +244,7 @@ void main() {
     test('Arabic and Urdu get a reply in their own language', () async {
       expect(await ask('ما حكم الصلاة'),
           OfflineHadiProvider.scriptReplyArabic);
-      expect(await ask('مجھے نماز کا طریقہ بتائیں'),
+      expect(await ask('مجھے نماز کا حکم بتائیں'),
           OfflineHadiProvider.scriptReplyUrdu);
       expect(await ask('你好'), OfflineHadiProvider.scriptReply);
     });

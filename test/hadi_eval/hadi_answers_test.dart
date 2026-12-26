@@ -218,11 +218,11 @@ void main() {
         () async {
       expect(await offline('ما حكم الصلاة بدون وضوء؟'),
           OfflineHadiProvider.scriptReplyArabic);
-      expect(await offline('مجھے نماز کا طریقہ بتائیں'),
+      expect(await offline('مجھے نماز کا حکم بتائیں'),
           OfflineHadiProvider.scriptReplyUrdu);
       expect(
         await const OfflineHadiProvider(hasKey: true)
-            .ask('مجھے نماز کا طریقہ بتائیں', const <HadiMessage>[]),
+            .ask('مجھے نماز کا حکم بتائیں', const <HadiMessage>[]),
         OfflineHadiProvider.scriptReplyUrduKeyed,
       );
       expect(
