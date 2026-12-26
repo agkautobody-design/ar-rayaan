@@ -10,6 +10,7 @@ import 'hadi_game_help.dart';
 import 'hadi_learned.dart';
 import 'hadi_multipart.dart';
 import 'hadi_naat.dart';
+import 'hadi_script_bridge.dart';
 import 'hadi_prophets.dart';
 import 'hadi_routing.dart';
 
@@ -1084,6 +1085,14 @@ class OfflineHadiProvider implements HadiProvider {
     // provider must never answer a crisis message from the shelf either.
     final CrisisKind? crisis = CrisisDetector.detect(question);
     if (crisis != null) return CrisisResponses.textFor(crisis);
+
+    // Arabic or Urdu script: a recognised topic ("كيف أتوضأ") is answered
+    // from the shelf; anything else falls through to the "write in English
+    // words" reply.
+    if (scriptOf(question) != HadiScript.latin) {
+      final String? english = HadiScriptBridge.toEnglish(question);
+      if (english != null) return _askOne(english, history);
+    }
 
     // A person who says someone they love has died is answered with care,
     // before the shelf is read.
