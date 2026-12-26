@@ -12,6 +12,7 @@ void main() {
 
   test('a short stem is a whole word, not part of another word', () {
     expect(HadiScriptBridge.toEnglish('ما حكم الحجاب'), isNull);
+    expect(HadiScriptBridge.toEnglish('ما حكم الصلاة بدون وضوء'), isNull);
   });
 
   test('an unknown Arabic message is still not routed', () {

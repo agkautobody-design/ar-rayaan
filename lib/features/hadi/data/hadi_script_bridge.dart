@@ -8,6 +8,11 @@
 class HadiScriptBridge {
   const HadiScriptBridge._();
 
+  /// Words that ask for a ruling ("hukm", "is it allowed").
+  static const List<String> _ruling = <String>[
+    'حكم', 'حکم', 'يجوز', 'یجوز', 'جائز', 'جایز', 'حلال', 'حرام', //
+  ];
+
   /// Arabic and Urdu words that mean "how" or "method".
   static const List<String> _how = <String>[
     'كيف', 'كيفيه', 'طريقه', 'کیسے', 'کس طرح', 'طریقہ', 'طریقه', //
@@ -80,6 +85,9 @@ class HadiScriptBridge {
   /// The English question for [question], or null when no topic is known.
   static String? toEnglish(String question) {
     final String n = normalize(question);
+    // A ruling question ("what is the ruling on...") is a fiqh question the
+    // shelf cannot answer from one topic word, so it stays honestly unmatched.
+    if (_ruling.any((String w) => n.contains(normalize(w)))) return null;
     final bool how = _how.any((String w) => n.contains(normalize(w)));
     final List<String> words = n
         .split(RegExp(r'[\s\u060C\u061F?.,!:;]+'))
