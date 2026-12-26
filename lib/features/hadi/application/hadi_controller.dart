@@ -991,8 +991,31 @@ class HadiController extends Notifier<HadiState> {
 
   /// True when the last thing Hadi said was a support reply and [q] is a
   /// natural next turn in it (not a fresh factual question).
+  /// "who was Khadija", "when is Eid": a plain fact question with no speaker
+  /// in it. After a heavy-heart reply it is a change of subject for the
+  /// library, never another listening turn.
+  @visibleForTesting
+  static bool isFactQuestion(String q) {
+    final List<String> w = q
+        .toLowerCase()
+        .split(RegExp(r"[^a-z']+"))
+        .where((String x) => x.isNotEmpty)
+        .toList();
+    if (w.length < 2) return false;
+    const Set<String> starts = <String>{
+      'who', 'whose', 'when', 'where', 'which', 'what',
+    };
+    const Set<String> speaker = <String>{
+      'i', 'im', "i'm", 'ive', "i've", 'me', 'my', 'myself', 'we', 'us',
+      'our', 'mine', 'feel', 'feeling', 'cant', "can't", 'cannot',
+    };
+    if (!starts.contains(w.first)) return false;
+    return !w.any(speaker.contains);
+  }
+
   bool _continuesSupport(String q) {
     if (_lastSupportTopic == null || state.messages.isEmpty) return false;
+    if (isFactQuestion(q)) return false;
     final HadiMessage last = state.messages.last;
     if (!last.fromHadi || last.support == null) return false;
     if (DistressSignal.asksToLearn(q)) return false;
@@ -1022,6 +1045,7 @@ class HadiController extends Notifier<HadiState> {
 
   bool _continuesDistress(String q) {
     if (_lastDistressPack == null || state.messages.isEmpty) return false;
+    if (isFactQuestion(q)) return false;
     final HadiMessage last = state.messages.last;
     if (!last.fromHadi || last.support == null) return false;
     if (EmotionIntentDetector.detect(q).intent == SupportIntent.askInfo) {
