@@ -1011,7 +1011,16 @@
     "about",
     "prayer",
     "pray",
-    "standing"
+    "standing",
+    "sitting",
+    "sick",
+    "illness",
+    "ill",
+    "knees",
+    "unable",
+    "cannot",
+    "chair",
+    "side"
    ],
    "verifiedAt": "https://sunnah.com/bukhari:1117",
    "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",

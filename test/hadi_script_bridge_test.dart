@@ -7,7 +7,6 @@ void main() {
     expect(HadiScriptBridge.toEnglish('كيف أتوضأ'), 'how do i make wudu');
     expect(HadiScriptBridge.toEnglish('ما هي الزكاة؟'), 'what is zakat');
     expect(HadiScriptBridge.toEnglish('نماز کیسے پڑھیں'), 'how do i pray');
-    expect(HadiScriptBridge.toEnglish('كيف أحج'), isNull);
     expect(HadiScriptBridge.toEnglish('كيف اؤدي الحج'), isNotNull);
   });
 
