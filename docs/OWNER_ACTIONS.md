@@ -190,7 +190,7 @@ Two things to know:
 Why: the community mosque list, events, reports and the Majlis refuse reads and writes until the rules in `firestore.rules` are published. This makes every later change to that file publish itself, so you never paste rules again.
 
 1. Firebase console, project `ar-rayaan`, Project settings, Service accounts, Generate new private key. A JSON file downloads.
-2. In Google Cloud console (same project), IAM: give that service account the role **Firebase Rules Admin**. (The default firebase-adminsdk account already has it.)
+2. In Google Cloud console (same project), IAM: give that service account the role **Firebase Rules Admin**. (The default firebase-adminsdk account does NOT have it by default: the first run fails with a 403 until the role is granted.)
 3. GitHub, repo `ar-rayaan`, Settings, Secrets and variables, Actions, New repository secret. Name: `FIREBASE_SERVICE_ACCOUNT`. Value: the whole JSON file contents.
 4. Actions tab, "Deploy Firestore rules", Run workflow. When it is green, the rules are live.
 
