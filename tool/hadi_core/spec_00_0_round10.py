@@ -4,6 +4,116 @@
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('pray-home-or-mosque',
+  m=[r'\b(?:pray|praying|salah|prayer|prayers)\b.*\b(?:at home|in my room|alone)\b.*\b(?:instead of|rather than|or|vs|versus|without going to)\b.*\b(?:mosque|masjid|congregation)\b', r'\b(?:instead of|rather than|without going to|skip(?:ping)? (?:the )?)\b.*\b(?:mosque|masjid)\b', r'\bdo i (?:have to|need to|must) (?:go to|pray in|pray at) (?:the )?(?:mosque|masjid)\b', r'\bis (?:praying|prayer|salah) (?:in )?congregation (?:obligatory|required|compulsory|fard|wajib|a must)\b', r'\bpray (?:at home|alone) or (?:at )?(?:the )?(?:mosque|masjid)\b'],
+  go=['/masajid'],
+  topic='praying at home or in the mosque',
+  text="""
+For men, praying the five prayers in congregation at the mosque is strongly encouraged. The Prophet ﷺ said that prayer in congregation is twenty-seven degrees better than prayer alone (Sahih al-Bukhari 645). Scholars differ on the level: most say it is a confirmed sunnah, and the Hanbali school says it is obligatory for men who can reach the mosque. Jumu'ah, the Friday prayer, is obligatory for men in congregation.
+
+For women, praying in congregation is not required, and praying at home is valid and often easiest. Women are also welcome in the mosque.
+
+Praying alone is still valid, so do not miss a prayer because the mosque is far: pray it on time where you are. A prayer-times app is a reminder and a help, but it does not replace the mosque for a man who can go. Even starting with one prayer a day in the mosque, such as Fajr or Isha, is a good step.
+
+The Masajid screen in this app can show mosques near you.
+""",
+  review='Summarises the schools\' positions; a scholar should check.')
+
+E('quran-about-animals',
+  m=[r'\bwhat does (?:the )?(?:quran|koran|qur an) (?:say|teach|mention)\b.*\banimals?\b', r'\b(?:quran|koran)\b.*\b(?:about|on|mention\w*)\b.*\banimals?\b', r'\banimals? (?:in|of) (?:the )?(?:quran|koran)\b'],
+  topic='animals in the Qur\'an',
+  text="""
+The Qur'an speaks about animals often, as signs of Allah and as living beings with their own worth.
+
+- Animals are communities like people: Allah says there is no creature on earth or bird in flight but they are communities like you ({QR 6:38}).
+- Animals are signs to reflect on: the camel is one of the first ({QR 88:17}), and the bee is given inspiration from its Lord ({QR 16:68}).
+- Chapters are named for them: The Cow, The Cattle, The Bee, The Ant, The Spider and The Elephant.
+- Animals are provided for our use, for food, travel and warmth ({QR 16:5}), and with that comes a duty of care. The Prophet ﷺ warned that a woman was punished for tying up a cat without feeding it (Sahih al-Bukhari 3318), and said that kindness to any living being is rewarded.
+
+Ask me about a particular animal, such as the ant of Sulayman or the she-camel of Salih, and I will tell you the story.
+""",
+  review='Qur\'an references only plus one hadith; a scholar should check.')
+
+E('muslim-vegetarian',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|haram|halal) (?:for a muslim )?to) (?:a )?(?:muslim|i)?\s*(?:be|become|go|being|going)\s*(?:a )?(?:vegetarian|vegan|plant based)\b', r'\b(?:vegetarian|vegan)\b.*\b(?:muslim|islam|halal|haram|allowed)\b', r'\b(?:muslim|islam)\b.*\b(?:vegetarian|vegan)\b'],
+  topic='being vegetarian as a Muslim',
+  text="""
+Yes. Eating meat is permitted in Islam, not obligatory, so a Muslim may choose not to eat it for health, cost, taste or care for animals.
+
+The one thing to watch is calling a halal food forbidden as a matter of religion. Allah says not to make unlawful the good things He has made lawful ({QR 5:87}). So you can say I do not eat meat, but you should not say meat is haram.
+
+Also keep in mind:
+- Do not refuse the food of a host in a way that hurts them; accept politely what you eat.
+- Eid al-Adha sacrifice is a separate matter: scholars differ on whether it is obligatory, and you can give the sacrifice through a charity if you do not eat the meat.
+- A plant-based diet can be fully halal if nothing in it is forbidden, such as alcohol or gelatin from a non-halal source.
+""",
+  review='Standard permissibility reasoning with a Qur\'an reference; a scholar should check the Eid point.')
+
+E('forced-marriage',
+  m=[r'\b(?:my )?(?:parents?|family|dad|father|mom|mother|mum|uncle|brother)\b.*\b(?:want|wants|forc\w*|making|made|pressur\w*|insist\w*|arrang\w*)\b.*\b(?:me )?(?:to )?(?:marry|marriage|get married|nikah)\b.*\b(?:dont|do not|dont want|not|against my will|someone i)\b', r'\bforced (?:marriage|to marry|nikah)\b', r'\bmarry (?:someone|a man|a woman|a person|him|her) i (?:dont|do not) (?:like|love|want)\b', r'\b(?:arranged marriage)\b.*\b(?:dont want|do not want|refuse|say no|against)\b', r'\bcan i (?:refuse|say no to|reject) (?:an? |the )?(?:marriage|proposal|arranged marriage)\b'],
+  topic='being pressured into marriage',
+  text="""
+In Islam, marriage needs your free consent. A forced marriage is not what the religion teaches.
+
+- The Prophet ﷺ said a previously married woman is not to be married until she is consulted, and a virgin is not to be married until her permission is asked (Sahih al-Bukhari 5136). In a well-known case a young woman said her father had married her against her will, and the Prophet ﷺ gave her the choice (Sahih al-Bukhari 5138).
+- This applies to men and women. You have the right to say no to a proposal, however good it looks to others.
+- Respect for your parents is a duty, and their advice is valuable, because they often see what you do not. But obedience is for what is good, and no one may force you into a lifelong bond ({QR 2:256} is about faith, and marriage is a contract that needs willing parties).
+- What to do: say kindly what you feel and why, ask for time, meet the person with a chaperone and ask real questions, and bring in a trusted relative or imam to talk it through with your parents.
+- If you are being threatened, hurt or cornered, tell a trusted adult or a local support service right away, and do not carry it alone. A qualified scholar or imam can also state clearly that such a nikah is not valid without your consent.
+
+Would you like help finding the words for the conversation with your parents?
+""",
+  go=['/huda/guide?id=huda-nikah'],
+  review='Cites Bukhari 5136 and 5138 in plain text; a scholar should check, as schools differ on guardians and consent.')
+
+E('donate-nonmuslim-charity',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:donate|give|pay|help|send)\b.*\b(?:non[- ]?muslims?|church|synagogue|temple|secular|christian|jewish|hindu)\b', r'\b(?:non[- ]?muslims?|secular|christian)\b.*\b(?:charity|charities|donation|donations|sadaqah|sadaqa)\b', r'\bcan zakat (?:be )?(?:given|go|paid) to (?:a )?non[- ]?muslims?\b'],
+  go=['/zakat'],
+  topic='giving to a non-Muslim charity',
+  text="""
+It depends on whether it is sadaqah or zakat.
+
+- Voluntary charity (sadaqah): yes, you may give it to non-Muslims in need or to a good charity run by non-Muslims. Allah does not forbid kindness and fairness to those who do not fight you over religion ({QR 60:8}). Feeding the hungry, helping the poor and sick, and supporting a good cause are rewarded whoever they reach.
+- Zakat: it must go to the categories Allah named ({QR 9:60}), and most scholars say the poor and needy recipients must be Muslims. Some scholars allow zakat for non-Muslims in one category, those whose hearts are to be reconciled, and a few allow it more widely; most say to give zakat to Muslims and sadaqah to everyone.
+- Check where the money goes: it must be for a lawful purpose, not for something forbidden.
+
+If your question is about a particular charity or amount, ask a scholar you trust. The Zakat calculator can help you work out your zakat.
+""",
+  review='Standard positions; a scholar should check the zakat point.')
+
+E('missed-ramadan-fasts',
+  m=[r'\b(?:i )?(?:missed|skipped|did not (?:complete|do|finish|keep)|didnt (?:complete|do|finish|keep)|fell behind (?:on|in)|owe|broke)\b.*\b(?:ramadan|fasts?|fasting)\b', r'\b(?:make up|makeup|made up|catch up|qada|qadha|qaza|replace)\b.*\b(?:fasts?|fasting|ramadan|days)\b', r'\bwhat (?:should|do) i do (?:if|when) i (?:miss|missed|break|broke)\b.*\b(?:fasts?|ramadan)\b', r'\bfasts? i (?:missed|owe)\b'],
+  go=['/huda/guide?id=huda-fasting'],
+  topic='making up missed Ramadan fasts',
+  text="""
+You make them up. Allah says whoever is ill or on a journey makes up the same number of other days ({QR 2:184}).
+
+- When: after Ramadan, any days you like, as soon as you can and before the next Ramadan if possible. You can spread them out or do them together.
+- How: one day for each day missed. Make the intention at night (before Fajr) for each qada fast, and keep the normal rules of fasting.
+- If you missed days for no valid reason, repent sincerely, make them up, and be more careful next time. Allah's mercy is wide ({QR 39:53}).
+- Fidya (feeding a poor person for each day) is only for someone who can never fast because of an ongoing illness or old age, not for a person who can make the days up.
+- The heavy expiation (kaffara) is only for deliberately having intercourse in the daytime during Ramadan; ask a scholar if that applies to you.
+- Women make up the days missed for menstruation or postnatal bleeding, and do not make up the prayers.
+
+The Fasting guide in this app goes step by step.
+""",
+  review='Standard rulings; schools differ on details such as the timing and the fidya. A scholar should check.')
+
+E('hug-cousin',
+  m=[r'\b(?:hug|hugging|kiss|kissing|touch|touching|cuddle|cuddling)\b.*\b(?:cousin|brother in law|sister in law|non mahram|not my mahram|aunt s husband|uncle s wife|stepbrother|stepsister)\b', r'\bcousin\b.*\b(?:hug|hugging|kiss|touch|shake hands)\b', r'\bis (?:my )?(?:cousin|brother in law|sister in law) (?:a )?(?:mahram|non mahram)\b'],
+  topic='physical contact with a cousin',
+  text="""
+A cousin is not a mahram, so the rules for the opposite sex apply: no hugging, kissing or touching, and no being alone together. A mahram is someone you can never marry, such as a parent, sibling, uncle or aunt, and grandparent; a cousin, a brother-in-law and a sister-in-law are not.
+
+- Allah tells believers, men and women, to lower their gaze and guard themselves ({QR 24:30}).
+- A hug between cousins of the opposite sex is not permitted, even in a family setting. Aisha said the Prophet's hand never touched the hand of a woman he was not allowed to marry (Sahih al-Bukhari 7214).
+- You can still be warm and respectful: a friendly greeting, a smile, kind words and a hand on the chest or a nod instead of touching.
+- With a cousin of your own sex, a hug is fine. For a young child, scholars are more relaxed.
+
+If a relative is hurt by it, explain gently: I keep this out of respect for my religion, and I love you. For your own situation, ask a scholar you trust.
+""",
+  review='Standard ruling with a Qur\'an reference and Bukhari 7214 in plain text; a scholar should check.')
+
 E('zakat-on-home',
   m=[r'\b(?:do i (?:have to |need to )?pay|is there|is) zakat\b.*\b(?:on|for)\b.*\b(?:my |our |a |the )?(?:house|home|flat|apartment|condo|primary residence|place i live in)\b', r'\bzakat on (?:my |our |a |the )(?:house|home|flat|apartment|condo)\b', r'\bis (?:my |our )?(?:house|home|flat|apartment|condo)\b.*\bzakat', r'\b(?:house|home|flat|apartment)\b.*\bzakatable\b'],
   go=['/zakat'],

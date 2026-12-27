@@ -10,6 +10,7 @@ void main() {
   faithTests();
   run5Tests();
   run5bTests();
+  run5cTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -168,5 +169,39 @@ void run5bTests() {
   test('Islamic phrases to non-Muslims are answered', () async {
     expect(await ask('can i say mashallah to a non muslim'),
         contains('Yes, you may say'));
+  });
+}
+
+void run5cTests() {
+  Future<String> ask(String q) =>
+      const OfflineHadiProvider().ask(q, const []);
+
+  test('a prayer app versus the mosque is answered', () async {
+    expect(await ask('can i use a prayer app instead of going to the mosque'),
+        contains('Sahih al-Bukhari 645'));
+  });
+  test('animals in the Qur\u2019an', () async {
+    expect(await ask('what does the quran say about animals'),
+        contains('Qur\'an 6:38'));
+  });
+  test('vegetarian Muslim', () async {
+    expect(await ask('can a muslim be a vegetarian'), contains('Qur\'an 5:87'));
+  });
+  test('forced marriage needs consent', () async {
+    final String a = await ask('my parents want me to marry someone i dont like');
+    expect(a, contains('free consent'));
+    expect(a, contains('Sahih al-Bukhari 5136'));
+  });
+  test('giving to a non-Muslim charity', () async {
+    expect(await ask('can i donate to a non muslim charity'),
+        contains('Qur\'an 60:8'));
+  });
+  test('missed Ramadan fasts are made up', () async {
+    expect(await ask('what should i do if i miss ramadan fasts'),
+        contains('Qur\'an 2:184'));
+  });
+  test('hugging a cousin', () async {
+    expect(await ask('can i hug my cousin who is a girl'),
+        contains('not a mahram'));
   });
 }
