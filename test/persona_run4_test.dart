@@ -9,6 +9,7 @@ void main() {
   whyTests();
   faithTests();
   run5Tests();
+  run5bTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -135,5 +136,37 @@ void run5Tests() {
         HadiTokens.autoOpenFor('how do i teach my kids to pray', <String>[g],
             plain: true),
         g);
+  });
+}
+
+void run5bTests() {
+  Future<String> ask(String q) =>
+      const OfflineHadiProvider().ask(q, const []);
+
+  test('zakat on a home is answered specifically', () async {
+    expect(await ask('do i have to pay zakat on my house'),
+        contains('No zakat is due on the home you live in'));
+  });
+  test('Qur\u2019an while driving is answered', () async {
+    expect(await ask('can i listen to quran while driving'),
+        contains('Qur\'an 7:204'));
+  });
+  test('a husband who does not pray gets kind advice', () async {
+    final String a = await ask('my husband does not pray and i am worried');
+    expect(a, contains('Qur\'an 20:132'));
+    expect(a, isNot(contains('9-8-8')));
+  });
+  test('a restaurant that serves alcohol is answered', () async {
+    expect(await ask('can i eat at a restaurant that serves alcohol'),
+        contains('Qur\'an 5:90'));
+  });
+  test('a tired new mother hears about nifas', () async {
+    final String a = await ask('i am a new mom and too tired to pray');
+    expect(a, contains('nifas'));
+    expect(a, isNot(contains('parents')));
+  });
+  test('Islamic phrases to non-Muslims are answered', () async {
+    expect(await ask('can i say mashallah to a non muslim'),
+        contains('Yes, you may say'));
   });
 }

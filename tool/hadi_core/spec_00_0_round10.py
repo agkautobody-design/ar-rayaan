@@ -4,6 +4,104 @@
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('zakat-on-home',
+  m=[r'\b(?:do i (?:have to |need to )?pay|is there|is) zakat\b.*\b(?:on|for)\b.*\b(?:my |our |a |the )?(?:house|home|flat|apartment|condo|primary residence|place i live in)\b', r'\bzakat on (?:my |our |a |the )(?:house|home|flat|apartment|condo)\b', r'\bis (?:my |our )?(?:house|home|flat|apartment|condo)\b.*\bzakat', r'\b(?:house|home|flat|apartment)\b.*\bzakatable\b'],
+  go=['/zakat'],
+  topic='zakat on a home',
+  text="""
+No zakat is due on the home you live in. Zakat is on wealth that grows or is held in reserve, not on things you use every day, such as your house, car, furniture and clothes.
+
+It does matter in these cases:
+- A property you bought to sell for profit: its market value counts as trade goods, and you pay 2.5% each year once the total is at or above the nisab.
+- A property you rent out: the house itself is not zakatable by most scholars, but the rent you collect and save is, once it has been held for a lunar year and reaches the nisab.
+- Money you are saving for a house: it is zakatable like any savings.
+- A mortgage balance: scholars differ on whether instalments due soon can be deducted from your zakatable wealth, so ask your scholar for your own case.
+
+The Zakat calculator in this app keeps your numbers on your device and fills in today's nisab.
+""",
+  review='Standard majority position without cited texts; a scholar should check each point.')
+
+E('quran-while-driving',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:listen|play|recite|read)\b.*\b(?:quran|surah|recitation)\b.*\b(?:driv\w*|car|commut\w*|road|traffic|work)\b', r'\b(?:listen\w*|play\w*) (?:to )?(?:the )?(?:quran|recitation)\b.*\b(?:driv\w*|in the car|commut\w*)\b', r'\b(?:quran|recitation)\b.*\bwhile driving\b'],
+  topic='Qur\'an while driving',
+  text="""
+Yes, listening to the Qur'an in the car is allowed and a good use of the time. Allah says to listen when it is recited and be silent, that you may receive mercy ({QR 7:204}), so give it your attention when you can.
+
+- Do not let it take your focus off the road. Safety comes first; the Prophet ﷺ taught that you must not harm yourself or others, and driving carefully is part of your duty.
+- You do not need wudu to listen. Touching the Arabic text is a separate question, and listening is fine in any state.
+- If you have to pause for traffic, a call or a turn, pause. Resume later; nothing is lost.
+- Reciting along from memory is fine too, as long as you are alert.
+
+If you want a recitation with a translation, the Qur'an screen and the Player in this app play it for you.
+""",
+  go=['/quran'],
+  review='Practical guidance; only a Qur\'an reference cited. A scholar should check.')
+
+E('husband-not-praying',
+  m=[r'\bmy (?:husband|wife|spouse|partner|fiance|fiancee)\b.*\b(?:doesnt|does not|dont|do not|never|not|wont|won t|stopped) (?:pray|praying|prays|fast|fasting)\b', r'\b(?:husband|wife|spouse)\b.*\b(?:doesnt|does not|never) (?:pray|pray at all|practice islam|practise islam|keep the faith)\b', r'\bmy (?:husband|wife|spouse)\b.*\b(?:not (?:a )?practicing|not religious|lost (?:his|her) faith)\b'],
+  topic='spouse who does not pray',
+  text="""
+I am sorry, this is a real worry, and it is good that you care for him. Here is a calm way to approach it.
+
+- Lead by example and with kindness. Allah tells us to enjoin prayer on our family and be steadfast in it ({QR 20:132}), and to invite with wisdom and good words ({QR 16:125}). Nagging and ultimatums usually push people further away.
+- Choose a calm moment and say it as care, not blame: I miss praying with you, would you pray with me today?
+- Make praying together easy: a shared Fajr alarm, a prayer spot, and the app's Prayer Times and How to Pray guide if he is unsure how to start.
+- Ask what is behind it. Often it is shame about not knowing how, tiredness, or an old hurt, and it is easier to help once you know.
+- Make dua for him, and be patient: hearts change slowly, and guidance is in Allah's hands.
+- If it is hurting the marriage or the family, a trusted, wise elder or imam can help you both. Whether it affects the marriage itself is a question for a scholar, not for this app.
+
+You are not alone in this, and a husband who does not pray is not beyond Allah's mercy. Would you like me to help you plan the conversation?
+""",
+  go=['/huda/guide?id=huda-prayer'],
+  review='Pastoral advice with Qur\'an references only; a scholar should check the framing.')
+
+E('restaurant-serves-alcohol',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)|ruling on|what is the ruling on|is it haram to)\b.*\b(?:eat|eating|dine|dining|sit|sitting|work|working|go|going)\b.*\b(?:restaurants?|cafes?|bars?|pubs?|places?)\b.*\b(?:alcohol|wine|beer|liquor|bar|serves? (?:alcohol|drinks))\b', r'\b(?:restaurants?|cafes?|pubs?)\b.*\b(?:serves?|sells?|has) (?:alcohol|wine|beer|liquor)\b', r'\b(?:eat|eating|dine|dining) (?:at|in) (?:a )?(?:restaurant|place|bar|pub)\b.*\b(?:alcohol|wine|beer|liquor)\b'],
+  topic='eating at a restaurant that serves alcohol',
+  text="""
+Scholars differ, and most give this guidance.
+
+- Eating halal food in a restaurant that also sells alcohol is allowed by many scholars, when you are not sitting at a table where alcohol is being served or drunk and the place is not mainly a bar. Alcohol itself is forbidden ({QR 5:90}).
+- Many scholars dislike it, or say to avoid it, because of sitting among people who are drinking, and prefer another place when you have the choice.
+- If you must (for work, a family event or travel), choose a table away from the drinks, order only halal or vegetarian food, and do not take part. Leaving when it becomes serious or when you are being pressed is better.
+- Working as a waiter or server who handles alcohol is a different question: the Prophet ﷺ cursed everyone involved in alcohol, and most scholars say do not take that role.
+
+For your own situation, ask a scholar you trust. The Masajid and Halal screen can help you find a halal place near you.
+""",
+  go=['/masajid'],
+  review='Summarises scholarly views; a scholar should check each school and add sources.')
+
+E('new-mom-tired-prayer',
+  m=[r'\b(?:new|first[- ]time|nursing|breastfeeding|postpartum|post partum) (?:mom|mum|mother|mama)\b.*\b(?:pray|prayer|salah|fajr|tired|exhausted)\b', r'\b(?:i have|i just had|i am) (?:a )?(?:newborn|new baby|baby)\b.*\b(?:pray|prayer|salah|fajr|tired|exhausted|cant|can t)\b', r'\bi am (?:a )?(?:new )?(?:mom|mum|mother)\b.*\b(?:too tired|exhausted|no time|cant find time|can t find time)\b.*\b(?:pray|prayer|salah)\b', r'\b(?:newborn|baby)\b.*\b(?:cant|can t|hard to|struggl\w*) (?:pray|to pray|keep up)\b'],
+  topic='praying as a tired new mother',
+  go=['/huda/guide?id=huda-prayer'],
+  text="""
+Being tired with a new baby is real, and Allah does not burden anyone beyond what they can bear ({QR 2:286}). Here is what the religion allows.
+
+- Postnatal bleeding (nifas): while it lasts, up to forty days, you do not pray and you do not have to make those prayers up. Fasting you miss is made up later. When the bleeding stops and you have done ghusl, you pray again.
+- After that, pray as you are able. If you cannot stand because of pain or weakness, pray sitting; if you cannot sit, pray lying on your side (Sahih al-Bukhari 1117). Keep each prayer short and sound.
+- Do not delay a prayer out of the time just because the baby is awake: pray at the start of its time when you can, or at the end of it if the baby needs you first.
+- Wudu can be quick. If you are soiled by the baby, wash what is on your clothes or body and pray; the schools differ on small amounts, so ask a scholar for your case.
+- Combining prayers is for real hardship only. Ask a scholar about it before you rely on it.
+
+Allah loves small deeds that are kept up, and the dua of a mother is answered. Would you like a simple plan that fits around feeds and sleep?
+""",
+  review='Practical rulings; schools differ on details. A scholar should check, especially the nifas and combining points.')
+
+E('mashallah-nonmuslim',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:say|saying|use|using)\b.*\b(?:mashallah|masha allah|alhamdulillah|inshallah|insha allah|bismillah|subhanallah|salam|assalamu alaikum)\b.*\b(?:non[- ]?muslims?|christians?|jews?|jewish|hindus?|atheists?|colleagues?|coworkers?|friends)\b', r'\b(?:non[- ]?muslims?|christian|christians|jewish)\b.*\b(?:mashallah|masha allah|alhamdulillah|inshallah|insha allah|bismillah)\b'],
+  topic='saying Islamic phrases to non-Muslims',
+  text="""
+Yes, you may say phrases such as mashallah, alhamdulillah, inshallah and bismillah in front of or to non-Muslims. They are praise and remembrance of Allah, and saying them naturally is an easy form of da'wah. Explain what they mean if someone asks.
+
+On greetings, scholars discuss two points:
+- Starting with salam to a non-Muslim: some scholars say it is permitted as a sign of peace, and others say not to begin with the Islamic greeting; many suggest a general greeting such as good morning.
+- Replying: if they greet you, reply in kind (Qur'an 4:86 tells us to answer a greeting with a better one or the same). If they say something unclear, the Prophet ﷺ said to answer wa alaykum.
+
+Be kind and respectful: Allah tells us to be good and fair to those who do not fight us over religion ({QR 60:8}). If you want a ruling for your situation, ask a qualified scholar.
+""",
+  review='Mixed views stated without full sourcing; a scholar should check the greeting guidance.')
+
 E('friend-leaving-islam',
   m=[r'\b(?:my|a) (?:best )?(?:friend|brother|sister|son|daughter|husband|wife|cousin|mother|father|mom|dad|classmate|colleague|roommate)\b.*\b(?:stopped believing|lost (?:his|her|their) faith|not (?:a )?muslim anymore|no longer (?:a )?muslim|becoming (?:an )?(?:atheist|ex muslim)|ex muslim|apostate)\b', r'\b(?:friend|brother|sister|son|daughter|husband|wife|someone|mother|father|mom|dad|cousin)\b.*\b(?:leaving|left|leave|leaves|quit|quitting|abandon\w*) (?:islam|the deen|the religion|their religion|his religion|her religion|the faith)\b', r'\bwhat (?:do|should|can) i (?:say|do|tell)\b.*\b(?:leaving|left|leave) islam\b', r'\bhow (?:do|can|should) i (?:talk|speak|help|deal)\b.*\b(?:leaving|left|leave|lost (?:his|her|their) faith|atheist|ex muslim)\b'],
   topic='someone close is leaving Islam',
