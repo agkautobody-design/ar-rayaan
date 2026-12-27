@@ -55,7 +55,7 @@ E('forced-marriage',
   text="""
 In Islam, marriage needs your free consent. A forced marriage is not what the religion teaches.
 
-- The Prophet ﷺ said a previously married woman is not to be married until she is consulted, and a virgin is not to be married until her permission is asked (Sahih al-Bukhari 5136). In a well-known case a young woman said her father had married her against her will, and the Prophet ﷺ gave her the choice (Sahih al-Bukhari 5138).
+- The Prophet ﷺ said a previously married woman is not to be married until she is consulted, and a virgin is not to be married until her permission is asked (Sahih al-Bukhari 5136).
 - This applies to men and women. You have the right to say no to a proposal, however good it looks to others.
 - Respect for your parents is a duty, and their advice is valuable, because they often see what you do not. But obedience is for what is good, and no one may force you into a lifelong bond ({QR 2:256} is about faith, and marriage is a contract that needs willing parties).
 - What to do: say kindly what you feel and why, ask for time, meet the person with a chaperone and ask real questions, and bring in a trusted relative or imam to talk it through with your parents.
