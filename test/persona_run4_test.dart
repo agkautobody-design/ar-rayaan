@@ -31,14 +31,14 @@ void main() {
   test('night shift prayer gets shift advice', () async {
     final String a = await ask('i work night shifts how do i pray fajr');
     expect(a, contains('shift'));
-    expect(a, contains('Qur\u2019an 2:286'));
+    expect(a, contains('Qur\'an 2:286'));
   });
 
   test('explaining death to a small child is answered, not declined',
       () async {
     final String a = await ask('how do i explain death to my 4 year old');
     expect(OfflineHadiProvider.isDecline(a), isFalse);
-    expect(a, contains('Qur\u2019an 3:185'));
+    expect(a, contains('Qur\'an 3:185'));
   });
 
   test('missing Fajr gets practical help', () async {
