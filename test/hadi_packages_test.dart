@@ -314,13 +314,21 @@ void main() {
       expect(stat(s.c, HadiAnswerKind.safety), 1);
     });
 
-    test('ruling, medical and off-topic questions are not sent', () async {
+    test('ruling and medical questions are not sent', () async {
       final s = await setup();
       final HadiController h = s.c.read(hadiControllerProvider.notifier);
       await h.ask('Is bitcoin halal?');
       await h.ask('What dose of ibuprofen should I take?');
-      await h.ask('How deep is the Mariana Trench?');
       expect(s.fake.requests, isEmpty);
+    });
+
+    test('an everyday question is sent under the general rules', () async {
+      final s = await setup();
+      await s.c
+          .read(hadiControllerProvider.notifier)
+          .ask('How deep is the Mariana Trench?');
+      expect(s.fake.requests, hasLength(1));
+      expect(s.fake.requests.single.mode, HostedMode.general);
     });
 
     test('a failed hosted call falls back, is not counted or saved', () async {
