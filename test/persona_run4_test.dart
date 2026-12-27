@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   typoTests();
   kindnessTests();
+  swordTests();
+  whyTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -71,5 +73,26 @@ void kindnessTests() {
     expect(a, contains('not beyond Allah'));
     expect(a, contains('9-8-8'));
     expect(a, contains('does not permit'));
+  });
+}
+
+void swordTests() {
+  test('Islam and the sword gets its own answer, not the what-is-Islam one',
+      () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('is it true islam spread by the sword', const []);
+    expect(a, contains('no compulsion'));
+    expect(a, contains('Qur\'an 2:256'));
+    expect(a, isNot(contains('Islam means submission')));
+  });
+}
+
+void whyTests() {
+  test('a fresh why-question is not read as a follow-up to the last answer',
+      () async {
+    final OfflineHadiProvider p = const OfflineHadiProvider();
+    final String a = await p.ask('why do muslims hate jews', const []);
+    expect(a, contains('does not teach hatred'));
+    expect(a, isNot(contains('Witr')));
   });
 }

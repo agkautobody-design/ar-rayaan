@@ -4,6 +4,34 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'muslims-hate-jews',
+    patterns: <String>[
+      r'\bwhy do muslims hate (?:the )?(?:jews|jewish people|christians|christianity|americans|the west|non muslims)\b',
+      r'\b(?:do|does) (?:islam|muslims?) hate (?:the )?(?:jews|jewish people|christians|non muslims|kafirs?|disbelievers)\b',
+      r'\bis islam (?:anti ?semitic|against (?:the )?(?:jews|christians))\b',
+      r'\bwhy (?:are|is) muslims? (?:so )?(?:anti ?semitic|against jews)\b',
+    ],
+    answer: 'No. Islam does not teach hatred of Jews, Christians or anyone for their faith.\n\nThe Qur\'an honours Musa, Ibrahim and Isa, calls Jews and Christians the People of the Book, and allows sharing their food and marrying their chaste women (Qur\'an 5:5). It commands justice even toward people we dislike (Qur\'an 5:8), and says that whoever takes one innocent life is as if he took the lives of all people (Qur\'an 5:32).\n\nThe Qur\'an does disagree with some Jewish and Christian beliefs, as every faith disagrees with others on some points, and it criticises specific wrongdoing by specific people. That is not hatred of a people. Political conflicts today are political, not a teaching of the religion, and hating someone for being Jewish has no place in Islam.\n\nSome individuals in every community are prejudiced. Muslims judge them by the Qur\'an and the Prophet\'s character, not the other way round. If you have a particular verse or claim in mind, ask me and I will set out what the sources say.\n\nSource: Qur\'an 5:5, 5:8, 5:32.',
+    topic: 'islam and hatred',
+    beforeGate: true,
+    reviewNote: 'Standard answer; a scholar should check the wording, especially on the political-conflict sentence.',
+  ),
+  CoreEntry(
+    id: 'islam-spread-by-sword',
+    patterns: <String>[
+      r'\bspread (?:by|with|through|using) (?:the )?(?:sword|force|violence|war)\b',
+      r'\b(?:islam|muslims?)\b.*\b(?:forc\w*|compel\w*)\b.*\b(?:convert\w*|conversion|religion|believe)\b',
+      r'\bdid (?:muslims|islam) (?:force|convert (?:people )?by force)\b',
+      r'\bforced conversions?\b',
+      r'\bconvert or die\b',
+      r'\bis islam (?:a )?(?:violent|spread by)\b',
+    ],
+    answer: 'No. The Qur\'an sets the rule: there is no compulsion in religion (Qur\'an 2:256), and people are invited with wisdom and good words (Qur\'an 16:125). Faith is a matter of the heart, and a belief that is forced is not accepted.\n\nHistory is more careful than the slogan. Muslim armies did conquer lands, as every empire of the time did, but those were political conquests. People in those lands largely kept their own faiths for centuries: Christian, Jewish and other communities lived in Egypt, Syria, Iraq and Spain under Muslim rule long after the conquests. Some of the largest Muslim populations today, such as Indonesia and Malaysia, were never conquered by a Muslim army; Islam came through traders, teachers and Sufi preachers.\n\nFighting in the Qur\'an is allowed to answer aggression, and even then without going beyond limits (Qur\'an 2:190).\n\nRulers in every age, Muslim or not, have sometimes done wrong, and Muslims judge them by the Qur\'an and the Prophet\'s teaching, not the other way round. If you have a particular verse or event in mind, ask me and I will set out what the sources say.\n\nSource: Qur\'an 2:256, 16:125, 2:190.',
+    topic: 'islam and the sword',
+    beforeGate: true,
+    reviewNote: 'Standard apologetic answer with a short historical summary; a scholar and a historian should check the historical claims before launch.',
+  ),
+  CoreEntry(
     id: 'same-sex-attraction-support',
     patterns: <String>[
       r'\b(?:i|im|i m) (?:think |feel |believe |know |guess )?(?:i |that i )?(?:am |m |might be |may be |could be )?(?:an? )?(?:gay|lesbian|bisexual|queer|attracted to (?:men|women|boys|girls|the same (?:sex|gender)|my own (?:sex|gender)))\b',
