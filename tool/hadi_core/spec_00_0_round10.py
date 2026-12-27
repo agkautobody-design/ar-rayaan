@@ -3,6 +3,70 @@
 # decline, or a pack blurb). Where scholars differ the text says so, and every entry that needs a
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
+# Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('women-lead-prayer',
+  m=[r'\b(?:can|may|is it allowed for|are) (?:a )?(?:women|woman|females?|ladies) (?:to )?(?:lead|be imams?|become imams?)\b', r'\bwomen\b.*\b(?:lead|leading)\b.*\bprayers?\b', r'\bfemale imams?\b', r'\bwoman imams?\b', r'\bwomen imams?\b', r'\bcan a woman (?:be|become) (?:an )?imam\b'],
+  topic='women leading prayer',
+  text="""
+Scholars separate two questions.
+
+Leading men: the great majority of scholars, across the four schools, say a woman does not lead men in the congregational prayer.
+
+Leading women: this is where scholars differ. Some allow a woman to lead other women, standing in the middle of the row and not in front of it; others dislike it or do not allow it. Which view applies to you depends on the school you follow.
+
+Whatever the school, a woman may teach, give talks, and lead her own family in du'a, and her prayer at home is complete. Ask a scholar you trust about your own situation.
+""",
+  review='Positions summarised by school without a cited text; a scholar should check the wording of each school.')
+
+E('shift-work-prayer',
+  m=[r'\b(?:night|late|rotating|graveyard|evening|early) shifts?\b.*\b(?:pray\w*|prayers?|fajr|salah|salat)\b', r'\bshift (?:work|job|worker)\b.*\b(?:pray\w*|prayers?|fajr|salah)\b', r'\b(?:work|job|boss|manager)\b.*\b(?:miss\w*|skip\w*|cant make) (?:fajr|dhuhr|asr|maghrib|isha|my prayers?|prayers?)\b'],
+  topic='prayer and shift work',
+  text="""
+Prayer times follow the sun, not the clock, so night work changes when you are awake, not whether you pray. The Prayer Times page in this app shows today's window for where you are.
+
+- Fajr runs from true dawn to sunrise. If you finish work before sunrise, pray Fajr first, even if you are about to sleep.
+- If a shift runs through a prayer time, pray at work: a few minutes in a quiet corner, clothes clean, facing the qibla. Ask your manager for a short break; most workplaces agree to this.
+- If you truly cannot leave your post, scholars say to do what you can when you can, and real need is taken into account; ask a scholar about your exact job.
+- Do not let tiredness win: two alarms, the mat next to the bed, and a friend to text you.
+
+Allah does not burden a soul beyond its capacity ({QR 2:286}).
+""",
+  review='Practical guidance; the point about a post that cannot be left is general and needs a scholar.')
+
+E('child-death-explain',
+  m=[r'\b(?:how|what) (?:do|should|can|to) (?:i|we)? ?(?:explain|tell|say|talk)\b.*\b(?:death|died|dying|passed away|dead)\b.*\b(?:child|children|kid|kids|toddler|son|daughter|\d+ ?(?:year|yr)s? ?old)\b', r'\b(?:explain|tell|talk)\w*\b.*\b(?:child|children|kid|kids|toddler|\d+ ?(?:year|yr)s? ?old)\b.*\b(?:death|died|dying|passed away|dead)\b', r'\b(?:my|our) (?:child|kid|son|daughter|toddler)\b.*\b(?:asks?|asking|wants to know)\b.*\b(?:death|die|dead|dying)\b', r'\bexplain death to\b'],
+  x=[r'\b(?:my|our) (?:mom|mum|mother|dad|father|wife|husband|brother|sister|friend) (?:just |has |had )?(?:died|passed)\b'],
+  go=['/huda/guide?id=huda-children-deen'],
+  topic='explaining death to children',
+  text="""
+Children cope best with simple, true words, said gently and more than once.
+
+- Say it plainly. For example: Grandma died. Her body stopped working. She cannot feel pain, cold or hunger any more. Avoid saying she went to sleep or that we lost her: these can make a small child afraid of bedtime or of getting lost.
+- Say where she is, in faith: she is with Allah, who is more merciful to her than we can imagine. Every soul tastes death ({QR 3:185}), and we belong to Allah and return to Him ({QR 2:156}).
+- Let them feel and ask. Crying is fine, and the same question again tomorrow is normal.
+- Give them something to do: say Inna lillahi wa inna ilayhi raji'un together, make du'a, look at photos, give sadaqah on her behalf.
+- Keep meals, bedtime and school as steady as you can. A child who seems fine and acts out later is grieving too.
+
+If it goes on for weeks, with nightmares, not eating or fear of being alone, talk to your doctor or a counsellor.
+""",
+  review='Child-readable wording and the du\'a are standard; a scholar and a child counsellor should read it.')
+
+E('missing-fajr-help',
+  m=[r'\b(?:i|we) (?:keep|always|often|usually) (?:missing|oversleeping|sleeping through|sleep through|miss|oversleep) (?:my )?fajr\b', r'\b(?:how|tips) (?:do|can|to|should)?.{0,12}\b(?:wake up|get up|waking up|get up on time)\b.{0,15}\bfajr\b', r'\bcant (?:wake|get) up (?:for|to pray) fajr\b', r'\b(?:overslept|oversleep|slept through) fajr\b', r'\bmissed fajr\b.{0,20}\b(?:what|can|should|make up)\b'],
+  topic='waking for fajr',
+  text="""
+This is one of the most common struggles, and the fix is usually practical.
+
+- If you wake after sunrise, pray Fajr as soon as you wake; scholars agree a prayer missed through sleep is made up when you remember or wake. Do not carry guilt about it, but do not let it become a habit.
+- Sleep earlier. Most missed Fajrs are decided the night before: phone away from the bed an hour before sleep, and Isha prayed, then bed.
+- Two alarms, one across the room, so you have to stand up. Put the prayer mat and a glass of water where you will step.
+- Ask someone to call you, or share a Fajr streak with a friend.
+- Make a short du'a as you fall asleep to wake for it, and pray Witr before bed if you may not wake in the night.
+
+Allah has set the prayers at their times ({QR 4:103}) and loves the small steady deed more than the large one that is dropped. Start with one week of waking on time, not a lifetime.
+""",
+  review='Practical tips; the ruling on making up a missed prayer is the general view and needs a scholar.')
+
 E('app-free-cost',
   m=[r'\bis (?:this |the |your )?(?:app|ar rayaan|arrayaan|hadi|everything|it) (?:really |completely |totally |actually |fully |all )?(?:free|paid|free to use|free of charge)\b',
      r'\bhow much (?:does|do|is) (?:the |this )?(?:app|hadi|it|ar rayaan|arrayaan) cost\b', r'\bhow much (?:is|does) (?:it|this) cost\b',
