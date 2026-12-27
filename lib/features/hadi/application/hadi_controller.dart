@@ -24,7 +24,6 @@ import '../../sakina/domain/crisis_l10n.dart'
     show crisisRepeatIn, englishWithNote, withEmergencyLine, withEnglishFallbackNote;
 import '../../sakina/domain/crisis_latch.dart';
 import '../data/api_key_vault.dart';
-import '../data/comparative_religion.dart';
 import '../data/groq_hadi_provider.dart';
 import '../data/hadi_core.dart';
 import '../data/hadi_game_ask.dart';
@@ -1386,6 +1385,7 @@ class HadiController extends Notifier<HadiState> {
     // A very short message may be a follow-up that depends on the thread:
     // never cached.
     final bool cacheable = norm.split(' ').length >= 3;
+    final bool everyday = hostedModeFor(q, history) == HostedMode.general;
     HostedMemory memory = const HostedMemory();
     try {
       if (_mayUseKnows()) memory = HostedMemory.from(ref.read(userKnowsProvider));
@@ -1397,8 +1397,10 @@ class HadiController extends Notifier<HadiState> {
       package: pkg,
       limits: limits,
       cache: HostedAnswerCache(ref.read(sharedPreferencesProvider)),
-      cacheKey: cacheable ? '${madhhab.name}|$norm' : '',
-      mode: isComparativeReligion(q) ? HostedMode.comparative : HostedMode.islam,
+      // An everyday answer (weather, prices, what is on today) goes stale, and
+      // a bare follow-up depends on the thread: neither is saved.
+      cacheKey: cacheable && !everyday ? '${madhhab.name}|$norm' : '',
+      mode: hostedModeFor(q, history),
     );
   }
 
@@ -2280,7 +2282,6 @@ class HadiController extends Notifier<HadiState> {
         p is OfflineHadiProvider &&
         ruling == RulingClass.none &&
         !isRulingShaped(q) &&
-        isHostedScope(q) &&
         !OfflineHadiProvider.asksMedical(q) &&
         ref.read(hostedAiProvider).isAvailable) {
       // The probe inside _hostedFor is the on-device shelf: it may see the
@@ -2392,7 +2393,7 @@ class HadiController extends Notifier<HadiState> {
         clean,
         corpus,
         keepUserScript: OfflineHadiProvider.scriptOf(q) != HadiScript.latin,
-        comparative: isComparativeReligion(q),
+        comparative: isComparativeInThread(q, offlineHistory),
       );
       clean = v.text;
       sources = v.sourceIds;
