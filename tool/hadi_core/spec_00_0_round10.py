@@ -64,7 +64,7 @@ In Islam, marriage needs your free consent. A forced marriage is not what the re
 Would you like help finding the words for the conversation with your parents?
 """,
   go=['/huda/guide?id=huda-nikah'],
-  review='Cites Bukhari 5136 and 5138 in plain text; a scholar should check, as schools differ on guardians and consent.')
+  review='Cites Bukhari 5136 in plain text; a scholar should check, as schools differ on guardians and consent.')
 
 E('donate-nonmuslim-charity',
   m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:donate|give|pay|help|send)\b.*\b(?:non[- ]?muslims?|church|synagogue|temple|secular|christian|jewish|hindu)\b', r'\b(?:non[- ]?muslims?|secular|christian)\b.*\b(?:charity|charities|donation|donations|sadaqah|sadaqa)\b', r'\bcan zakat (?:be )?(?:given|go|paid) to (?:a )?non[- ]?muslims?\b'],
