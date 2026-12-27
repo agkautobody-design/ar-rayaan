@@ -247,6 +247,31 @@ Muslims do not worship the Ka'bah or the Black Stone set in its corner; they wor
   go=['/qibla'],
   review='None beyond the cited texts; the Black Stone note is a general statement of belief.')
 
+E('why-friday-jumuah',
+  m=[r'\bwhy\b.*\b(?:friday|jumu\w*)\b.*\b(?:saturday|sunday|sabbath)\b', r'\bwhy\b.*\b(?:saturday|sunday|sabbath)\b.*\b(?:friday|jumu\w*)\b', r'\bwhy (?:do|is|are|does)\b.*\bfriday\b.*\b(?:special|holy|prayer|day of worship|congregation)\b', r'\b(?:friday|jumu\w*) (?:vs|versus|and|or) (?:saturday|sunday)\b'],
+  topic='friday',
+  text="""
+Friday (Jumu'ah) is the day Muslims gather for the congregational prayer. Allah commands believers to hasten to the remembrance of Allah when the call to prayer is made on Friday ({QR 62:9}). The Prophet ﷺ called it the best day on which the sun rises (Sahih Muslim 854).
+
+Jews keep Saturday, the Sabbath, and most Christians gather on Sunday, each following the day their own tradition set apart. For Muslims Friday is a day of gathering, not a day of rest: after the prayer people go back to their work and seek Allah's bounty ({QR 62:10}). Muslims believe Allah gave this final community its own day, as part of the complete way of Islam, the one true religion with Allah ({QR 3:19}).
+
+Different days of worship do not mean Muslims worship a different Creator: it is the same One God, and Islam teaches how He wants to be worshipped. Ask me whether we all worship the same God and I will explain.
+""",
+  review="Qur'an refs and Muslim 854 are checked; comparison with Saturday and Sunday is general. Flagged for scholar review.")
+
+E('same-god-abrahamic',
+  m=[r'\b(?:same|one) (?:god|allah)\b.*\b(?:christians?|jews?|jewish|muslims?|everyone|all of us|we all)\b', r'\b(?:christians?|jews?|muslims?|we all|do we all|everyone)\b.*\b(?:worship|believe in|pray to) the same (?:god|allah)\b', r'\bdont we all believe in the same (?:god|allah)\b', r'\bis (?:the )?(?:christian|jewish) god the same as (?:allah|the muslim god)\b'],
+  topic='same god',
+  text="""
+Muslims believe there is only one God, the Creator of everything, and that Jews, Christians and Muslims are all pointed to Him. "Allah" is simply the Arabic word for God, and Arabic-speaking Christians and Jews use it too. The Qur'an tells Muslims to say to the People of the Book that our God and your God is one ({QR 29:46}), and invites them to a common word: that we worship none but Allah ({QR 3:64}).
+
+But who God is matters, and here Islam is clear and does not step back. Islam teaches pure tawhid: Allah is One, does not beget and was not begotten ({QR 112:1-4}), and Jesus was a messenger of Allah, not His son ({QR 4:171}). Muslims believe earlier messages came from Allah, and that Islam, completed with Muhammad ﷺ, is the one true religion with Allah ({QR 3:19}, {QR 3:85}). So Muslims worship the same Creator, and invite everyone to know Him as He describes Himself, with no compulsion ({QR 2:256}).
+
+Ask me what Christians or Jews believe and I will set it out fairly, and show where Islam differs.
+""",
+  go=['/new-muslim'],
+  review="Standard Muslim position, Qur'an refs only. Flagged for scholar review.")
+
 E('who-is-allah',
   m=[r'\bwho is (?:allah|god)\b', r'\bwhat is allah\b', r'\bwho is the god of (?:islam|muslims)\b', r'\bwho do muslims worship\b', r'\bis allah (?:a different god|god|the same as god)\b', r'\bwhat do muslims believe about (?:allah|god)\b', r'\bdescribe allah\b', r'\bwhat is tawheed\b', r'\bwhat is tawhid\b', r'\bwhat is shirk\b', r'\bwhat does allah mean\b', r'\bwhere is allah\b', r'\bdoes allah exist\b', r'\bprove (?:that )?(?:allah|god)\b', r'\bhow many gods\b', r'\bis there only one god\b', r'\bis allah real\b',
      r'\bis (?:god|allah) (?:real|really real|for real|true)\b',
