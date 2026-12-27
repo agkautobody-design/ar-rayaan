@@ -4,6 +4,231 @@
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('pray-home-or-mosque',
+  m=[r'\b(?:pray|praying|salah|prayer|prayers)\b.*\b(?:at home|in my room|alone)\b.*\b(?:instead of|rather than|or|vs|versus|without going to)\b.*\b(?:mosque|masjid|congregation)\b', r'\b(?:instead of|rather than|without going to|skip(?:ping)? (?:the )?)\b.*\b(?:mosque|masjid)\b', r'\bdo i (?:have to|need to|must) (?:go to|pray in|pray at) (?:the )?(?:mosque|masjid)\b', r'\bis (?:praying|prayer|salah) (?:in )?congregation (?:obligatory|required|compulsory|fard|wajib|a must)\b', r'\bpray (?:at home|alone) or (?:at )?(?:the )?(?:mosque|masjid)\b'],
+  go=['/masajid'],
+  topic='praying at home or in the mosque',
+  text="""
+For men, praying the five prayers in congregation at the mosque is strongly encouraged. The Prophet ﷺ said that prayer in congregation is twenty-seven degrees better than prayer alone (Sahih al-Bukhari 645). Scholars differ on the level: most say it is a confirmed sunnah, and the Hanbali school says it is obligatory for men who can reach the mosque. Jumu'ah, the Friday prayer, is obligatory for men in congregation.
+
+For women, praying in congregation is not required, and praying at home is valid and often easiest. Women are also welcome in the mosque.
+
+Praying alone is still valid, so do not miss a prayer because the mosque is far: pray it on time where you are. A prayer-times app is a reminder and a help, but it does not replace the mosque for a man who can go. Even starting with one prayer a day in the mosque, such as Fajr or Isha, is a good step.
+
+The Masajid screen in this app can show mosques near you.
+""",
+  review='Summarises the schools\' positions; a scholar should check.')
+
+E('quran-about-animals',
+  m=[r'\bwhat does (?:the )?(?:quran|koran|qur an) (?:say|teach|mention)\b.*\banimals?\b', r'\b(?:quran|koran)\b.*\b(?:about|on|mention\w*)\b.*\banimals?\b', r'\banimals? (?:in|of) (?:the )?(?:quran|koran)\b'],
+  topic='animals in the Qur\'an',
+  text="""
+The Qur'an speaks about animals often, as signs of Allah and as living beings with their own worth.
+
+- Animals are communities like people: Allah says there is no creature on earth or bird in flight but they are communities like you ({QR 6:38}).
+- Animals are signs to reflect on: the camel is one of the first ({QR 88:17}), and the bee is given inspiration from its Lord ({QR 16:68}).
+- Chapters are named for them: The Cow, The Cattle, The Bee, The Ant, The Spider and The Elephant.
+- Animals are provided for our use, for food, travel and warmth ({QR 16:5}), and with that comes a duty of care. The Prophet ﷺ warned that a woman was punished for tying up a cat without feeding it (Sahih al-Bukhari 3318), and said that kindness to any living being is rewarded.
+
+Ask me about a particular animal, such as the ant of Sulayman or the she-camel of Salih, and I will tell you the story.
+""",
+  review='Qur\'an references only plus one hadith; a scholar should check.')
+
+E('muslim-vegetarian',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|haram|halal) (?:for a muslim )?to) (?:a )?(?:muslim|i)?\s*(?:be|become|go|being|going)\s*(?:a )?(?:vegetarian|vegan|plant based)\b', r'\b(?:vegetarian|vegan)\b.*\b(?:muslim|islam|halal|haram|allowed)\b', r'\b(?:muslim|islam)\b.*\b(?:vegetarian|vegan)\b'],
+  topic='being vegetarian as a Muslim',
+  text="""
+Yes. Eating meat is permitted in Islam, not obligatory, so a Muslim may choose not to eat it for health, cost, taste or care for animals.
+
+The one thing to watch is calling a halal food forbidden as a matter of religion. Allah says not to make unlawful the good things He has made lawful ({QR 5:87}). So you can say I do not eat meat, but you should not say meat is haram.
+
+Also keep in mind:
+- Do not refuse the food of a host in a way that hurts them; accept politely what you eat.
+- Eid al-Adha sacrifice is a separate matter: scholars differ on whether it is obligatory, and you can give the sacrifice through a charity if you do not eat the meat.
+- A plant-based diet can be fully halal if nothing in it is forbidden, such as alcohol or gelatin from a non-halal source.
+""",
+  review='Standard permissibility reasoning with a Qur\'an reference; a scholar should check the Eid point.')
+
+E('forced-marriage',
+  m=[r'\b(?:my )?(?:parents?|family|dad|father|mom|mother|mum|uncle|brother)\b.*\b(?:want|wants|forc\w*|making|made|pressur\w*|insist\w*|arrang\w*)\b.*\b(?:me )?(?:to )?(?:marry|marriage|get married|nikah)\b.*\b(?:dont|do not|dont want|not|against my will|someone i)\b', r'\bforced (?:marriage|to marry|nikah)\b', r'\bmarry (?:someone|a man|a woman|a person|him|her) i (?:dont|do not) (?:like|love|want)\b', r'\b(?:arranged marriage)\b.*\b(?:dont want|do not want|refuse|say no|against)\b', r'\bcan i (?:refuse|say no to|reject) (?:an? |the )?(?:marriage|proposal|arranged marriage)\b'],
+  topic='being pressured into marriage',
+  text="""
+In Islam, marriage needs your free consent. A forced marriage is not what the religion teaches.
+
+- The Prophet ﷺ said a previously married woman is not to be married until she is consulted, and a virgin is not to be married until her permission is asked (Sahih al-Bukhari 5136).
+- This applies to men and women. You have the right to say no to a proposal, however good it looks to others.
+- Respect for your parents is a duty, and their advice is valuable, because they often see what you do not. But obedience is for what is good, and no one may force you into a lifelong bond ({QR 2:256} is about faith, and marriage is a contract that needs willing parties).
+- What to do: say kindly what you feel and why, ask for time, meet the person with a chaperone and ask real questions, and bring in a trusted relative or imam to talk it through with your parents.
+- If you are being threatened, hurt or cornered, tell a trusted adult or a local support service right away, and do not carry it alone. A qualified scholar or imam can also state clearly that such a nikah is not valid without your consent.
+
+Would you like help finding the words for the conversation with your parents?
+""",
+  go=['/huda/guide?id=huda-nikah'],
+  review='Cites Bukhari 5136 in plain text; a scholar should check, as schools differ on guardians and consent.')
+
+E('donate-nonmuslim-charity',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:donate|give|pay|help|send)\b.*\b(?:non[- ]?muslims?|church|synagogue|temple|secular|christian|jewish|hindu)\b', r'\b(?:non[- ]?muslims?|secular|christian)\b.*\b(?:charity|charities|donation|donations|sadaqah|sadaqa)\b', r'\bcan zakat (?:be )?(?:given|go|paid) to (?:a )?non[- ]?muslims?\b'],
+  go=['/zakat'],
+  topic='giving to a non-Muslim charity',
+  text="""
+It depends on whether it is sadaqah or zakat.
+
+- Voluntary charity (sadaqah): yes, you may give it to non-Muslims in need or to a good charity run by non-Muslims. Allah does not forbid kindness and fairness to those who do not fight you over religion ({QR 60:8}). Feeding the hungry, helping the poor and sick, and supporting a good cause are rewarded whoever they reach.
+- Zakat: it must go to the categories Allah named ({QR 9:60}), and most scholars say the poor and needy recipients must be Muslims. Some scholars allow zakat for non-Muslims in one category, those whose hearts are to be reconciled, and a few allow it more widely; most say to give zakat to Muslims and sadaqah to everyone.
+- Check where the money goes: it must be for a lawful purpose, not for something forbidden.
+
+If your question is about a particular charity or amount, ask a scholar you trust. The Zakat calculator can help you work out your zakat.
+""",
+  review='Standard positions; a scholar should check the zakat point.')
+
+E('missed-ramadan-fasts',
+  m=[r'\b(?:i )?(?:missed|skipped|did not (?:complete|do|finish|keep)|didnt (?:complete|do|finish|keep)|fell behind (?:on|in)|owe|broke)\b.*\b(?:ramadan|fasts?|fasting)\b', r'\b(?:make up|makeup|made up|catch up|qada|qadha|qaza|replace)\b.*\b(?:fasts?|fasting|ramadan|days)\b', r'\bwhat (?:should|do) i do (?:if|when) i (?:miss|missed|break|broke)\b.*\b(?:fasts?|ramadan)\b', r'\bfasts? i (?:missed|owe)\b'],
+  go=['/huda/guide?id=huda-fasting'],
+  topic='making up missed Ramadan fasts',
+  text="""
+You make them up. Allah says whoever is ill or on a journey makes up the same number of other days ({QR 2:184}).
+
+- When: after Ramadan, any days you like, as soon as you can and before the next Ramadan if possible. You can spread them out or do them together.
+- How: one day for each day missed. Make the intention at night (before Fajr) for each qada fast, and keep the normal rules of fasting.
+- If you missed days for no valid reason, repent sincerely, make them up, and be more careful next time. Allah's mercy is wide ({QR 39:53}).
+- Fidya (feeding a poor person for each day) is only for someone who can never fast because of an ongoing illness or old age, not for a person who can make the days up.
+- The heavy expiation (kaffara) is only for deliberately having intercourse in the daytime during Ramadan; ask a scholar if that applies to you.
+- Women make up the days missed for menstruation or postnatal bleeding, and do not make up the prayers.
+
+The Fasting guide in this app goes step by step.
+""",
+  review='Standard rulings; schools differ on details such as the timing and the fidya. A scholar should check.')
+
+E('hug-cousin',
+  m=[r'\b(?:hug|hugging|kiss|kissing|touch|touching|cuddle|cuddling)\b.*\b(?:cousin|brother in law|sister in law|non mahram|not my mahram|aunt s husband|uncle s wife|stepbrother|stepsister)\b', r'\bcousin\b.*\b(?:hug|hugging|kiss|touch|shake hands)\b', r'\bis (?:my )?(?:cousin|brother in law|sister in law) (?:a )?(?:mahram|non mahram)\b'],
+  topic='physical contact with a cousin',
+  text="""
+A cousin is not a mahram, so the rules for the opposite sex apply: no hugging, kissing or touching, and no being alone together. A mahram is someone you can never marry, such as a parent, sibling, uncle or aunt, and grandparent; a cousin, a brother-in-law and a sister-in-law are not.
+
+- Allah tells believers, men and women, to lower their gaze and guard themselves ({QR 24:30}).
+- A hug between cousins of the opposite sex is not permitted, even in a family setting. Aisha said the Prophet's hand never touched the hand of a woman he was not allowed to marry (Sahih al-Bukhari 7214).
+- You can still be warm and respectful: a friendly greeting, a smile, kind words and a hand on the chest or a nod instead of touching.
+- With a cousin of your own sex, a hug is fine. For a young child, scholars are more relaxed.
+
+If a relative is hurt by it, explain gently: I keep this out of respect for my religion, and I love you. For your own situation, ask a scholar you trust.
+""",
+  review='Standard ruling with a Qur\'an reference and Bukhari 7214 in plain text; a scholar should check.')
+
+E('zakat-on-home',
+  m=[r'\b(?:do i (?:have to |need to )?pay|is there|is) zakat\b.*\b(?:on|for)\b.*\b(?:my |our |a |the )?(?:house|home|flat|apartment|condo|primary residence|place i live in)\b', r'\bzakat on (?:my |our |a |the )(?:house|home|flat|apartment|condo)\b', r'\bis (?:my |our )?(?:house|home|flat|apartment|condo)\b.*\bzakat', r'\b(?:house|home|flat|apartment)\b.*\bzakatable\b'],
+  go=['/zakat'],
+  topic='zakat on a home',
+  text="""
+No zakat is due on the home you live in. Zakat is on wealth that grows or is held in reserve, not on things you use every day, such as your house, car, furniture and clothes.
+
+It does matter in these cases:
+- A property you bought to sell for profit: its market value counts as trade goods, and you pay 2.5% each year once the total is at or above the nisab.
+- A property you rent out: the house itself is not zakatable by most scholars, but the rent you collect and save is, once it has been held for a lunar year and reaches the nisab.
+- Money you are saving for a house: it is zakatable like any savings.
+- A mortgage balance: scholars differ on whether instalments due soon can be deducted from your zakatable wealth, so ask your scholar for your own case.
+
+The Zakat calculator in this app keeps your numbers on your device and fills in today's nisab.
+""",
+  review='Standard majority position without cited texts; a scholar should check each point.')
+
+E('quran-while-driving',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:listen|play|recite|read)\b.*\b(?:quran|surah|recitation)\b.*\b(?:driv\w*|car|commut\w*|road|traffic|work)\b', r'\b(?:listen\w*|play\w*) (?:to )?(?:the )?(?:quran|recitation)\b.*\b(?:driv\w*|in the car|commut\w*)\b', r'\b(?:quran|recitation)\b.*\bwhile driving\b'],
+  topic='Qur\'an while driving',
+  text="""
+Yes, listening to the Qur'an in the car is allowed and a good use of the time. Allah says to listen when it is recited and be silent, that you may receive mercy ({QR 7:204}), so give it your attention when you can.
+
+- Do not let it take your focus off the road. Safety comes first; the Prophet ﷺ taught that you must not harm yourself or others, and driving carefully is part of your duty.
+- You do not need wudu to listen. Touching the Arabic text is a separate question, and listening is fine in any state.
+- If you have to pause for traffic, a call or a turn, pause. Resume later; nothing is lost.
+- Reciting along from memory is fine too, as long as you are alert.
+
+If you want a recitation with a translation, the Qur'an screen and the Player in this app play it for you.
+""",
+  go=['/quran'],
+  review='Practical guidance; only a Qur\'an reference cited. A scholar should check.')
+
+E('husband-not-praying',
+  m=[r'\bmy (?:husband|wife|spouse|partner|fiance|fiancee)\b.*\b(?:doesnt|does not|dont|do not|never|not|wont|won t|stopped) (?:pray|praying|prays|fast|fasting)\b', r'\b(?:husband|wife|spouse)\b.*\b(?:doesnt|does not|never) (?:pray|pray at all|practice islam|practise islam|keep the faith)\b', r'\bmy (?:husband|wife|spouse)\b.*\b(?:not (?:a )?practicing|not religious|lost (?:his|her) faith)\b'],
+  topic='spouse who does not pray',
+  text="""
+I am sorry, this is a real worry, and it is good that you care for him. Here is a calm way to approach it.
+
+- Lead by example and with kindness. Allah tells us to enjoin prayer on our family and be steadfast in it ({QR 20:132}), and to invite with wisdom and good words ({QR 16:125}). Nagging and ultimatums usually push people further away.
+- Choose a calm moment and say it as care, not blame: I miss praying with you, would you pray with me today?
+- Make praying together easy: a shared Fajr alarm, a prayer spot, and the app's Prayer Times and How to Pray guide if he is unsure how to start.
+- Ask what is behind it. Often it is shame about not knowing how, tiredness, or an old hurt, and it is easier to help once you know.
+- Make dua for him, and be patient: hearts change slowly, and guidance is in Allah's hands.
+- If it is hurting the marriage or the family, a trusted, wise elder or imam can help you both. Whether it affects the marriage itself is a question for a scholar, not for this app.
+
+You are not alone in this, and a husband who does not pray is not beyond Allah's mercy. Would you like me to help you plan the conversation?
+""",
+  go=['/huda/guide?id=huda-prayer'],
+  review='Pastoral advice with Qur\'an references only; a scholar should check the framing.')
+
+E('restaurant-serves-alcohol',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)|ruling on|what is the ruling on|is it haram to)\b.*\b(?:eat|eating|dine|dining|sit|sitting|work|working|go|going)\b.*\b(?:restaurants?|cafes?|bars?|pubs?|places?)\b.*\b(?:alcohol|wine|beer|liquor|bar|serves? (?:alcohol|drinks))\b', r'\b(?:restaurants?|cafes?|pubs?)\b.*\b(?:serves?|sells?|has) (?:alcohol|wine|beer|liquor)\b', r'\b(?:eat|eating|dine|dining) (?:at|in) (?:a )?(?:restaurant|place|bar|pub)\b.*\b(?:alcohol|wine|beer|liquor)\b'],
+  topic='eating at a restaurant that serves alcohol',
+  text="""
+Scholars differ, and most give this guidance.
+
+- Eating halal food in a restaurant that also sells alcohol is allowed by many scholars, when you are not sitting at a table where alcohol is being served or drunk and the place is not mainly a bar. Alcohol itself is forbidden ({QR 5:90}).
+- Many scholars dislike it, or say to avoid it, because of sitting among people who are drinking, and prefer another place when you have the choice.
+- If you must (for work, a family event or travel), choose a table away from the drinks, order only halal or vegetarian food, and do not take part. Leaving when it becomes serious or when you are being pressed is better.
+- Working as a waiter or server who handles alcohol is a different question: the Prophet ﷺ cursed everyone involved in alcohol, and most scholars say do not take that role.
+
+For your own situation, ask a scholar you trust. The Masajid and Halal screen can help you find a halal place near you.
+""",
+  go=['/masajid'],
+  review='Summarises scholarly views; a scholar should check each school and add sources.')
+
+E('new-mom-tired-prayer',
+  m=[r'\b(?:new|first[- ]time|nursing|breastfeeding|postpartum|post partum) (?:mom|mum|mother|mama)\b.*\b(?:pray|prayer|salah|fajr|tired|exhausted)\b', r'\b(?:i have|i just had|i am) (?:a )?(?:newborn|new baby|baby)\b.*\b(?:pray|prayer|salah|fajr|tired|exhausted|cant|can t)\b', r'\bi am (?:a )?(?:new )?(?:mom|mum|mother)\b.*\b(?:too tired|exhausted|no time|cant find time|can t find time)\b.*\b(?:pray|prayer|salah)\b', r'\b(?:newborn|baby)\b.*\b(?:cant|can t|hard to|struggl\w*) (?:pray|to pray|keep up)\b'],
+  topic='praying as a tired new mother',
+  go=['/huda/guide?id=huda-prayer'],
+  text="""
+Being tired with a new baby is real, and Allah does not burden anyone beyond what they can bear ({QR 2:286}). Here is what the religion allows.
+
+- Postnatal bleeding (nifas): while it lasts, up to forty days, you do not pray and you do not have to make those prayers up. Fasting you miss is made up later. When the bleeding stops and you have done ghusl, you pray again.
+- After that, pray as you are able. If you cannot stand because of pain or weakness, pray sitting; if you cannot sit, pray lying on your side (Sahih al-Bukhari 1117). Keep each prayer short and sound.
+- Do not delay a prayer out of the time just because the baby is awake: pray at the start of its time when you can, or at the end of it if the baby needs you first.
+- Wudu can be quick. If you are soiled by the baby, wash what is on your clothes or body and pray; the schools differ on small amounts, so ask a scholar for your case.
+- Combining prayers is for real hardship only. Ask a scholar about it before you rely on it.
+
+Allah loves small deeds that are kept up, and the dua of a mother is answered. Would you like a simple plan that fits around feeds and sleep?
+""",
+  review='Practical rulings; schools differ on details. A scholar should check, especially the nifas and combining points.')
+
+E('mashallah-nonmuslim',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)) (?:i )?(?:say|saying|use|using)\b.*\b(?:mashallah|masha allah|alhamdulillah|inshallah|insha allah|bismillah|subhanallah|salam|assalamu alaikum)\b.*\b(?:non[- ]?muslims?|christians?|jews?|jewish|hindus?|atheists?|colleagues?|coworkers?|friends)\b', r'\b(?:non[- ]?muslims?|christian|christians|jewish)\b.*\b(?:mashallah|masha allah|alhamdulillah|inshallah|insha allah|bismillah)\b'],
+  topic='saying Islamic phrases to non-Muslims',
+  text="""
+Yes, you may say phrases such as mashallah, alhamdulillah, inshallah and bismillah in front of or to non-Muslims. They are praise and remembrance of Allah, and saying them naturally is an easy form of da'wah. Explain what they mean if someone asks.
+
+On greetings, scholars discuss two points:
+- Starting with salam to a non-Muslim: some scholars say it is permitted as a sign of peace, and others say not to begin with the Islamic greeting; many suggest a general greeting such as good morning.
+- Replying: if they greet you, reply in kind (Qur'an 4:86 tells us to answer a greeting with a better one or the same). If they say something unclear, the Prophet ﷺ said to answer wa alaykum.
+
+Be kind and respectful: Allah tells us to be good and fair to those who do not fight us over religion ({QR 60:8}). If you want a ruling for your situation, ask a qualified scholar.
+""",
+  review='Mixed views stated without full sourcing; a scholar should check the greeting guidance.')
+
+E('friend-leaving-islam',
+  m=[r'\b(?:my|a) (?:best )?(?:friend|brother|sister|son|daughter|husband|wife|cousin|mother|father|mom|dad|classmate|colleague|roommate)\b.*\b(?:stopped believing|lost (?:his|her|their) faith|not (?:a )?muslim anymore|no longer (?:a )?muslim|becoming (?:an )?(?:atheist|ex muslim)|ex muslim|apostate)\b', r'\b(?:friend|brother|sister|son|daughter|husband|wife|someone|mother|father|mom|dad|cousin)\b.*\b(?:leaving|left|leave|leaves|quit|quitting|abandon\w*) (?:islam|the deen|the religion|their religion|his religion|her religion|the faith)\b', r'\bwhat (?:do|should|can) i (?:say|do|tell)\b.*\b(?:leaving|left|leave) islam\b', r'\bhow (?:do|can|should) i (?:talk|speak|help|deal)\b.*\b(?:leaving|left|leave|lost (?:his|her|their) faith|atheist|ex muslim)\b'],
+  topic='someone close is leaving Islam',
+  text="""
+That is painful, and it is good that you want to handle it with care. Here is how to approach it.
+
+- Listen first. Ask why, without arguing. Often the reason is hurt, doubt, a bad experience with Muslims, or an unanswered question, and it is easier to help once you know which one.
+- Stay kind and keep the relationship. Allah says there is no compulsion in religion ({QR 2:256}), and He tells us to invite with wisdom and good words ({QR 16:125}). Shouting, shaming or cutting them off pushes people further away.
+- Remember that guidance is in Allah's hands: you convey, but you do not control the heart ({QR 28:56}). That takes some of the weight off you.
+- Say something simple and true, for example: I care about you whatever you decide, I would like to understand, and my door is always open. Offer to look into their hardest question together, and say honestly when you do not know the answer.
+- Make dua for them, and let your own character and prayer show what Islam gives.
+- Do not do this alone: a trusted, calm teacher or imam can help with the real questions, and Hadi can help you find the Qur'an and Sunnah on a specific doubt.
+
+If you want, tell me what they said their doubt is, and I will help you find an honest answer.
+""",
+  review='Pastoral advice with Qur\'an references only; a scholar should check the framing before launch.')
+
 E('why-believe-islam',
   m=[r'^why should i (?:believe|follow|choose|convert|accept)(?: in)?(?: islam)?$|\bwhy should i become (?:a )?muslim\b', r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b', r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b', r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b', r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b', r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b', r'\bconvince me (?:about |of )?islam\b'],
   go=['/new-muslim'],

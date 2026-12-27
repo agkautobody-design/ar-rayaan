@@ -343,6 +343,9 @@ abstract final class HadiTokens {
       r'(?:how (?:do|can|should) (?:i|we|you)|how to|teach me|show me|'
       r'take me|go to|open|where (?:is|can i|do i)|find the)\b');
 
+  static final RegExp _adviceVerb = RegExp(
+      r'\b(?:explain|tell|talk|speak|cope|deal|handle|comfort|console|help)\b');
+
   /// Places that are never opened on their own: support and comfort screens
   /// are the person's choice.
   static const Set<String> _neverAuto = <String>{
@@ -364,6 +367,9 @@ abstract final class HadiTokens {
   }) {
     if (!plain || routes.isEmpty) return null;
     if (!_howTo.hasMatch(question.toLowerCase())) return null;
+    // Explaining, talking about or coping with something is advice, not a
+    // place to go: the person reads the answer first.
+    if (_adviceVerb.hasMatch(question.toLowerCase())) return null;
     final String route = routes.first;
     if (_neverAuto.contains(route) || !isAllowed(route)) return null;
     return route;
