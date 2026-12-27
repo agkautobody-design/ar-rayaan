@@ -182,7 +182,7 @@ void main() {
     test('the reply opens the guides', () async {
       final String a = await ask(
           'How is Islam different from Christianity, Judaism, Hinduism and Buddhism?');
-      expect(a, startsWith('The app has guides for exactly this.'));
+      expect(a, startsWith('Here is how each compares with Islam:'));
       expect(HadiTokens.routesOf(a),
           contains('/huda/guide?id=huda-islam-other-faiths'));
     });
