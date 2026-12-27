@@ -1398,7 +1398,9 @@ class HadiController extends Notifier<HadiState> {
       limits: limits,
       cache: HostedAnswerCache(ref.read(sharedPreferencesProvider)),
       cacheKey: cacheable ? '${madhhab.name}|$norm' : '',
-      mode: isComparativeReligion(q) ? HostedMode.comparative : HostedMode.islam,
+      mode: isComparativeInThread(q, history)
+          ? HostedMode.comparative
+          : HostedMode.islam,
     );
   }
 
@@ -2280,7 +2282,7 @@ class HadiController extends Notifier<HadiState> {
         p is OfflineHadiProvider &&
         ruling == RulingClass.none &&
         !isRulingShaped(q) &&
-        isHostedScope(q) &&
+        isHostedScopeInThread(q, offlineHistory) &&
         !OfflineHadiProvider.asksMedical(q) &&
         ref.read(hostedAiProvider).isAvailable) {
       // The probe inside _hostedFor is the on-device shelf: it may see the
@@ -2392,7 +2394,7 @@ class HadiController extends Notifier<HadiState> {
         clean,
         corpus,
         keepUserScript: OfflineHadiProvider.scriptOf(q) != HadiScript.latin,
-        comparative: isComparativeReligion(q),
+        comparative: isComparativeInThread(q, offlineHistory),
       );
       clean = v.text;
       sources = v.sourceIds;

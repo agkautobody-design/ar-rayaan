@@ -213,6 +213,34 @@ const bool kHostedSmallModelFirst = true;
 bool isHostedScope(String question) =>
     isComparativeReligion(question) || _islamicScope.hasMatch(question);
 
+/// Like [isHostedScope], but a follow-up with no faith word of its own
+/// ("why are their beliefs different?") counts when the person's last few
+/// messages were about the subject. Only what the person typed is read.
+bool isHostedScopeInThread(String question, List<HadiMessage> history) {
+  if (isHostedScope(question)) return true;
+  int seen = 0;
+  for (int i = history.length - 1; i >= 0 && seen < 3; i--) {
+    if (history[i].fromHadi) continue;
+    seen++;
+    if (isHostedScope(history[i].text)) return true;
+  }
+  return false;
+}
+
+/// True when the thread so far is about other faiths, so a bare follow-up
+/// runs under the comparative rules.
+bool isComparativeInThread(String question, List<HadiMessage> history) {
+  if (isComparativeReligion(question)) return true;
+  if (_islamicScope.hasMatch(question)) return false;
+  int seen = 0;
+  for (int i = history.length - 1; i >= 0 && seen < 3; i--) {
+    if (history[i].fromHadi) continue;
+    seen++;
+    if (isComparativeReligion(history[i].text)) return true;
+  }
+  return false;
+}
+
 final RegExp _islamicScope = RegExp(
       r'\b(?:allah|islam\w*|muslims?|quran\w*|qur.an|surah|ayah|ayat|verse|'
       r'hadiths?|sunnah|sunan|prophets?|rasul|messenger|muhammad|sahaba|'
