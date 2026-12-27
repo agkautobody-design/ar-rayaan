@@ -4,6 +4,19 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'friend-leaving-islam',
+    patterns: <String>[
+      r'\b(?:my|a) (?:best )?(?:friend|brother|sister|son|daughter|husband|wife|cousin|mother|father|mom|dad|classmate|colleague|roommate)\b.*\b(?:stopped believing|lost (?:his|her|their) faith|not (?:a )?muslim anymore|no longer (?:a )?muslim|becoming (?:an )?(?:atheist|ex muslim)|ex muslim|apostate)\b',
+      r'\b(?:friend|brother|sister|son|daughter|husband|wife|someone|mother|father|mom|dad|cousin)\b.*\b(?:leaving|left|leave|leaves|quit|quitting|abandon\w*) (?:islam|the deen|the religion|their religion|his religion|her religion|the faith)\b',
+      r'\bwhat (?:do|should|can) i (?:say|do|tell)\b.*\b(?:leaving|left|leave) islam\b',
+      r'\bhow (?:do|can|should) i (?:talk|speak|help|deal)\b.*\b(?:leaving|left|leave|lost (?:his|her|their) faith|atheist|ex muslim)\b',
+    ],
+    answer: 'That is painful, and it is good that you want to handle it with care. Here is how to approach it.\n\n- Listen first. Ask why, without arguing. Often the reason is hurt, doubt, a bad experience with Muslims, or an unanswered question, and it is easier to help once you know which one.\n- Stay kind and keep the relationship. Allah says there is no compulsion in religion (Qur\'an 2:256), and He tells us to invite with wisdom and good words (Qur\'an 16:125). Shouting, shaming or cutting them off pushes people further away.\n- Remember that guidance is in Allah\'s hands: you convey, but you do not control the heart (Qur\'an 28:56). That takes some of the weight off you.\n- Say something simple and true, for example: I care about you whatever you decide, I would like to understand, and my door is always open. Offer to look into their hardest question together, and say honestly when you do not know the answer.\n- Make dua for them, and let your own character and prayer show what Islam gives.\n- Do not do this alone: a trusted, calm teacher or imam can help with the real questions, and Hadi can help you find the Qur\'an and Sunnah on a specific doubt.\n\nIf you want, tell me what they said their doubt is, and I will help you find an honest answer.\n\nSource: Qur\'an 2:256, 16:125, 28:56.',
+    topic: 'someone close is leaving Islam',
+    beforeGate: true,
+    reviewNote: 'Pastoral advice with Qur\'an references only; a scholar should check the framing before launch.',
+  ),
+  CoreEntry(
     id: 'why-believe-islam',
     patterns: <String>[
       r'^why should i (?:believe|follow|choose|convert|accept)(?: in)?(?: islam)?$|\bwhy should i become (?:a )?muslim\b',

@@ -8,6 +8,7 @@ void main() {
   swordTests();
   whyTests();
   faithTests();
+  run5Tests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -112,5 +113,27 @@ void faithTests() {
         .ask('can i pray inside a church if i am travelling', const []);
     expect(OfflineHadiProvider.isDecline(a), isFalse);
     expect(a, contains('Scholars differ'));
+  });
+}
+
+void run5Tests() {
+  test('a friend leaving Islam gets advice, not a lone hadith', () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('my best friend is leaving islam what should i say', const []);
+    expect(OfflineHadiProvider.isDecline(a), isFalse);
+    expect(a, contains('Qur\'an 2:256'));
+    expect(a, contains('Listen first'));
+  });
+
+  test('explaining death or coping is advice, not a screen to open', () {
+    const String g = '/huda/guide?id=huda-children-deen';
+    expect(
+        HadiTokens.autoOpenFor('how do i explain death to my 4 year old',
+            <String>[g], plain: true),
+        isNull);
+    expect(
+        HadiTokens.autoOpenFor('how do i teach my kids to pray', <String>[g],
+            plain: true),
+        g);
   });
 }
