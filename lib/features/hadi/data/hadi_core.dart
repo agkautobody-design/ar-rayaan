@@ -89,6 +89,10 @@ abstract final class HadiCore {
     'hadees': 'hadith', 'hadeeth': 'hadith', 'hadis': 'hadith',
     'hadit': 'hadith', 'hadiths': 'hadith', 'ahadith': 'hadith',
     'ahadeeth': 'hadith',
+    // Everyday typos that break a pattern on a common word.
+    'wat': 'what', 'wut': 'what', 'wats': 'whats', 'wht': 'what',
+    'bathrom': 'bathroom', 'bathrrom': 'bathroom', 'batroom': 'bathroom',
+    'bathrm': 'bathroom', 'toliet': 'toilet', 'tolet': 'toilet',
     'zakah': 'zakat', 'zakaat': 'zakat', 'zakat': 'zakat', 'zakāt': 'zakat',
     'ramadhan': 'ramadan', 'ramazan': 'ramadan', 'ramzan': 'ramadan',
     'iddat': 'iddah', 'idda': 'iddah', 'iddah': 'iddah',

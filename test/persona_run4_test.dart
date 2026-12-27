@@ -3,6 +3,7 @@ import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  typoTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -50,5 +51,13 @@ void main() {
   test('a bereaved person is not sent to the child-death answer', () async {
     final String a = await ask('my mom passed away yesterday');
     expect(a, isNot(contains('Children cope best')));
+  });
+}
+
+void typoTests() {
+  test('common typos still reach the bathroom du\u2019a', () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('wat is the dua for entering the bathrom', const []);
+    expect(a, contains('Allahumma inni'));
   });
 }
