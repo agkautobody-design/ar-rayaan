@@ -1125,6 +1125,8 @@ abstract final class HadiRouting {
     'huda-islam-hinduism':
         'Hinduism: Encyclopaedia Britannica describes belief in brahman as '
         'ultimate reality, rebirth (samsara), karma and liberation (moksha). '
+        'What Islam shares: a call to be truthful, to do right and to '
+        'remember that actions have consequences. '
         'Islam differs on God, who is One and distinct from His creation '
         '(Qur’an 112:1-4), and on the afterlife: one life, then resurrection, '
         'not rebirth (Qur’an 23:100).',
@@ -1171,10 +1173,8 @@ abstract final class HadiRouting {
 
   static String faithCompareReply(List<String> guides) {
     final StringBuffer b = StringBuffer(
-      'The app has guides for exactly this. Each sets out what that faith '
-      'teaches in its own terms (from Encyclopaedia Britannica), what it '
-      'shares with Islam, and where Islam differs, in the Qur’an’s words. '
-      'In short:\n\n',
+      'Here is how each compares with Islam: what it shares, and where '
+      'Islam differs, in the Qur’an’s words.\n\n',
     );
     for (final String g in guides) {
       b.write('${_faithLine[g]}\n\n');
@@ -1200,7 +1200,7 @@ abstract final class HadiRouting {
   }
 
   static bool isFaithCompareReply(String answer) =>
-      answer.startsWith('The app has guides for exactly this.');
+      answer.startsWith('Here is how each compares with Islam:');
 
   // ── Sensitive questions the shelf cannot answer ──────────────────────
 
