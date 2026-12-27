@@ -6,7 +6,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
     id: 'why-believe-islam',
     patterns: <String>[
-      r'\bwhy should i (?:believe in|follow|choose|become|convert to|accept) (?:islam|a muslim|muslim)\b',
+      r'^why should i (?:believe|follow|choose|convert|accept)(?: in)?(?: islam)?$|\bwhy should i become (?:a )?muslim\b',
       r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b',
       r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b',
       r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b',
@@ -81,7 +81,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
       r'\b(?:overslept|oversleep|slept through) fajr\b',
       r'\bmissed fajr\b.{0,20}\b(?:what|can|should|make up)\b',
     ],
-    answer: 'This is one of the most common struggles, and the fix is usually practical.\n\n- If you wake after sunrise, pray Fajr as soon as you wake; scholars agree a prayer missed through sleep is made up when you remember or wake. Do not carry guilt about it, but do not let it become a habit.\n- Sleep earlier. Most missed Fajrs are decided the night before: phone away from the bed an hour before sleep, and Isha prayed, then bed.\n- Two alarms, one across the room, so you have to stand up. Put the prayer mat and a glass of water where you will step.\n- Ask someone to call you, or share a Fajr streak with a friend.\n- Make a short du\'a as you fall asleep to wake for it, and pray Witr before bed if you may not wake in the night.\n\nAllah has set the prayers at their times (Qur\'an 4:103) and loves the small steady deed more than the large one that is dropped. Start with one week of waking on time, not a lifetime.\n\nSource: Qur\'an 4:103.',
+    answer: 'This is one of the most common struggles, and the fix is usually practical.\n\n- If you wake after sunrise, pray Fajr as soon as you wake; scholars agree a prayer missed through sleep is made up when you remember or wake. Do not carry guilt about it, but do not let it become a habit.\n- Sleep earlier. Most missed Fajrs are decided the night before: phone away from the bed an hour before sleep, and Isha prayed, then bed.\n- Two alarms, one across the room, so you have to stand up. Put the prayer mat and a glass of water where you will step.\n- Ask someone to call you, or tell a friend you are aiming for Fajr every day.\n- Make a short du\'a as you fall asleep to wake for it, and pray Witr before bed if you may not wake in the night.\n\nAllah has set the prayers at their times (Qur\'an 4:103) and loves the small steady deed more than the large one that is dropped. Start with one week of waking on time, not a lifetime.\n\nSource: Qur\'an 4:103.',
     topic: 'waking for fajr',
     beforeGate: true,
     reviewNote: 'Practical tips; the ruling on making up a missed prayer is the general view and needs a scholar.',

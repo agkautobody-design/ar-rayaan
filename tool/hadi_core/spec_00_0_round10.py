@@ -5,7 +5,7 @@
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
 E('why-believe-islam',
-  m=[r'\bwhy should i (?:believe in|follow|choose|become|convert to|accept) (?:islam|a muslim|muslim)\b', r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b', r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b', r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b', r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b', r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b', r'\bconvince me (?:about |of )?islam\b'],
+  m=[r'^why should i (?:believe|follow|choose|convert|accept)(?: in)?(?: islam)?$|\bwhy should i become (?:a )?muslim\b', r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b', r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b', r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b', r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b', r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b', r'\bconvince me (?:about |of )?islam\b'],
   go=['/new-muslim'],
   topic='why believe in Islam',
   text="""
@@ -137,7 +137,7 @@ This is one of the most common struggles, and the fix is usually practical.
 - If you wake after sunrise, pray Fajr as soon as you wake; scholars agree a prayer missed through sleep is made up when you remember or wake. Do not carry guilt about it, but do not let it become a habit.
 - Sleep earlier. Most missed Fajrs are decided the night before: phone away from the bed an hour before sleep, and Isha prayed, then bed.
 - Two alarms, one across the room, so you have to stand up. Put the prayer mat and a glass of water where you will step.
-- Ask someone to call you, or share a Fajr streak with a friend.
+- Ask someone to call you, or tell a friend you are aiming for Fajr every day.
 - Make a short du'a as you fall asleep to wake for it, and pray Witr before bed if you may not wake in the night.
 
 Allah has set the prayers at their times ({QR 4:103}) and loves the small steady deed more than the large one that is dropped. Start with one week of waking on time, not a lifetime.
