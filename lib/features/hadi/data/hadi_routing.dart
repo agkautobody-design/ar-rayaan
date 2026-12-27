@@ -1042,6 +1042,8 @@ abstract final class HadiRouting {
       RegExp(r'\b(?:hindu\w*|brahman|karma|reincarnation|vedas?)\b');
   static final RegExp _faithBuddhist =
       RegExp(r'\b(?:buddhis\w*|buddha|nirvana|four\s+noble\s+truths)\b');
+  static final RegExp _faithSpecific = RegExp(
+      r'\b(?:same\s+(?:god|allah)|friday|saturday|sunday|sabbath)\b');
   static final RegExp _faithSikh =
       RegExp(r'\b(?:sikh\w*|guru\s+nanak|waheguru|gurdwara)\b');
   static final RegExp _faithJain = RegExp(r'\b(?:jain\w*|ahimsa)\b');
@@ -1078,6 +1080,9 @@ abstract final class HadiRouting {
     if (n.split(' ').length > 50 || _faithLaw.hasMatch(n)) {
       return const <String>[];
     }
+    // "Do we all worship the same God?" and "why Friday, Saturday, Sunday?"
+    // are specific questions with their own answers, not a comparison.
+    if (_faithSpecific.hasMatch(n)) return const <String>[];
     final List<String> named = <String>[
       if (_faithChristian.hasMatch(n)) 'huda-islam-christianity',
       if (_faithJewish.hasMatch(n)) 'huda-islam-judaism',

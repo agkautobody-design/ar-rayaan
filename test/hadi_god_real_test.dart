@@ -6,6 +6,7 @@ void main() {
   ramadanGames();
   sittingPrayer();
   otherFaiths();
+  sameGodAndFriday();
   test('a doubter asking if God is real is answered, not declined', () async {
     for (final String q in <String>[
       'is god real',
@@ -53,5 +54,19 @@ void otherFaiths() {
     expect(a, contains('[GO:/new-muslim]'));
     expect(a, isNot(contains('not a proof')));
     expect(a, isNot(contains('[GO:/huda/guide?id=faith-')));
+  });
+}
+
+void sameGodAndFriday() {
+  test('the same-God and Friday questions get their own answers', () async {
+    const OfflineHadiProvider h = OfflineHadiProvider();
+    final String a = await h.ask(
+        'Why do Muslims have Friday news Saturday and Christians Sunday dont we all believe in the same god',
+        const []);
+    expect(a, contains('Qur\'an 62:9'));
+    expect(a, isNot(startsWith('The app has guides')));
+    final String b = await h.ask('dont we all believe in the same god', const []);
+    expect(b, contains('Qur\'an 29:46'));
+    expect(b, contains('one true religion'));
   });
 }
