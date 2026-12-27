@@ -21,4 +21,11 @@ void main() {
     expect(isHostedScopeInThread(q, const <HadiMessage>[]), isFalse);
     expect(isComparativeInThread(q, const <HadiMessage>[]), isFalse);
   });
+
+  test('everyday questions run under the general rules', () {
+    expect(hostedModeFor('how do I get a stain out of a shirt?', const <HadiMessage>[]), HostedMode.general);
+    expect(hostedModeFor('what is zakat?', const <HadiMessage>[]), HostedMode.islam);
+    expect(hostedModeFor('what does Adonai mean?', const <HadiMessage>[]), HostedMode.comparative);
+    expect(hostedModeFor(q, thread), HostedMode.comparative);
+  });
 }

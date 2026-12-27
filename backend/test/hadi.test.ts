@@ -72,6 +72,20 @@ describe('Hadi live-AI route', () => {
     assert.match(sent.system, /Never say who will go to heaven or hell/);
   });
 
+  it('runs an everyday question under the general rules, with the safety lines kept', async () => {
+    const s = await signUp(ctx);
+    const r = await call(ctx, 'POST', '/v1/hadi/ask', {
+      token: s.token,
+      body: { question: 'How do I get a stain out of a white shirt?', mode: 'general' },
+    });
+    assert.equal(r.status, 200);
+    const sent = answerCall(model);
+    assert.match(sent.system, /help with everyday life/);
+    assert.match(sent.system, /never issue a fatwa/);
+    assert.match(sent.system, /Never write a Qur’an verse or a hadith yourself/);
+    assert.match(sent.system, /crisis line/);
+  });
+
   it('defaults to the Islamic grounding rules, and refuses an unknown mode', async () => {
     const s = await signUp(ctx);
     const r = await call(ctx, 'POST', '/v1/hadi/ask', {

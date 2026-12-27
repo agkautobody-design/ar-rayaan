@@ -43,10 +43,21 @@ const SYSTEM_STUDENT =
   'not suitable for a child. Copy each sentence EXACTLY as written. Reply with JSON only, in ' +
   'this form: {"unsupported":["sentence"]}. If there is none, reply {"unsupported":[]}. Do not explain.';
 
-export type VerifyMode = 'islam' | 'comparative' | 'student';
+const SYSTEM_GENERAL =
+  `${VERIFIER_MARK} You are shown EVIDENCE (passages from a checked Islamic library, possibly ` +
+  'none) and the user’s question and an ANSWER to an everyday question written for a Muslim ' +
+  'app. List every sentence of the ANSWER that (a) says what Islam teaches, rules, or quotes the ' +
+  'Qur’an or a hadith, without the EVIDENCE supporting it, or (b) gives a specific name, date, ' +
+  'number, price, dose, law or statistic that you are not confident is correct, or (c) is ' +
+  'medical, legal or financial advice for the person’s own case rather than general ' +
+  'information, or (d) encourages anything forbidden in Islam or anything unsafe. Copy each ' +
+  'sentence EXACTLY as written. Reply with JSON only, in this form: ' +
+  '{"unsupported":["sentence"]}. If there is none, reply {"unsupported":[]}. Do not explain.';
+
+export type VerifyMode = 'islam' | 'comparative' | 'student' | 'general';
 
 export function verifierSystem(mode: VerifyMode): string {
-  return mode === 'comparative' ? SYSTEM_COMPARATIVE : mode === 'student' ? SYSTEM_STUDENT : SYSTEM_ISLAM;
+  return mode === 'comparative' ? SYSTEM_COMPARATIVE : mode === 'student' ? SYSTEM_STUDENT : mode === 'general' ? SYSTEM_GENERAL : SYSTEM_ISLAM;
 }
 
 /** The sentences the checker named, or null when its reply was not usable. */

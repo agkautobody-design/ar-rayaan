@@ -1386,6 +1386,7 @@ class HadiController extends Notifier<HadiState> {
     // A very short message may be a follow-up that depends on the thread:
     // never cached.
     final bool cacheable = norm.split(' ').length >= 3;
+    final bool everyday = hostedModeFor(q, history) == HostedMode.general;
     HostedMemory memory = const HostedMemory();
     try {
       if (_mayUseKnows()) memory = HostedMemory.from(ref.read(userKnowsProvider));
@@ -1397,10 +1398,10 @@ class HadiController extends Notifier<HadiState> {
       package: pkg,
       limits: limits,
       cache: HostedAnswerCache(ref.read(sharedPreferencesProvider)),
-      cacheKey: cacheable ? '${madhhab.name}|$norm' : '',
-      mode: isComparativeInThread(q, history)
-          ? HostedMode.comparative
-          : HostedMode.islam,
+      // An everyday answer (weather, prices, what is on today) goes stale, and
+      // a bare follow-up depends on the thread: neither is saved.
+      cacheKey: cacheable && !everyday ? '${madhhab.name}|$norm' : '',
+      mode: hostedModeFor(q, history),
     );
   }
 
@@ -2282,7 +2283,6 @@ class HadiController extends Notifier<HadiState> {
         p is OfflineHadiProvider &&
         ruling == RulingClass.none &&
         !isRulingShaped(q) &&
-        isHostedScopeInThread(q, offlineHistory) &&
         !OfflineHadiProvider.asksMedical(q) &&
         ref.read(hostedAiProvider).isAvailable) {
       // The probe inside _hostedFor is the on-device shelf: it may see the
