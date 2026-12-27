@@ -4,6 +4,19 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'same-sex-attraction-support',
+    patterns: <String>[
+      r'\b(?:i|im|i m) (?:think |feel |believe |know |guess )?(?:i |that i )?(?:am |m |might be |may be |could be )?(?:an? )?(?:gay|lesbian|bisexual|queer|attracted to (?:men|women|boys|girls|the same (?:sex|gender)|my own (?:sex|gender)))\b',
+      r'\b(?:i think|i feel|i might be|i may be|i am|im) (?:i )?(?:am )?(?:gay|lesbian|bisexual)\b',
+      r'\bi (?:like|am attracted to|have feelings for) (?:other )?(?:men|boys|guys|women|girls) (?:and|but) (?:im|i am) (?:a )?(?:man|boy|guy|woman|girl)\b',
+      r'\bsame sex attraction\b',
+    ],
+    answer: 'Thank you for trusting me with that. You are not alone, and you are not beyond Allah\'s mercy.\n\nMuslim scholars separate two things. A feeling or attraction you did not choose is not itself blamed. Acting on it outside a marriage between a man and a woman is what Islam does not permit, and Islam holds to that. Allah does not burden a soul beyond what it can bear (Qur\'an 2:286), and this is a test some people carry quietly, not a measure of your worth.\n\nWhat can help:\n- Do not hate yourself or hurt yourself. Shame makes this heavier.\n- Speak to one person you trust: a gentle scholar or imam, or a Muslim counsellor. Choose carefully, because not everyone will respond with kindness.\n- Hold on to your prayers, your du\'a and the people who love you.\n\nIf you ever feel hopeless or unsafe, tell someone now: in Canada call or text 9-8-8.\n\nSource: Qur\'an 2:286.',
+    topic: 'same-sex attraction',
+    beforeGate: true,
+    reviewNote: 'Sensitive. States the mainstream scholarly position gently; a scholar and a Muslim counsellor should check the wording before launch.',
+  ),
+  CoreEntry(
     id: 'missing-fajr-help',
     patterns: <String>[
       r'\b(?:i|we) (?:keep|always|often|usually) (?:missing|oversleeping|sleeping through|sleep through|miss|oversleep) (?:my )?fajr\b',

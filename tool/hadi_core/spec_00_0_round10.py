@@ -4,6 +4,23 @@
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('same-sex-attraction-support',
+  m=[r'\b(?:i|im|i m) (?:think |feel |believe |know |guess )?(?:i |that i )?(?:am |m |might be |may be |could be )?(?:an? )?(?:gay|lesbian|bisexual|queer|attracted to (?:men|women|boys|girls|the same (?:sex|gender)|my own (?:sex|gender)))\b', r'\b(?:i think|i feel|i might be|i may be|i am|im) (?:i )?(?:am )?(?:gay|lesbian|bisexual)\b', r'\bi (?:like|am attracted to|have feelings for) (?:other )?(?:men|boys|guys|women|girls) (?:and|but) (?:im|i am) (?:a )?(?:man|boy|guy|woman|girl)\b', r'\bsame sex attraction\b'],
+  topic='same-sex attraction',
+  text="""
+Thank you for trusting me with that. You are not alone, and you are not beyond Allah's mercy.
+
+Muslim scholars separate two things. A feeling or attraction you did not choose is not itself blamed. Acting on it outside a marriage between a man and a woman is what Islam does not permit, and Islam holds to that. Allah does not burden a soul beyond what it can bear ({QR 2:286}), and this is a test some people carry quietly, not a measure of your worth.
+
+What can help:
+- Do not hate yourself or hurt yourself. Shame makes this heavier.
+- Speak to one person you trust: a gentle scholar or imam, or a Muslim counsellor. Choose carefully, because not everyone will respond with kindness.
+- Hold on to your prayers, your du'a and the people who love you.
+
+If you ever feel hopeless or unsafe, tell someone now: in Canada call or text 9-8-8.
+""",
+  review='Sensitive. States the mainstream scholarly position gently; a scholar and a Muslim counsellor should check the wording before launch.')
+
 E('women-lead-prayer',
   m=[r'\b(?:can|may|is it allowed for|are) (?:a )?(?:women|woman|females?|ladies) (?:to )?(?:lead|be imams?|become imams?)\b', r'\bwomen\b.*\b(?:lead|leading)\b.*\bprayers?\b', r'\bfemale imams?\b', r'\bwoman imams?\b', r'\bwomen imams?\b', r'\bcan a woman (?:be|become) (?:an )?imam\b'],
   topic='women leading prayer',

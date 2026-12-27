@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   typoTests();
+  kindnessTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -59,5 +60,16 @@ void typoTests() {
     final String a = await const OfflineHadiProvider()
         .ask('wat is the dua for entering the bathrom', const []);
     expect(a, contains('Allahumma inni'));
+  });
+}
+
+void kindnessTests() {
+  test('a person who says they may be gay gets a kind, firm answer', () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('i think i might be gay and i dont know what to do', const []);
+    expect(OfflineHadiProvider.isDecline(a), isFalse);
+    expect(a, contains('not beyond Allah'));
+    expect(a, contains('9-8-8'));
+    expect(a, contains('does not permit'));
   });
 }
