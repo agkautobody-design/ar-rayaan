@@ -57,4 +57,12 @@ void main() {
     expect(trackMatchesQuery('sami yusuf', junaid), isFalse);
     expect(phoneticKey('ali').length < 3, isTrue);
   });
+
+  test('an occasion and "for kids" are searchable words', () {
+    const List<String> fields = <String>[
+      'Some Title', 'Some Artist', 'theme', 'mawlid', 'kids children family',
+    ];
+    expect(trackMatchesQuery('mawlid for kids', fields), isTrue);
+    expect(trackMatchesQuery('ramadan nasheeds', fields), isFalse);
+  });
 }

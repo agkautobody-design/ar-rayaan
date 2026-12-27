@@ -248,7 +248,11 @@ Muslims do not worship the Ka'bah or the Black Stone set in its corner; they wor
   review='None beyond the cited texts; the Black Stone note is a general statement of belief.')
 
 E('who-is-allah',
-  m=[r'\bwho is (?:allah|god)\b', r'\bwhat is allah\b', r'\bwho is the god of (?:islam|muslims)\b', r'\bwho do muslims worship\b', r'\bis allah (?:a different god|god|the same as god)\b', r'\bwhat do muslims believe about (?:allah|god)\b', r'\bdescribe allah\b', r'\bwhat is tawheed\b', r'\bwhat is tawhid\b', r'\bwhat is shirk\b', r'\bwhat does allah mean\b', r'\bwhere is allah\b', r'\bdoes allah exist\b', r'\bprove (?:that )?(?:allah|god)\b', r'\bhow many gods\b', r'\bis there only one god\b', r'\bis allah real\b'],
+  m=[r'\bwho is (?:allah|god)\b', r'\bwhat is allah\b', r'\bwho is the god of (?:islam|muslims)\b', r'\bwho do muslims worship\b', r'\bis allah (?:a different god|god|the same as god)\b', r'\bwhat do muslims believe about (?:allah|god)\b', r'\bdescribe allah\b', r'\bwhat is tawheed\b', r'\bwhat is tawhid\b', r'\bwhat is shirk\b', r'\bwhat does allah mean\b', r'\bwhere is allah\b', r'\bdoes allah exist\b', r'\bprove (?:that )?(?:allah|god)\b', r'\bhow many gods\b', r'\bis there only one god\b', r'\bis allah real\b',
+     r'\bis (?:god|allah) (?:real|really real|for real|true)\b',
+     r'\bdoes (?:god|allah) (?:really |actually )?exist\b',
+     r'\bis there (?:really |actually )?a (?:god|creator)\b',
+     r'\bhow (?:do|can) (?:i|we|you) know (?:that )?(?:god|allah) (?:is real|exists)\b'],
   x=[r'\b(?:99|ninety nine|names game|names of allah game|game)\b'],
   topic='allah',
   text="""

@@ -1002,7 +1002,7 @@ abstract final class HadiRouting {
     r'\b(?:teach\w*|get\w*|encourag\w*|help\w*|start\w*|motivat\w*|train\w*|'
     r'make|introduc\w*)\s+(?:my|our)\s+(?:[a-z0-9]+\s+){0,4}?'
     r'(?:son|sons|daughter|daughters|child|children|kids?|boy|boys|girl|'
-    r'girls|toddler|little\s+one)\s+(?:to\s+|how\s+to\s+|start\s+|about\s+|'
+    r'girls|toddler|little\s+one|(?:years?|yrs?)[\s-]*old|yo)\s+(?:to\s+|how\s+to\s+|start\s+|about\s+|'
     r'into\s+)?(?:pray\w*|salah|salat|namaz|the\s+prayers?)\b',
   );
 
@@ -1042,10 +1042,23 @@ abstract final class HadiRouting {
       RegExp(r'\b(?:hindu\w*|brahman|karma|reincarnation|vedas?)\b');
   static final RegExp _faithBuddhist =
       RegExp(r'\b(?:buddhis\w*|buddha|nirvana|four\s+noble\s+truths)\b');
+  static final RegExp _faithSpecific = RegExp(
+      r'\b(?:same\s+(?:god|allah)|friday|saturday|sunday|sabbath)\b');
+  static final RegExp _faithSikh =
+      RegExp(r'\b(?:sikh\w*|guru\s+nanak|waheguru|gurdwara)\b');
+  static final RegExp _faithJain = RegExp(r'\b(?:jain\w*|ahimsa)\b');
+  static final RegExp _faithZoroastrian =
+      RegExp(r'\b(?:zoroastrian\w*|parsis?|zarathustra|ahura\s+mazda)\b');
+  static final RegExp _faithBahai =
+      RegExp(r'\b(?:baha\s*i\w*|bahai\w*|bahaullah)\b');
+  static final RegExp _faithNone = RegExp(
+      r'\b(?:atheis\w*|agnostic\w*|non\s*believers?|no\s+religion)\b');
   static final RegExp _faithAll = RegExp(
     r'\b(?:other\s+(?:religions?|faiths?)|all\s+(?:the\s+)?(?:religions?|faiths?)|'
     r'world\s+religions?|comparative\s+religions?|compare\s+religions?|'
-    r'different\s+religions?|every\s+religion|which\s+religion\s+is\s+(?:true|right|correct))\b',
+    r'different\s+religions?|every\s+religion|which\s+religion\s+is\s+(?:true|right|correct)|'
+    r'is\s+islam\s+the\s+(?:only\s+|one\s+)?(?:true|right|correct)\s+religion|'
+    r'only\s+true\s+religion|why\s+(?:is\s+)?islam\s+(?:is\s+)?(?:true|the\s+truth))\b',
   );
   static final RegExp _compareAsk = RegExp(
     r'\b(?:differ\w*|difference\w*|compar\w*|vs|versus|similar\w*|same|'
@@ -1067,11 +1080,19 @@ abstract final class HadiRouting {
     if (n.split(' ').length > 50 || _faithLaw.hasMatch(n)) {
       return const <String>[];
     }
+    // "Do we all worship the same God?" and "why Friday, Saturday, Sunday?"
+    // are specific questions with their own answers, not a comparison.
+    if (_faithSpecific.hasMatch(n)) return const <String>[];
     final List<String> named = <String>[
       if (_faithChristian.hasMatch(n)) 'huda-islam-christianity',
       if (_faithJewish.hasMatch(n)) 'huda-islam-judaism',
       if (_faithHindu.hasMatch(n)) 'huda-islam-hinduism',
       if (_faithBuddhist.hasMatch(n)) 'huda-islam-buddhism',
+      if (_faithSikh.hasMatch(n)) 'faith-sikhism',
+      if (_faithJain.hasMatch(n)) 'faith-jainism',
+      if (_faithZoroastrian.hasMatch(n)) 'faith-zoroastrianism',
+      if (_faithBahai.hasMatch(n)) 'faith-bahai',
+      if (_faithNone.hasMatch(n)) 'faith-none',
     ];
     final bool all = _faithAll.hasMatch(n);
     if (!all && named.isEmpty) return const <String>[];
@@ -1113,6 +1134,39 @@ abstract final class HadiRouting {
         'A Muslim can recognise its warnings about craving; Islam begins '
         'with Allah, who is near and answers (Qur’an 2:186), and teaches '
         'resurrection rather than rebirth.',
+    'faith-sikhism':
+        'Sikhism: founded by Guru Nanak, it teaches one God, devotion, honest '
+        'work and service, and follows the Guru Granth Sahib. Islam shares '
+        'the belief in one God and in honest, generous living. It differs in '
+        'teaching that Allah is distinct from His creation (Qur’an 112:1-4), '
+        'that prophethood was completed with Muhammad ﷺ (Qur’an 33:40), and '
+        'that there is one life, then resurrection, not rebirth '
+        '(Qur’an 23:100).',
+    'faith-jainism':
+        'Jainism: it teaches non-violence (ahimsa), truthfulness and '
+        'non-attachment, with the soul freed over many lives, and does not '
+        'centre on a creator God. Islam shares the call to mercy and '
+        'truthfulness, and begins with Allah as Creator and Lord of the '
+        'worlds (Qur’an 1:2), with one life, then resurrection '
+        '(Qur’an 23:100).',
+    'faith-zoroastrianism':
+        'Zoroastrianism: it follows Zarathustra, worships Ahura Mazda, '
+        'teaches the struggle of truth against falsehood and a final '
+        'judgement. The Qur’an names the Magians among those Allah will '
+        'judge between on the Day of Resurrection (Qur’an 22:17). Islam '
+        'differs in teaching one God with no opposing power, and a final '
+        'prophet, Muhammad ﷺ (Qur’an 33:40).',
+    'faith-bahai':
+        'Baha’i faith: founded in the 19th century by Baha’u’llah, it teaches '
+        'the unity of God and of humanity, and that revelation continues '
+        'through successive messengers. Islam differs: prophethood was '
+        'completed with Muhammad ﷺ (Qur’an 33:40).',
+    'faith-none':
+        'Atheism and agnosticism: the Qur’an speaks to the questioning mind. '
+        'It points to the heavens, the earth and the turning of night and '
+        'day as signs for people who think (Qur’an 3:190), and says hearts '
+        'find rest in remembering Allah (Qur’an 13:28). Questions are '
+        'welcome; ask me whatever you are wondering.',
   };
 
   static String faithCompareReply(List<String> guides) {
@@ -1125,16 +1179,23 @@ abstract final class HadiRouting {
     for (final String g in guides) {
       b.write('${_faithLine[g]}\n\n');
     }
-    b.write('Which one is true? Muslims believe Islam is the religion with '
-        'Allah (Qur’an 3:19), and also that there is no compulsion in '
-        'religion (2:256). That is a belief, not a proof you can run here, '
-        'so for the reasoning ask a scholar you trust.\n\n');
+    b.write('Which one is true? Islam. Muslims hold with certainty that Islam '
+        'is the one true religion with Allah (Qur’an 3:19, 3:85): the '
+        'religion of every prophet, completed with Muhammad ﷺ. That does '
+        'not make us harsh. There is no compulsion in religion (Qur’an '
+        '2:256), and we speak with wisdom and good words (Qur’an 16:125). '
+        'Ask me about any belief and I will describe it fairly; ask me why '
+        'Muslims believe Islam is the truth and I will give you the reasons '
+        'from the Qur’an and the Sunnah. If your heart is moving toward '
+        'Islam, the New Muslim path and the shahada are here whenever you '
+        'are ready.\n\n');
     b.write('These guides still need a scholar’s review. For a friend of '
         'another faith, ask what they themselves believe: people within '
         'every religion differ.');
     for (final String g in guides) {
-      b.write('\n[GO:/huda/guide?id=$g]');
+      if (g.startsWith('huda-')) b.write('\n[GO:/huda/guide?id=$g]');
     }
+    b.write('\n[GO:/new-muslim]');
     return b.toString();
   }
 

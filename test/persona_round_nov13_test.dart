@@ -144,6 +144,13 @@ void main() {
       expect(a, isNot(contains('17:31')));
       expect(HadiRouting.asksTeachChildPrayer('how do I get my kids to pray fajr'),
           isTrue);
+      expect(
+          HadiRouting.asksTeachChildPrayer(
+              'how do i teach my 3 year old to pray'),
+          isTrue);
+      expect(
+          HadiRouting.asksTeachChildPrayer('teach my 5-year-old to pray'),
+          isTrue);
     });
   });
 

@@ -1090,6 +1090,20 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'Per-school timing of the prostrations is standard fiqh teaching, not text-checked here.',
   ),
   CoreEntry(
+    id: 'prayer-when-unable-to-stand',
+    patterns: <String>[
+      r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to|struggle to|trouble) (?:stand|sit|kneel|bend|prostrate|do sujood|do sujud|get down|go down)\b',
+      r'\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to) (?:stand|kneel|bend|prostrate|get down)\b.*\b(?:pray|prayer|salah|salat|namaz)\b',
+      r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:sitting|seated|on a chair|in a chair|lying down|on my side|in bed|wheelchair)\b',
+      r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:when|while|if) (?:i am |im |you are )?(?:sick|ill|unwell|injured|old|elderly|disabled)\b',
+      r'\b(?:knees?|back pain|bad back|arthritis)\b.*\b(?:pray|prayer|salah|salat|namaz)\b',
+    ],
+    answer: 'Allah does not ask more of you than you can do (Qur\'an 2:286, Qur\'an 64:16). Prayer is never dropped for illness or age; it is made to fit what you can do.\n\nThe Prophet ﷺ told Imran ibn Husayn, who was ill, to pray standing, if he could not then sitting, and if he could not then on his side (Sahih al-Bukhari 1117).\n\nWhat that usually looks like:\n- Stand for as much of the prayer as you can. If standing is too hard, pray sitting, on the floor or on a chair.\n- Bow and prostrate as far as you are able. If you cannot reach the floor, bow forward a little for ruku\' and a little lower for sujud. The sujud should be lower than the ruku\'.\n- If you can only manage part of it, do that part. If sitting is not possible, pray lying on your side or back, and signal with your head.\n- Keep facing the qibla as best you can, and do not delay the prayer past its time.\n\nDetails such as chairs, how to sit, and joining the congregation are explained a little differently by the schools, so ask your imam or a scholar about your own situation. The Huda prayer guide shows the normal steps to adapt from.\n\nSource: Qur\'an 2:286, 64:16; Sahih al-Bukhari 1117.\n[GO:/huda/guide?id=huda-prayer]',
+    topic: 'prayer when ill',
+    beforeGate: true,
+    reviewNote: 'Practical posture advice is general; the schools differ on chairs and details. Flagged for scholar review.',
+  ),
+  CoreEntry(
     id: 'prayer-pray-howto',
     patterns: <String>[
       r'\bhow (?:to|do (?:i|we|you)|can i|should i) (?:pray|perform (?:the )?prayers?|do (?:the )?prayers?|offer (?:the )?prayers?|make (?:the )?prayers?)\b$',
@@ -2338,6 +2352,18 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'Superstition: hadith on diviners cited; Adhkar route assumed in whitelist.',
   ),
   CoreEntry(
+    id: 'games-in-ramadan',
+    patterns: <String>[
+      r'\b(?:can|may|am i allowed to|is it (?:ok|okay|allowed|haram|halal) to) (?:i |we |you )?(?:play|playing)\b.*\bramadan\b',
+      r'\bramadan\b.*\b(?:play|playing)\b.*\b(?:games?|ludo|chess|football|soccer)\b',
+      r'\b(?:games?|gaming)\b.*\b(?:during|in) (?:ramadan|fasting)\b',
+    ],
+    answer: 'Playing is not forbidden in Ramadan, and fasting does not stop you from playing. What the fast asks of you is more than leaving food and drink: the Prophet ﷺ said that whoever does not give up false speech and acting on it, Allah has no need of him giving up his food and drink (Sahih al-Bukhari 1903). So keep your games clean: no lying, no rudeness, no cheating, and nothing played for money.\n\nA few things that help in Ramadan:\n- Do not let games take the place of your prayers, or of the Qur\'an time you set for yourself.\n- If you are fasting, go easy on running games in the heat so you are not worn out, and stop if you feel faint.\n- Children who are practising the fast are not expected to do all of it: ask a parent or teacher what is right for your age.\n- The Ar-Rayaan games (the quiz, the 99 Names) are made to be played any time, including in Ramadan.\n\nFor the rulings on particular games, ask me about that game. The fast is explained in Qur\'an 2:183.\n\nSource: Sahih al-Bukhari 1903; Qur\'an 2:183.\n[GO:/games]',
+    topic: 'ramadan games',
+    beforeGate: true,
+    reviewNote: 'General Ramadan etiquette; not a ruling on any particular game.',
+  ),
+  CoreEntry(
     id: 'games-ruling',
     patterns: <String>[
       r'\b(?:chess|ludo|backgammon|nardshir|nardashir|dice|dominoes?|playing cards?|card games?|poker|board games?|video games?|gaming|gamers?|playstation|xbox|pubg|fortnite|minecraft|roblox|esports|e sports|monopoly|carrom)\b.*\b(?:haram|halal|allowed|permissible|permitted|forbidden|ruling|sin|sinful|islamic|islam|muslims?|makruh)\b',
@@ -2980,6 +3006,32 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'None beyond the cited texts; the Black Stone note is a general statement of belief.',
   ),
   CoreEntry(
+    id: 'why-friday-jumuah',
+    patterns: <String>[
+      r'\bwhy\b.*\b(?:friday|jumu\w*)\b.*\b(?:saturday|sunday|sabbath)\b',
+      r'\bwhy\b.*\b(?:saturday|sunday|sabbath)\b.*\b(?:friday|jumu\w*)\b',
+      r'\bwhy (?:do|is|are|does)\b.*\bfriday\b.*\b(?:special|holy|prayer|day of worship|congregation)\b',
+      r'\b(?:friday|jumu\w*) (?:vs|versus|and|or) (?:saturday|sunday)\b',
+    ],
+    answer: 'Friday (Jumu\'ah) is the day Muslims gather for the congregational prayer. Allah commands believers to hasten to the remembrance of Allah when the call to prayer is made on Friday (Qur\'an 62:9). The Prophet ﷺ called it the best day on which the sun rises (Sahih Muslim 854).\n\nJews keep Saturday, the Sabbath, and most Christians gather on Sunday, each following the day their own tradition set apart. For Muslims Friday is a day of gathering, not a day of rest: after the prayer people go back to their work and seek Allah\'s bounty (Qur\'an 62:10). Muslims believe Allah gave this final community its own day, as part of the complete way of Islam, the one true religion with Allah (Qur\'an 3:19).\n\nDifferent days of worship do not mean Muslims worship a different Creator: it is the same One God, and Islam teaches how He wants to be worshipped. Ask me whether we all worship the same God and I will explain.\n\nSource: Qur\'an 62:9, 62:10, 3:19; Sahih Muslim 854.',
+    topic: 'friday',
+    beforeGate: true,
+    reviewNote: 'Qur\'an refs and Muslim 854 are checked; comparison with Saturday and Sunday is general. Flagged for scholar review.',
+  ),
+  CoreEntry(
+    id: 'same-god-abrahamic',
+    patterns: <String>[
+      r'\b(?:same|one) (?:god|allah)\b.*\b(?:christians?|jews?|jewish|muslims?|everyone|all of us|we all)\b',
+      r'\b(?:christians?|jews?|muslims?|we all|do we all|everyone)\b.*\b(?:worship|believe in|pray to) the same (?:god|allah)\b',
+      r'\bdont we all believe in the same (?:god|allah)\b',
+      r'\bis (?:the )?(?:christian|jewish) god the same as (?:allah|the muslim god)\b',
+    ],
+    answer: 'Muslims believe there is only one God, the Creator of everything, and that Jews, Christians and Muslims are all pointed to Him. "Allah" is simply the Arabic word for God, and Arabic-speaking Christians and Jews use it too. The Qur\'an tells Muslims to say to the People of the Book that our God and your God is one (Qur\'an 29:46), and invites them to a common word: that we worship none but Allah (Qur\'an 3:64).\n\nBut who God is matters, and here Islam is clear and does not step back. Islam teaches pure tawhid: Allah is One, does not beget and was not begotten (Qur\'an 112:1-4), and Jesus was a messenger of Allah, not His son (Qur\'an 4:171). Muslims believe earlier messages came from Allah, and that Islam, completed with Muhammad ﷺ, is the one true religion with Allah (Qur\'an 3:19, 3:85). So Muslims worship the same Creator, and invite everyone to know Him as He describes Himself, with no compulsion (Qur\'an 2:256).\n\nAsk me what Christians or Jews believe and I will set it out fairly, and show where Islam differs.\n\nSource: Qur\'an 29:46, 3:64, 112:1-4, 4:171, 3:19, 3:85, 2:256.\n[GO:/new-muslim]',
+    topic: 'same god',
+    beforeGate: true,
+    reviewNote: 'Standard Muslim position, Qur\'an refs only. Flagged for scholar review.',
+  ),
+  CoreEntry(
     id: 'who-is-allah',
     patterns: <String>[
       r'\bwho is (?:allah|god)\b',
@@ -2999,6 +3051,10 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
       r'\bhow many gods\b',
       r'\bis there only one god\b',
       r'\bis allah real\b',
+      r'\bis (?:god|allah) (?:real|really real|for real|true)\b',
+      r'\bdoes (?:god|allah) (?:really |actually )?exist\b',
+      r'\bis there (?:really |actually )?a (?:god|creator)\b',
+      r'\bhow (?:do|can) (?:i|we|you) know (?:that )?(?:god|allah) (?:is real|exists)\b',
     ],
     avoid: <String>[
       r'\b(?:99|ninety nine|names game|names of allah game|game)\b',
