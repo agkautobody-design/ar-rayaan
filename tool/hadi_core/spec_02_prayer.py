@@ -305,6 +305,29 @@ If you are unsure how many rak'ahs you prayed, the Prophet ﷺ said to put the d
 """,
   review='Per-school timing of the prostrations is standard fiqh teaching, not text-checked here.')
 
+E('prayer-when-unable-to-stand',
+  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to|struggle to|trouble) (?:stand|sit|kneel|bend|prostrate|do sujood|do sujud|get down|go down)\b',
+     r'\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to) (?:stand|kneel|bend|prostrate|get down)\b.*\b(?:pray|prayer|salah|salat|namaz)\b',
+     r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:sitting|seated|on a chair|in a chair|lying down|on my side|in bed|wheelchair)\b',
+     r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:when|while|if) (?:i am |im |you are )?(?:sick|ill|unwell|injured|old|elderly|disabled)\b',
+     r'\b(?:knees?|back pain|bad back|arthritis)\b.*\b(?:pray|prayer|salah|salat|namaz)\b'],
+  topic='prayer when ill',
+  text="""
+Allah does not ask more of you than you can do ({QR 2:286}, {QR 64:16}). Prayer is never dropped for illness or age; it is made to fit what you can do.
+
+The Prophet told Imran ibn Husayn, who was ill, to pray standing, if he could not then sitting, and if he could not then on his side ({H bukhari:1117})..
+
+What that usually looks like:
+- Stand for as much of the prayer as you can. If standing is too hard, pray sitting, on the floor or on a chair.
+- Bow and prostrate as far as you are able. If you cannot reach the floor, bow forward a little for ruku' and a little lower for sujud. The sujud should be lower than the ruku'.
+- If you can only manage part of it, do that part. If sitting is not possible, pray lying on your side or back, and signal with your head.
+- Keep facing the qibla as best you can, and do not delay the prayer past its time.
+
+Details such as chairs, how to sit, and joining the congregation are explained a little differently by the schools, so ask your imam or a scholar about your own situation. The Huda prayer guide shows the normal steps to adapt from.
+""",
+  go=['/huda/guide?id=huda-prayer'],
+  review='Practical posture advice is general; the schools differ on chairs and details. Flagged for scholar review.')
+
 E('prayer-pray-howto',
   m=[r'\bhow (?:to|do (?:i|we|you)|can i|should i) (?:pray|perform (?:the )?prayers?|do (?:the )?prayers?|offer (?:the )?prayers?|make (?:the )?prayers?)\b$',
      r'\bhow (?:to|do (?:i|we|you)|can i|should i) pray (?:salah|prayer|properly|correctly|step by step)?$',

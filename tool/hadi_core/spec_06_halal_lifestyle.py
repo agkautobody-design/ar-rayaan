@@ -261,6 +261,25 @@ The evil eye is also real, and the cure is the Qur'anic protections and du'a, no
   go=['/adhkar'],
   review='Superstition: hadith on diviners cited; Adhkar route assumed in whitelist.')
 
+E('games-in-ramadan',
+  m=[r'\b(?:can|may|am i allowed to|is it (?:ok|okay|allowed|haram|halal) to) (?:i |we |you )?(?:play|playing)\b.*\bramadan\b',
+     r'\bramadan\b.*\b(?:play|playing)\b.*\b(?:games?|ludo|chess|football|soccer)\b',
+     r'\b(?:games?|gaming)\b.*\b(?:during|in) (?:ramadan|fasting)\b'],
+  topic='ramadan games',
+  text="""
+Playing is not forbidden in Ramadan, and fasting does not stop you from playing. What the fast asks of you is more than leaving food and drink: the Prophet said that whoever does not give up false speech and acting on it, Allah has no need of him giving up his food and drink ({H bukhari:1903}). So keep your games clean: no lying, no rudeness, no cheating, and nothing played for money.
+
+A few things that help in Ramadan:
+- Do not let games take the place of your prayers, or of the Qur'an time you set for yourself.
+- If you are fasting, go easy on running games in the heat so you are not worn out, and stop if you feel faint.
+- Children who are practising the fast are not expected to do all of it: ask a parent or teacher what is right for your age.
+- The Ar-Rayaan games (the quiz, the 99 Names) are made to be played any time, including in Ramadan.
+
+For the rulings on particular games, ask me about that game. The fast is explained in {QR 2:183}.
+""",
+  go=['/games'],
+  review='General Ramadan etiquette; not a ruling on any particular game.')
+
 E('games-ruling',
   m=[r'\b(?:chess|ludo|backgammon|nardshir|nardashir|dice|dominoes?|playing cards?|card games?|poker|board games?|video games?|gaming|gamers?|playstation|xbox|pubg|fortnite|minecraft|roblox|esports|e sports|monopoly|carrom)\b.*\b(?:haram|halal|allowed|permissible|permitted|forbidden|ruling|sin|sinful|islamic|islam|muslims?|makruh)\b',
      r'\b(?:haram|halal|allowed|permissible|permitted|forbidden|ruling|sin|sinful|makruh)\b.*\b(?:chess|ludo|backgammon|dice|dominoes?|playing cards?|card games?|poker|board games?|video games?|gaming|playstation|xbox|pubg|fortnite|minecraft|roblox|esports|monopoly|carrom)\b',
