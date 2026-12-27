@@ -3,6 +3,147 @@
 # decline, or a pack blurb). Where scholars differ the text says so, and every entry that needs a
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
+# Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('why-believe-islam',
+  m=[r'^why should i (?:believe|follow|choose|convert|accept)(?: in)?(?: islam)?$|\bwhy should i become (?:a )?muslim\b', r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b', r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b', r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b', r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b', r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b', r'\bconvince me (?:about |of )?islam\b'],
+  go=['/new-muslim'],
+  topic='why believe in Islam',
+  text="""
+Muslims hold with certainty that Islam is the one true religion with Allah ({QR 3:19}), the message every prophet brought, completed with Muhammad ﷺ. Here are the reasons Muslims give, and you are free to weigh them.
+
+- One God, clearly: Islam asks you to worship the One Creator alone, with no partner, no intermediary and no confusion about who He is ({QR 112:1-4}).
+- The Qur'an itself: it was preserved word for word, and Allah promised to protect it ({QR 15:9}). It challenges anyone who doubts it to bring something like it ({QR 2:23}), and it invites you to think: the heavens, the earth and the turning of night and day are signs for people who reason ({QR 3:190}).
+- A complete way of life: worship, family, money, justice and mercy are all addressed, and the faith was completed for people ({QR 5:3}). The Prophet ﷺ was sent as a mercy to all the worlds ({QR 21:107}).
+- Hearts find rest: remembering Allah brings calm ({QR 13:28}).
+- No force: there is no compulsion in religion ({QR 2:256}). Allah invites with wisdom and good words ({QR 16:125}), so ask whatever you doubt.
+
+Read a little of the Qur'an with its meaning, and ask your hardest question: I will answer from the sources. If your heart is moving toward Islam, the New Muslim path and the shahada are here whenever you are ready.
+""",
+  review='Standard reasons Muslims give, with Qur\'an references only; a scholar should check the framing before launch.')
+
+E('pray-in-church',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)|am i allowed to) (?:i )?(?:pray|do salah|make salah|perform salah) (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|temple|chapel|cathedral)\b', r'\bpray(?:ing)? (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|chapel|cathedral)\b', r'\b(?:church|synagogue|chapel)\b.*\b(?:pray|salah|prayer)\b.*\b(?:muslim|islam|allowed|permissible|halal|haram)\b'],
+  topic='praying in a church',
+  text="""
+Scholars differ, and the main views are these.
+
+- Many scholars allow it: prayer is valid in any clean place, and a church or synagogue is a clean enclosed space in most cases. The condition is that the place is clean and you are not praying toward an image or statue.
+- Some scholars dislike it when another place is available, because of the images and the worship of others that happens there, but still say your prayer is valid.
+- While travelling, with no mosque or prayer room nearby, most scholars accept it, since missing the prayer time is worse. A park, a quiet corner or your hotel room is better if you have one.
+
+Face the qibla, keep the place clean, and ask your local scholar if you want a ruling for your school. The Qibla screen in this app shows the direction from where you are.
+""",
+  go=['/qibla'],
+  review='Summarises scholarly views without cited texts; a scholar should check each school.')
+
+E('muslims-hate-jews',
+  m=[r'\bwhy do muslims hate (?:the )?(?:jews|jewish people|christians|christianity|americans|the west|non muslims)\b', r'\b(?:do|does) (?:islam|muslims?) hate (?:the )?(?:jews|jewish people|christians|non muslims|kafirs?|disbelievers)\b', r'\bis islam (?:anti ?semitic|against (?:the )?(?:jews|christians))\b', r'\bwhy (?:are|is) muslims? (?:so )?(?:anti ?semitic|against jews)\b'],
+  topic='islam and hatred',
+  text="""
+No. Islam does not teach hatred of Jews, Christians or anyone for their faith.
+
+The Qur'an honours Musa, Ibrahim and Isa, calls Jews and Christians the People of the Book, and allows sharing their food and marrying their chaste women ({QR 5:5}). It commands justice even toward people we dislike ({QR 5:8}), and says that whoever takes one innocent life is as if he took the lives of all people ({QR 5:32}).
+
+The Qur'an does disagree with some Jewish and Christian beliefs, as every faith disagrees with others on some points, and it criticises specific wrongdoing by specific people. That is not hatred of a people. Political conflicts today are political, not a teaching of the religion, and hating someone for being Jewish has no place in Islam.
+
+Some individuals in every community are prejudiced. Muslims judge them by the Qur'an and the Prophet's character, not the other way round. If you have a particular verse or claim in mind, ask me and I will set out what the sources say.
+""",
+  review='Standard answer; a scholar should check the wording, especially on the political-conflict sentence.')
+
+E('islam-spread-by-sword',
+  m=[r'\bspread (?:by|with|through|using) (?:the )?(?:sword|force|violence|war)\b', r'\b(?:islam|muslims?)\b.*\b(?:forc\w*|compel\w*)\b.*\b(?:convert\w*|conversion|religion|believe)\b', r'\bdid (?:muslims|islam) (?:force|convert (?:people )?by force)\b', r'\bforced conversions?\b', r'\bconvert or die\b', r'\bis islam (?:a )?(?:violent|spread by)\b'],
+  topic='islam and the sword',
+  text="""
+No. The Qur'an sets the rule: there is no compulsion in religion ({QR 2:256}), and people are invited with wisdom and good words ({QR 16:125}). Faith is a matter of the heart, and a belief that is forced is not accepted.
+
+History is more careful than the slogan. Muslim armies did conquer lands, as every empire of the time did, but those were political conquests. People in those lands largely kept their own faiths for centuries: Christian, Jewish and other communities lived in Egypt, Syria, Iraq and Spain under Muslim rule long after the conquests. Some of the largest Muslim populations today, such as Indonesia and Malaysia, were never conquered by a Muslim army; Islam came through traders, teachers and Sufi preachers.
+
+Fighting in the Qur'an is allowed to answer aggression, and even then without going beyond limits ({QR 2:190}).
+
+Rulers in every age, Muslim or not, have sometimes done wrong, and Muslims judge them by the Qur'an and the Prophet's teaching, not the other way round. If you have a particular verse or event in mind, ask me and I will set out what the sources say.
+""",
+  review='Standard apologetic answer with a short historical summary; a scholar and a historian should check the historical claims before launch.')
+
+E('same-sex-attraction-support',
+  m=[r'\b(?:i|im|i m) (?:think |feel |believe |know |guess )?(?:i |that i )?(?:am |m |might be |may be |could be )?(?:an? )?(?:gay|lesbian|bisexual|queer|attracted to (?:men|women|boys|girls|the same (?:sex|gender)|my own (?:sex|gender)))\b', r'\b(?:i think|i feel|i might be|i may be|i am|im) (?:i )?(?:am )?(?:gay|lesbian|bisexual)\b', r'\bi (?:like|am attracted to|have feelings for) (?:other )?(?:men|boys|guys|women|girls) (?:and|but) (?:im|i am) (?:a )?(?:man|boy|guy|woman|girl)\b', r'\bsame sex attraction\b'],
+  topic='same-sex attraction',
+  text="""
+Thank you for trusting me with that. You are not alone, and you are not beyond Allah's mercy.
+
+Muslim scholars separate two things. A feeling or attraction you did not choose is not itself blamed. Acting on it outside a marriage between a man and a woman is what Islam does not permit, and Islam holds to that. Allah does not burden a soul beyond what it can bear ({QR 2:286}), and this is a test some people carry quietly, not a measure of your worth.
+
+What can help:
+- Do not hate yourself or hurt yourself. Shame makes this heavier.
+- Speak to one person you trust: a gentle scholar or imam, or a Muslim counsellor. Choose carefully, because not everyone will respond with kindness.
+- Hold on to your prayers, your du'a and the people who love you.
+
+If you ever feel hopeless or unsafe, tell someone now: in Canada call or text 9-8-8.
+""",
+  review='Sensitive. States the mainstream scholarly position gently; a scholar and a Muslim counsellor should check the wording before launch.')
+
+E('women-lead-prayer',
+  m=[r'\b(?:can|may|is it allowed for|are) (?:a )?(?:women|woman|females?|ladies) (?:to )?(?:lead|be imams?|become imams?)\b', r'\bwomen\b.*\b(?:lead|leading)\b.*\bprayers?\b', r'\bfemale imams?\b', r'\bwoman imams?\b', r'\bwomen imams?\b', r'\bcan a woman (?:be|become) (?:an )?imam\b'],
+  topic='women leading prayer',
+  text="""
+Scholars separate two questions.
+
+Leading men: the great majority of scholars, across the four schools, say a woman does not lead men in the congregational prayer.
+
+Leading women: this is where scholars differ. Some allow a woman to lead other women, standing in the middle of the row and not in front of it; others dislike it or do not allow it. Which view applies to you depends on the school you follow.
+
+Whatever the school, a woman may teach, give talks, and lead her own family in du'a, and her prayer at home is complete. Ask a scholar you trust about your own situation.
+""",
+  review='Positions summarised by school without a cited text; a scholar should check the wording of each school.')
+
+E('shift-work-prayer',
+  m=[r'\b(?:night|late|rotating|graveyard|evening|early) shifts?\b.*\b(?:pray\w*|prayers?|fajr|salah|salat)\b', r'\bshift (?:work|job|worker)\b.*\b(?:pray\w*|prayers?|fajr|salah)\b', r'\b(?:work|job|boss|manager)\b.*\b(?:miss\w*|skip\w*|cant make) (?:fajr|dhuhr|asr|maghrib|isha|my prayers?|prayers?)\b'],
+  topic='prayer and shift work',
+  text="""
+Prayer times follow the sun, not the clock, so night work changes when you are awake, not whether you pray. The Prayer Times page in this app shows today's window for where you are.
+
+- Fajr runs from true dawn to sunrise. If you finish work before sunrise, pray Fajr first, even if you are about to sleep.
+- If a shift runs through a prayer time, pray at work: a few minutes in a quiet corner, clothes clean, facing the qibla. Ask your manager for a short break; most workplaces agree to this.
+- If you truly cannot leave your post, scholars say to do what you can when you can, and real need is taken into account; ask a scholar about your exact job.
+- Do not let tiredness win: two alarms, the mat next to the bed, and a friend to text you.
+
+Allah does not burden a soul beyond its capacity ({QR 2:286}).
+""",
+  review='Practical guidance; the point about a post that cannot be left is general and needs a scholar.')
+
+E('child-death-explain',
+  m=[r'\b(?:how|what) (?:do|should|can|to) (?:i|we)? ?(?:explain|tell|say|talk)\b.*\b(?:death|died|dying|passed away|dead)\b.*\b(?:child|children|kid|kids|toddler|son|daughter|\d+ ?(?:year|yr)s? ?old)\b', r'\b(?:explain|tell|talk)\w*\b.*\b(?:child|children|kid|kids|toddler|\d+ ?(?:year|yr)s? ?old)\b.*\b(?:death|died|dying|passed away|dead)\b', r'\b(?:my|our) (?:child|kid|son|daughter|toddler)\b.*\b(?:asks?|asking|wants to know)\b.*\b(?:death|die|dead|dying)\b', r'\bexplain death to\b'],
+  x=[r'\b(?:my|our) (?:mom|mum|mother|dad|father|wife|husband|brother|sister|friend) (?:just |has |had )?(?:died|passed)\b'],
+  go=['/huda/guide?id=huda-children-deen'],
+  topic='explaining death to children',
+  text="""
+Children cope best with simple, true words, said gently and more than once.
+
+- Say it plainly. For example: Grandma died. Her body stopped working. She cannot feel pain, cold or hunger any more. Avoid saying she went to sleep or that we lost her: these can make a small child afraid of bedtime or of getting lost.
+- Say where she is, in faith: she is with Allah, who is more merciful to her than we can imagine. Every soul tastes death ({QR 3:185}), and we belong to Allah and return to Him ({QR 2:156}).
+- Let them feel and ask. Crying is fine, and the same question again tomorrow is normal.
+- Give them something to do: say Inna lillahi wa inna ilayhi raji'un together, make du'a, look at photos, give sadaqah on her behalf.
+- Keep meals, bedtime and school as steady as you can. A child who seems fine and acts out later is grieving too.
+
+If it goes on for weeks, with nightmares, not eating or fear of being alone, talk to your doctor or a counsellor.
+""",
+  review='Child-readable wording and the du\'a are standard; a scholar and a child counsellor should read it.')
+
+E('missing-fajr-help',
+  m=[r'\b(?:i|we) (?:keep|always|often|usually) (?:missing|oversleeping|sleeping through|sleep through|miss|oversleep) (?:my )?fajr\b', r'\b(?:how|tips) (?:do|can|to|should)?.{0,12}\b(?:wake up|get up|waking up|get up on time)\b.{0,15}\bfajr\b', r'\bcant (?:wake|get) up (?:for|to pray) fajr\b', r'\b(?:overslept|oversleep|slept through) fajr\b', r'\bmissed fajr\b.{0,20}\b(?:what|can|should|make up)\b'],
+  topic='waking for fajr',
+  text="""
+This is one of the most common struggles, and the fix is usually practical.
+
+- If you wake after sunrise, pray Fajr as soon as you wake; scholars agree a prayer missed through sleep is made up when you remember or wake. Do not carry guilt about it, but do not let it become a habit.
+- Sleep earlier. Most missed Fajrs are decided the night before: phone away from the bed an hour before sleep, and Isha prayed, then bed.
+- Two alarms, one across the room, so you have to stand up. Put the prayer mat and a glass of water where you will step.
+- Ask someone to call you, or tell a friend you are aiming for Fajr every day.
+- Make a short du'a as you fall asleep to wake for it, and pray Witr before bed if you may not wake in the night.
+
+Allah has set the prayers at their times ({QR 4:103}) and loves the small steady deed more than the large one that is dropped. Start with one week of waking on time, not a lifetime.
+""",
+  review='Practical tips; the ruling on making up a missed prayer is the general view and needs a scholar.')
+
 E('app-free-cost',
   m=[r'\bis (?:this |the |your )?(?:app|ar rayaan|arrayaan|hadi|everything|it) (?:really |completely |totally |actually |fully |all )?(?:free|paid|free to use|free of charge)\b',
      r'\bhow much (?:does|do|is) (?:the |this )?(?:app|hadi|it|ar rayaan|arrayaan) cost\b', r'\bhow much (?:is|does) (?:it|this) cost\b',

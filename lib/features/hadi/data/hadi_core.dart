@@ -89,6 +89,10 @@ abstract final class HadiCore {
     'hadees': 'hadith', 'hadeeth': 'hadith', 'hadis': 'hadith',
     'hadit': 'hadith', 'hadiths': 'hadith', 'ahadith': 'hadith',
     'ahadeeth': 'hadith',
+    // Everyday typos that break a pattern on a common word.
+    'wat': 'what', 'wut': 'what', 'wats': 'whats', 'wht': 'what',
+    'bathrom': 'bathroom', 'bathrrom': 'bathroom', 'batroom': 'bathroom',
+    'bathrm': 'bathroom', 'toliet': 'toilet', 'tolet': 'toilet',
     'zakah': 'zakat', 'zakaat': 'zakat', 'zakat': 'zakat', 'zakāt': 'zakat',
     'ramadhan': 'ramadan', 'ramazan': 'ramadan', 'ramzan': 'ramadan',
     'iddat': 'iddah', 'idda': 'iddah', 'iddah': 'iddah',
@@ -328,6 +332,9 @@ abstract final class HadiCore {
       if (re.hasMatch(c)) return null;
     }
     final bool pronoun = _pronoun.hasMatch(c);
+    // "why do muslims hate jews": a longer why-question with no pronoun asks
+    // about a new subject, never about the last answer.
+    if (!pronoun && c.startsWith('why ') && words.length >= 4) return null;
     // "what if I have debts", "what about my loan": a short "what if / what
     // about" is a follow-up even when it has a few more words.
     final bool whatIf =

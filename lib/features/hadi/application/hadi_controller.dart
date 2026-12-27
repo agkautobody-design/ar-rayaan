@@ -1012,9 +1012,32 @@ class HadiController extends Notifier<HadiState> {
     return !w.any(speaker.contains);
   }
 
+  /// "I keep missing Fajr, what can I do": a practical question about a
+  /// religious practice, with no feeling word in it. After a heavy-heart
+  /// reply it is a change of subject for the library, never another listening
+  /// turn (and never a reason to show crisis lines).
+  @visibleForTesting
+  static bool isPracticeQuestion(String q) {
+    final String n = q.toLowerCase();
+    final RegExp practice = RegExp(
+      r'\b(?:fajr|dhuhr|zuhr|asr|maghrib|isha|salah|salat|prayer|prayers|pray|'
+      r'wudu|ghusl|fast|fasting|ramadan|zakat|hajj|umrah|quran|hijab|halal|haram)\b',
+    );
+    final RegExp ask = RegExp(
+      r'\b(?:how|what can i do|what should i do|can i|should i|do i have to|'
+      r'do i need|tips|help me|is it)\b',
+    );
+    final RegExp feeling = RegExp(
+      r'\b(?:sad|cry|crying|cried|depressed|depression|hopeless|ashamed|shame|'
+      r'hate myself|worthless|die|dying|suicide|suicidal|kill myself|alone|'
+      r'lonely|grief|grieving|miss (?:her|him|them))\b',
+    );
+    return practice.hasMatch(n) && ask.hasMatch(n) && !feeling.hasMatch(n);
+  }
+
   bool _continuesSupport(String q) {
     if (_lastSupportTopic == null || state.messages.isEmpty) return false;
-    if (isFactQuestion(q)) return false;
+    if (isFactQuestion(q) || isPracticeQuestion(q)) return false;
     final HadiMessage last = state.messages.last;
     if (!last.fromHadi || last.support == null) return false;
     if (DistressSignal.asksToLearn(q)) return false;
@@ -1044,7 +1067,7 @@ class HadiController extends Notifier<HadiState> {
 
   bool _continuesDistress(String q) {
     if (_lastDistressPack == null || state.messages.isEmpty) return false;
-    if (isFactQuestion(q)) return false;
+    if (isFactQuestion(q) || isPracticeQuestion(q)) return false;
     final HadiMessage last = state.messages.last;
     if (!last.fromHadi || last.support == null) return false;
     if (EmotionIntentDetector.detect(q).intent == SupportIntent.askInfo) {
