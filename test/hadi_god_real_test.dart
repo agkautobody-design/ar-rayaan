@@ -1,9 +1,11 @@
+import 'package:ar_rayaan/features/hadi/data/hadi_routing.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   ramadanGames();
   sittingPrayer();
+  otherFaiths();
   test('a doubter asking if God is real is answered, not declined', () async {
     for (final String q in <String>[
       'is god real',
@@ -35,5 +37,21 @@ void sittingPrayer() {
         'how do i pray if i cannot stand because of my knees', const []);
     expect(a, contains('Sahih al-Bukhari 1117'));
     expect(a.toLowerCase(), contains('sitting'));
+  });
+}
+
+void otherFaiths() {
+  test('Hadi knows other faiths and never wavers on Islam', () async {
+    expect(HadiRouting.faithGuidesFor('what do sikhs believe and how is it different from islam'),
+        <String>['faith-sikhism']);
+    expect(HadiRouting.faithGuidesFor('is islam the only true religion'),
+        <String>['huda-islam-other-faiths']);
+    final String a = await const OfflineHadiProvider()
+        .ask('what do sikhs believe and how is it different from islam', const []);
+    expect(a, contains('Sikhism'));
+    expect(a, contains('Which one is true? Islam.'));
+    expect(a, contains('[GO:/new-muslim]'));
+    expect(a, isNot(contains('not a proof')));
+    expect(a, isNot(contains('[GO:/huda/guide?id=faith-')));
   });
 }
