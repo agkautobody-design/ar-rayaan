@@ -1090,6 +1090,20 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'Per-school timing of the prostrations is standard fiqh teaching, not text-checked here.',
   ),
   CoreEntry(
+    id: 'prayer-when-unable-to-stand',
+    patterns: <String>[
+      r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to|struggle to|trouble) (?:stand|sit|kneel|bend|prostrate|do sujood|do sujud|get down|go down)\b',
+      r'\b(?:cannot|can not|cant|unable to|not able to|hard to|difficult to) (?:stand|kneel|bend|prostrate|get down)\b.*\b(?:pray|prayer|salah|salat|namaz)\b',
+      r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:sitting|seated|on a chair|in a chair|lying down|on my side|in bed|wheelchair)\b',
+      r'\b(?:pray|praying|prayer|salah|salat)\b.*\b(?:when|while|if) (?:i am |im |i\'m |you are )?(?:sick|ill|unwell|injured|old|elderly|disabled)\b',
+      r'\b(?:knees?|back pain|bad back|arthritis)\b.*\b(?:pray|prayer|salah|salat|namaz)\b',
+    ],
+    answer: 'Allah does not ask more of you than you can do: "Allah does not charge a soul except [with that within] its capacity" (Qur\'an 2:286), and "Fear Allah as much as you are able" (Qur\'an 64:16). Prayer is never dropped for illness or age; it is made to fit what you can do.\n\nThe Prophet ﷺ taught the order to Imran ibn Husayn, who had piles: pray standing; if you cannot, then sitting; if you cannot, then on your side (Sahih al-Bukhari 1117).\n\nWhat that usually looks like:\n- Stand for as much of the prayer as you can. If standing is too hard, pray sitting, on the floor or on a chair.\n- Bow and prostrate as far as you are able. If you cannot reach the floor, bow forward a little for ruku\' and a little lower for sujud. The sujud should be lower than the ruku\'.\n- If you can only manage part of it, do that part. If sitting is not possible, pray lying on your side or back, and signal with your head.\n- Keep facing the qibla as best you can, and do not delay the prayer past its time.\n\nDetails such as chairs, how to sit, and joining the congregation are explained a little differently by the schools, so ask your imam or a scholar about your own situation. The Huda prayer guide shows the normal steps to adapt from.\n\nSource: Qur\'an 2:286, 64:16; Sahih al-Bukhari 1117.\n[GO:/huda/guide?id=huda-prayer]',
+    topic: 'prayer when ill',
+    beforeGate: true,
+    reviewNote: 'Bukhari 1117 and Qur\'an refs are checked. Practical posture advice is general; the schools differ on chairs and details.',
+  ),
+  CoreEntry(
     id: 'prayer-pray-howto',
     patterns: <String>[
       r'\bhow (?:to|do (?:i|we|you)|can i|should i) (?:pray|perform (?:the )?prayers?|do (?:the )?prayers?|offer (?:the )?prayers?|make (?:the )?prayers?)\b$',
@@ -2338,6 +2352,18 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     reviewNote: 'Superstition: hadith on diviners cited; Adhkar route assumed in whitelist.',
   ),
   CoreEntry(
+    id: 'games-in-ramadan',
+    patterns: <String>[
+      r'\b(?:can|may|am i allowed to|is it (?:ok|okay|allowed|haram|halal) to) (?:i |we |you )?(?:play|playing)\b.*\bramadan\b',
+      r'\bramadan\b.*\b(?:play|playing)\b.*\b(?:games?|ludo|chess|football|soccer)\b',
+      r'\b(?:games?|gaming)\b.*\b(?:during|in) (?:ramadan|fasting)\b',
+    ],
+    answer: 'Playing is not forbidden in Ramadan, and fasting does not stop you from playing. What the fast asks of you is more than leaving food and drink: the Prophet ﷺ said that whoever does not give up false speech and acting on it, Allah has no need of him giving up his food and drink (Sahih al-Bukhari 1903). So keep your games clean: no lying, no rudeness, no cheating, and nothing played for money.\n\nA few things that help in Ramadan:\n- Do not let games take the place of your prayers, or of the Qur\'an time you set for yourself.\n- If you are fasting, go easy on running games in the heat so you are not worn out, and stop if you feel faint.\n- Children who are practising the fast are not expected to do it all: ask a parent or teacher what is right for your age.\n- The Ar-Rayaan games (the quiz, the 99 Names) are made to be played any time, including in Ramadan.\n\nFor the rulings on particular games, ask me about that game.\n\nSource: Sahih al-Bukhari 1903; Qur\'an 2:183.\n[GO:/games]',
+    topic: 'ramadan games',
+    beforeGate: true,
+    reviewNote: 'General Ramadan etiquette; Bukhari 1903 is in the corpus. Not a ruling on any particular game.',
+  ),
+  CoreEntry(
     id: 'games-ruling',
     patterns: <String>[
       r'\b(?:chess|ludo|backgammon|nardshir|nardashir|dice|dominoes?|playing cards?|card games?|poker|board games?|video games?|gaming|gamers?|playstation|xbox|pubg|fortnite|minecraft|roblox|esports|e sports|monopoly|carrom)\b.*\b(?:haram|halal|allowed|permissible|permitted|forbidden|ruling|sin|sinful|islamic|islam|muslims?|makruh)\b',
@@ -2999,6 +3025,10 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
       r'\bhow many gods\b',
       r'\bis there only one god\b',
       r'\bis allah real\b',
+      r'\bis (?:god|allah) (?:real|really real|for real|true)\b',
+      r'\bdoes (?:god|allah) (?:really |actually )?exist\b',
+      r'\bis there (?:really |actually )?a (?:god|creator)\b',
+      r'\bhow (?:do|can) (?:i|we|you) know (?:that )?(?:god|allah) (?:is real|exists)\b',
     ],
     avoid: <String>[
       r'\b(?:99|ninety nine|names game|names of allah game|game)\b',

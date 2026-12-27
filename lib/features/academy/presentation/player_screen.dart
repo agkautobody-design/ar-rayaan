@@ -512,7 +512,16 @@ class _BrowseSectionState extends ConsumerState<_BrowseSection> {
       if (_occasion != null && t.occasion != _occasion) return false;
       if (_vocalsOnly && !t.isVocalsOnly) return false;
       if (q.isEmpty) return true;
-      return trackMatchesQuery(q, <String?>[t.title, t.artist, t.poet, t.theme]);
+      return trackMatchesQuery(q, <String?>[
+        t.title,
+        t.artist,
+        t.poet,
+        t.theme,
+        // "mawlid for kids" / "ramadan nasheeds": the occasion, and kids for
+        // family-friendly tracks, are words people search by.
+        t.occasion,
+        if (t.familyFriendly) 'kids children family',
+      ]);
     }).toList();
     final Map<String, TrackSources> sources =
         ref.watch(playerSourcesProvider).valueOrNull ??

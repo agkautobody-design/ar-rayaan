@@ -1002,7 +1002,7 @@ abstract final class HadiRouting {
     r'\b(?:teach\w*|get\w*|encourag\w*|help\w*|start\w*|motivat\w*|train\w*|'
     r'make|introduc\w*)\s+(?:my|our)\s+(?:[a-z0-9]+\s+){0,4}?'
     r'(?:son|sons|daughter|daughters|child|children|kids?|boy|boys|girl|'
-    r'girls|toddler|little\s+one)\s+(?:to\s+|how\s+to\s+|start\s+|about\s+|'
+    r'girls|toddler|little\s+one|(?:years?|yrs?)[\s-]*old|yo)\s+(?:to\s+|how\s+to\s+|start\s+|about\s+|'
     r'into\s+)?(?:pray\w*|salah|salat|namaz|the\s+prayers?)\b',
   );
 
