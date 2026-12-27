@@ -4,6 +4,34 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'why-believe-islam',
+    patterns: <String>[
+      r'\bwhy should i (?:believe in|follow|choose|become|convert to|accept) (?:islam|a muslim|muslim)\b',
+      r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b',
+      r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b',
+      r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b',
+      r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b',
+      r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b',
+      r'\bconvince me (?:about |of )?islam\b',
+    ],
+    answer: 'Muslims hold with certainty that Islam is the one true religion with Allah (Qur\'an 3:19), the message every prophet brought, completed with Muhammad ﷺ. Here are the reasons Muslims give, and you are free to weigh them.\n\n- One God, clearly: Islam asks you to worship the One Creator alone, with no partner, no intermediary and no confusion about who He is (Qur\'an 112:1-4).\n- The Qur\'an itself: it was preserved word for word, and Allah promised to protect it (Qur\'an 15:9). It challenges anyone who doubts it to bring something like it (Qur\'an 2:23), and it invites you to think: the heavens, the earth and the turning of night and day are signs for people who reason (Qur\'an 3:190).\n- A complete way of life: worship, family, money, justice and mercy are all addressed, and the faith was completed for people (Qur\'an 5:3). The Prophet ﷺ was sent as a mercy to all the worlds (Qur\'an 21:107).\n- Hearts find rest: remembering Allah brings calm (Qur\'an 13:28).\n- No force: there is no compulsion in religion (Qur\'an 2:256). Allah invites with wisdom and good words (Qur\'an 16:125), so ask whatever you doubt.\n\nRead a little of the Qur\'an with its meaning, and ask your hardest question: I will answer from the sources. If your heart is moving toward Islam, the New Muslim path and the shahada are here whenever you are ready.\n\nSource: Qur\'an 3:19, 112:1-4, 15:9, 2:23, 3:190, 5:3, 21:107, 13:28, 2:256, 16:125.\n[GO:/new-muslim]',
+    topic: 'why believe in Islam',
+    beforeGate: true,
+    reviewNote: 'Standard reasons Muslims give, with Qur\'an references only; a scholar should check the framing before launch.',
+  ),
+  CoreEntry(
+    id: 'pray-in-church',
+    patterns: <String>[
+      r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)|am i allowed to) (?:i )?(?:pray|do salah|make salah|perform salah) (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|temple|chapel|cathedral)\b',
+      r'\bpray(?:ing)? (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|chapel|cathedral)\b',
+      r'\b(?:church|synagogue|chapel)\b.*\b(?:pray|salah|prayer)\b.*\b(?:muslim|islam|allowed|permissible|halal|haram)\b',
+    ],
+    answer: 'Scholars differ, and the main views are these.\n\n- Many scholars allow it: prayer is valid in any clean place, and a church or synagogue is a clean enclosed space in most cases. The condition is that the place is clean and you are not praying toward an image or statue.\n- Some scholars dislike it when another place is available, because of the images and the worship of others that happens there, but still say your prayer is valid.\n- While travelling, with no mosque or prayer room nearby, most scholars accept it, since missing the prayer time is worse. A park, a quiet corner or your hotel room is better if you have one.\n\nFace the qibla, keep the place clean, and ask your local scholar if you want a ruling for your school. The Qibla screen in this app shows the direction from where you are.\n[GO:/qibla]',
+    topic: 'praying in a church',
+    beforeGate: true,
+    reviewNote: 'Summarises scholarly views without cited texts; a scholar should check each school.',
+  ),
+  CoreEntry(
     id: 'muslims-hate-jews',
     patterns: <String>[
       r'\bwhy do muslims hate (?:the )?(?:jews|jewish people|christians|christianity|americans|the west|non muslims)\b',

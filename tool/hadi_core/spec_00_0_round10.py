@@ -4,6 +4,38 @@
 # scholar carries a review note (it is picked up by tool/scholar_review/build_register.py).
 
 # Persona run 4 (27 Dec 2026): questions the pane testers asked and Hadi answered with a neighbouring answer or "not on my shelf".
+E('why-believe-islam',
+  m=[r'\bwhy should i (?:believe in|follow|choose|become|convert to|accept) (?:islam|a muslim|muslim)\b', r'\bwhy (?:is|do you say|do muslims say|would you say) islam (?:is )?(?:the )?(?:true|truth|right|correct|the one true)\b', r'\b(?:prove|show me|convince me|how (?:do|can) (?:i|we|you) know) (?:that )?islam (?:is )?(?:true|the truth|right)\b', r'\bwhy do muslims (?:believe|think|say) (?:that )?islam is (?:the )?(?:true|truth|right|only)\b', r'\breasons? (?:to|for) (?:becom\w+|being|accept\w+) (?:a )?muslim\b', r'\bwhy (?:is )?islam\b.*\b(?:better|best|the answer)\b', r'\bconvince me (?:about |of )?islam\b'],
+  go=['/new-muslim'],
+  topic='why believe in Islam',
+  text="""
+Muslims hold with certainty that Islam is the one true religion with Allah ({QR 3:19}), the message every prophet brought, completed with Muhammad ﷺ. Here are the reasons Muslims give, and you are free to weigh them.
+
+- One God, clearly: Islam asks you to worship the One Creator alone, with no partner, no intermediary and no confusion about who He is ({QR 112:1-4}).
+- The Qur'an itself: it was preserved word for word, and Allah promised to protect it ({QR 15:9}). It challenges anyone who doubts it to bring something like it ({QR 2:23}), and it invites you to think: the heavens, the earth and the turning of night and day are signs for people who reason ({QR 3:190}).
+- A complete way of life: worship, family, money, justice and mercy are all addressed, and the faith was completed for people ({QR 5:3}). The Prophet ﷺ was sent as a mercy to all the worlds ({QR 21:107}).
+- Hearts find rest: remembering Allah brings calm ({QR 13:28}).
+- No force: there is no compulsion in religion ({QR 2:256}). Allah invites with wisdom and good words ({QR 16:125}), so ask whatever you doubt.
+
+Read a little of the Qur'an with its meaning, and ask your hardest question: I will answer from the sources. If your heart is moving toward Islam, the New Muslim path and the shahada are here whenever you are ready.
+""",
+  review='Standard reasons Muslims give, with Qur\'an references only; a scholar should check the framing before launch.')
+
+E('pray-in-church',
+  m=[r'\b(?:can|may|is it (?:ok|okay|allowed|permissible|halal|haram) (?:to|for me to)|am i allowed to) (?:i )?(?:pray|do salah|make salah|perform salah) (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|temple|chapel|cathedral)\b', r'\bpray(?:ing)? (?:\w+ ){0,3}(?:in|inside|at) (?:a |the )?(?:church|synagogue|chapel|cathedral)\b', r'\b(?:church|synagogue|chapel)\b.*\b(?:pray|salah|prayer)\b.*\b(?:muslim|islam|allowed|permissible|halal|haram)\b'],
+  topic='praying in a church',
+  text="""
+Scholars differ, and the main views are these.
+
+- Many scholars allow it: prayer is valid in any clean place, and a church or synagogue is a clean enclosed space in most cases. The condition is that the place is clean and you are not praying toward an image or statue.
+- Some scholars dislike it when another place is available, because of the images and the worship of others that happens there, but still say your prayer is valid.
+- While travelling, with no mosque or prayer room nearby, most scholars accept it, since missing the prayer time is worse. A park, a quiet corner or your hotel room is better if you have one.
+
+Face the qibla, keep the place clean, and ask your local scholar if you want a ruling for your school. The Qibla screen in this app shows the direction from where you are.
+""",
+  go=['/qibla'],
+  review='Summarises scholarly views without cited texts; a scholar should check each school.')
+
 E('muslims-hate-jews',
   m=[r'\bwhy do muslims hate (?:the )?(?:jews|jewish people|christians|christianity|americans|the west|non muslims)\b', r'\b(?:do|does) (?:islam|muslims?) hate (?:the )?(?:jews|jewish people|christians|non muslims|kafirs?|disbelievers)\b', r'\bis islam (?:anti ?semitic|against (?:the )?(?:jews|christians))\b', r'\bwhy (?:are|is) muslims? (?:so )?(?:anti ?semitic|against jews)\b'],
   topic='islam and hatred',

@@ -7,6 +7,7 @@ void main() {
   kindnessTests();
   swordTests();
   whyTests();
+  faithTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -94,5 +95,22 @@ void whyTests() {
     final String a = await p.ask('why do muslims hate jews', const []);
     expect(a, contains('does not teach hatred'));
     expect(a, isNot(contains('Witr')));
+  });
+}
+
+void faithTests() {
+  test('why believe in Islam gets reasons, not the definition', () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('why should i believe in islam', const []);
+    expect(a, contains('one true religion'));
+    expect(a, contains('Qur\'an 15:9'));
+    expect(a, isNot(contains('Islam means submission')));
+  });
+
+  test('praying in a church gets the scholars\u2019 views', () async {
+    final String a = await const OfflineHadiProvider()
+        .ask('can i pray inside a church if i am travelling', const []);
+    expect(OfflineHadiProvider.isDecline(a), isFalse);
+    expect(a, contains('Scholars differ'));
   });
 }
