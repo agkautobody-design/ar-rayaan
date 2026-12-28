@@ -259,21 +259,6 @@ If you are being insulted, controlled or harmed, that is not something to just e
 """,
   review='General family-conduct guidance with one Qur\'an reference; no ruling is claimed. A scholar or counsellor should check.')
 
-E('pray-with-shoes',
-  m=[r'\b(?:pray|praying|prayer|salah|salat|namaz)\b.*\b(?:shoes?|sandals?|slippers?|footwear|socks?)\b', r'\b(?:shoes?|sandals?|slippers?|footwear)\b.*\b(?:pray|praying|prayer|salah|salat|namaz)\b'],
-  topic='praying in shoes',
-  text="""
-Praying in shoes is allowed if they are clean. It is reported that the Prophet prayed in his sandals, and that he told people to check them for dirt before entering the mosque.
-
-- The condition is that the shoes are free from filth. If you stepped on something unclean, wipe or wash it first.
-- Many scholars say it is permitted but not required, and that taking them off is fine. Many Muslims today pray on carpets, so in a mosque or at home it is usual to take shoes off out of cleanliness and courtesy.
-- In a place where there is no clean spot, such as outdoors or on a trip, praying in clean shoes is fine.
-- Follow the practice of the mosque you are in. Never walk on a prayer carpet in shoes.
-
-For details in your school, ask a scholar you trust.
-""",
-  review='Standard ruling stated in general terms with no hadith numbers; a scholar should check.')
-
 E('oath-on-quran',
   m=[r'\b(?:swear|swearing|oath|vow|promise)\b.*\b(?:on|by|upon)\b.*\b(?:the )?(?:quran|koran|holy book)\b', r'\b(?:quran|koran)\b.*\b(?:oath|swear|swearing)\b', r'\bswear (?:by|on) (?:allah|god)\b'],
   topic='swearing an oath on the Qur\'an',
