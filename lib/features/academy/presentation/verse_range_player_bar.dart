@@ -54,6 +54,32 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
   double _speed = 1.0;
   bool _expanded = false;
 
+  /// Minutes until recitation stops by itself; 0 means off.
+  int _sleepMinutes = 0;
+  Timer? _sleepTimer;
+
+  static const List<int> kSleepChoices = <int>[0, 5, 10, 15, 30, 45, 60];
+
+  /// Arms (or clears) the sleep timer. When it fires the recitation stops,
+  /// so a person can fall asleep to it.
+  void _setSleep(int minutes) {
+    _sleepTimer?.cancel();
+    _sleepTimer = null;
+    setState(() => _sleepMinutes = minutes);
+    if (minutes <= 0) return;
+    _sleepTimer = Timer(Duration(minutes: minutes), () {
+      _sleepTimer = null;
+      unawaited(ref.read(recitationPlayerProvider.notifier).stop());
+      if (mounted) setState(() => _sleepMinutes = 0);
+    });
+  }
+
+  @override
+  void dispose() {
+    _sleepTimer?.cancel();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -281,6 +307,56 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
                                 );
                               },
                             ),
+                          ),
+                        ),
+                        _RangeRow(
+                          label: 'Sleep timer',
+                          value: _sleepMinutes == 0
+                              ? 'Off'
+                              : '$_sleepMinutes min',
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              IconButton(
+                                tooltip: 'Shorter sleep timer',
+                                constraints: const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 48,
+                                ),
+                                icon: const Icon(
+                                  Icons.remove_circle_outline,
+                                  color: AppColors.gold,
+                                ),
+                                onPressed: _sleepMinutes == 0
+                                    ? null
+                                    : () => _setSleep(
+                                          kSleepChoices[
+                                              kSleepChoices.indexOf(
+                                                      _sleepMinutes) -
+                                                  1],
+                                        ),
+                              ),
+                              IconButton(
+                                tooltip: 'Longer sleep timer',
+                                constraints: const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 48,
+                                ),
+                                icon: const Icon(
+                                  Icons.add_circle_outline,
+                                  color: AppColors.gold,
+                                ),
+                                onPressed:
+                                    _sleepMinutes == kSleepChoices.last
+                                        ? null
+                                        : () => _setSleep(
+                                              kSleepChoices[
+                                                  kSleepChoices.indexOf(
+                                                          _sleepMinutes) +
+                                                      1],
+                                            ),
+                              ),
+                            ],
                           ),
                         ),
                         _RangeRow(

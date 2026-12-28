@@ -7,6 +7,7 @@ import '../../../app/core/content_loader.dart';
 import '../../../app/core/providers.dart';
 import '../../academy/application/family_service.dart';
 import '../data/bundled_quran_repository.dart';
+import '../domain/khatmah.dart';
 import '../domain/quran_models.dart';
 import '../domain/translation_pack.dart';
 import 'quran_repository.dart';
@@ -75,6 +76,9 @@ class ReadingPositionController extends Notifier<ReadingPosition?> {
 
   /// How many different surahs have been opened (each has a saved place).
   int get surahsOpened => _perSurah.length;
+
+  /// A copy of the saved place in every opened surah, for the khatmah card.
+  Map<int, int> get positions => Map<int, int>.of(_perSurah);
 
   @override
   ReadingPosition? build() {
@@ -182,3 +186,41 @@ class ArabicSizeController extends Notifier<double> {
 
 final NotifierProvider<ArabicSizeController, double> arabicSizeProvider =
     NotifierProvider<ArabicSizeController, double>(ArabicSizeController.new);
+
+/// The person's khatmah plan (read the whole Qur'an once), kept on this device.
+class KhatmahController extends Notifier<KhatmahPlan?> {
+  static const String _key = 'ar.quran.khatmah';
+
+  @override
+  KhatmahPlan? build() {
+    try {
+      final String? raw = ref.watch(sharedPreferencesProvider).getString(_key);
+      if (raw != null) return KhatmahPlan.fromJson(jsonDecode(raw));
+    } catch (_) {
+      // Unreadable plan: start without one.
+    }
+    return null;
+  }
+
+  Future<void> start(int days, {DateTime? now}) async {
+    final KhatmahPlan plan = KhatmahPlan(start: now ?? DateTime.now(), days: days);
+    state = plan;
+    try {
+      await ref
+          .read(sharedPreferencesProvider)
+          .setString(_key, jsonEncode(plan.toJson()));
+    } catch (_) {
+      // In memory only.
+    }
+  }
+
+  Future<void> clear() async {
+    state = null;
+    try {
+      await ref.read(sharedPreferencesProvider).remove(_key);
+    } catch (_) {}
+  }
+}
+
+final NotifierProvider<KhatmahController, KhatmahPlan?> khatmahProvider =
+    NotifierProvider<KhatmahController, KhatmahPlan?>(KhatmahController.new);

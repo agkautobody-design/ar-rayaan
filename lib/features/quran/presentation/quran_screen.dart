@@ -27,6 +27,7 @@ import '../domain/quran_texts.dart';
 import '../domain/quran_models.dart';
 import '../domain/surah_search.dart';
 import '../../../app/theme/widgets/whole_word_text.dart';
+import 'khatmah_card.dart';
 import 'quran_offline_card.dart';
 import '../../../app/theme/widgets/focus_ring.dart';
 import '../../../app/theme/widgets/focus_safe_semantics.dart';
@@ -153,6 +154,10 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                       if (position != null && !searching) ...[
                         _ContinueBanner(position: position, surahs: surahs),
                         const SizedBox(height: 16),
+                      ],
+                      if (!searching) ...[
+                        const KhatmahCard(),
+                        const SizedBox(height: 12),
                       ],
                       // One control, one name: the card is already a button,
                       // so its label is given to it (a Semantics around it
