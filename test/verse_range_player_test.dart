@@ -116,4 +116,48 @@ void main() {
     expect(notifier.state.finished, isTrue);
     expect(notifier.state.playing, isFalse);
   });
+
+  testWidgets('sleep timer shows Off, steps up and down, and stops playback',
+      (tester) async {
+    final audio = _HoldingAudio();
+    final notifier = RecitationPlayerNotifier(
+      audio: audio,
+      sourceResolver: (PlaybackEvent e) async => 'src:${e.ref.ayah}',
+      sleeper: (int ms) async {},
+    );
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await tester.pumpWidget(ProviderScope(
+      overrides: <Override>[
+        recitationPlayerProvider.overrideWith((ref) => notifier),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.dark(),
+        home: const Scaffold(
+            body: VerseRangePlayerBar(surah: 1, ayahCount: 7)),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.tune));
+    await tester.pumpAndSettle();
+    expect(find.text('Sleep timer'), findsOneWidget);
+    expect(find.text('Off'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Longer sleep timer'));
+    await tester.pump();
+    expect(find.text('5 min'), findsOneWidget);
+    await tester.tap(find.byTooltip('Longer sleep timer'));
+    await tester.pump();
+    expect(find.text('10 min'), findsOneWidget);
+    await tester.tap(find.byTooltip('Shorter sleep timer'));
+    await tester.pump();
+    expect(find.text('5 min'), findsOneWidget);
+
+    // Start playing, then let five minutes pass: it must stop by itself.
+    await tester.tap(find.byIcon(Icons.play_circle_filled));
+    await tester.pump();
+    expect(notifier.state.playing, isTrue);
+    await tester.pump(const Duration(minutes: 5, seconds: 1));
+    expect(notifier.state.playing, isFalse);
+    expect(find.text('Off'), findsOneWidget);
+  });
 }
