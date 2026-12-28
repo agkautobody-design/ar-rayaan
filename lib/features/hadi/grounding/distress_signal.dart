@@ -402,6 +402,10 @@ abstract final class DistressSignal {
     r'\b(?:i )?(?:cry|crying|cried|depressed|hopeless|hate myself|worthless|suicid\w*|kill myself|cant cope|cannot cope|breaking down|broken)\b',
   );
 
+  static final RegExp _fearOfDeath = RegExp(
+    r'\b(?:scared|afraid|terrified|frightened|fearful|anxious|worried|fear|fears|fearing)\b (?:of |about )?(?:dying|death|my death|passing away)\b',
+  );
+
   /// The pack that should answer [text], or null when this is not a person
   /// carrying something heavy. `grief_loss` for a death, `shame_despair`
   /// when the words carry shame or despair, otherwise `being_heard`.
@@ -432,6 +436,10 @@ abstract final class DistressSignal {
     // pray", "my friend is leaving Islam") is a question for the library's
     // advice, not a listening turn, unless the person's own pain is named.
     if (_otherPractice.hasMatch(n) && !_ownPain.hasMatch(n)) return null;
+    // Fear of death is a normal human fear with its own checked answer in the
+    // library, not a reason for a listening turn with crisis lines. Any
+    // wish to die is caught by the crisis layer before this runs.
+    if (_fearOfDeath.hasMatch(n) && !_ownPain.hasMatch(n)) return null;
 
     final List<String> tokens = n.split(' ');
     final Set<String> words = tokens.toSet();
