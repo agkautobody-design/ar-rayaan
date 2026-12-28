@@ -243,6 +243,10 @@ void run6Tests() {
     expect(await ask('my teacher says i must stand for the national anthem is that ok'),
         contains('Qur\'an 5:1'));
   });
+  test('fear of dying is not a listening turn', () {
+    expect(DistressSignal.packFor('i am scared of dying'), isNull);
+    expect(DistressSignal.packFor('i am afraid of death'), isNull);
+  });
   test('fear of death gets comfort, not a helpline', () async {
     expect(await ask('i am scared of dying'), contains('Qur\'an 3:185'));
   });
