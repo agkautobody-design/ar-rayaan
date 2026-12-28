@@ -235,4 +235,12 @@ void run6Tests() {
   test('a pet snake', () async {
     expect(await ask('can i keep a pet snake'), contains('venomous'));
   });
+  test('a guard dog', () async {
+    expect(await ask('is it haram to have a dog as a guard dog'),
+        contains('guarding'));
+  });
+  test('the national anthem', () async {
+    expect(await ask('my teacher says i must stand for the national anthem is that ok'),
+        contains('Qur\'an 5:1'));
+  });
 }

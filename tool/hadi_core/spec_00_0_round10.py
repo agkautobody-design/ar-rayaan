@@ -212,6 +212,37 @@ Be kind and respectful: Allah tells us to be good and fair to those who do not f
 """,
   review='Mixed views stated without full sourcing; a scholar should check the greeting guidance.')
 
+E('guard-dog',
+  m=[r'\b(?:guard|watch|security|police|farm|hunting|herding|working|service|guide|sheep)\s*dogs?\b', r'\b(?:keep|keeping|have|having|own|owning|get|getting)\b.*\bdogs?\b.*\b(?:guard|protect\w*|watch|secur\w*|hunt\w*|herd\w*|farm|blind|disab\w*)\b', r'\bdogs?\b.*\b(?:to guard|for guarding|to protect|for protection|for hunting|for herding)\b'],
+  topic='keeping a guard dog',
+  text="""
+Yes, keeping a dog for a real need, such as guarding a home or farm, herding, or hunting, is allowed. It is reported that the Prophet made an exception for dogs kept for these purposes, and that keeping a dog just as a pet is discouraged.
+
+- Many scholars add dogs that help people, such as guide dogs for the blind or working dogs for protection.
+- Keep the dog outside the living area, or away from the places where you pray, because of the hadith that angels of mercy do not enter a house with a dog or a picture. Scholars say the guard-dog exception covers the dog kept for a need.
+- A dog's saliva is treated as impure by many schools, so wash anything it licks, as your school teaches. Schools differ on the details.
+- Feed it and care for it kindly. Cruelty to any animal is forbidden.
+
+For details in your school, ask a scholar you trust.
+""",
+  review='Standard ruling stated in general terms with no hadith numbers; schools differ on details. A scholar should check.')
+
+E('national-anthem',
+  m=[r'\b(?:national )?anthem\b', r'\b(?:stand|standing|salute|saluting|sing|singing|pledge|pledge of allegiance)\b.*\b(?:flag|national anthem|anthem|allegiance)\b', r'\bflag\b.*\b(?:haram|allowed|permissible|shirk|stand|salute|pledge)\b'],
+  topic='standing for a national anthem or flag',
+  text="""
+Scholars differ, and most focus on what is in your heart and what the words say.
+
+- Standing quietly out of courtesy, the way you would stand for an elder, is allowed in the view of many scholars, because it is not worship and no one is being glorified over Allah.
+- The issue is what you say or do. Do not say words that praise or ask for something from anyone but Allah, and do not say words that go against Islam. You can stand without singing.
+- Some scholars say not to stand at all, so that no one thinks you are honouring a symbol. If you decline, do it politely and give a short reason, such as: I stand for Allah in prayer and I show respect in other ways.
+- A pledge that has no sin in it, such as promising to be a loyal and honest citizen, is allowed. Allah tells you to keep a promise that is lawful ({QR 5:1}).
+- At school, work or the army, do not put yourself in hardship. Choose the path that keeps your faith and avoids needless conflict.
+
+For your own situation, ask a scholar you trust.
+""",
+  review='Scholars differ; stated in general terms with one Qur\'an reference. A scholar should check.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
