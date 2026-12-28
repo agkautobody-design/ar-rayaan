@@ -243,4 +243,10 @@ void run6Tests() {
     expect(await ask('my teacher says i must stand for the national anthem is that ok'),
         contains('Qur\'an 5:1'));
   });
+  test('fear of death gets comfort, not a helpline', () async {
+    expect(await ask('i am scared of dying'), contains('Qur\'an 3:185'));
+  });
+  test('ghusl in a pool', () async {
+    expect(await ask('can i do ghusl in a swimming pool'), contains('pool'));
+  });
 }

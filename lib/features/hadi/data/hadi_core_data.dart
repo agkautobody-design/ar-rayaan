@@ -4,6 +4,30 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'fear-of-death',
+    patterns: <String>[
+      r'\b(?:i am|im|i m|so|very|really|always|constantly)?\s*(?:scared|afraid|terrified|frightened|fearful|anxious|worried) (?:of|about) (?:dying|death|my death|passing away)\b',
+      r'\b(?:fear|fears|fearing) (?:of )?(?:dying|death)\b',
+      r'\bwhy (?:am i|do i feel) (?:so )?(?:scared|afraid) (?:of )?(?:dying|death)\b',
+    ],
+    answer: 'Fear of death is human, and you are not wrong or weak for feeling it. Even the prophets were people who felt fear, and Islam does not ask you to switch the feeling off.\n\nWhat Islam gives is a way to hold it. Every soul will taste death (Qur\'an 3:185), so it is a door that every person goes through, not a punishment that is waiting for you alone. The believer is taught to prepare gently, not to live in dread: keep the five prayers, make up what you missed, ask forgiveness often, and be kind to people. Allah\'s mercy is wide (Qur\'an 39:53), and He is closer to you than you fear.\n\nSome small steps that help many people: say the dua for forgiveness after each prayer, remember Allah often because hearts find rest in remembering Him (Qur\'an 13:28), and talk to someone you trust about it.\n\nIf the fear feels constant, takes over your days, or comes with panic, please speak to your doctor or a counsellor as well: that is care, and not a lack of faith. If you ever feel you want to end your life, tell me and I will point you to people who can help right now.\n\nQur\'an 3:185, 39:53, 13:28',
+    topic: 'fear of death',
+    beforeGate: true,
+    reviewNote: 'General comfort with Qur\'an references only; no ruling is claimed. A scholar or counsellor should check.',
+  ),
+  CoreEntry(
+    id: 'ghusl-in-pool',
+    patterns: <String>[
+      r'\b(?:ghusl|ghus l|major ritual (?:wash|bath)|ritual (?:bath|wash))\b.*\b(?:pool|swimming|sea|ocean|lake|river|bath ?tub|bathtub)\b',
+      r'\b(?:pool|swimming|sea|ocean|lake|river|bath ?tub|bathtub)\b.*\b(?:ghusl|ritual (?:bath|wash))\b',
+      r'\bcan i (?:do|take|make) ghusl in (?:a|the) (?:pool|sea|ocean|lake|river|bath ?tub|bathtub)\b',
+    ],
+    answer: 'Yes, ghusl is valid in a pool, the sea, a lake or a bathtub as long as the water is clean and pure and reaches your whole body, including the hair and skin, with the intention (niyyah) of purifying yourself.\n\nWhat matters:\n- The water must be pure. Water in a pool that has chlorine is still valid for purification according to most scholars.\n- Rinse your mouth and nose and make sure water reaches your whole body, including under the arms and behind the ears.\n- Do the washing of any impurity from your body first, and make sure nothing blocks the water, such as waterproof makeup or thick paint.\n- Just swimming does not count unless you intend it as ghusl and have covered everything above.\n\nThe Ghusl guide in this app walks through the steps, in order.\n[GO:/huda/guide?id=huda-ghusl]',
+    topic: 'ghusl in a pool or bath',
+    beforeGate: true,
+    reviewNote: 'Standard rulings in general terms; schools differ on details such as the order. A scholar should check.',
+  ),
+  CoreEntry(
     id: 'guard-dog',
     patterns: <String>[
       r'\b(?:guard|watch|security|police|farm|hunting|herding|working|service|guide|sheep)\s*dogs?\b',
