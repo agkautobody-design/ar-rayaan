@@ -212,6 +212,67 @@ Be kind and respectful: Allah tells us to be good and fair to those who do not f
 """,
   review='Mixed views stated without full sourcing; a scholar should check the greeting guidance.')
 
+E('mother-in-law-hard',
+  m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
+  topic='a difficult mother-in-law',
+  text="""
+Living with a hard in-law is draining, and your feelings about it are real. Islam does not ask you to be a doormat, and it does ask you to keep your own character clean.
+
+- Allah says the good deed and the bad deed are not equal, and to repel evil with what is better, so that the one you have a quarrel with may become like a close friend ({QR 41:34}). This is a long game, not a one-day fix.
+- Be polite and short when she is unkind, and do not answer anger with anger. Keep your voice low and leave the room if it rises.
+- Do not carry every word back to your spouse as a complaint. Choose one calm moment and tell him or her how it affects you, and ask for support. Your spouse is the right person to speak to their own parent.
+- Set limits kindly: your own home, your own time, your own children. You do not owe anyone what harms your faith or your safety.
+- Make dua for her and for your home. It softens your own heart even when it does not change hers.
+
+If you are being insulted, controlled or harmed, that is not something to just endure. Speak to your spouse, a trusted elder or an imam you trust, and if you feel unsafe, to people who can protect you.
+""",
+  review='General family-conduct guidance with one Qur\'an reference; no ruling is claimed. A scholar or counsellor should check.')
+
+E('pray-with-shoes',
+  m=[r'\b(?:pray|praying|prayer|salah|salat|namaz)\b.*\b(?:shoes?|sandals?|slippers?|footwear|socks?)\b', r'\b(?:shoes?|sandals?|slippers?|footwear)\b.*\b(?:pray|praying|prayer|salah|salat|namaz)\b'],
+  topic='praying in shoes',
+  text="""
+Praying in shoes is allowed if they are clean. It is reported that the Prophet prayed in his sandals, and that he told people to check them for dirt before entering the mosque.
+
+- The condition is that the shoes are free from filth. If you stepped on something unclean, wipe or wash it first.
+- Many scholars say it is permitted but not required, and that taking them off is fine. Many Muslims today pray on carpets, so in a mosque or at home it is usual to take shoes off out of cleanliness and courtesy.
+- In a place where there is no clean spot, such as outdoors or on a trip, praying in clean shoes is fine.
+- Follow the practice of the mosque you are in. Never walk on a prayer carpet in shoes.
+
+For details in your school, ask a scholar you trust.
+""",
+  review='Standard ruling stated in general terms with no hadith numbers; a scholar should check.')
+
+E('oath-on-quran',
+  m=[r'\b(?:swear|swearing|oath|vow|promise)\b.*\b(?:on|by|upon)\b.*\b(?:the )?(?:quran|koran|holy book)\b', r'\b(?:quran|koran)\b.*\b(?:oath|swear|swearing)\b', r'\bswear (?:by|on) (?:allah|god)\b'],
+  topic='swearing an oath on the Qur\'an',
+  text="""
+An oath in Islam is taken by Allah, or by His names and attributes. Swearing by anything else, such as a person, a parent or an object, is not permitted. Many scholars treat an oath by the Qur'an as an oath by Allah's speech, so it counts and has the same weight.
+
+- A false oath is a serious sin. Telling the truth matters most, in court and outside it.
+- If you swear to do something and then break it, you owe an expiation: feeding or clothing ten poor people, or freeing a slave, and if you cannot, fasting three days ({QR 5:89}).
+- A slip of the tongue that you did not mean is not counted, as the same verse says.
+- In a court that asks for an oath on a book, many scholars say you can take it if you are telling the truth and you do not treat it as worship of anything but Allah. Some courts also allow a simple promise to tell the truth.
+
+For your own case, such as a court or a promise already made, ask a scholar you trust.
+""",
+  review='Standard oath rulings with one Qur\'an reference; scholars differ on details. A scholar should check.')
+
+E('pet-snake',
+  m=[r'\b(?:keep|keeping|own|owning|buy|buying)\b.*\b(?:pet )?(?:snakes?|lizards?|spiders?|scorpions?|tarantulas?|reptiles?)\b', r'\b(?:pet|pets)\b.*\b(?:snakes?|lizards?|reptiles?|spiders?)\b', r'\b(?:snakes?|reptiles?) (?:as )?(?:a )?pets?\b'],
+  topic='keeping a snake or reptile as a pet',
+  text="""
+Scholars differ, and many discourage it. Keeping a pet is allowed in general if you look after it well. The Prophet warned that a woman was punished for a cat she shut up and did not feed. A snake is another matter, because some are dangerous.
+
+- A venomous snake, or any animal that can hurt you or your family, is the main concern. Many scholars say you should not keep an animal that is a real danger, in particular where there are children.
+- Some scholars are stricter about snakes because the Prophet spoke of them among harmful creatures. Others allow a harmless, non-venomous reptile that is kept safely and cared for properly.
+- Whatever you keep, feed it, give it space and care for it. Cruelty is forbidden.
+- Do not feed it live animals in a way that is cruel. Do not sell or keep it only for show.
+
+For your own case, ask a scholar you trust.
+""",
+  review='Scholars differ; stated in general terms with no hadith numbers. A scholar should check.')
+
 E('friend-leaving-islam',
   m=[r'\b(?:my|a) (?:best )?(?:friend|brother|sister|son|daughter|husband|wife|cousin|mother|father|mom|dad|classmate|colleague|roommate)\b.*\b(?:stopped believing|lost (?:his|her|their) faith|not (?:a )?muslim anymore|no longer (?:a )?muslim|becoming (?:an )?(?:atheist|ex muslim)|ex muslim|apostate)\b', r'\b(?:friend|brother|sister|son|daughter|husband|wife|someone|mother|father|mom|dad|cousin)\b.*\b(?:leaving|left|leave|leaves|quit|quitting|abandon\w*) (?:islam|the deen|the religion|their religion|his religion|her religion|the faith)\b', r'\bwhat (?:do|should|can) i (?:say|do|tell)\b.*\b(?:leaving|left|leave) islam\b', r'\bhow (?:do|can|should) i (?:talk|speak|help|deal)\b.*\b(?:leaving|left|leave|lost (?:his|her|their) faith|atheist|ex muslim)\b'],
   topic='someone close is leaving Islam',
