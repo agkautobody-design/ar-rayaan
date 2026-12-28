@@ -715,27 +715,5 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
-  },
-  {
-    "id": "mh-daily-2026-12-29-4",
-    "collection": "modernhadith",
-    "title": "Daily Hadith — Speech",
-    "kicker": "HADITHS FOR OUR TIMES · SPEECH",
-    "subtitle": "A reflection on speech for December 29, 2026",
-    "sourceLabel": "Established",
-    "sources": [
-      "Bukhari & Muslim"
-    ],
-    "chapters": [
-      {
-        "heading": "",
-        "body": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ\n\nWhoever believes in Allah and the Last Day should speak good or remain silent.\n\n— Bukhari & Muslim"
-      }
-    ],
-    "familyQuestion": "How can you practice speech in your life today?",
-    "date": "2026-12-29",
-    "published_at": "2026-12-28T22:31:30.163279+00:00",
-    "bank_id": 4,
-    "theme": "Speech"
   }
 ]
