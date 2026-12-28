@@ -1,5 +1,6 @@
 import 'package:ar_rayaan/features/hadi/application/hadi_controller.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
+import 'package:ar_rayaan/features/hadi/grounding/distress_signal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -11,6 +12,7 @@ void main() {
   run5Tests();
   run5bTests();
   run5cTests();
+  run5dTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
         isTrue);
@@ -203,5 +205,13 @@ void run5cTests() {
   test('hugging a cousin', () async {
     expect(await ask('can i hug my cousin who is a girl'),
         contains('not a mahram'));
+  });
+}
+
+void run5dTests() {
+  test('worry about someone else\u2019s prayer is not a listening turn', () {
+    expect(DistressSignal.packFor('my husband does not pray and i am worried'),
+        isNull);
+    expect(DistressSignal.packFor('my son stopped praying'), isNull);
   });
 }

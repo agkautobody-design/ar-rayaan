@@ -394,6 +394,14 @@ abstract final class DistressSignal {
     return false;
   }
 
+  static final RegExp _otherPractice = RegExp(
+    r'\b(?:husband|wife|spouse|son|daughter|brother|sister|friend|father|mother|dad|mom|mum|parents?|cousin)\b'
+    r'.*\b(?:pray|prays|praying|prayer|fast|fasts|fasting|hijab|practi[sc]\w*|religio\w*|leaving islam|left islam)\b',
+  );
+  static final RegExp _ownPain = RegExp(
+    r'\b(?:i )?(?:cry|crying|cried|depressed|hopeless|hate myself|worthless|suicid\w*|kill myself|cant cope|cannot cope|breaking down|broken)\b',
+  );
+
   /// The pack that should answer [text], or null when this is not a person
   /// carrying something heavy. `grief_loss` for a death, `shame_despair`
   /// when the words carry shame or despair, otherwise `being_heard`.
@@ -420,6 +428,10 @@ abstract final class DistressSignal {
     // A direct ask for content ("a dua for my mother") is for the checked
     // shelf, which can give the actual words; a listening pack cannot.
     if (asksForContent(text)) return null;
+    // Worry about someone else's religious practice ("my husband does not
+    // pray", "my friend is leaving Islam") is a question for the library's
+    // advice, not a listening turn, unless the person's own pain is named.
+    if (_otherPractice.hasMatch(n) && !_ownPain.hasMatch(n)) return null;
 
     final List<String> tokens = n.split(' ');
     final Set<String> words = tokens.toSet();
