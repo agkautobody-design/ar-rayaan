@@ -141,7 +141,7 @@ The Making Up Missed Prayers guide in this app lays out the method.
 
 E('prayer-socks-shoes',
   m=[r'\bsocks?\b', r'\bkhuff\w*\b', r'\bmasah\b', r'\bwip(?:e|ing) over\b', r'\bshoes?\b.*\bprayers?\b',
-     r'\bprayers?\b.*\b(?:shoes?|sandals?|slippers?|footwear)\b', r'\bpray(?:ing)? (?:in|with|wearing) (?:shoes?|sandals?|socks?)\b'],
+     r'\bprayers?\b.*\b(?:shoes?|sandals?|slippers?|footwear)\b', r'\bpray(?:ing)? (?:in|with|wearing) (?:shoes?|sandals?|socks?)\b', r'\bpray(?:ing)? (?:in|with|wearing) (?:my |your |the |our )(?:shoes?|sandals?|slippers?|socks?)\b'],
   x=[r'\b(?:game|app)\b'],
   topic='socks',
   text="""

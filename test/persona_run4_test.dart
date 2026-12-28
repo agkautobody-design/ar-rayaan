@@ -12,6 +12,7 @@ void main() {
   run5Tests();
   run5bTests();
   run5cTests();
+  run6Tests();
   run5dTests();
   test('a practical prayer question after sad news leaves listening mode', () {
     expect(HadiController.isPracticeQuestion('i keep missing fajr what can i do'),
@@ -213,5 +214,33 @@ void run5dTests() {
     expect(DistressSignal.packFor('my husband does not pray and i am worried'),
         isNull);
     expect(DistressSignal.packFor('my son stopped praying'), isNull);
+  });
+}
+
+void run6Tests() {
+  Future<String> ask(String q) =>
+      const OfflineHadiProvider().ask(q, const []);
+
+  test('a mean mother-in-law', () async {
+    expect(await ask('my mother in law is mean to me what should i do'),
+        contains('Qur\'an 41:34'));
+  });
+  test('praying in shoes', () async {
+    expect(await ask('can i pray with my shoes on'), contains('clean'));
+  });
+  test('an oath on the Qur\u2019an', () async {
+    expect(await ask('can i swear an oath on the quran'),
+        contains('Qur\'an 5:89'));
+  });
+  test('a pet snake', () async {
+    expect(await ask('can i keep a pet snake'), contains('venomous'));
+  });
+  test('a guard dog', () async {
+    expect(await ask('is it haram to have a dog as a guard dog'),
+        contains('guarding'));
+  });
+  test('the national anthem', () async {
+    expect(await ask('my teacher says i must stand for the national anthem is that ok'),
+        contains('Qur\'an 5:1'));
   });
 }
