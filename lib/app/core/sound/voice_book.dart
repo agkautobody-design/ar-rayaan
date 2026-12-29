@@ -102,13 +102,13 @@ class VoiceBook {
     }
   }
 
-  /// Natural (online) voices for Hādi and Wasia, when they are built in. On by
-  /// default; the person can turn them off in Settings.
+  /// Natural (online) voices for Hādi and Wasia, when they are built in. Off by
+  /// default; the person turns them on in Settings, since text leaves the device.
   bool get naturalVoice {
     try {
-      return _prefs?.getBool(_naturalKey) ?? true;
+      return _prefs?.getBool(_naturalKey) ?? false;
     } catch (_) {
-      return true;
+      return false;
     }
   }
 
