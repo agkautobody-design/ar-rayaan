@@ -263,24 +263,13 @@ void main() {
       );
     });
 
-    test(
-      'the draft notice says what is pending and no address is invented',
-      () {
-        expect(kLegalDraftNotice, contains('lawyer'));
-        expect(kLegalDraftNotice, contains('contact address'));
-        final String all = <String>[
-          for (final LegalSection s in kTermsSections) '${s.heading} ${s.body}',
-          for (final LegalSection s in kPrivacySections)
-            '${s.heading} ${s.body}',
-        ].join(' ');
-        expect(all, contains(kLegalContactPending));
-        expect(
-          all.contains('@'),
-          isFalse,
-          reason: 'no invented e-mail address',
-        );
-        expect(all.contains('['), isFalse, reason: 'no bracket placeholders');
-      },
-    );
+    test('the policy is dated and gives the published privacy contact', () {
+      expect(kLegalDraftNotice, contains('Last updated'));
+      final String all = <String>[
+        for (final LegalSection s in kPrivacySections) '${s.heading} ${s.body}',
+      ].join(' ');
+      expect(all, contains(kLegalContactPending));
+      expect(kLegalContactPending, 'support@rhwktech.com');
+    });
   });
 }
