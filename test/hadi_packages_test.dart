@@ -237,7 +237,8 @@ void main() {
     Future<({ProviderContainer c, FakeHostedAi fake})> setup({
       FakeHostedAi? fake,
     }) async {
-      SharedPreferences.setMockInitialValues(<String, Object>{});
+      SharedPreferences.setMockInitialValues(
+          <String, Object>{kHadiAiConsentPref: true});
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final HadiCorpus corpus = loadRealCorpus();
       final FakeHostedAi f = fake ?? FakeHostedAi();
@@ -381,7 +382,8 @@ void main() {
 
     test('with no backend configured nothing changes', () async {
       final List<String> qs = await declined();
-      SharedPreferences.setMockInitialValues(<String, Object>{});
+      SharedPreferences.setMockInitialValues(
+          <String, Object>{kHadiAiConsentPref: true});
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final HadiCorpus corpus = loadRealCorpus();
       final ProviderContainer c = ProviderContainer(

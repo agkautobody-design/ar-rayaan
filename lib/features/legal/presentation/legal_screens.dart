@@ -135,6 +135,14 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'answered on the device and are not sent to any provider or saved.',
   ),
   LegalSection(
+    'Live AI answers',
+    'Only if you allow it: when the built-in library has no answer, your '
+        'question, the recent conversation and a short summary of what Hādi has '
+        'noticed about you go through Ar-Rayaan\'s service to Anthropic, which '
+        'writes the reply. We require it to protect the information and use it '
+        'only to answer. You can turn this off in Settings.',
+  ),
+  LegalSection(
     'Your account',
     'If you create an account we use Firebase Authentication (Google) to '
         'store your name, email address and sign-in method. Deleting your '
