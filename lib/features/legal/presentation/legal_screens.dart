@@ -30,7 +30,7 @@ class LegalSection {
 const String kLegalWhoWeAre =
     'Ar-Rayaan is an app of RHW Technologies. The owner is Abdul G Khokhar. '
     'Where these pages say “we” or “us”, they mean RHW '
-    'Technologies (RHW Tech Inc.), in Ontario, Canada.';
+    'Technologies.';
 
 const List<LegalSection> kTermsSections = <LegalSection>[
   LegalSection('Who we are', kLegalWhoWeAre),
@@ -278,7 +278,7 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
   ),
   LegalSection(
     'Deleting your account',
-    'Open the Delete account screen in the app, or at ar-rayaan.onrender.com/#/legal/delete-account. Delete your Majlis posts first, or email support@rhwktech.com and we will remove them and any other data linked to you.',
+    'Open the Delete account screen in the app, or in the web version at the same address as this page. Delete your Majlis posts first, or email support@rhwktech.com and we will remove them and any other data linked to you.',
   ),
   LegalSection(
     'We do not sell your data',
