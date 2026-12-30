@@ -10,18 +10,13 @@ import '../../academy/domain/children_privacy.dart';
 import '../../auth/application/auth_providers.dart';
 import '../legal_routes.dart';
 
-/// Shown at the top of both documents so nobody mistakes a draft for a
-/// reviewed legal text.
-const String kLegalDraftNotice =
-    'DRAFT — two things are still pending before a public store release: '
-    'a lawyer has not reviewed this text, and the contact address below is '
-    'not published yet. Until then, this describes honestly what the app '
-    'does today.';
+/// Shown at the top of both documents.
+const String kLegalDraftNotice = 'Last updated: December 29, 2026.';
 
 /// What the contact address says until the owner publishes a real one
 /// (docs/OWNER_ACTIONS.md, item 6). Never invent an address here.
 const String kLegalContactPending =
-    'not published yet (pending before the public release)';
+    'support@rhwktech.com';
 
 class LegalSection {
   const LegalSection(this.heading, this.body);
@@ -140,6 +135,14 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'answered on the device and are not sent to any provider or saved.',
   ),
   LegalSection(
+    'Live AI answers',
+    'Only if you allow it: when the built-in library has no answer, your '
+        'question, the recent conversation and a short summary of what Hādi has '
+        'noticed about you go through Ar-Rayaan\'s service to Anthropic, which '
+        'writes the reply. We require it to protect the information and use it '
+        'only to answer. You can turn this off in Settings.',
+  ),
+  LegalSection(
     'Your account',
     'If you create an account we use Firebase Authentication (Google) to '
         'store your name, email address and sign-in method. Deleting your '
@@ -238,7 +241,7 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
   LegalSection(
     'Natural voices',
     'Where the app offers natural voices for H\u0101di and Wasia (a switch '
-        'in Settings, Language and Voice, which is on until you turn it off), '
+        'in Settings, Language and Voice, which is off until you turn it on), '
         'the words to be read aloud are sent to Ar-Rayaan\u2019s own voice '
         'service and from there to a speech provider (ElevenLabs), which '
         'returns the audio. Only the text being read to you is sent: no name, '
@@ -264,6 +267,26 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'everyone and carries no code, so we receive nothing about who you '
         'send it to. Once a share leaves the app, the app you send it with '
         'handles it under its own policy.',
+  ),
+  LegalSection(
+    'Crash reports and notifications',
+    'When the app is connected to our Firebase project (Google), Firebase Crashlytics sends crash details, device type and app version so we can fix faults. It is switched off in Kids Corner and Child mode. If you allow notifications, Firebase Cloud Messaging gives your device a token used to deliver them.',
+  ),
+  LegalSection(
+    'Speaking to Hādi',
+    'If you use the microphone, your phone or browser turns speech into text. Its maker (for example Apple or Google) may process the audio under its own policy. We do not keep the audio.',
+  ),
+  LegalSection(
+    'Who else receives information',
+    'Google (Firebase), our hosting providers, and the services named in this policy receive only what is described here. We require them to protect it at least as well as this policy does.',
+  ),
+  LegalSection(
+    'How long we keep it',
+    'Account information is kept until you delete your account. Majlis posts stay until you delete them or ask us to. Copies in backups are removed as those backups expire.',
+  ),
+  LegalSection(
+    'Deleting your account',
+    'Open the Delete account screen in the app, or in the web version at the same address as this page. Delete your Majlis posts first, or email support@rhwktech.com and we will remove them and any other data linked to you.',
   ),
   LegalSection(
     'We do not sell your data',

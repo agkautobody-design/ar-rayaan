@@ -51,13 +51,13 @@ void main() {
       }
     });
 
-    test('the contact address is still pending, not invented', () {
+    test('the published contact address is given', () {
       final String all = <String>[
         for (final LegalSection s in kTermsSections) s.body,
         for (final LegalSection s in kPrivacySections) s.body,
       ].join(' ');
       expect(all, contains(kLegalContactPending));
-      expect(kLegalDraftNotice, contains('contact address'));
+      expect(kLegalContactPending, 'support@rhwktech.com');
     });
 
     test('the privacy policy discloses the price services', () {

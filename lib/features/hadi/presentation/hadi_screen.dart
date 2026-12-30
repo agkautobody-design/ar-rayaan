@@ -28,6 +28,7 @@ import '../application/hadi_provider.dart';
 import '../application/hadi_samples.dart';
 import '../application/user_knows_provider.dart';
 import '../data/user_knows.dart';
+import '../data/hosted_ai.dart';
 import 'knows_notice.dart';
 import '../data/hadi_report_service.dart';
 import '../data/hadi_routing.dart';
@@ -145,11 +146,43 @@ class _HadiScreenState extends ConsumerState<HadiScreen> {
     }),
   ];
 
+  /// Asked once, before any question can go to the AI service.
+  Future<void> _askAiPermission() async {
+    if (!mounted || !ref.read(hostedAiProvider).isAvailable) return;
+    final SharedPreferences prefs = ref.read(sharedPreferencesProvider);
+    if (prefs.getBool(kHadiAiConsentPref) != null) return;
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext c) => AlertDialog(
+        title: const Text('Allow live AI answers?'),
+        content: const Text(
+            'For questions the built-in library cannot answer, Hādi can send '
+            'your question, the recent conversation and what Hādi has noticed '
+            'about you through Ar-Rayaan’s service to Anthropic, an outside AI '
+            'company, to write an answer. Without this, Hādi answers only from '
+            'the built-in library. You can change this in Settings.'),
+        actions: <Widget>[
+          TextButton(
+              onPressed: () => Navigator.of(c).pop(false),
+              child: const Text('Not now')),
+          TextButton(
+              key: const Key('ai-consent-allow'),
+              onPressed: () => Navigator.of(c).pop(true),
+              child: const Text('Allow')),
+        ],
+      ),
+    );
+    if (ok != null) await prefs.setBool(kHadiAiConsentPref, ok);
+  }
+
   @override
   void initState() {
     super.initState();
     _voice = HadiVoiceService(speech: ref.read(speechServiceProvider));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _askAiPermission();
+      if (!mounted) return;
       _takeInitialQuery();
       // Coming back to an earlier conversation: start at the latest message.
       if (mounted &&

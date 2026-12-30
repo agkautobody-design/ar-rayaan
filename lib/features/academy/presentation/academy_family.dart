@@ -1205,8 +1205,8 @@ class _ChildPrivacyCardState extends ConsumerState<_ChildPrivacyCard> {
                 style: AppText.body),
             subtitle: Text(
               'Off: Wasia answers a child only from the app\u2019s own lessons. '
-              'On: the question the child types goes to our service and an AI '
-              'provider, with the text of the lesson they are reading \u2014 '
+              'On: the question the child types goes to our service and to '
+              'Anthropic, an AI company, with the text of the lesson they are reading \u2014 '
               'never their name or progress. Replies are checked and say they '
               'were written with AI. You can switch this off at any time.',
               style: AppText.caption,

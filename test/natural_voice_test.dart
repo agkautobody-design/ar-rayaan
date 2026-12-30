@@ -185,7 +185,9 @@ void main() {
       Map<String, Object> prefs = const <String, Object>{},
       bool configured = true,
     }) async {
-      SharedPreferences.setMockInitialValues(prefs);
+      // Natural voices are off until the person turns them on.
+      SharedPreferences.setMockInitialValues(
+          <String, Object>{'ar.voice.natural': true, ...prefs});
       return SpeechService(
         await SharedPreferences.getInstance(),
         configured ? _client(r) : NaturalVoiceClient(baseUrl: ''),

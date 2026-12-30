@@ -8,6 +8,10 @@ import 'user_knows.dart';
 import 'comparative_religion.dart';
 import 'hosted_cache.dart';
 
+/// Set to true once the person allows Hādi's live answers, which send their
+/// question to an outside AI service. Unset or false: nothing is sent.
+const String kHadiAiConsentPref = 'ar.hadi.aiConsent.v1';
+
 /// The hosted-AI seam for Hādi: answers out-of-library questions for people
 /// on a package that allows it.
 ///

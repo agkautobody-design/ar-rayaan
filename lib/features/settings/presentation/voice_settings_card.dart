@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/core/sound/sound_services.dart';
 import '../../../app/core/sound/voice_picker.dart';
+import '../../../app/core/providers.dart';
+import '../../hadi/data/hosted_ai.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
@@ -231,7 +233,7 @@ class _VoiceSettingsCardState extends ConsumerState<VoiceSettingsCard> {
                 title: Text('Natural voices', style: AppText.body),
                 subtitle: Text(
                     'Hādi and Wasia speak with natural, soft voices. Their '
-                    'words are read by an online voice service. The Qur’an '
+                    'words are sent to ElevenLabs, an outside voice service. The Qur’an '
                     'and anything in Arabic, and any reply Wasia writes live with AI, '
                     'are always read by this phone’s own voice. Turn this '
                     'off to use only this phone’s voices.',
@@ -239,6 +241,26 @@ class _VoiceSettingsCardState extends ConsumerState<VoiceSettingsCard> {
                 value: _speech.book.naturalVoice,
                 onChanged: (bool v) async {
                   await _speech.book.setNaturalVoice(v);
+                  if (mounted) setState(() {});
+                },
+              ),
+            if (ref.watch(hostedAiProvider).isAvailable)
+              SwitchListTile(
+                key: const Key('live-ai-switch'),
+                contentPadding: EdgeInsets.zero,
+                title: Text('Live AI answers', style: AppText.body),
+                subtitle: Text(
+                    'Hādi may send your questions to Anthropic, an outside AI '
+                    'company, when the built-in library has no answer.',
+                    style: AppText.bodyMuted),
+                value: ref
+                        .watch(sharedPreferencesProvider)
+                        .getBool(kHadiAiConsentPref) ??
+                    false,
+                onChanged: (bool on) async {
+                  await ref
+                      .read(sharedPreferencesProvider)
+                      .setBool(kHadiAiConsentPref, on);
                   if (mounted) setState(() {});
                 },
               ),
