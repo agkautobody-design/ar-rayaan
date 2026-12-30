@@ -318,6 +318,38 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
         'local data from your device settings, and ask us about any data '
         'we hold about you. Contact address: $kLegalContactPending.',
   ),
+  LegalSection(
+    'Privacy Officer',
+    'Abdul G Khokhar, Owner of RHW Tech Inc., is our Privacy Officer and is responsible for how personal information is handled. Contact: support@rhwktech.com, subject Privacy.',
+  ),
+  LegalSection(
+    'Why we use information',
+    'We use information only to run the features you ask for, keep accounts and the community safe, fix faults and improve the app.',
+  ),
+  LegalSection(
+    'Where information is processed',
+    'Our service providers may process information in Canada, the United States or other countries, where local laws apply, including access by courts and authorities.',
+  ),
+  LegalSection(
+    'Security',
+    'Connections are encrypted and access to account data is limited. No system is perfectly secure.',
+  ),
+  LegalSection(
+    'Access, correction and consent',
+    'You may ask what personal information we hold about you and how it has been used and shared, ask us to correct it, get a copy, delete it, or withdraw your consent. We may need to confirm who you are first. We aim to answer within 30 days, and we will tell you if the law does not let us do what you ask.',
+  ),
+  LegalSection(
+    'Complaints',
+    'Tell our Privacy Officer first and we will look into it. You can also complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca). In Quebec you can complain to the Commission d’accès à l’information, and elsewhere to your local privacy regulator.',
+  ),
+  LegalSection(
+    'If something goes wrong',
+    'If a security incident puts your information at real risk of serious harm, we will notify you and the regulators as the law requires, and we keep a record of incidents.',
+  ),
+  LegalSection(
+    'Changes to this policy',
+    'If this policy changes, we update it here with a new date. If a change is significant, we tell you in the app and ask for consent where the law requires it.',
+  ),
   LegalSection(kChildrenPrivacyTitle, kChildrenPrivacyBody),
   LegalSection(
     'Kids Corner',
