@@ -44,8 +44,8 @@ jobs:
           [ -d "$RUNNER_TEMP/shots" ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch --depth=1 origin store/screenshots; then git checkout -f -B store/screenshots FETCH_HEAD; else git checkout --orphan store/screenshots; git rm -rfq --cached .; fi
-          mkdir -p android; cp "$RUNNER_TEMP"/shots/* android/
-          git add -f android; git commit -qm "Store screenshots: android (run ${{ github.run_number }})" || exit 0
+          mkdir -p screenshots/android; cp "$RUNNER_TEMP"/shots/* screenshots/android/
+          git add -f screenshots/android; git commit -qm "Store screenshots: android (run ${{ github.run_number }})" || exit 0
           for i in 1 2 3 4; do git push origin store/screenshots && break; git pull --rebase origin store/screenshots; done
   ios:
     runs-on: macos-26
@@ -78,6 +78,6 @@ jobs:
           [ -d "$RUNNER_TEMP/shots" ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch --depth=1 origin store/screenshots; then git checkout -f -B store/screenshots FETCH_HEAD; else git checkout --orphan store/screenshots; git rm -rfq --cached .; fi
-          mkdir -p ios; cp "$RUNNER_TEMP"/shots/* ios/
-          git add -f ios; git commit -qm "Store screenshots: ios (run ${{ github.run_number }})" || exit 0
+          mkdir -p screenshots/ios; cp "$RUNNER_TEMP"/shots/* screenshots/ios/
+          git add -f screenshots/ios; git commit -qm "Store screenshots: ios (run ${{ github.run_number }})" || exit 0
           for i in 1 2 3 4; do git push origin store/screenshots && break; git pull --rebase origin store/screenshots; done
