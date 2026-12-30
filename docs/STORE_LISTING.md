@@ -1,7 +1,7 @@
 # Ar-Rayaan — store listing draft (Google Play & Apple App Store)
 
 Everything the stores ask for, drafted and ready to paste. What still needs
-the owner is marked **[OWNER]**. Last updated: 2026-11-06.
+the owner is marked **[OWNER]**. Last updated: 2026-12-29.
 
 ## Names and ids
 
@@ -59,10 +59,11 @@ device unless you choose to share it. Free, made with love for the ummah.
 - Family wing: children's nicknames and learning progress, visible only to
   the family's parents and invited teachers.
 - Hosted AI (Hadi, Wasia): the questions a user types are sent to the
-  Ar-Rayaan service and an AI provider to write the answer. **[OWNER: name
-  the provider in the privacy policy]**
+  Ar-Rayaan service and Anthropic to write the answer, only after the person taps
+  Allow (switch in Settings).
 - Voice: spoken questions and read-aloud text go to the Ar-Rayaan voice
-  service (speech recognition on the device where the OS provides it).
+  service (ElevenLabs; speech recognition on the device where the OS
+  provides it). The natural voice is off until switched on.
 - Community (masjid additions, reports): what the user submits is visible
   to other users after review; users can report and block; account deletion
   is in Settings.
@@ -75,7 +76,8 @@ device unless you choose to share it. Free, made with love for the ummah.
 
 - Privacy policy: https://ar-rayaan.onrender.com/#/legal/privacy
 - Terms: https://ar-rayaan.onrender.com/#/legal/terms
-- Support/contact: **[OWNER: the contact address — see OWNER_ACTIONS #18]**
+- Support/contact: support@rhwktech.com
+- Account deletion: https://ar-rayaan.onrender.com/#/legal/delete-account
 
 ## Screenshots to capture on launch day (5–8, phone)
 
@@ -94,7 +96,7 @@ device unless you choose to share it. Free, made with love for the ummah.
    (let Google manage it — choose "Play App Signing").
 2. Apple Developer account ($99/year) and a Mac or CI runner for the iOS
    build (the repo already builds an unsigned iOS artifact in CI).
-3. The contact/support address (OWNER_ACTIONS #18).
+3. Confirm the support@rhwktech.com mailbox receives mail.
 4. A paid hosting tier for the API/site so the store review never hits a
    cold-start spinner.
 5. Publish the Firestore rules and the founder document (OWNER_ACTIONS #24)
