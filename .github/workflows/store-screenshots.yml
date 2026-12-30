@@ -1,0 +1,82 @@
+name: store-screenshots
+# Opens each build in a phone emulator, checks it stays running, and saves pictures to the store/screenshots branch.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/store-screenshots.yml"]
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.47.9', channel: stable }
+      - run: flutter pub get && flutter gen-l10n
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: flutter build apk --debug --dart-define=PUSH_API_URL=https://ar-rayaan-api.onrender.com --dart-define=HADI_AI_URL=https://ar-rayaan-api.onrender.com --dart-define=AR_VOICE_URL=https://ar-rayaan-voice.onrender.com
+      - name: Allow the emulator to use the machine
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Script for the emulator
+        working-directory: ${{ github.workspace }}
+        run: |
+          cat > "$RUNNER_TEMP/shot.sh" <<'SH'
+          set -e
+          mkdir -p "$RUNNER_TEMP/shots"
+          adb install -r "$(find build/app/outputs/flutter-apk -name '*.apk' | head -1)"
+          adb shell monkey -p com.rhwktech.arrayaan -c android.intent.category.LAUNCHER 1
+          sleep 60
+          adb exec-out screencap -p > "$RUNNER_TEMP/shots/android-phone.png"
+          adb shell pidof com.rhwktech.arrayaan || { adb logcat -d | grep -E "AndroidRuntime|FATAL" | tail -40; exit 1; }
+          SH
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 36, target: google_apis, arch: x86_64, profile: pixel_7_pro, script: 'bash "$RUNNER_TEMP/shot.sh"' }
+      - name: Save the pictures to the store/screenshots branch
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          [ -d "$RUNNER_TEMP/shots" ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin store/screenshots; then git checkout -f -B store/screenshots FETCH_HEAD; else git checkout --orphan store/screenshots; git rm -rfq --cached .; fi
+          mkdir -p android; cp "$RUNNER_TEMP"/shots/* android/
+          git add -f android; git commit -qm "Store screenshots: android (run ${{ github.run_number }})" || exit 0
+          for i in 1 2 3 4; do git push origin store/screenshots && break; git pull --rebase origin store/screenshots; done
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.47.9', channel: stable }
+      - run: flutter pub get && flutter gen-l10n
+      - run: flutter build ios --simulator --debug --dart-define=PUSH_API_URL=https://ar-rayaan-api.onrender.com --dart-define=HADI_AI_URL=https://ar-rayaan-api.onrender.com --dart-define=AR_VOICE_URL=https://ar-rayaan-voice.onrender.com
+      - name: Open the app on an iPhone and an iPad, take pictures
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          APP=$(find build/ios/iphonesimulator -maxdepth 3 -name '*.app' -type d | head -1); test -n "$APP"
+          pick() { xcrun simctl list devicetypes -j | python3 -c "import sys,json;n=sys.argv[1];m=[d for d in json.load(sys.stdin)['devicetypes'] if d['name'].startswith(n)];print(m[-1]['identifier'])" "$1"; }
+          fail=0
+          for pair in "iphone:iPhone 17 Pro Max" "ipad:iPad Pro 13-inch"; do
+            name=${pair%%:*}; id=$(xcrun simctl create "$name" "$(pick "${pair#*:}")")
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b; xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" com.rhwktech.arrayaan
+            sleep 45; xcrun simctl io "$id" screenshot "$RUNNER_TEMP/shots/ios-$name.png"
+            xcrun simctl spawn "$id" launchctl list | grep -q com.rhwktech.arrayaan || { echo "::error::app is not running on $name"; fail=1; }
+            xcrun simctl shutdown "$id"
+          done
+          exit $fail
+      - name: Save the pictures to the store/screenshots branch
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          [ -d "$RUNNER_TEMP/shots" ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin store/screenshots; then git checkout -f -B store/screenshots FETCH_HEAD; else git checkout --orphan store/screenshots; git rm -rfq --cached .; fi
+          mkdir -p ios; cp "$RUNNER_TEMP"/shots/* ios/
+          git add -f ios; git commit -qm "Store screenshots: ios (run ${{ github.run_number }})" || exit 0
+          for i in 1 2 3 4; do git push origin store/screenshots && break; git pull --rebase origin store/screenshots; done
