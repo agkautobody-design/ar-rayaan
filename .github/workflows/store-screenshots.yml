@@ -30,6 +30,7 @@ jobs:
           set -e
           mkdir -p "$RUNNER_TEMP/shots"
           adb install -r "$(find build/app/outputs/flutter-apk -name '*.apk' | head -1)"
+          adb shell settings put global hide_error_dialogs 1
           adb shell monkey -p com.rhwktech.arrayaan -c android.intent.category.LAUNCHER 1
           sleep 60
           adb exec-out screencap -p > "$RUNNER_TEMP/shots/android-phone.png"
