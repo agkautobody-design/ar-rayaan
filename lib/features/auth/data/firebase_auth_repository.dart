@@ -184,15 +184,19 @@ class FirebaseAuthRepository implements AuthRepository {
         await u.reauthenticateWithCredential(
           fb.EmailAuthProvider.credential(email: email, password: password),
         );
-      } else if (kIsWeb) {
+      } else {
         final bool apple = u.providerData.any(
           (fb.UserInfo i) => i.providerId == 'apple.com',
         );
-        await u.reauthenticateWithPopup(
-          apple ? fb.OAuthProvider('apple.com') : fb.GoogleAuthProvider(),
-        );
-      } else {
-        throw socialUnavailable;
+        final fb.AuthProvider provider = apple
+            ? fb.OAuthProvider('apple.com')
+            : fb.GoogleAuthProvider();
+        // Phones confirm through the system browser; the web uses a popup.
+        if (kIsWeb) {
+          await u.reauthenticateWithPopup(provider);
+        } else {
+          await u.reauthenticateWithProvider(provider);
+        }
       }
       // Remove what we keep about this person before the account itself,
       // sub-collections included (best effort: the account deletion below
