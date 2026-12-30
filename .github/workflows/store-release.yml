@@ -1,0 +1,63 @@
+name: store-release
+# Run by hand: builds the Google Play bundle and sends the iPhone build to TestFlight.
+# GitHub secrets (owner sets them, never in code):
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8 (App Store Connect API key, Admin role), APPLE_TEAM_ID
+# GitHub variables (not secret), needed for accounts: FIREBASE_ANDROID_APP_ID, FIREBASE_IOS_APP_ID
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.47.9', channel: stable }
+      - run: flutter pub get && flutter gen-l10n
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Signing key
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS" ]; then echo "::error::The Android signing secrets are not set, so Google Play would refuse this build."; exit 1; fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$SP" "$KA" "$KP" > android/key.properties
+      - name: Build bundle
+        env: { APPID: "${{ vars.FIREBASE_ANDROID_APP_ID }}", PLACES: "${{ secrets.GOOGLE_PLACES_KEY }}" }
+        run: bash .github/scripts/store-build.sh appbundle --release --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with: { name: ar-rayaan-aab, retention-days: 7, path: build/app/outputs/bundle/release/app-release.aab }
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.47.9', channel: stable }
+      - run: flutter pub get && flutter gen-l10n
+      - name: Build
+        env: { APPID: "${{ vars.FIREBASE_IOS_APP_ID }}", PLACES: "${{ secrets.GOOGLE_PLACES_KEY }}" }
+        run: bash .github/scripts/store-build.sh ios --release --no-codesign --build-number=${{ github.run_number }}
+      - name: Sign, archive and send to TestFlight
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: ios
+        env:
+          KID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISS: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY: ${{ secrets.APPSTORE_KEY_P8 }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$TEAM" ]; then echo "::notice::Apple secrets are not set yet, so nothing was signed or uploaded."; exit 0; fi
+          P8="$RUNNER_TEMP/AuthKey_$KID.p8"; printf '%s' "$KEY" > "$P8"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$P8" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS")
+          xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ArRayaan.xcarchive" "${AUTH[@]}" DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD" archive
+          printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>%s</string></dict></plist>' "$TEAM" > "$RUNNER_TEMP/export.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ArRayaan.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}"
