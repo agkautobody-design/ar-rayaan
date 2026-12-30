@@ -504,7 +504,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                   )
                 else ...[
                   Text(
-                    (user.email ?? '').isEmpty
+                    user.email.isEmpty
                         ? 'This permanently deletes your account.'
                         : 'This permanently deletes the account ${user.email}.',
                     style: AppText.body.copyWith(height: 1.5),
