@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
 import '../../../app/analytics.dart';
@@ -134,55 +135,59 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           label: loading ? 'Signing in…' : 'Sign In',
           onPressed: loading ? null : _submit,
         ),
-        const SizedBox(height: 20),
-        Row(
-          children: [
-            Expanded(
-              child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text('Or continue with', style: AppText.caption),
-            ),
-            Expanded(
-              child: Divider(color: Colors.white.withValues(alpha: 0.12)),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: _SocialButton(
-                key: const Key('login-google'),
-                label: 'Google',
-                icon: Icons.g_mobiledata,
-                onPressed: loading
-                    ? null
-                    : () => _social(
-                        () => ref
-                            .read(authControllerProvider.notifier)
-                            .signInWithGoogle(),
-                      ),
+        // Google and Apple sign-in use a web popup. The phone apps offer email
+        // only, so a store reviewer never meets a button that cannot work.
+        if (kIsWeb) ...[
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: Divider(color: Colors.white.withValues(alpha: 0.12)),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _SocialButton(
-                key: const Key('login-apple'),
-                label: 'Apple',
-                icon: Icons.apple,
-                onPressed: loading
-                    ? null
-                    : () => _social(
-                        () => ref
-                            .read(authControllerProvider.notifier)
-                            .signInWithApple(),
-                      ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text('Or continue with', style: AppText.caption),
               ),
-            ),
-          ],
-        ),
+              Expanded(
+                child: Divider(color: Colors.white.withValues(alpha: 0.12)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _SocialButton(
+                  key: const Key('login-google'),
+                  label: 'Google',
+                  icon: Icons.g_mobiledata,
+                  onPressed: loading
+                      ? null
+                      : () => _social(
+                          () => ref
+                              .read(authControllerProvider.notifier)
+                              .signInWithGoogle(),
+                        ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _SocialButton(
+                  key: const Key('login-apple'),
+                  label: 'Apple',
+                  icon: Icons.apple,
+                  onPressed: loading
+                      ? null
+                      : () => _social(
+                          () => ref
+                              .read(authControllerProvider.notifier)
+                              .signInWithApple(),
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 24),
         Wrap(
           alignment: WrapAlignment.center,
