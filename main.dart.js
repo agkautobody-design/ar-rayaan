@@ -128676,8 +128676,10 @@ break}A.as(n).bd("/auth/login",null)
 case 1:return A.i(q,r)}})
 return A.j($async$Uy,r)},
 u(a){var s,r,q,p=this,o=null,n=A.bQ(p.gN().B($.jW(),t.hn)),m=t.p,l=A.a([A.N(A.a([A.bB(B.L.I(0.8),o,o,o,B.BA,o,o,new A.c_s(a),o,o,o,"Back",o),A.a0(A.b("Delete account",o,o,o,o,o,o,B.A,B.y,o,o),1,o),B.wO],m),B.l,o,B.e,B.h,0,o),B.T],m)
-if(n==null)l.push(A.b("You are not signed in, so there is no account to delete. Data kept only on this device can be cleared from your device settings.",B.cUN,o,o,o,o,o,B.m.ai(1.5),o,o,o))
-else{s=A.a([A.b("This permanently deletes the account "+n.b+".",o,o,o,o,o,o,B.m.ai(1.5),o,o,o),B.H,A.b("What happens: your sign-in and the account data we keep about you are removed and cannot be recovered. Posts you already made in the Majlis are public and are not removed automatically \u2014 you can remove them yourself from the Majlis first, or contact the app owner to have one removed. Bookmarks and progress stored only on this device stay until you clear the app's data.",o,o,o,o,o,o,B.f.kq(B.N.I(0.7),1.5),o,o,o),B.T],m)
+if(n==null)l.push(A.b("You are not signed in, so there is no account to delete. Data kept only on this device can be cleared from your device settings. If you have an account and cannot sign in, email support@rhwktech.com from that account's address and ask us to delete it.",B.cUN,o,o,o,o,o,B.m.ai(1.5),o,o,o))
+else{s=n.b
+s=s.length===0?"This permanently deletes your account.":"This permanently deletes the account "+s+"."
+s=A.a([A.b(s,o,o,o,o,o,o,B.m.ai(1.5),o,o,o),B.H,A.b("What happens: your sign-in and the account data we keep about you are removed and cannot be recovered. Posts you already made in the Majlis are public and are not removed automatically \u2014 you can remove them yourself from the Majlis first, or email support@rhwktech.com to have one removed. Bookmarks and progress stored only on this device stay until you clear the app's data.",o,o,o,o,o,o,B.f.kq(B.N.I(0.7),1.5),o,o,o),B.T],m)
 if(n.d)s.push(A.al(o,o,o,A.c1(o,B.b,!1,o,!0,B.x,o,A.c5(),p.w,o,o,o,o,o,2,B.aTi,B.O,!0,o,!0,o,!1,o,B.aa,o,o,o,B.cTV,o,o,o,o,o,1,o,o,!0,"\u2022",o,o,o,o,o,!1,o,o,!1,o,!0,o,B.a3,o,o,o,o,o,o,o,o,o,o,o,B.m,!0,B.a2,o,B.ah,o,o,o,o),!1,o,o,o,o,!1,o,!1,o,o,o,o,o,o,o,o,o,o,o,"Enter your password to confirm",o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,B.u,o))
 else s.push(A.b("You signed in with Google or Apple, so you will be asked to sign in with it again to confirm.",o,o,o,o,o,o,B.f,o,o,o))
 s.push(B.p)
