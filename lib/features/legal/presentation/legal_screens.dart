@@ -11,7 +11,7 @@ import '../../auth/application/auth_providers.dart';
 import '../legal_routes.dart';
 
 /// Shown at the top of both documents.
-const String kLegalDraftNotice = 'Last updated: December 29, 2026.';
+const String kLegalDraftNotice = 'Last updated: December 30, 2026.';
 
 /// What the contact address says until the owner publishes a real one
 /// (docs/OWNER_ACTIONS.md, item 6). Never invent an address here.
@@ -28,9 +28,9 @@ class LegalSection {
 /// of the business and of the owner: no address, number or company status is
 /// given because none has been published. Never add one here.
 const String kLegalWhoWeAre =
-    'Ar-Rayaan is an app of RHW Technologies. The owner is Abdul G Khokhar. '
-    'Where these pages say “we” or “us”, they mean RHW '
-    'Technologies.';
+    'Ar-Rayaan is an app of RHW Tech Inc. (RHW Technologies), in Ontario, '
+    'Canada. The owner is Abdul G Khokhar. Where these pages say “we” or '
+    '“us”, they mean RHW Tech Inc.';
 
 const List<LegalSection> kTermsSections = <LegalSection>[
   LegalSection('Who we are', kLegalWhoWeAre),
@@ -107,6 +107,26 @@ const List<LegalSection> kTermsSections = <LegalSection>[
     'We work to keep Qur\'an, hadith and other religious content accurate '
         'and to cite sources, but errors can occur. If you find one, please '
         'tell us so it can be corrected.',
+  ),
+  LegalSection(
+    'No warranties',
+    'Except as the law requires otherwise, Ar-Rayaan is provided as is and as available. We make no warranty that it will be accurate, uninterrupted, secure or fit for a particular purpose.',
+  ),
+  LegalSection(
+    'Limit of our liability',
+    'To the extent the law allows, RHW Tech Inc. and its directors, officers, employees and contractors are not liable for indirect, incidental, special or consequential loss, or for lost profits, revenue or data. Our total liability for any claim about Ar-Rayaan is limited to the greater of what you paid us in the 12 months before the claim and CA\$100.',
+  ),
+  LegalSection(
+    'Your responsibility',
+    'If you break these terms or misuse Ar-Rayaan and someone makes a claim against us because of it, you agree to cover our reasonable losses and costs from that claim, to the extent the law allows.',
+  ),
+  LegalSection(
+    'Your legal rights',
+    'Nothing in these terms removes or limits a right or remedy that the law does not allow to be removed or limited, including your rights under consumer protection law, or liability for death, personal injury or deliberate or grossly careless conduct where the law does not allow it to be excluded.',
+  ),
+  LegalSection(
+    'Governing law',
+    'These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. Disputes go to the courts of Ontario, unless the law where you live gives you the right to use your local courts or laws.',
   ),
   LegalSection(
     'Changes and contact',
@@ -297,6 +317,38 @@ const List<LegalSection> kPrivacySections = <LegalSection>[
     'You can delete your account from the Delete account screen, clear '
         'local data from your device settings, and ask us about any data '
         'we hold about you. Contact address: $kLegalContactPending.',
+  ),
+  LegalSection(
+    'Privacy Officer',
+    'Abdul G Khokhar, Owner of RHW Tech Inc., is our Privacy Officer and is responsible for how personal information is handled. Contact: support@rhwktech.com, subject Privacy.',
+  ),
+  LegalSection(
+    'Why we use information',
+    'We use information only to run the features you ask for, keep accounts and the community safe, fix faults and improve the app.',
+  ),
+  LegalSection(
+    'Where information is processed',
+    'Our service providers may process information in Canada, the United States or other countries, where local laws apply, including access by courts and authorities.',
+  ),
+  LegalSection(
+    'Security',
+    'Connections are encrypted and access to account data is limited. No system is perfectly secure.',
+  ),
+  LegalSection(
+    'Access, correction and consent',
+    'You may ask what personal information we hold about you and how it has been used and shared, ask us to correct it, get a copy, delete it, or withdraw your consent. We may need to confirm who you are first. We aim to answer within 30 days, and we will tell you if the law does not let us do what you ask.',
+  ),
+  LegalSection(
+    'Complaints',
+    'Tell our Privacy Officer first and we will look into it. You can also complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca). In Quebec you can complain to the Commission d’accès à l’information, and elsewhere to your local privacy regulator.',
+  ),
+  LegalSection(
+    'If something goes wrong',
+    'If a security incident puts your information at real risk of serious harm, we will notify you and the regulators as the law requires, and we keep a record of incidents.',
+  ),
+  LegalSection(
+    'Changes to this policy',
+    'If this policy changes, we update it here with a new date. If a change is significant, we tell you in the app and ask for consent where the law requires it.',
   ),
   LegalSection(kChildrenPrivacyTitle, kChildrenPrivacyBody),
   LegalSection(

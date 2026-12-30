@@ -11,7 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// Who is behind the app, exactly as the owner stated it (Oct 2026): "it is
 /// my app, RHW Technologies, I am the owner, Abdul G Khokhar". Nothing else
 /// is claimed: no address, no company number, no incorporation, no funder,
-/// no scholar behind it.
+/// no scholar behind it. Dec 30 2026: the owner confirmed RHW Tech Inc. is
+/// registered in Ontario, so the legal pages (only) name it that way.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -46,8 +47,8 @@ void main() {
       ]) {
         final LegalSection who =
             sections.firstWhere((LegalSection s) => s.heading == 'Who we are');
-        expectOwnerNamed(who.body);
-        expect(who.body, contains('they mean RHW Technologies'));
+        expect(who.body, contains('they mean RHW Tech Inc.'));
+        expectOwnerNamed(who.body.replaceAll('RHW Tech Inc.', 'RHW'));
       }
     });
 
