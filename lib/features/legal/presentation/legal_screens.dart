@@ -496,13 +496,17 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                   Text(
                     'You are not signed in, so there is no account to delete. '
                     'Data kept only on this device can be cleared from your '
-                    'device settings.',
+                    'device settings. If you have an account and cannot sign '
+                    'in, email support@rhwktech.com from that account\'s '
+                    'address and ask us to delete it.',
                     key: const Key('delete-signed-out'),
                     style: AppText.body.copyWith(height: 1.5),
                   )
                 else ...[
                   Text(
-                    'This permanently deletes the account ${user.email}.',
+                    (user.email ?? '').isEmpty
+                        ? 'This permanently deletes your account.'
+                        : 'This permanently deletes the account ${user.email}.',
                     style: AppText.body.copyWith(height: 1.5),
                   ),
                   const SizedBox(height: 10),
@@ -511,7 +515,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                     'about you are removed and cannot be recovered. Posts you '
                     'already made in the Majlis are public and are not removed '
                     'automatically — you can remove them yourself from the '
-                    'Majlis first, or contact the app owner to have one removed. '
+                    'Majlis first, or email support@rhwktech.com to have one removed. '
                     'Bookmarks and progress stored only on this device stay '
                     'until you clear the app\'s data.',
                     style: AppText.caption.copyWith(
