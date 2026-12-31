@@ -311,6 +311,16 @@ abstract final class HadiCore {
     (RegExp(r'\bprayer\b|\bpray\b|\brakah\b'), 'prayer'),
   ];
 
+  static const Set<String> _followUpFiller = <String>{
+    'how', 'what', 'who', 'when', 'where', 'why', 'which', 'is', 'are', 'was',
+    'were', 'be', 'can', 'do', 'does', 'did', 'should', 'must', 'may', 'will',
+    'would', 'could', 'i', 'my', 'me', 'you', 'we', 'the', 'a', 'an', 'and',
+    'about', 'on', 'in', 'with', 'without', 'during', 'after', 'before', 'if',
+    'of', 'for', 'to', 'much', 'many', 'long', 'often', 'times', 'pay', 'give',
+    'need', 'have', 'has', 'get', 'take', 'make', 'go', 'amount', 'rate',
+    'day', 'year', 'time', 'if', 'then', 'also', 'too', 'so',
+  };
+
   static final RegExp _elliptical = RegExp(
     r'^(?:and\s+|what\s+about\s+|how\s+about\s+)?'
     r'(?:how|what|who|when|where|why|which|is|are|can|do|does|did|should|'
@@ -332,6 +342,15 @@ abstract final class HadiCore {
       if (re.hasMatch(c)) return null;
     }
     final bool pronoun = _pronoun.hasMatch(c);
+    // "can i use birth control", "can i donate my organs": two or more
+    // content words of its own, no pronoun and no "and / what about" lead,
+    // is a new question, not a follow-up. It must not borrow the topic of an
+    // earlier answer (it once got the Taraweeh answer).
+    if (!pronoun &&
+        !RegExp(r'^(?:and|what about|how about)\b').hasMatch(c) &&
+        words.where((String w) => !_followUpFiller.contains(w)).length >= 2) {
+      return null;
+    }
     // "why do muslims hate jews": a longer why-question with no pronoun asks
     // about a new subject, never about the last answer.
     if (!pronoun && c.startsWith('why ') && words.length >= 4) return null;

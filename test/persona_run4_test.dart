@@ -1,3 +1,4 @@
+import 'package:ar_rayaan/features/hadi/application/hadi_provider.dart';
 import 'package:ar_rayaan/features/hadi/application/hadi_controller.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 import 'package:ar_rayaan/features/hadi/grounding/distress_signal.dart';
@@ -278,5 +279,31 @@ void run6Tests() {
     expect(await ask('is it ok to cry during prayer'),
         contains('Qur\'an 17:109'));
     expect(await ask('how do i pay zakat al fitr'), contains('fitr'));
+  });
+  test('persona run 10 gaps', () async {
+    expect(await ask('can i write a will in islam'), contains('Qur\'an 4:11'));
+    expect(await ask('what should we name the baby'), contains('Abdullah'));
+    expect(await ask('can i use birth control'), contains('Qur\'an 17:31'));
+    expect(await ask('is ivf allowed in islam'), contains('surrogacy'));
+    expect(await ask('can i donate my organs'), contains('Qur\'an 5:32'));
+    expect(await ask('what is the islamic view on abortion'), contains('120 days'));
+    expect(await ask('my husband wants me to quit my job is that his right'),
+        contains('Qur\'an 42:38'));
+    expect(await ask('can i pray in jeans and a t shirt'), contains('awrah'));
+    expect(await ask('what should i do if i touched my private part during prayer'),
+        contains('Hanafi'));
+    expect(await ask('my business partner cheated me what should i do'),
+        contains('Qur\'an 4:29'));
+    expect(await ask('can i invest in stocks'), contains('Stocks'));
+  });
+  test('a new question does not borrow the topic of an earlier answer', () async {
+    final List<HadiMessage> history = <HadiMessage>[
+      const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),
+      const HadiMessage(fromHadi: true, text: 'Taraweeh is the extra night prayer.'),
+    ];
+    final String a = await const OfflineHadiProvider()
+        .ask('can i use birth control', history);
+    expect(a, isNot(contains('Taraweeh')));
+    expect(a, contains('Qur\'an 17:31'));
   });
 }
