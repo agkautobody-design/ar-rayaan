@@ -274,6 +274,93 @@ The Ghusl guide in this app walks through the steps, in order.
   go=['/huda/guide?id=huda-ghusl'],
   review='Standard rulings in general terms; schools differ on details such as the order. A scholar should check.')
 
+E('holiday-party-invite',
+  m=[r'\b(?:christmas|xmas|holiday|office|work|diwali|easter|halloween|new year|new year s|end of year|company) party\b', r'\b(?:invited|invite|invites|invitation)\b.*\b(?:christmas|xmas|diwali|easter|halloween|new year|wedding|party)\b.*\b(?:can i|should i|go|attend|join|allowed|ok|okay|haram)\b', r'\b(?:can|should|may) i (?:go to|attend|join|come to) (?:a |the |my )?(?:christmas|xmas|diwali|easter|halloween|new year|work|office|colleague s|coworker s|friend s)\b.*\b(?:party|dinner|celebration|gathering)\b'],
+  topic='attending a non-Muslim holiday or work party',
+  text="""
+Many scholars say you may go to a work or family gathering of non-Muslim neighbours and colleagues, as long as you do not take part in anything forbidden. Allah does not forbid kindness and fairness to those who do not fight you over faith ({QR 60:8}), and believers are told to help one another in goodness and not in sin ({QR 5:2}).
+
+What decides it:
+- Is it a social meal or gathering, or a religious act? Sharing a table is one thing; taking part in a religious ritual or prayer is another and is not for a Muslim.
+- Will there be alcohol, pork or free mixing that crosses your lines? You can attend and politely decline. Juice or water in your hand ends most questions, and you can say you are fasting or do not drink.
+- Can you keep your prayer? Step out at prayer time, or arrive late and leave early.
+
+If the party is a religious celebration, many scholars advise attending only briefly, or sending a kind note instead. A few say not to attend at all. If it is an important work event, keep to your values quietly and respectfully, and ask a scholar you trust about your own situation.
+""",
+  review='Scholars differ on attending; general guidance with two Qur\'an references. A scholar should check.')
+
+E('quran-in-bathroom',
+  m=[r'\b(?:read|reading|recite|reciting|listen|listening|say|saying)\b.*\b(?:quran|koran|surah|ayah|verses?|dhikr)\b.*\b(?:bathroom|toilet|restroom|washroom|shower|bath|bathtub)\b', r'\b(?:bathroom|toilet|restroom|washroom|shower)\b.*\b(?:read|reading|recite|reciting|listen|listening)\b.*\b(?:quran|koran|surah|ayah|verses?)\b', r'\b(?:take|bring|carry|carrying|taking)\b.*\b(?:quran|koran|mushaf|phone with (?:a )?quran)\b.*\b(?:bathroom|toilet|restroom|washroom)\b'],
+  topic='the Qur\'an and the bathroom',
+  text="""
+Scholars say the Qur'an should be kept away from the toilet. The main points:
+
+- Do not recite the Qur'an while you are relieving yourself in the toilet. It is also better not to speak of Allah aloud there. You can remember Allah silently in your heart, and say the short du'a taught for entering and leaving.
+- Do not carry a printed copy of the Qur'an into the toilet. Leave it outside, in a clean place.
+- A phone or tablet with a Qur'an app is treated more lightly by many scholars, because the verses are not written on it as a book. Still, avoid opening or reading the Qur'an on it while in the toilet. Many scholars also say to keep it out of sight or silent.
+- A shower or bath area is different from the toilet itself. Scholars differ: some allow quiet recitation there if there is no impurity, and others prefer waiting until you are out.
+
+If you are playing a recitation and need the toilet, pause it first. If you went in by mistake, there is no sin on you. Just stop and carry on afterwards.
+""",
+  review='Scholars differ on screens and shower areas; general guidance with no references. A scholar should check.')
+
+E('rennet-cheese',
+  m=[r'\brennet\b', r'\bcheese\b.*\b(?:halal|haram|allowed|permissible|enzymes?|animal|pork|vegetarian)\b', r'\b(?:halal|haram|allowed|permissible)\b.*\bcheese\b', r'\benzymes?\b.*\b(?:halal|haram|cheese)\b'],
+  topic='cheese and rennet',
+  text="""
+Rennet is the enzyme used to set cheese, and its source decides the answer.
+
+- Plant, microbial or "vegetarian" rennet is halal. Many cheeses use it, and the label often says so.
+- Rennet from a calf or lamb slaughtered the Islamic way is halal.
+- Rennet from a pig is haram, as pork is ({QR 2:173}).
+- Rennet from an animal that was not slaughtered the Islamic way is where scholars differ. Some, including the Hanafi school, say the enzyme is changed so much in making cheese that the cheese is permitted (a view called istihala). Others say it stays impure and the cheese is not allowed. Many halal certifiers take the stricter view.
+
+In practice: choose cheese labelled halal, vegetarian or microbial, and avoid it if the label only says "rennet" or "enzymes" and you cannot tell the source. Cheese from the countries and brands you trust is a matter of your scholar's view. If you ate it without knowing, there is no sin on you.
+""",
+  review='Scholars differ on istihala; stated with one Qur\'an reference. A scholar should check.')
+
+E('mosque-entry-dua',
+  m=[r'\b(?:dua|supplication|du a|what (?:do i|should i|to) (?:say|recite))\b.*\b(?:entering|enter|going into|going in|walking into|leaving|exit(?:ing)?|coming out of)\b.*\b(?:mosque|masjid)\b', r'\b(?:entering|enter|leaving)\b.*\b(?:mosque|masjid)\b.*\b(?:dua|supplication|du a|say|recite)\b', r'\bmosque\b.*\b(?:entry|entrance|exit) (?:dua|supplication)\b'],
+  topic='the du\'a for entering and leaving the mosque',
+  text="""
+When you enter the mosque, enter with your right foot and say Bismillah, send blessings on the Prophet ﷺ, and say: Allahumma iftah li abwaba rahmatik, meaning "O Allah, open for me the doors of Your mercy."
+
+When you leave, step out with your left foot, say Bismillah and blessings on the Prophet ﷺ, and say: Allahumma inni as'aluka min fadlik, meaning "O Allah, I ask You for Your bounty."
+
+This is reported by Muslim. After you enter, pray two rak'ahs of greeting the mosque before you sit, as the Prophet ﷺ taught.
+
+You can find more du'as in the Dhikr and Du'a screen.
+""",
+  review='Standard du\'a text from the shelf card (Muslim 713); the greeting-the-mosque sunnah is stated in general terms. A scholar should check.')
+
+E('dua-any-language',
+  m=[r'\b(?:make|making|say|saying|ask|asking|pray|praying)\b.*\bdu ?a\b.*\b(?:in )?(?:english|my own language|my language|urdu|punjabi|hindi|bengali|turkish|french|spanish|any language|own words|native language|arabic)\b', r'\bdo i (?:have to|need to|must) (?:make|say) (?:du ?a|dua) in arabic\b', r'\b(?:du ?a|dua) in (?:english|urdu|my own language|my language|any language|own words|other languages)\b', r'\b(?:allah|god) (?:understand|understands|hear|hears) (?:du ?a|dua|prayers?) in (?:english|any language|other languages)\b'],
+  topic='making du\'a in your own language',
+  text="""
+Yes. You can make du'a in English or in any language you speak. Allah knows every language and every heart. He says He is near, and answers the caller when they call on Him ({QR 2:186}), and He invites you to call on Him ({QR 40:60}). Speaking from your heart in your own words is often when du'a is most sincere.
+
+Arabic matters for the fixed words of the prayer: the Qur'an you recite in salah, the takbir, tashahhud and the adhan. For the du'as taught by the Prophet ﷺ, it is best to learn and say them in Arabic too, with their meaning, but you do not need to wait until you know Arabic to ask Allah for what you need.
+
+Within the prayer itself, scholars differ about adding your own du'a in another language: many say to keep it to Arabic inside the prayer and to speak freely in your own language after the salam and in sujood outside the fixed words. Ask a scholar you trust about your situation.
+""",
+  review='Scholars differ about non-Arabic du\'a inside the prayer; two Qur\'an references. A scholar should check.')
+
+E('gay-friend-treatment',
+  m=[r'\b(?:friend|brother|sister|cousin|coworker|co worker|colleague|neighbou?r|classmate|roommate|son|daughter|uncle|aunt|boss|teacher)\b.*\b(?:is|are|was|came out as|turned) (?:gay|lesbian|bisexual|trans|transgender|lgbt\w*|queer)\b', r'\b(?:gay|lesbian|lgbt\w*|homosexual|transgender|queer) (?:friend|brother|sister|cousin|coworker|colleague|neighbou?r|classmate|roommate|son|daughter|people|person)\b', r'\bhow (?:should|do|can) i (?:treat|act with|behave with|talk to|respond to) (?:a |my )?(?:gay|lesbian|lgbt\w*|homosexual|trans\w*) (?:person|people|friend|colleague|coworker|neighbou?r|classmate|brother|sister|cousin|son|daughter)\b'],
+  topic='treating a gay friend or relative',
+  text="""
+Islam holds two things together here, and you can hold both.
+
+First, the classical Muslim position is that same-sex acts are not permitted. Scholars do not change that, and you do not have to pretend you believe otherwise.
+
+Second, every person has dignity. Allah says He has honoured the children of Adam ({QR 17:70}), and He commands justice even toward people you disagree with ({QR 5:8}). Insulting, bullying, shaming or harming anyone is wrong. Cutting someone off is not required either.
+
+In practice: be kind, polite and fair. Keep the friendship or the family tie, and keep your own values calmly if it comes up. Do not preach at them, and do not join in anything you believe is wrong. If they ask your view, you can say it gently and honestly. You can make du'a for them, as you would for anyone, that Allah guides us all and keeps us on the path.
+
+If you are in a hard conversation, an imam or counsellor you trust can help you handle it well.
+""",
+  review='Standard position plus dignity and justice, two Qur\'an references; sensitive topic. A scholar should check.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
