@@ -264,4 +264,19 @@ void run6Tests() {
     expect(await ask('my friend is gay how should i treat him'),
         contains('Qur\'an 17:70'));
   });
+  test('persona run 9 gaps', () async {
+    expect(await ask('can i marry my first cousin'), contains('Qur\'an 4:23'));
+    expect(await ask('how do i do wudu with a cast on my arm'),
+        contains('Qur\'an 22:78'));
+    expect(await ask('who was the first muslim'), contains('Khadijah'));
+    expect(await ask('can i go to hajj if i have a loan'),
+        contains('Qur\'an 3:97'));
+    expect(await ask('does touching a dog break wudu'), contains('Maliki'));
+    expect(await ask('i cant forgive my father'), contains('Qur\'an 42:40'));
+    expect(await ask('i have a non muslim girlfriend what do i do'),
+        contains('Qur\'an 5:5'));
+    expect(await ask('is it ok to cry during prayer'),
+        contains('Qur\'an 17:109'));
+    expect(await ask('how do i pay zakat al fitr'), contains('fitr'));
+  });
 }

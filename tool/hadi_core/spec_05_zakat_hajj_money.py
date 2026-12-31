@@ -15,7 +15,6 @@ When: before the Eid prayer; it may be paid a few days before Eid, and it is bes
 
 Who receives it: the poor and needy, as with zakat.
 """,
-  go=['/zakat'],
   review='The size of the sa\' in kilograms, the money-value allowance per school, and when it may be paid are standard fiqh teaching, not text-checked here.')
 
 E('zakat-recipients',
