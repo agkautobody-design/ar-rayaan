@@ -1085,6 +1085,13 @@ class HadiController extends Notifier<HadiState> {
     // "Tell me about the five daily prayers" mid-conversation is for the
     // library, not another listening turn.
     if (DistressSignal.asksToLearn(q)) return false;
+    // A long message with no feeling in it is a question, even without a
+    // question mark ("i forgot to say bismillah before eating is my meal
+    // ruined").
+    if (q.trim().split(RegExp(r'\s+')).length > 6 &&
+        !DistressSignal.carriesFeeling(q)) {
+      return false;
+    }
     return true;
   }
 

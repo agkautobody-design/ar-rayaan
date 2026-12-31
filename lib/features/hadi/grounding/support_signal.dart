@@ -117,6 +117,13 @@ abstract final class SupportSignal {
     r'soda|cola|smoothie|shake|chai|lassi|broth|soup)\b',
   );
 
+  static final RegExp _notDrunk = RegExp(
+    r'\b(?:sanitizer|sanitiser|perfume|perfumes|cologne|aftershave|deodorant|'
+    r'vanilla|extract|mouthwash|vinegar|cooking|cook|cleaning|cleaner|wipes?|'
+    r'spray|lotion|cream|soap|shampoo|candles?|cough|syrup|medicine|'
+    r'medication|tincture|rubbing|disinfect\w*|fuel|solvent|nail polish)\b',
+  );
+
   /// The topic of [text] when it is a person speaking (or a person writing
   /// about someone close), or null when it is a question about a rule, or
   /// nothing to do with the subject.
@@ -128,6 +135,18 @@ abstract final class SupportSignal {
     final Set<String> words = tokens.toSet();
 
     bool any(Set<String> list) => words.any(list.contains);
+
+    // Alcohol in a product that is not drunk (hand sanitiser, perfume,
+    // vanilla extract, cooking) is a question about the rule, not a person.
+    if (_notDrunk.hasMatch(n) &&
+        !any(_strong) &&
+        !any(_selfVerb) &&
+        !words.contains('cant') &&
+        !words.contains('cannot') &&
+        !words.contains('craving') &&
+        !words.contains('cravings')) {
+      return null;
+    }
 
     final bool strong = any(_strong);
     final bool cue = any(_personalCue);
