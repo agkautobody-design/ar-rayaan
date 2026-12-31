@@ -736,6 +736,84 @@ This is general information, not a fatwa. A scholar can apply it to your case.
 """,
   review='Differences between the schools stated in general terms, with Qur\'an references only. A scholar should check, especially the tanning and bristle points.')
 
+E('dog-saliva-clothes',
+  m=[r'\b(?:dog|dogs|puppy)\b.*\b(?:saliva|drool|slobber|spit|licked|fur|hair|hairs|paw|paws|nose|wet)\b.*\b(?:clothes|clothing|shirt|thobe|abaya|hijab|prayer|pray|praying|carpet|rug|mat)\b', r'\b(?:saliva|drool|slobber|licked|fur|hairs?|paw|paws)\b.*\b(?:dog|dogs|puppy)\b.*\b(?:clothes|clothing|shirt|prayer|pray|praying|mat|rug)\b', r'\b(?:clothes|clothing|shirt|prayer mat|rug)\b.*\b(?:dog|dogs|puppy)\b.*\b(?:saliva|drool|slobber|licked|fur|hairs?|paw|paws)\b'],
+  topic='dog saliva or fur on clothes and prayer',
+  text="""
+Short answer: if the dog contact was dry, there is nothing to wash. If a wet trace of saliva touched your clothes, scholars differ on what you do before you pray.
+
+- Shafi'i and Hanbali scholars treat a dog's saliva as impure. They say wash the place on the clothes; many follow the practice of washing it seven times, once with earth.
+- Hanafi scholars also treat the saliva as impure but do not fix a number. You wash until the trace is gone.
+- Maliki scholars say a dog is pure, and the washing is an act of worship that applies to vessels, so your clothes are not made impure.
+
+Fur and dry hair: most scholars say dry fur on dry clothes does not make them impure. Brush it off. Some Shafi'i scholars are stricter about hair that is wet.
+
+If you find the trace only after you prayed, or in the middle of prayer: scholars say that if you did not know, your prayer stands. If you notice during prayer and can take the item off or move away from it quickly, do so and continue; otherwise ask a scholar of your school.
+
+For a tiny wet trace, the easy and safe step is to wash that spot with water before you pray. Ask a scholar of your school about your case.
+""",
+  review='Schools differ on dog saliva; general guidance with no references. A scholar should check.')
+
+E('lie-to-reconcile',
+  m=[r'\b(?:lie|lies|lying|lied|white lie)\b.*\b(?:peace|reconcile|reconciling|make up|patch up|between (?:two|my|them)|family|friends|spouses?|wife|husband)\b', r'\b(?:peace|reconcile|reconciling|make up|patch up)\b.*\b(?:lie|lies|lying|white lie)\b', r'\bwhite lies?\b'],
+  topic='lying to make peace between people',
+  text="""
+Lying is forbidden in Islam, and the Prophet (peace be upon him) told us to keep to truthfulness. Scholars then point to a few narrations that give a small room for words said for good.
+
+- A narration recorded in Sahih al-Bukhari and Sahih Muslim says the person who reconciles between people, by saying something good or passing on something good, is not counted as a liar.
+- A narration in Sahih Muslim, with a note from the narrator, says the Prophet allowed three cases of speech that is not fully true: in war, to reconcile between people, and between husband and wife to keep love.
+
+How scholars apply it:
+- It is for real reconciliation, not for gain, and never to take someone's right or cause harm.
+- Many scholars say to prefer words that are true but gentle, for example "he spoke well of you" if he said anything good, or "he wants peace". This is called tawriya, speech that carries a true meaning. They say it is better than a plain lie where you can do it.
+- Do not invent a quote, a promise or a fact. Pass on the good and keep silent about the hurtful.
+
+If you want peace between two people, you can say: "He was upset, but I know he cares about you." That is kind and does not need a lie.
+
+This is general information, not a fatwa. A scholar can help with your case.
+""",
+  review='Describes the reconciliation narrations without hadith numbers; scholars should check the wording and the tawriya point.')
+
+E('found-wallet-lost-property',
+  m=[r'\b(?:found|find|finds|picked up|pick up|come across)\b.*\b(?:wallet|purse|phone|money|cash|ring|watch|bag|keys?|lost property|lost item)\b', r'\b(?:lost property|lost and found|luqatah|lost item|lost money)\b', r'\b(?:wallet|purse|cash|money|phone)\b.*\b(?:found|on the (?:street|ground|road|floor))\b'],
+  topic='finding lost property',
+  text="""
+A lost item you find is an amana (a trust). It is not yours to keep or spend. Scholars call this luqatah, and they agree on the main steps.
+
+1. Do not leave it to be lost if you fear someone else will take it. Pick it up with the intention to return it.
+2. Look for the owner. A wallet usually has an ID or a card, so contact the owner or hand it to the police or the place's lost-property desk, which is the safest route today.
+3. If it is a valuable item and you cannot find the owner, scholars say to announce it publicly for a year, in the way people do now, for example at the mosque, the shop or online.
+4. Keep it safe and do not use it during that time.
+5. If the owner never comes, scholars differ. Many say you may keep it or give it as charity on the owner's behalf, but you must return it or its value if the owner appears later.
+
+A trivial item, such as a few coins, scholars say you may keep after a short search, because the owner will not look for it.
+
+Do not take cash from a found wallet and say nothing. That would be taking what is not yours.
+
+This is general information, not a fatwa. A scholar can apply it to your case.
+""",
+  review='Standard luqatah steps in general terms with no hadith numbers; scholars should check the one-year and trivial-item points.')
+
+E('non-muslims-in-mosque',
+  m=[r'\bnon[- ]?muslims?\b.*\b(?:mosque|masjid)\b', r'\b(?:mosque|masjid)\b.*\bnon[- ]?muslims?\b', r'\b(?:christian|jew|jewish|hindu|sikh|atheist|friend|visitor|visitors|guest|guests)\b.*\b(?:enter|come|visit|allowed|go)\b.*\b(?:mosque|masjid)\b', r'\b(?:visit|visiting|enter|entering)\b.*\b(?:mosque|masjid)\b.*\b(?:not muslim|non muslim|non-muslim)\b'],
+  topic='non-Muslims entering a mosque',
+  text="""
+Yes, in most mosques a non-Muslim may come in, with the permission of the mosque and with good manners. Many mosques hold open days and welcome visitors.
+
+- Most scholars allow it, and they point to the Prophet (peace be upon him) hosting visiting delegations inside his mosque in Madinah.
+- The main exception is the sacred area around the Ka'bah in Makkah. Most scholars say non-Muslims may not enter the Sacred Mosque ({QR 9:28}). The same rules do not apply to ordinary mosques elsewhere.
+- Some scholars from the Maliki and Hanbali traditions held stricter views for other mosques. The common view today is that it is allowed.
+
+Manners that visitors are usually asked to keep:
+- Dress modestly and take off shoes at the prayer-hall door.
+- Keep quiet and do not walk in front of people who are praying.
+- Do not take photos of worshippers without asking.
+- Ask the mosque staff first, because each mosque has its own rules for visitors and for times.
+
+This is general information, not a fatwa. The mosque's imam can tell you the local rules.
+""",
+  review='General guidance with one Qur\'an reference; scholars should check the scope of the Sacred Mosque point.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

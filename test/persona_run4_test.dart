@@ -312,6 +312,16 @@ void run6Tests() {
         contains('Qur\'an 4:29'));
     expect(await ask('can i invest in stocks'), contains('Stocks'));
   });
+  test('persona round 4 gaps', () async {
+    expect(await ask('can i pray if my clothes have a tiny bit of dog saliva on them'),
+        contains('Shafi'));
+    expect(await ask('is it ok to lie to make peace between two people'),
+        contains('tawriya'));
+    expect(await ask('i found a wallet with cash in it what should i do with it'),
+        contains('luqatah'));
+    expect(await ask('can non muslims come into a mosque'),
+        contains('Qur\'an 9:28'));
+  });
   test('a new question does not borrow the topic of an earlier answer', () async {
     final List<HadiMessage> history = <HadiMessage>[
       const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),
