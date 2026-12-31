@@ -333,6 +333,43 @@ abstract final class DistressSignal {
         _aboutTheReligion.hasMatch(normalized);
   }
 
+  /// True when the message states a feeling in words, not only a loose
+  /// word like "alone". Used to tell a feeling from a plain question.
+  static bool _statesFeeling(String padded, EmotionIntent ei) {
+    if (ei.emotions.any((String e) => const <String>{
+          'shame', 'despair', 'guilt', 'grief', 'exhaustion',
+        }.contains(e))) {
+      return true;
+    }
+    for (final List<String> l in <List<String>>[
+      _griefPhrases, _sadness, _anxiety, _panic, _waswas, _anger, _lowMood,
+      _lonely, _farFromAllah, _exhaustion, _comparison, _heard, _home,
+      _marriage, _money, _illness, _familyStrain, _selfWorth, _doubts,
+    ]) {
+      if (_has(padded, l)) return true;
+    }
+    return _ownPain.hasMatch(padded.trim());
+  }
+
+  /// True when [text] carries a feeling in words. A longer message that
+  /// does not is a question for the library, even right after a heavy turn.
+  static bool carriesFeeling(String text) {
+    final String n = CrisisDetector.normalize(text);
+    return _statesFeeling(' $n ', EmotionIntentDetector.detect(text));
+  }
+
+  static final RegExp _verdictMid = RegExp(
+    r'\b(?:is|are|does|do|can|should|will|did) (?:it|my|that|this|the|i|we|he|she|they)\b',
+  );
+
+  /// True when [text] is shaped like a question even without a question
+  /// mark ("i forgot bismillah before eating is my meal ruined").
+  static bool asksVerdict(String text) {
+    final String n = CrisisDetector.normalize(text);
+    if (n.split(' ').length < 4) return false;
+    return asksFreshQuestion(n) || _verdictMid.hasMatch(n);
+  }
+
   static bool asksForContent(String text) {
     final String padded = ' ${CrisisDetector.normalize(text)} ';
     for (final String w in const <String>[
@@ -444,6 +481,11 @@ abstract final class DistressSignal {
     final List<String> tokens = n.split(' ');
     final Set<String> words = tokens.toSet();
     final String padded = ' $n ';
+
+    // A plain factual question ("can a woman travel alone for work") is for
+    // the library. One word such as "alone" is not a feeling; only a stated
+    // feeling keeps it here.
+    if (asksFreshQuestion(n) && !_statesFeeling(padded, ei)) return null;
 
     // The message must be about the speaker, or carry one of the feelings
     // that are almost always first-person ("i hate myself", "hopeless",
