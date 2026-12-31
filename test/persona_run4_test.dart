@@ -253,4 +253,15 @@ void run6Tests() {
   test('ghusl in a pool', () async {
     expect(await ask('can i do ghusl in a swimming pool'), contains('pool'));
   });
+  test('persona run 8 gaps', () async {
+    expect(await ask('my coworkers invited me to a christmas party can i go'),
+        contains('Qur\'an 60:8'));
+    expect(await ask('can i read quran in the bathroom'), contains('toilet'));
+    expect(await ask('is cheese with rennet halal'), contains('microbial'));
+    expect(await ask('what is the dua for entering the mosque'),
+        contains('iftah'));
+    expect(await ask('can i make dua in english'), contains('Qur\'an 40:60'));
+    expect(await ask('my friend is gay how should i treat him'),
+        contains('Qur\'an 17:70'));
+  });
 }
