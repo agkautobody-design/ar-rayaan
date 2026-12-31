@@ -358,6 +358,18 @@ abstract final class DistressSignal {
     return _statesFeeling(' $n ', EmotionIntentDetector.detect(text));
   }
 
+  static final RegExp _verdictMid = RegExp(
+    r'\b(?:is|are|does|do|can|should|will|did) (?:it|my|that|this|the|i|we|he|she|they)\b',
+  );
+
+  /// True when [text] is shaped like a question even without a question
+  /// mark ("i forgot bismillah before eating is my meal ruined").
+  static bool asksVerdict(String text) {
+    final String n = CrisisDetector.normalize(text);
+    if (n.split(' ').length < 4) return false;
+    return asksFreshQuestion(n) || _verdictMid.hasMatch(n);
+  }
+
   static bool asksForContent(String text) {
     final String padded = ' ${CrisisDetector.normalize(text)} ';
     for (final String w in const <String>[

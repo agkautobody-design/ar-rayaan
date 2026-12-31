@@ -1088,8 +1088,7 @@ class HadiController extends Notifier<HadiState> {
     // A long message with no feeling in it is a question, even without a
     // question mark ("i forgot to say bismillah before eating is my meal
     // ruined").
-    if (q.trim().split(RegExp(r'\s+')).length > 6 &&
-        !DistressSignal.carriesFeeling(q)) {
+    if (DistressSignal.asksVerdict(q) && !DistressSignal.carriesFeeling(q)) {
       return false;
     }
     return true;
