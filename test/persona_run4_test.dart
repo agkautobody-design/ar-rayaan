@@ -336,6 +336,10 @@ void run6Tests() {
     expect(await ask('can a muslim be a police officer'), contains('Qur\'an 4:58'));
     expect(await ask('can i go to umrah with my friends'), contains('Hanafi'));
   });
+  test('persona round 4 hawala', () async {
+    expect(await ask('sending money home through hawala is that allowed'),
+        contains('Hawala itself'));
+  });
   test('a new question does not borrow the topic of an earlier answer', () async {
     final List<HadiMessage> history = <HadiMessage>[
       const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),

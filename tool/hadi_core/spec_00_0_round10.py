@@ -927,6 +927,25 @@ This is general information, not a fatwa. A scholar of your school can advise yo
 """,
   review='General guidance with no references; mahram views stated by school, scholars should check. Rules of the authorities change, so check current rules.')
 
+E('hawala-money-transfer',
+  m=[r'\b(?:hawala|hawalah|hundi|remittances?|western union|moneygram|wire transfer|money transfer)\b', r'\bsend\w* money\b.*\b(?:home|abroad|overseas|back home|to my (?:family|parents|mother|father))\b', r'\b(?:transfer\w*|send\w*)\b.*\bmoney\b.*\b(?:another country|other country|overseas|abroad)\b'],
+  topic='sending money abroad and hawala',
+  text="""
+Sending money to family abroad is allowed, and supporting your family is a good deed. What scholars look at is how the transfer is done.
+
+Hawala itself is an old and recognised idea in fiqh: you hand money to one person, and another person pays it out to your family. A narration recorded in Sahih al-Bukhari and Sahih Muslim, about being referred to someone who can pay a debt, is the basis scholars give for it. So a hawala is not forbidden in itself.
+
+Points scholars say to check:
+- Honesty and clarity: a fixed fee for the service, agreed before you send, and no hidden charge.
+- No interest: the transfer must not be a loan that returns more than was lent.
+- Currency exchange: when one currency is exchanged for another, scholars ask that the exchange be settled at once at a clear rate and not left open and delayed. Most modern transfer services do this by fixing the rate at the time you send.
+- The law of the land: use a registered or licensed provider. Moving money through unlicensed channels to avoid tax, hide income or launder money is wrong and harmful, and many scholars say to keep to the law where it protects people.
+- The source: the money must be halal, and the person you send it to should use it for lawful things.
+
+This is general information, not a fatwa. A scholar can advise on a particular service.
+""",
+  review='General guidance with no Qur\'an references and no hadith numbers; scholars should check the currency-exchange and licensing points.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
