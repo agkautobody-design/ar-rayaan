@@ -394,7 +394,7 @@ Among the Prophet's people, the first to accept his message were these, and the 
 - Ali ibn Abi Talib, then a boy, the first child to accept it.
 - Zayd ibn Haritha, the first freed slave to accept it.
 
-Many scholars add that the first Muslim in the wider sense is far older. The Qur'an says Ibrahim named his followers "the Muslims" before ({QR 22:78}), meaning those who submit to Allah. Every prophet called people to that same submission.
+Many scholars add that the first Muslim in the wider sense is far older. The Qur'an says Ibrahim gave his followers the name Muslim long before ({QR 22:78}), meaning those who submit to Allah. Every prophet called people to that same submission.
 """,
   review='Historical summary of the early Muslims. A scholar should check.')
 
