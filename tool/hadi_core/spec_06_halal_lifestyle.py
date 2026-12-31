@@ -39,8 +39,8 @@ If you drink now and want to stop:
   review='Contemporary rulings on perfumes, sanitiser, and 0.0% drinks are described as differences; not text-checked here. The advice to start leaving it today but with a doctor when drinking is heavy, and that scholars accept prescribed treatment to get through withdrawal, applies the preservation-of-life principle (4:29) and needs a scholar to confirm; the medical warning about sudden withdrawal is general safety wording that a clinician should read.')
 
 E('seafood-shrimp',
-  m=[r'\b(?:shrimp|prawn|prawns|crab|lobster|oyster|oysters|clam|clams|mussel|mussels|squid|calamari|octopus|shellfish|seafood|sea food|eel|catfish|crustacean\w*|scallop\w*|fish)\b.*\b(?:halal|haram|allowed|permissible|permitted|eat|forbidden|makruh|islam)\b',
-     r'\b(?:halal|haram|allowed|permissible|permitted|forbidden|makruh)\b.*\b(?:shrimp|prawn|prawns|crab|lobster|oyster|oysters|clam|clams|mussel|mussels|squid|calamari|octopus|shellfish|seafood|sea food|eel|catfish|crustacean\w*|scallop\w*|fish)\b'],
+  m=[r'\b(?:shrimp|prawn|prawns|crab|lobster|oyster|oysters|clam|clams|mussel|mussels|squid|calamari|octopus|shellfish|seafood|sea food|eel|catfish|crustacean\w*|scallop\w*|fish)\b.*\b(?:halal|haram|allowed|permissible|permitted|eat|forbidden|makruh|islam|ruling|rule|status|view|ok|okay)\b',
+     r'\b(?:halal|haram|allowed|permissible|permitted|forbidden|makruh|ruling|rule|status|view)\b.*\b(?:shrimp|prawn|prawns|crab|lobster|oyster|oysters|clam|clams|mussel|mussels|squid|calamari|octopus|shellfish|seafood|sea food|eel|catfish|crustacean\w*|scallop\w*|fish)\b'],
   topic='seafood',
   text="""
 Most of the seafood you ask about is halal. The Qur'an says {Q 5:96|Lawful to you is game from the sea and its food as provision for you and the travelers}. When a man asked the Prophet ﷺ about wudu with sea water, he said its water is pure and what dies in it is lawful to eat ({H abudawud:83|A man asked the Prophet whether they could do wudu with sea water; he said its water is pure and what dies in it is lawful food}).
