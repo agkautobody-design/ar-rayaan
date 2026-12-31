@@ -629,6 +629,91 @@ Make du'a for fairness, and ask a scholar or a lawyer for your case.
 """,
   review='General guidance with two Qur\'an references; not legal advice. A scholar and a lawyer should check.')
 
+E('slavery-islam',
+  m=[r'\bslaver(?:y|ies)\b', r'\bslaves?\b.*\bislam\b', r'\bislam\b.*\bslaves?\b', r'\b(?:enslav\w+|owning (?:a )?slaves?)\b'],
+  topic='slavery in Islam',
+  text="""
+Slavery existed in every society long before Islam. Islam did not start it. What the sources did was narrow it and push it toward its end.
+
+What the Qur'an and Sunnah do:
+- Freeing a person is praised as a great act of worship ({QR 90:13}).
+- Freeing a slave is the penalty for several wrongs, such as breaking an oath or killing by mistake ({QR 4:92}), so that more people were freed.
+- Slaves were to be treated as brothers and sisters. The Prophet ﷺ said to feed them from what you eat and clothe them from what you wear, and not to burden them beyond what they can bear.
+- Hitting or harming a slave was a reason for freeing them.
+
+Today: scholars across the schools say that taking a free person and making them a slave, trafficking people, forced labour and debt bondage are forbidden. The Prophet ﷺ warned that Allah will stand against the one who sells a free person. No Muslim may do any of this, and the old rules about owning a person do not give permission for any modern practice.
+
+If you want to go deeper, a scholar of fiqh can walk through the history and the verses.
+""",
+  review='Sensitive topic. General summary with Qur\'an references only. A scholar should check.')
+
+E('work-sell-alcohol-pork',
+  m=[r'\b(?:sell|selling|serve|serving|stock|stocking|pour|pouring|deliver|delivering|carry|carrying)\b.*\b(?:alcohol|liquor|wine|beer|pork|bacon|ham)\b', r'\b(?:work|working|job|employed|cashier|waiter|waitress|bartender|server)\b.*\b(?:alcohol|liquor|bar|pork|bacon)\b', r'\b(?:alcohol|liquor|pork)\b.*\b(?:store|shop|business)\b.*\b(?:own|open|run|work)\b'],
+  topic='working with or selling alcohol or pork',
+  text="""
+Scholars say that selling, serving, carrying or making alcohol or pork is forbidden, and so is earning from it. The Prophet ﷺ cursed ten who are involved with alcohol, including the one who sells it, the one who serves it and the one who earns from its price. The same reasoning is applied to pork.
+
+The rulings scholars give:
+- A job where your main work is to sell, serve or handle alcohol or pork (bartender, a liquor store clerk, a pork butcher) is not allowed.
+- A job where it is only one part, such as a cashier in a shop that sells many things, is where scholars differ. Many say to leave it if you can and to avoid ringing it up or handling it yourself, and some are stricter.
+- Working in a restaurant that serves it at the side: scholars advise finding another place, and if you have no other work for now, to limit your part, keep looking, and ask Allah for ease. Allah says whoever is mindful of Him, He makes a way out ({QR 65:2}).
+- A need that truly leaves no other way is a question for a scholar who can hear your case.
+
+Money you already earned this way is a question to ask a scholar about. In general, scholars say to give away the haram part without hoping for a reward.
+""",
+  review='General guidance with one Qur\'an reference. A scholar should check, especially the part about earlier earnings.')
+
+E('movies-tv-islam',
+  m=[r'\b(?:watch|watching|see|seeing)\b.*\b(?:movies?|films?|tv|television|netflix|series|shows?|cinema)\b', r'\b(?:movies?|films?|netflix|cinema|tv shows?)\b.*\b(?:haram|halal|allowed|permissible|permitted|sin)\b'],
+  topic='watching films and TV',
+  text="""
+There is no single verdict on films and TV. Scholars look at what is in them rather than the screen itself.
+
+What most scholars say:
+- Content that is itself forbidden is not allowed to watch: nudity, sexual scenes, and mocking Allah, the Prophet ﷺ or the religion. Looking at what is forbidden is forbidden.
+- Content that is clean, such as nature films, history, learning and clean comedy, is allowed in principle, as long as it does not take the time of your prayers, duties or family.
+- Music in them is a point where scholars differ. Many say to avoid it, and some allow a little.
+- Time matters too. The Prophet ﷺ said two blessings many people lose are health and free time.
+
+A simple test scholars give: would you be happy for Allah to see it? Does it make you forget your prayer, or pull your heart toward what He dislikes? If so, leave it. If a show has a few bad scenes and you cannot skip them, many scholars say to turn it off.
+
+This is general information, not a fatwa.
+""",
+  review='General guidance with no verses. A scholar should check.')
+
+E('car-loan-finance',
+  m=[r'\b(?:car|vehicle|auto|truck)\b.*\b(?:loan|finance|financing|lease|leasing|payments?)\b', r'\b(?:loan|finance|financing|lease|leasing)\b.*\b(?:car|vehicle|truck)\b'],
+  topic='financing or leasing a car',
+  text="""
+A normal car loan from a bank charges interest (riba), and most scholars say it is not allowed. The Qur'an warns strongly about interest ({QR 2:275}).
+
+What people do in practice:
+- Buy it with cash or savings. This is the safest. Many people buy a cheaper car now and upgrade later.
+- Use an Islamic car financing provider. These work as a sale or as a lease in which the provider owns the car and you pay for it, not as a loan with interest. Ask what contract it is and read it, because some are only interest with a new name. A scholar or the provider's own Shariah board can explain the contract.
+- A lease from a dealer is where scholars differ and it depends on the exact terms, such as who bears the risk of the car and whether it ends in a fixed purchase.
+- Some scholars allow a conventional loan only when there is real need and no other way, for example a car for work with no public transport. This is a question to ask a scholar who knows your situation.
+
+Whatever you choose, do not sign a loan with a late-payment penalty that you plan to accept.
+""",
+  review='General guidance with one Qur\'an reference. A scholar should check, especially the part about need.')
+
+E('school-choice-kids',
+  m=[r'\b(?:public|secular|state|regular|non-?muslim|catholic|private) schools?\b', r'\b(?:islamic|muslim) schools?\b', r'\bhome ?school\w*\b', r'\bsend\w* (?:my |our )?(?:kids|children|son|daughter)\b.*\bschool\b'],
+  topic='choosing a school for children',
+  text="""
+Scholars do not forbid a Muslim child from going to a public or non-Muslim school. Many Muslim families in Canada do it. What scholars ask is that parents keep their child's faith and character in view.
+
+Points they give:
+- Parents are responsible for teaching their children the faith and good character ({QR 66:6}). That is true whichever school they go to.
+- An Islamic school can help with faith, Arabic and Qur'an, but it is not an alternative to the home. Check the quality of its teaching and the cost.
+- A public school can work when you keep up prayer, the weekend or evening Qur'an study, good friends from the community, and talk with your child about what they see and hear.
+- Watch for what you cannot accept in a subject, such as certain lessons, and talk with the school early. Many schools allow an opt-out or a prayer space.
+- Homeschooling, a part-time Islamic school or both together are options some families choose.
+
+The right choice depends on your child and where you live. A teacher or imam you trust can help weigh it.
+""",
+  review='General parenting guidance with one Qur\'an reference. A scholar should check.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

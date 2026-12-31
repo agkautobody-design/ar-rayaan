@@ -280,6 +280,14 @@ void run6Tests() {
         contains('Qur\'an 17:109'));
     expect(await ask('how do i pay zakat al fitr'), contains('fitr'));
   });
+  test('persona run 11 gaps', () async {
+    expect(await ask('does islam allow slavery'), contains('Qur\'an 90:13'));
+    expect(await ask('can i work at a bar that sells alcohol'), contains('Qur\'an 65:2'));
+    expect(await ask('is it haram to watch movies'), contains('nudity'));
+    expect(await ask('can i take a loan to buy a car'), contains('Islamic car financing'));
+    expect(await ask('should my kids go to a public school'), contains('Qur\'an 66:6'));
+  });
+
   test('persona run 10 gaps', () async {
     expect(await ask('can i write a will in islam'), contains('Qur\'an 4:11'));
     expect(await ask('what should we name the baby'), contains('Abdullah'));

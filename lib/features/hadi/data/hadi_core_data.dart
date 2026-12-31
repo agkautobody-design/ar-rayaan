@@ -4,6 +4,46 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'slavery-islam',
+    patterns: <String>[r'\bslaver(?:y|ies)\b', r'\bslaves?\b.*\bislam\b', r'\bislam\b.*\bslaves?\b', r'\b(?:enslav\w+|owning (?:a )?slaves?)\b'],
+    answer: 'Slavery existed in every society long before Islam. Islam did not start it. What the sources did was narrow it and push it toward its end.\n\nWhat the Qur\'an and Sunnah do:\n- Freeing a person is praised as a great act of worship (Qur\'an 90:13).\n- Freeing a slave is the penalty for several wrongs, such as breaking an oath or killing by mistake (Qur\'an 4:92), so that more people were freed.\n- Slaves were to be treated as brothers and sisters. The Prophet ﷺ said to feed them from what you eat and clothe them from what you wear, and not to burden them beyond what they can bear.\n- Hitting or harming a slave was a reason for freeing them.\n\nToday: scholars across the schools say that taking a free person and making them a slave, trafficking people, forced labour and debt bondage are forbidden. The Prophet ﷺ warned that Allah will stand against the one who sells a free person. No Muslim may do any of this, and the old rules about owning a person do not give permission for any modern practice.\n\nIf you want to go deeper, a scholar of fiqh can walk through the history and the verses.\n\nQur\'an 90:13, 4:92',
+    topic: 'slavery in Islam',
+    beforeGate: true,
+    reviewNote: 'Sensitive topic. General summary with Qur\'an references only. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'work-sell-alcohol-pork',
+    patterns: <String>[r'\b(?:sell|selling|serve|serving|stock|stocking|pour|pouring|deliver|delivering|carry|carrying)\b.*\b(?:alcohol|liquor|wine|beer|pork|bacon|ham)\b', r'\b(?:work|working|job|employed|cashier|waiter|waitress|bartender|server)\b.*\b(?:alcohol|liquor|bar|pork|bacon)\b', r'\b(?:alcohol|liquor|pork)\b.*\b(?:store|shop|business)\b.*\b(?:own|open|run|work)\b'],
+    answer: 'Scholars say that selling, serving, carrying or making alcohol or pork is forbidden, and so is earning from it. The Prophet ﷺ cursed ten who are involved with alcohol, including the one who sells it, the one who serves it and the one who earns from its price. The same reasoning is applied to pork.\n\nThe rulings scholars give:\n- A job where your main work is to sell, serve or handle alcohol or pork (bartender, a liquor store clerk, a pork butcher) is not allowed.\n- A job where it is only one part, such as a cashier in a shop that sells many things, is where scholars differ. Many say to leave it if you can and to avoid ringing it up or handling it yourself, and some are stricter.\n- Working in a restaurant that serves it at the side: scholars advise finding another place, and if you have no other work for now, to limit your part, keep looking, and ask Allah for ease. Allah says whoever is mindful of Him, He makes a way out (Qur\'an 65:2).\n- A need that truly leaves no other way is a question for a scholar who can hear your case.\n\nMoney you already earned this way is a question to ask a scholar about. In general, scholars say to give away the haram part without hoping for a reward.\n\nQur\'an 65:2',
+    topic: 'working with or selling alcohol or pork',
+    beforeGate: true,
+    reviewNote: 'General guidance with one Qur\'an reference. A scholar should check, especially the part about earlier earnings.',
+  ),
+  CoreEntry(
+    id: 'movies-tv-islam',
+    patterns: <String>[r'\b(?:watch|watching|see|seeing)\b.*\b(?:movies?|films?|tv|television|netflix|series|shows?|cinema)\b', r'\b(?:movies?|films?|netflix|cinema|tv shows?)\b.*\b(?:haram|halal|allowed|permissible|permitted|sin)\b'],
+    answer: 'There is no single verdict on films and TV. Scholars look at what is in them rather than the screen itself.\n\nWhat most scholars say:\n- Content that is itself forbidden is not allowed to watch: nudity, sexual scenes, and mocking Allah, the Prophet ﷺ or the religion. Looking at what is forbidden is forbidden.\n- Content that is clean, such as nature films, history, learning and clean comedy, is allowed in principle, as long as it does not take the time of your prayers, duties or family.\n- Music in them is a point where scholars differ. Many say to avoid it, and some allow a little.\n- Time matters too. The Prophet ﷺ said two blessings many people lose are health and free time.\n\nA simple test scholars give: would you be happy for Allah to see it? Does it make you forget your prayer, or pull your heart toward what He dislikes? If so, leave it. If a show has a few bad scenes and you cannot skip them, many scholars say to turn it off.\n\nThis is general information, not a fatwa.',
+    topic: 'watching films and TV',
+    beforeGate: true,
+    reviewNote: 'General guidance with no verses. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'car-loan-finance',
+    patterns: <String>[r'\b(?:car|vehicle|auto|truck)\b.*\b(?:loan|finance|financing|lease|leasing|payments?)\b', r'\b(?:loan|finance|financing|lease|leasing)\b.*\b(?:car|vehicle|truck)\b'],
+    answer: 'A normal car loan from a bank charges interest (riba), and most scholars say it is not allowed. The Qur\'an warns strongly about interest (Qur\'an 2:275).\n\nWhat people do in practice:\n- Buy it with cash or savings. This is the safest. Many people buy a cheaper car now and upgrade later.\n- Use an Islamic car financing provider. These work as a sale or as a lease in which the provider owns the car and you pay for it, not as a loan with interest. Ask what contract it is and read it, because some are only interest with a new name. A scholar or the provider\'s own Shariah board can explain the contract.\n- A lease from a dealer is where scholars differ and it depends on the exact terms, such as who bears the risk of the car and whether it ends in a fixed purchase.\n- Some scholars allow a conventional loan only when there is real need and no other way, for example a car for work with no public transport. This is a question to ask a scholar who knows your situation.\n\nWhatever you choose, do not sign a loan with a late-payment penalty that you plan to accept.\n\nQur\'an 2:275',
+    topic: 'financing or leasing a car',
+    beforeGate: true,
+    reviewNote: 'General guidance with one Qur\'an reference. A scholar should check, especially the part about need.',
+  ),
+  CoreEntry(
+    id: 'school-choice-kids',
+    patterns: <String>[r'\b(?:public|secular|state|regular|non-?muslim|catholic|private) schools?\b', r'\b(?:islamic|muslim) schools?\b', r'\bhome ?school\w*\b', r'\bsend\w* (?:my |our )?(?:kids|children|son|daughter)\b.*\bschool\b'],
+    answer: 'Scholars do not forbid a Muslim child from going to a public or non-Muslim school. Many Muslim families in Canada do it. What scholars ask is that parents keep their child\'s faith and character in view.\n\nPoints they give:\n- Parents are responsible for teaching their children the faith and good character (Qur\'an 66:6). That is true whichever school they go to.\n- An Islamic school can help with faith, Arabic and Qur\'an, but it is not an alternative to the home. Check the quality of its teaching and the cost.\n- A public school can work when you keep up prayer, the weekend or evening Qur\'an study, good friends from the community, and talk with your child about what they see and hear.\n- Watch for what you cannot accept in a subject, such as certain lessons, and talk with the school early. Many schools allow an opt-out or a prayer space.\n- Homeschooling, a part-time Islamic school or both together are options some families choose.\n\nThe right choice depends on your child and where you live. A teacher or imam you trust can help weigh it.\n\nQur\'an 66:6',
+    topic: 'choosing a school for children',
+    beforeGate: true,
+    reviewNote: 'General parenting guidance with one Qur\'an reference. A scholar should check.',
+  ),
+  CoreEntry(
     id: 'islamic-will',
     patterns: <String>[
       r'\b(?:write|writing|make|making|draw up|draft|leave|leaving) (?:a |my |an )?(?:islamic )?(?:will|wasiyyah|wasiya|wasiyat|wasiyyat)\b',
