@@ -835,6 +835,98 @@ This is general information, not a fatwa. A scholar can help with your case.
 """,
   review='Consent in marriage in general terms with no hadith numbers; scholars should check the validity point and the Hanafi differences.')
 
+E('woman-travel-alone',
+  m=[r'^(?!.*\b(?:hajj|umrah|umra)\b).*\b(?:woman|women|female|lady|wife|girl|sister|i am a woman|im a woman)\b.*\btravel\w*\b.*\b(?:alone|without|solo|by herself|by myself|on her own|on my own)\b', r'^(?!.*\b(?:hajj|umrah|umra)\b).*\b(?:travel\w*|trip|flight|flying|fly)\b.*\b(?:alone|solo|by herself|by myself|on her own|on my own)\b.*\b(?:woman|women|female|girl|sister|wife|muslim woman)\b', r'^(?!.*\b(?:hajj|umrah|umra)\b).*\bmahram\b.*\b(?:work|business|trip|flight|travel\w*)\b'],
+  topic='a woman travelling alone',
+  text="""
+Scholars differ on this, so here are the views, not one ruling.
+
+The basis is a narration recorded in Sahih al-Bukhari and Sahih Muslim in which the Prophet (peace be upon him) said a woman should not make a journey except with a mahram (a husband or a close male relative she can never marry). Different versions give different lengths of journey, from a day to three days.
+
+How scholars apply it:
+- Many Hanafi and Hanbali scholars say a long journey needs a mahram. Distance is counted differently, often the distance at which a traveller shortens prayer.
+- Many Maliki and Shafi'i scholars say a woman may travel without a mahram when the road is safe and she is with trustworthy company, because the reason for the rule was safety.
+- Many scholars today say that safe, scheduled air travel, where a family member sees her off and another meets her, is not the lonely journey the narration warns about. Others stay with the stricter view.
+- A daily commute or a short trip within your town is not a journey in this sense.
+
+For a work trip, practical options are to travel with a mahram, with a trusted colleague or a group, or on a flight where someone you trust sees you off and meets you. Your own school and a scholar you trust can tell you which view applies to you.
+
+This is general information, not a fatwa.
+""",
+  review='States the schools\' views in general terms with no hadith numbers; scholars should check the modern air-travel point.')
+
+E('why-five-prayers',
+  m=[r'\bwhy\b.*\b(?:five|5)\b.*\b(?:prayers?|times)\b', r'\b(?:isnt|isn t|is not|wouldnt|couldnt)\b.*\bonce\b.*\b(?:enough|a day)\b', r'\bwhy (?:do|must|should|have to) (?:we|i|muslims) pray (?:so often|so many times|that often|every day|five times|5 times)\b', r'\bwisdom\b.*\b(?:five|5)\b.*\bprayers?\b'],
+  topic='why five daily prayers',
+  text="""
+Muslims pray because Allah commanded it, and the number five is part of that command. The scholars also point to wisdom they see in it. It is their reflection, not a statement from Allah about why.
+
+What the sources say:
+- The five prayers are described in the Prophet's night journey, when fifty prayers were first prescribed and then reduced to five, with the reward of fifty. This is recorded in Sahih al-Bukhari and Sahih Muslim.
+- The Qur'an says prayer keeps a person from shameful and wrong deeds ({QR 29:45}), and it tells believers to keep prayers at their times ({QR 4:103}).
+
+What scholars and thoughtful Muslims say about the wisdom:
+- The day is cut into five short stops, so you meet Allah at dawn, midday, afternoon, sunset and night, instead of forgetting Him for a whole day.
+- Each prayer is a reset: a few minutes of stillness, wudu and focus, many times a day.
+- It builds a habit of order and gratitude, and the prayers bring the community together.
+- Many people find that the regular rhythm, more than a single long prayer, is what holds the heart steady.
+
+If your question comes from doubt, it is fine to ask it openly. A scholar or a teacher you trust can talk it through with you.
+""",
+  review='Number of prayers from the Isra narration without numbers; wisdom stated as scholars\' reflection; two Qur\'an references only.')
+
+E('anger-at-allah',
+  m=[r'\b(?:angry|mad|furious|upset|resent\w*|bitter|frustrated)\b.*\b(?:at|with|towards?|toward|on)\b.*\ballah\b', r'\b(?:blame|blaming|blamed)\b.*\ballah\b', r'\ballah\b.*\b(?:unfair|not fair|doesnt care|does not care|abandoned me|ignoring me)\b', r'\bwhy (?:did|would|does|is) allah (?:let|allow|take|do this|put me)\b'],
+  topic='anger or hurt toward Allah',
+  text="""
+Feeling hurt or angry in a hard time is human, and it is not the same as rejecting Allah. Scholars separate the feeling that comes by itself from what you say and do with it.
+
+- The Prophet (peace be upon him) wept when his son Ibrahim died. He said the eyes weep and the heart grieves, and we say only what pleases our Lord. This is recorded in Sahih al-Bukhari and Sahih Muslim. So grief and tears are allowed.
+- The line scholars warn about is objecting to Allah's decree in words or deeds: cursing Him, or saying He is unjust. If that has slipped out, they say to stop, seek forgiveness, and return, and Allah is forgiving ({QR 39:53}).
+- The Qur'an records Prophet Ya'qub saying he took his sorrow and grief to Allah alone ({QR 12:86}). You can do the same: say it plainly to Allah in dua, even the hard parts. He knows it already.
+- Anger often sits on top of pain. Name the pain. It may help to talk to someone you trust about what happened.
+
+If this is heavy and has been for a while, please speak to someone who can sit with you, such as a trusted friend, a family member or a counsellor. This is general information, not a fatwa.
+""",
+  review='Grief versus objecting to the decree, with two Qur\'an references and no hadith numbers; scholars should check the wording. Not a ruling on belief.')
+
+E('police-officer-muslim',
+  m=[r'\b(?:police|policeman|policewoman|police officer|cop|cops|law enforcement|security guard|bailiff|detective)\b.*\b(?:muslim|islam|islamic|haram|halal|allowed|permissible|job|career|become|be a|work as)\b', r'\b(?:muslim|islam|islamic|haram|halal|allowed|permissible)\b.*\b(?:police|policeman|police officer|cop|cops|law enforcement)\b'],
+  topic='working as a police officer',
+  text="""
+Yes, being a police officer is a permitted job, and many scholars see it as good work because it protects people and upholds justice. It is not forbidden in itself. How you do it is what matters.
+
+- The Qur'an tells believers to give trusts to those they are due to and to judge with justice ({QR 4:58}). A fair officer who protects people is serving that.
+- Scholars warn against two things: harming people who are innocent, and helping in injustice. The Prophet (peace be upon him) taught that there is no obedience to a creature in disobeying Allah. This is recorded in Sahih Muslim. So you may not follow an order to wrong someone or to do what Allah forbids.
+- Some tasks you may meet, such as enforcing laws that touch alcohol, interest or other things Islam forbids, are discussed by scholars. Many say that keeping order and protecting people is permitted even when the law is imperfect, but that you should not take part in the forbidden act itself.
+- In a non-Muslim country, many scholars encourage Muslims to serve in public safety, because honest officers are needed.
+
+If a specific duty worries you, ask a scholar about that duty. This is general information, not a fatwa.
+""",
+  review='General guidance with one Qur\'an reference; scholars should check the enforcement-of-haram point.')
+
+E('umrah-with-friends',
+  m=[r'\b(?:umrah|umra)\b.*\b(?:friends?|group|classmates|colleagues|buddies|cousins|with my \w+ (?:friend|friends))\b', r'\b(?:friends?|group|classmates|colleagues|buddies)\b.*\b(?:umrah|umra)\b'],
+  topic='going for Umrah with friends',
+  text="""
+Yes, Umrah with friends is fine for men, and many go in groups. Some points to settle first:
+
+For men:
+- Going with friends is allowed. A group with an experienced person who knows the rites helps a lot.
+- Learn the steps before you go: ihram, tawaf, sa'i and cutting or shaving the hair. Do not rely on the group to remember.
+- Keep the purpose in mind. It is worship, so agree on the schedule and avoid arguments and idle talk during ihram.
+
+For women:
+- Scholars differ. Many Hanafi and Hanbali scholars say a woman needs a husband or mahram for the journey. Many Maliki and Shafi'i scholars say a woman may go in a safe group of trustworthy women or a reliable travel group.
+- The rules of the authorities of Saudi Arabia change, so check the current official rules and the rules of your tour company.
+- You can read the answer on travelling without a mahram for the reasons behind these views.
+
+Practical steps: pick a licensed agency, check dates and visa, book accommodation near the Haram if you can, and make sure someone in your group can help with the rites.
+
+This is general information, not a fatwa. A scholar of your school can advise you.
+""",
+  review='General guidance with no references; mahram views stated by school, scholars should check. Rules of the authorities change, so check current rules.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

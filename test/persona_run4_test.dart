@@ -328,6 +328,14 @@ void run6Tests() {
     expect(await ask('my parents want me to marry my cousin and i dont want to'),
         contains('allowed to say no'));
   });
+  test('persona round 4 weak spots', () async {
+    expect(await ask('can a woman travel alone for work'), contains('mahram'));
+    expect(await ask('why do muslims have to pray five times a day isnt once enough'),
+        contains('Qur\'an 29:45'));
+    expect(await ask('is it sinful to be angry at allah'), contains('Qur\'an 39:53'));
+    expect(await ask('can a muslim be a police officer'), contains('Qur\'an 4:58'));
+    expect(await ask('can i go to umrah with my friends'), contains('Hanafi'));
+  });
   test('a new question does not borrow the topic of an earlier answer', () async {
     final List<HadiMessage> history = <HadiMessage>[
       const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),
