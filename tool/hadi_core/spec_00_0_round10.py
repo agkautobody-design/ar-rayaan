@@ -814,6 +814,27 @@ This is general information, not a fatwa. The mosque's imam can tell you the loc
 """,
   review='General guidance with one Qur\'an reference; scholars should check the scope of the Sacred Mosque point.')
 
+E('forced-cousin-marriage',
+  m=[r'\bcousins?\b.*\b(?:dont want|do not want|dont like|dont love|forced|force|forcing|pressure|pressuring|pressured|refuse|against my will|say no|no choice)\b', r'\b(?:dont want|do not want|forced|force|forcing|pressure|pressuring|refuse|against my will|say no)\b.*\bcousins?\b'],
+  topic='being pressed to marry a cousin',
+  text="""
+You are allowed to say no. Marrying a cousin is permitted in Islam, but permitted does not mean required, and no one may force you into it.
+
+- A marriage needs the free consent of both the man and the woman. The Prophet (peace be upon him) taught that a woman is not given in marriage without her permission, and the scholars apply the same need for free agreement to a man. Many scholars say a marriage made by force, with no real consent, is not valid, or that the person may have it set aside. A scholar can tell you the ruling in your school.
+- Pressure from parents, even out of love or custom, does not replace your consent. Honouring your parents does not mean marrying someone you do not want to marry.
+- Culture and family expectation are not the same as the religion. Many families expect cousin marriage, and Islam does not command it.
+
+Some steps that help:
+- Tell your parents calmly and clearly that you are not ready or not willing, and why. Do it at a time when no one is angry.
+- Ask a trusted relative, an aunt or uncle, or your imam to speak with your parents. Parents often listen to a respected elder.
+- Pray istikhara, which is guidance in a decision. It does not mean you must accept.
+
+If you feel unsafe, or you are threatened, tell a trusted adult or a local support service, and ask a scholar for help.
+
+This is general information, not a fatwa. A scholar can help with your case.
+""",
+  review='Consent in marriage in general terms with no hadith numbers; scholars should check the validity point and the Hanafi differences.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

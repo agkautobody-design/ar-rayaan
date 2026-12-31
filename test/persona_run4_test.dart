@@ -322,6 +322,12 @@ void run6Tests() {
     expect(await ask('can non muslims come into a mosque'),
         contains('Qur\'an 9:28'));
   });
+  test('persona round 4 more gaps', () async {
+    expect(await ask('whats the ruling on shrimp and other seafood'),
+        contains('Most of the seafood'));
+    expect(await ask('my parents want me to marry my cousin and i dont want to'),
+        contains('allowed to say no'));
+  });
   test('a new question does not borrow the topic of an earlier answer', () async {
     final List<HadiMessage> history = <HadiMessage>[
       const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),
