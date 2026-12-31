@@ -946,6 +946,56 @@ This is general information, not a fatwa. A scholar can advise on a particular s
 """,
   review='General guidance with no Qur\'an references and no hadith numbers; scholars should check the currency-exchange and licensing points.')
 
+E('name-son-muhammad',
+  m=[r'\b(?:name|naming|named|call|calling)\b.*\b(?:muhammad|mohammed|mohamed|mohammad|muhammed)\b', r'\b(?:muhammad|mohammed|mohamed|mohammad|muhammed)\b.*\b(?:name my|naming|as a name|disrespect\w*)\b'],
+  topic='naming a child Muhammad',
+  text="""
+Yes, you may name your son Muhammad. It is one of the most loved names among Muslims, and it is not disrespectful to the Prophet (peace be upon him). Many companions and millions of Muslims since have carried it.
+
+Points scholars mention:
+- The name honours the Prophet, and parents usually hope the child will follow his example. Treat the name with respect: do not use it in jokes, in insults or in anger, and teach the child what it stands for.
+- Scholars also like names that show servitude to Allah, such as Abdullah and Abdurrahman, and they like names of the prophets and the righteous. Ahmad is another name of the Prophet.
+- One narration recorded in Sahih al-Bukhari and Sahih Muslim says to take his name but not his kunya, Abu al-Qasim. Scholars differ on how far that goes, so many avoid giving that kunya.
+- Choose a good meaning, say it clearly, and do not give a name with a bad meaning.
+
+If you want help with other names, ask me for names of the prophets or names with good meanings.
+
+This is general information, not a fatwa.
+""",
+  review='General guidance with no references and no hadith numbers; scholars should check the kunya point.')
+
+E('quran-while-sleeping',
+  m=[r'\b(?:play|playing|listen\w*|put on|leave|left)\b.*\b(?:quran|qur an|surah|recitation|ayat al kursi)\b.*\b(?:sleep\w*|asleep|bed|overnight|all night)\b', r'\b(?:sleep\w*|asleep|bed|overnight)\b.*\b(?:quran|qur an|surah|recitation)\b.*\b(?:play\w*|listen\w*|on)\b'],
+  topic='playing the Qur\'an while sleeping',
+  text="""
+Yes, you may play the Qur'an while you fall asleep. Many people do it for peace, and nothing in the sources forbids it. Scholars add a few points of respect.
+
+- Listening is something you do with attention, and the reward is for the listening. If you fall asleep while it plays, you have done no wrong, but you cannot count the hours you were asleep as listening.
+- The Qur'an should not be left as noise in a place where it is ignored, or where people are doing things that do not suit it. A bedroom at night is fine. Many scholars say to keep the volume low and use a timer so it stops after you sleep, instead of running all night.
+- A recording on a phone is not a copy of the Qur'an in your hand, so you do not need wudu to play it.
+
+What the Prophet (peace be upon him) did before sleep, as recorded in Sahih al-Bukhari: he recited Ayat al-Kursi, the last verses of Surah al-Baqarah, and Surahs al-Ikhlas, al-Falaq and an-Nas. You can recite them yourself first, then play the recitation as you rest.
+
+This is general information, not a fatwa.
+""",
+  review='General guidance with no Qur\'an references and no hadith numbers; scholars should check the timer and attention points.')
+
+E('sleep-after-fajr',
+  m=[r'\bsleep\w*\b.*\bafter\b.*\bfajr\b', r'\bafter\b.*\bfajr\b.*\b(?:sleep\w*|nap|back to bed|go back to sleep)\b', r'\b(?:back to sleep|go back to bed)\b.*\bfajr\b'],
+  topic='sleeping after Fajr',
+  text="""
+Sleeping after Fajr is not haram. Many scholars say it is better not to, but it is a matter of preference and need, not a sin.
+
+- The early morning is a blessed time. A narration recorded in Sahih Muslim says the Prophet (peace be upon him) used to stay where he prayed Fajr until the sun rose. Scholars take from it that it is good to spend that time in remembrance and Qur'an, not sleep.
+- He also made a du'a that Allah bless his community in their early mornings. A narration reports it, and scholars say to start the day's work early.
+- Some scholars say that sleeping at that time is disliked (makruh) when it makes you late for work or study, or leads to missing other duties. Others say it is fine.
+- If you are tired, ill or worked at night, sleeping is allowed. The body has a right too.
+- Do not let it make you miss Duha or your daily duties. If it is a habit and you would like to change it, it may help to move bedtime earlier.
+
+This is general information, not a fatwa. A scholar can advise on your case.
+""",
+  review='General guidance with no references and no hadith numbers; scholars should check the makruh point.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

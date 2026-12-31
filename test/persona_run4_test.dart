@@ -340,6 +340,13 @@ void run6Tests() {
     expect(await ask('sending money home through hawala is that allowed'),
         contains('Hawala itself'));
   });
+  test('persona round 4 last gaps', () async {
+    expect(await ask('can i name my son muhammad or is that disrespectful to the prophet'),
+        contains('not disrespectful'));
+    expect(await ask('can i play the quran on my phone while i sleep'),
+        contains('timer'));
+    expect(await ask('is it bad to sleep after fajr'), contains('makruh'));
+  });
   test('a new question does not borrow the topic of an earlier answer', () async {
     final List<HadiMessage> history = <HadiMessage>[
       const HadiMessage(fromHadi: false, text: 'how many rakats is tarawih'),
