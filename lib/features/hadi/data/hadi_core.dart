@@ -318,7 +318,7 @@ abstract final class HadiCore {
     'about', 'on', 'in', 'with', 'without', 'during', 'after', 'before', 'if',
     'of', 'for', 'to', 'much', 'many', 'long', 'often', 'times', 'pay', 'give',
     'need', 'have', 'has', 'get', 'take', 'make', 'go', 'amount', 'rate',
-    'day', 'year', 'time', 'if', 'then', 'also', 'too', 'so',
+    'day', 'year', 'time', 'then', 'also', 'too', 'so',
   };
 
   static final RegExp _elliptical = RegExp(
