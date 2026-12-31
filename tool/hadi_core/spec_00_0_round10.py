@@ -361,6 +361,117 @@ If you are in a hard conversation, an imam or counsellor you trust can help you 
 """,
   review='Standard position plus dignity and justice, two Qur\'an references; sensitive topic. A scholar should check.')
 
+E('cousin-marriage',
+  m=[r'\b(?:first )?cousins?\b.*\b(?:marry|marriage|married|marrying|halal|haram|allowed|permissible|nikah)\b', r'\b(?:marry|marriage|marrying)\b.*\bcousins?\b'],
+  topic='marrying a cousin',
+  text="""
+Marrying a first cousin is permitted in Islam. The Qur'an lists the relatives a person may never marry ({QR 4:23}), and cousins are not among them. The Qur'an also mentions the Prophet's own cousins in the context of marriage ({QR 33:50}).
+
+Permitted is not the same as right for you. Check the usual things: the person's faith and character, and whether you both want it freely, with no family pressure. Doctors also advise cousins who plan to marry, especially when a condition already runs in the family, to see a genetic counsellor first. That is care, not a religious objection.
+""",
+  review='General ruling with two Qur\'an references and a medical-counselling note. A scholar should check.')
+
+E('wudu-cast',
+  m=[r'\b(?:cast|plaster|splint|bandage|dressing|stitches|brace)\b.*\b(?:wudu|ablution|ghusl|wash|prayer|pray)\b', r'\b(?:wudu|ablution|ghusl)\b.*\b(?:cast|plaster|splint|bandage|dressing|stitches|brace)\b'],
+  topic='wudu with a cast or bandage',
+  text="""
+If part of the body you wash for wudu is in a cast, splint or bandage, you do not have to remove it. Scholars say to wash the rest of the limb as usual and wipe once, with wet hands, over the cast or bandage. This is called wiping over a bandage (masah ala al-jabira). It rests on the principle that Allah has placed no hardship on you in the religion ({QR 22:78}).
+
+Points scholars mention:
+- Wipe over the whole cast, or most of it. You do not need to put it on after wudu.
+- If wiping over it would harm the wound, or the wound cannot be wetted, wipe only what is safe, or use tayammum if a doctor says even that is unsafe. Ask a scholar which applies to you.
+- It stays valid until you remove the cast, or until the injury heals. For a bath (ghusl), the same wiping applies.
+""",
+  review='General guidance with one Qur\'an reference. A scholar should check the details of your case.')
+
+E('first-muslim',
+  m=[r'\bwho (?:was|is) the first (?:muslim|convert|person to (?:accept|embrace|believe in) islam|believer|to (?:accept|embrace) islam)\b', r'\bfirst (?:person|man|woman|child|one) to (?:accept|embrace|believe in|become muslim|convert to) (?:islam|the prophet)\b'],
+  topic='the first Muslims',
+  text="""
+Among the Prophet's people, the first to accept his message were these, and the sources record all of them:
+- Khadijah bint Khuwaylid, the Prophet's wife. Most scholars say she was the first person to believe in him.
+- Abu Bakr as-Siddiq, the first free adult man to accept Islam.
+- Ali ibn Abi Talib, then a boy, the first child to accept it.
+- Zayd ibn Haritha, the first freed slave to accept it.
+
+Many scholars add that the first Muslim in the wider sense is far older. The Qur'an says Ibrahim gave his followers the name Muslim long before ({QR 22:78}), meaning those who submit to Allah. Every prophet called people to that same submission.
+""",
+  review='Historical summary of the early Muslims. A scholar should check.')
+
+E('hajj-with-loan',
+  m=[r'\b(?:hajj|umrah)\b.*\b(?:loan|debt|debts|borrow|borrowed|owe|in debt|credit)\b', r'\b(?:loan|debt|debts|borrow|borrowed|owe|in debt)\b.*\b(?:hajj|umrah)\b'],
+  topic='Hajj and debt',
+  text="""
+Hajj is required only on someone who is able to make the journey ({QR 3:97}). Scholars say ability includes having the money for the trip and for the family you leave behind, beyond what you need for your debts.
+
+- If you owe a debt that is due, most scholars say to pay it first. Hajj is not required on you while it stands.
+- If the creditor agrees to wait, or the debt is not yet due and you can still meet it, some scholars allow Hajj. Ask the person you owe.
+- Taking out a loan to pay for Hajj is not required, and a loan with interest is not allowed. Many scholars advise saving up and going when you can, instead.
+
+Delaying Hajj for a valid reason is not a sin. Speak to a scholar about your own money and debts.
+""",
+  review='General guidance with one Qur\'an reference. A scholar should check.')
+
+E('dog-wudu',
+  m=[r'\b(?:touch|touched|touching|pet|petted|petting|lick|licked|licks|licking)\b.*\b(?:dog|puppy)\b.*\b(?:wudu|ablution|break|breaks|pray|prayer|najis|impure|clean)\b', r'\b(?:dog|puppy)\b.*\b(?:wudu|ablution)\b', r'\b(?:wudu|ablution)\b.*\b(?:dog|puppy)\b'],
+  topic='dogs and wudu',
+  text="""
+Touching a dog does not break your wudu. The things that break wudu are the ones scholars list, such as relieving yourself, passing wind, and deep sleep, and a dog's touch is not one of them.
+
+What scholars differ on is whether a dog's saliva is impure:
+- Shafi'i and Hanbali scholars say yes. If a dog licks you or your clothes, wash the place; many follow the practice of washing it seven times, once with earth.
+- Hanafi scholars also treat the saliva as impure but do not fix the number.
+- Maliki scholars say a dog is pure, and the washing for a dog's licking is an act of worship, not a matter of impurity.
+
+If you pet a dog with dry fur and your hands are clean, there is nothing to wash. If it was wet, wash what touched it, then pray. A guard or herding dog is allowed; scholars ask you not to keep a dog without need. Ask a scholar of your school for your case.
+""",
+  review='Schools differ on dog saliva; general guidance with no references. A scholar should check.')
+
+E('forgive-father',
+  m=[r'\b(?:cant|cannot|can not|hard to|unable to|struggle to|struggling to|wont|will not|how (?:do|can) i)\b.*\bforgive\b.*\b(?:father|dad|mother|mom|mum|parent|parents)\b', r'\bforgive\b.*\b(?:my )?(?:father|dad|mother|mom|mum|parent|parents)\b'],
+  topic='forgiving a parent who hurt you',
+  text="""
+Being hurt by a parent is real pain, and being unable to forgive yet does not make you a bad Muslim. Forgiveness is a road, not a switch.
+
+What the Qur'an says about it: the reward of one who forgives and makes things right is with Allah ({QR 42:40}). And believers are asked to forgive and overlook, because we hope Allah forgives us ({QR 24:22}).
+
+Things scholars and counsellors point out:
+- Forgiving does not mean saying it was fine, and it does not mean letting the harm carry on. You can forgive in your heart and still keep your distance.
+- Honouring parents is a duty, but it never means putting yourself in danger. If a parent is abusing you, your safety comes first, and you may keep away from them.
+- You can ask Allah to soften your heart and to heal it, and make du'a for them to be guided, even while you are hurting.
+- Talking it through with a trusted counsellor, imam or friend often helps more than carrying it alone. If you are in danger now, please speak to someone you trust or the emergency line for your area.
+""",
+  review='Care-focused answer with two Qur\'an references and a safety note. A scholar should check.')
+
+E('dating-non-muslim',
+  m=[r'\b(?:girlfriend|boyfriend|dating|date|in love)\b.*\b(?:non muslim|nonmuslim|not muslim|christian|jewish|hindu|atheist|catholic|sikh|buddhist)\b', r'\b(?:non muslim|nonmuslim|not muslim|christian|jewish|hindu|atheist|catholic|sikh|buddhist)\b.*\b(?:girlfriend|boyfriend|dating|date|in love|relationship)\b'],
+  topic='a relationship with a non-Muslim',
+  text="""
+Islam does not allow a romantic or physical relationship outside marriage, with a Muslim or a non-Muslim. The way for a couple is marriage, and so the first question is whether marriage is the aim.
+
+On marriage between a Muslim and a non-Muslim, scholars say:
+- A Muslim man may marry a chaste Jewish or Christian woman ({QR 5:5}). Some scholars advise against it in practice.
+- A Muslim woman may not marry a non-Muslim man, and a Muslim man may not marry a woman who is a polytheist or has no faith ({QR 2:221}). If a partner accepts Islam freely and for real, that changes things.
+
+Practical steps many scholars suggest: be honest with the person about where you stand, keep the relationship from becoming physical or secret, involve your family or a trusted imam early, and treat them with respect and kindness whatever happens. If you have already crossed a line, turn to Allah in repentance. His mercy is wide, and the door is open.
+""",
+  review='General guidance with two Qur\'an references. A scholar should check.')
+
+E('cry-in-prayer',
+  m=[r'\b(?:cry|cries|crying|cried|weep|weeping|wept|tears)\b.*\b(?:prayer|salah|salat|pray|praying|sujood|sajdah|sujud|dua|quran)\b', r'\b(?:prayer|salah|salat|pray|praying|sujood|sajdah)\b.*\b(?:cry|crying|weep|weeping|tears)\b'],
+  topic='crying in prayer',
+  text="""
+Crying in prayer is allowed, and it is praised when it comes from fear or love of Allah, or from feeling His closeness. The Qur'an describes people who fall down in prostration weeping as the Qur'an is recited to them ({QR 17:109}), and it describes the prophets in the same way ({QR 19:58}).
+
+Scholars say:
+- Tears do not break your prayer.
+- Quiet sobbing is fine. Loud wailing, or sobbing that forms clear words, is where some scholars say the prayer may need repeating. Ask a scholar afterwards if you are unsure.
+- If crying in prayer comes with heavy sadness for a long time, it is also fine to talk to someone you trust about how you are.
+
+Many people find prayer is where their heart is lightest. There is no shame in tears.
+""",
+  review='General ruling with two Qur\'an references. A scholar should check.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',

@@ -4,6 +4,95 @@ import 'hadi_core.dart';
 
 const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
+    id: 'cousin-marriage',
+    patterns: <String>[
+      r'\b(?:first )?cousins?\b.*\b(?:marry|marriage|married|marrying|halal|haram|allowed|permissible|nikah)\b',
+      r'\b(?:marry|marriage|marrying)\b.*\bcousins?\b',
+    ],
+    answer: 'Marrying a first cousin is permitted in Islam. The Qur\'an lists the relatives a person may never marry (Qur\'an 4:23), and cousins are not among them. The Qur\'an also mentions the Prophet\'s own cousins in the context of marriage (Qur\'an 33:50).\n\nPermitted is not the same as right for you. Check the usual things: the person\'s faith and character, and whether you both want it freely, with no family pressure. Doctors also advise cousins who plan to marry, especially when a condition already runs in the family, to see a genetic counsellor first. That is care, not a religious objection.\n\nQur\'an 4:23, 33:50',
+    topic: 'marrying a cousin',
+    beforeGate: true,
+    reviewNote: 'General ruling with two Qur\'an references and a medical-counselling note. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'wudu-cast',
+    patterns: <String>[
+      r'\b(?:cast|plaster|splint|bandage|dressing|stitches|brace)\b.*\b(?:wudu|ablution|ghusl|wash|prayer|pray)\b',
+      r'\b(?:wudu|ablution|ghusl)\b.*\b(?:cast|plaster|splint|bandage|dressing|stitches|brace)\b',
+    ],
+    answer: 'If part of the body you wash for wudu is in a cast, splint or bandage, you do not have to remove it. Scholars say to wash the rest of the limb as usual and wipe once, with wet hands, over the cast or bandage. This is called wiping over a bandage (masah ala al-jabira). It rests on the principle that Allah has placed no hardship on you in the religion (Qur\'an 22:78).\n\nPoints scholars mention:\n- Wipe over the whole cast, or most of it. You do not need to put it on after wudu.\n- If wiping over it would harm the wound, or the wound cannot be wetted, wipe only what is safe, or use tayammum if a doctor says even that is unsafe. Ask a scholar which applies to you.\n- It stays valid until you remove the cast, or until the injury heals. For a bath (ghusl), the same wiping applies.\n\nQur\'an 22:78',
+    topic: 'wudu with a cast or bandage',
+    beforeGate: true,
+    reviewNote: 'General guidance with one Qur\'an reference. A scholar should check the details of your case.',
+  ),
+  CoreEntry(
+    id: 'first-muslim',
+    patterns: <String>[
+      r'\bwho (?:was|is) the first (?:muslim|convert|person to (?:accept|embrace|believe in) islam|believer|to (?:accept|embrace) islam)\b',
+      r'\bfirst (?:person|man|woman|child|one) to (?:accept|embrace|believe in|become muslim|convert to) (?:islam|the prophet)\b',
+    ],
+    answer: 'Among the Prophet\'s people, the first to accept his message were these, and the sources record all of them:\n- Khadijah bint Khuwaylid, the Prophet\'s wife. Most scholars say she was the first person to believe in him.\n- Abu Bakr as-Siddiq, the first free adult man to accept Islam.\n- Ali ibn Abi Talib, then a boy, the first child to accept it.\n- Zayd ibn Haritha, the first freed slave to accept it.\n\nMany scholars add that the first Muslim in the wider sense is far older. The Qur\'an says Ibrahim gave his followers the name Muslim long before (Qur\'an 22:78), meaning those who submit to Allah. Every prophet called people to that same submission.\n\nQur\'an 22:78',
+    topic: 'the first Muslims',
+    beforeGate: true,
+    reviewNote: 'Historical summary of the early Muslims. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'hajj-with-loan',
+    patterns: <String>[
+      r'\b(?:hajj|umrah)\b.*\b(?:loan|debt|debts|borrow|borrowed|owe|in debt|credit)\b',
+      r'\b(?:loan|debt|debts|borrow|borrowed|owe|in debt)\b.*\b(?:hajj|umrah)\b',
+    ],
+    answer: 'Hajj is required only on someone who is able to make the journey (Qur\'an 3:97). Scholars say ability includes having the money for the trip and for the family you leave behind, beyond what you need for your debts.\n\n- If you owe a debt that is due, most scholars say to pay it first. Hajj is not required on you while it stands.\n- If the creditor agrees to wait, or the debt is not yet due and you can still meet it, some scholars allow Hajj. Ask the person you owe.\n- Taking out a loan to pay for Hajj is not required, and a loan with interest is not allowed. Many scholars advise saving up and going when you can, instead.\n\nDelaying Hajj for a valid reason is not a sin. Speak to a scholar about your own money and debts.\n\nQur\'an 3:97',
+    topic: 'Hajj and debt',
+    beforeGate: true,
+    reviewNote: 'General guidance with one Qur\'an reference. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'dog-wudu',
+    patterns: <String>[
+      r'\b(?:touch|touched|touching|pet|petted|petting|lick|licked|licks|licking)\b.*\b(?:dog|puppy)\b.*\b(?:wudu|ablution|break|breaks|pray|prayer|najis|impure|clean)\b',
+      r'\b(?:dog|puppy)\b.*\b(?:wudu|ablution)\b',
+      r'\b(?:wudu|ablution)\b.*\b(?:dog|puppy)\b',
+    ],
+    answer: 'Touching a dog does not break your wudu. The things that break wudu are the ones scholars list, such as relieving yourself, passing wind, and deep sleep, and a dog\'s touch is not one of them.\n\nWhat scholars differ on is whether a dog\'s saliva is impure:\n- Shafi\'i and Hanbali scholars say yes. If a dog licks you or your clothes, wash the place; many follow the practice of washing it seven times, once with earth.\n- Hanafi scholars also treat the saliva as impure but do not fix the number.\n- Maliki scholars say a dog is pure, and the washing for a dog\'s licking is an act of worship, not a matter of impurity.\n\nIf you pet a dog with dry fur and your hands are clean, there is nothing to wash. If it was wet, wash what touched it, then pray. A guard or herding dog is allowed; scholars ask you not to keep a dog without need. Ask a scholar of your school for your case.',
+    topic: 'dogs and wudu',
+    beforeGate: true,
+    reviewNote: 'Schools differ on dog saliva; general guidance with no references. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'forgive-father',
+    patterns: <String>[
+      r'\b(?:cant|cannot|can not|hard to|unable to|struggle to|struggling to|wont|will not|how (?:do|can) i)\b.*\bforgive\b.*\b(?:father|dad|mother|mom|mum|parent|parents)\b',
+      r'\bforgive\b.*\b(?:my )?(?:father|dad|mother|mom|mum|parent|parents)\b',
+    ],
+    answer: 'Being hurt by a parent is real pain, and being unable to forgive yet does not make you a bad Muslim. Forgiveness is a road, not a switch.\n\nWhat the Qur\'an says about it: the reward of one who forgives and makes things right is with Allah (Qur\'an 42:40). And believers are asked to forgive and overlook, because we hope Allah forgives us (Qur\'an 24:22).\n\nThings scholars and counsellors point out:\n- Forgiving does not mean saying it was fine, and it does not mean letting the harm carry on. You can forgive in your heart and still keep your distance.\n- Honouring parents is a duty, but it never means putting yourself in danger. If a parent is abusing you, your safety comes first, and you may keep away from them.\n- You can ask Allah to soften your heart and to heal it, and make du\'a for them to be guided, even while you are hurting.\n- Talking it through with a trusted counsellor, imam or friend often helps more than carrying it alone. If you are in danger now, please speak to someone you trust or the emergency line for your area.\n\nQur\'an 42:40, 24:22',
+    topic: 'forgiving a parent who hurt you',
+    beforeGate: true,
+    reviewNote: 'Care-focused answer with two Qur\'an references and a safety note. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'dating-non-muslim',
+    patterns: <String>[
+      r'\b(?:girlfriend|boyfriend|dating|date|in love)\b.*\b(?:non muslim|nonmuslim|not muslim|christian|jewish|hindu|atheist|catholic|sikh|buddhist)\b',
+      r'\b(?:non muslim|nonmuslim|not muslim|christian|jewish|hindu|atheist|catholic|sikh|buddhist)\b.*\b(?:girlfriend|boyfriend|dating|date|in love|relationship)\b',
+    ],
+    answer: 'Islam does not allow a romantic or physical relationship outside marriage, with a Muslim or a non-Muslim. The way for a couple is marriage, and so the first question is whether marriage is the aim.\n\nOn marriage between a Muslim and a non-Muslim, scholars say:\n- A Muslim man may marry a chaste Jewish or Christian woman (Qur\'an 5:5). Some scholars advise against it in practice.\n- A Muslim woman may not marry a non-Muslim man, and a Muslim man may not marry a woman who is a polytheist or has no faith (Qur\'an 2:221). If a partner accepts Islam freely and for real, that changes things.\n\nPractical steps many scholars suggest: be honest with the person about where you stand, keep the relationship from becoming physical or secret, involve your family or a trusted imam early, and treat them with respect and kindness whatever happens. If you have already crossed a line, turn to Allah in repentance. His mercy is wide, and the door is open.\n\nQur\'an 5:5, 2:221',
+    topic: 'a relationship with a non-Muslim',
+    beforeGate: true,
+    reviewNote: 'General guidance with two Qur\'an references. A scholar should check.',
+  ),
+  CoreEntry(
+    id: 'cry-in-prayer',
+    patterns: <String>[
+      r'\b(?:cry|cries|crying|cried|weep|weeping|wept|tears)\b.*\b(?:prayer|salah|salat|pray|praying|sujood|sajdah|sujud|dua|quran)\b',
+      r'\b(?:prayer|salah|salat|pray|praying|sujood|sajdah)\b.*\b(?:cry|crying|weep|weeping|tears)\b',
+    ],
+    answer: 'Crying in prayer is allowed, and it is praised when it comes from fear or love of Allah, or from feeling His closeness. The Qur\'an describes people who fall down in prostration weeping as the Qur\'an is recited to them (Qur\'an 17:109), and it describes the prophets in the same way (Qur\'an 19:58).\n\nScholars say:\n- Tears do not break your prayer.\n- Quiet sobbing is fine. Loud wailing, or sobbing that forms clear words, is where some scholars say the prayer may need repeating. Ask a scholar afterwards if you are unsure.\n- If crying in prayer comes with heavy sadness for a long time, it is also fine to talk to someone you trust about how you are.\n\nMany people find prayer is where their heart is lightest. There is no shame in tears.\n\nQur\'an 17:109, 19:58',
+    topic: 'crying in prayer',
+    beforeGate: true,
+    reviewNote: 'General ruling with two Qur\'an references. A scholar should check.',
+  ),
+  CoreEntry(
     id: 'holiday-party-invite',
     patterns: <String>[
       r'\b(?:christmas|xmas|holiday|office|work|diwali|easter|halloween|new year|new years|end of year|company) party\b',
@@ -2091,7 +2180,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
       r'\bramadan (?:charity|zakat)\b',
       r'\beid (?:charity|zakat)\b',
     ],
-    answer: 'Zakat al-fitr (also called fitrah) is a charity every Muslim gives at the end of Ramadan, so that the poor can celebrate Eid too, and it also purifies the fast.\n\nWho pays: every Muslim who has food beyond their needs for the day of Eid, for themselves and for those they support, including children.\n\nHow much: the Prophet ﷺ fixed it at one sa\' of dates or barley per person (Sahih al-Bukhari 1503). A sa\' is about 2.5 to 3 kg of staple food. Many people give its money value, and the Hanafi school allows this; other schools prefer food. The Hanafi school accepts half a sa\' of wheat, as the people did in Madinah (Sahih al-Bukhari 1511). Your local masjid announces the yearly amount in money.\n\nWhen: before the Eid prayer; it may be paid a few days before Eid, and it is best to give it early so the poor can use it. If given after the prayer it is counted as ordinary charity.\n\nWho receives it: the poor and needy, as with zakat.\n\nSource: Sahih al-Bukhari 1503, 1511.\n[GO:/zakat]',
+    answer: 'Zakat al-fitr (also called fitrah) is a charity every Muslim gives at the end of Ramadan, so that the poor can celebrate Eid too, and it also purifies the fast.\n\nWho pays: every Muslim who has food beyond their needs for the day of Eid, for themselves and for those they support, including children.\n\nHow much: the Prophet ﷺ fixed it at one sa\' of dates or barley per person (Sahih al-Bukhari 1503). A sa\' is about 2.5 to 3 kg of staple food. Many people give its money value, and the Hanafi school allows this; other schools prefer food. The Hanafi school accepts half a sa\' of wheat, as the people did in Madinah (Sahih al-Bukhari 1511). Your local masjid announces the yearly amount in money.\n\nWhen: before the Eid prayer; it may be paid a few days before Eid, and it is best to give it early so the poor can use it. If given after the prayer it is counted as ordinary charity.\n\nWho receives it: the poor and needy, as with zakat.\n\nSource: Sahih al-Bukhari 1503, 1511.',
     topic: 'zakat fitr',
     beforeGate: true,
     reviewNote: 'The size of the sa\' in kilograms, the money-value allowance per school, and when it may be paid are standard fiqh teaching, not text-checked here.',
