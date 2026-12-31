@@ -284,7 +284,7 @@ void run6Tests() {
     expect(await ask('can i write a will in islam'), contains('Qur\'an 4:11'));
     expect(await ask('what should we name the baby'), contains('Abdullah'));
     expect(await ask('can i use birth control'), contains('Qur\'an 17:31'));
-    expect(await ask('is ivf allowed in islam'), contains('surrogacy'));
+    expect(await ask('is ivf allowed in islam'), contains('Surrogacy'));
     expect(await ask('can i donate my organs'), contains('Qur\'an 5:32'));
     expect(await ask('what is the islamic view on abortion'), contains('120 days'));
     expect(await ask('my husband wants me to quit my job is that his right'),
