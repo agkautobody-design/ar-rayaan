@@ -472,6 +472,163 @@ Many people find prayer is where their heart is lightest. There is no shame in t
 """,
   review='General ruling with two Qur\'an references. A scholar should check.')
 
+E('islamic-will',
+  m=[r'\b(?:write|writing|make|making|draw up|draft|leave|leaving) (?:a |my |an )?(?:islamic )?(?:will|wasiyyah|wasiya|wasiyat|wasiyyat)\b', r'\bwasiyy?ah?\b', r'\b(?:islamic|muslim|sharia|shariah) will\b', r'\b(?:can|should|do|must) i (?:write|make|have) (?:a |my )?will\b'],
+  topic='writing a will',
+  text="""
+Yes, a Muslim may write a will, and it is encouraged to write one down. The Qur'an places inheritance after any bequest and any debt ({QR 4:11}).
+
+The rules scholars give:
+- A bequest may be up to one third of your estate, and no more, unless the heirs agree to it. The Prophet ﷺ limited it to a third.
+- It is not for someone who is already an heir. The fixed shares of the Qur'an go to the heirs, and a will cannot change those. A will is for people who are not heirs, such as a grandchild whose parent has died, a friend, or a charity.
+- Write your debts, what you owe in zakat, missed fasts and any amanah (things held for others), so that they are settled first.
+- Name who should wash and bury you, and any wishes for your funeral.
+
+In Canada, a will must also meet your province's law to be valid. A lawyer who knows Islamic inheritance can write one that satisfies both. A scholar can check the shares.
+""",
+  review='General guidance with one Qur\'an reference. A scholar and a local lawyer should check.')
+
+E('baby-name-choosing',
+  m=[r'\bwhat (?:should|shall|can|do) (?:we|i) (?:name|call) (?:the |my |our |this )?(?:baby|child|son|daughter|newborn)\b', r'\bname (?:the |my |our )?baby\b', r'\bchoos\w* (?:a )?(?:names?) for (?:the |my |our )?(?:baby|child|son|daughter)\b', r'\bbaby names?\b'],
+  topic='choosing a name for a baby',
+  text="""
+Scholars give these points on naming a child:
+- Choose a name with a good meaning. The Prophet ﷺ changed names that had a bad meaning.
+- Names of servitude to Allah are the most loved, such as Abdullah and Abd al-Rahman. Any of the names of Allah with "Abd" in front works.
+- Names of the prophets, the companions and the righteous are good: Ibrahim, Yusuf, Maryam, Khadijah, Aisha, Fatimah, Umar, Ali and many more.
+- Do not give a name that claims what belongs to Allah alone, or one that praises yourself, or one with a bad or unclear meaning.
+- Boys and girls should be given names that suit them. Many scholars advise against names copied from a different faith's worship.
+- It is the father's right to choose, and it is kind to agree with the mother. The name is usually given on the seventh day, with the aqiqah, though it can be given earlier.
+
+Check the meaning in Arabic before you decide, and ask your family what the name will sound like where you live.
+""",
+  review='General naming guidance. A scholar should check.')
+
+E('birth-control',
+  m=[r'\b(?:birth control|contraception|contraceptive|contraceptives|family planning|the pill|iud|condoms?|spacing (?:my |our )?(?:kids|children|pregnancies)|prevent (?:a )?pregnancy|avoid (?:a )?pregnancy)\b'],
+  topic='birth control',
+  text="""
+Most scholars say that temporary birth control is permitted when husband and wife both agree. The companions practised withdrawal in the Prophet's time, and he did not forbid it, so scholars apply the same ruling to other temporary methods that do no harm.
+
+Points scholars mention:
+- Both spouses should agree. A wife has a right to children, and so does a husband.
+- Methods that cause an early miscarriage, or that harm the woman's health, are not allowed.
+- Permanent sterilisation is not allowed unless there is a serious medical need.
+- Spacing children for the health of the mother or for a good reason is accepted by most scholars. Avoiding children out of fear of poverty is something the Qur'an warns against ({QR 17:31}).
+
+A doctor can tell you which methods are safe for you. Ask a scholar about your own situation.
+""",
+  review='General ruling with one Qur\'an reference. A scholar and a doctor should check.')
+
+E('ivf-islam',
+  m=[r'\b(?:ivf|in vitro|test tube baby|fertility treatment|fertility treatments|egg donor|sperm donor|surrogate|surrogacy|artificial insemination|iui)\b'],
+  topic='IVF and fertility treatment',
+  text="""
+Scholars generally say fertility treatment is allowed when it uses the husband's sperm and the wife's egg, within a valid marriage. This includes IVF, and the embryos must be put back into the wife while the marriage lasts.
+
+What scholars say is not allowed:
+- Sperm, eggs or embryos from a donor outside the marriage.
+- Surrogacy, where another woman carries the child. Most contemporary councils do not allow it.
+
+Other points raised: the number of embryos made, what happens to any left over, and that the treatment must be done by a doctor you trust and not expose the body more than needed. Seeking treatment for infertility is itself encouraged, since the Prophet ﷺ taught that Allah sent down a cure for every illness.
+
+This is a general ruling. Ask a scholar who knows your case, and your doctor about the medical side.
+""",
+  review='General ruling from contemporary fiqh councils. A scholar and a doctor should check.')
+
+E('organ-donation',
+  m=[r'\borgan (?:donation|donor|donors|transplant|transplants)\b', r'\b(?:donate|donating|give|giving|sell|selling|receive|receiving) (?:a |my |an |one of my )?(?:organs?|kidney|kidneys|liver|cornea|corneas|heart)\b', r'\bdonat\w* (?:my )?(?:body|blood)\b'],
+  topic='organ donation',
+  text="""
+Many contemporary scholars and fiqh councils allow organ donation and transplants. Saving a life is a great good ({QR 5:32}). The usual conditions:
+
+- From a living person: you may give an organ or part you can live without, such as one kidney or part of the liver, if it does not put your own life at serious risk, and if you give freely and without pressure.
+- From a deceased person: allowed by most councils with the person's earlier consent or the family's permission, and when it truly saves another life.
+- Selling organs is not allowed. Giving one as a gift, or receiving a fair cover of costs, is not the same as buying and selling.
+- An organ may not be taken from a person who is still alive in a way that ends his life.
+
+Giving blood is allowed and rewarded by most scholars. Some scholars disagree on organs from the dead. If you are considering it, a scholar and your doctor can help you decide.
+""",
+  review='Summary of contemporary fiqh council views, with one Qur\'an reference. A scholar should check.')
+
+E('abortion-islam',
+  m=[r'\babortion\b', r'\babort (?:a |the |my )?(?:baby|pregnancy|child|fetus|foetus)\b', r'\bterminat\w* (?:a |the |my )?pregnancy\b'],
+  topic='abortion',
+  text="""
+Most scholars treat abortion as a serious matter. A common summary of the views:
+
+- After the soul is breathed into the child, taken by many scholars to be at 120 days, abortion is not allowed, except to save the mother's life.
+- Before that, scholars differ. Some say it is not allowed without a valid reason. Others, including some Hanafi and Maliki scholars, allow it for a real reason in the early weeks. Most contemporary scholars say it is allowed in the early weeks only for a serious reason, such as a risk to the mother's health.
+- If the pregnancy puts the mother's life in danger, scholars allow ending it, since the life of the mother takes priority.
+
+If you or someone you know is facing this choice, please speak to a doctor and to a scholar you trust soon, since the time matters. If you are afraid or under pressure, you are not alone, and you can talk to a counsellor.
+""",
+  review='Views differ by school and time; sensitive topic. A scholar should check.')
+
+E('wife-working-husband',
+  m=[r'\b(?:my )?(?:husband|hubby)\b.*\b(?:quit|leave|stop|give up|forbid\w*|stop me|wants me)\b.*\b(?:job|work|working|career)\b', r'\b(?:can|may|is) (?:a |the )?(?:wife|woman|muslim woman|women)\b.*\b(?:work|working|job|career)\b', r'\b(?:husband|wife)\b.*\b(?:right|allowed|permission)\b.*\b(?:job|work|working)\b', r'\bwomen? (?:work|working|jobs|careers?) (?:in|and) islam\b'],
+  topic='a wife working',
+  text="""
+Islam does not forbid a woman from working in halal work. The Qur'an and the early community mention women who traded and worked, and Khadijah, the Prophet's wife, was a businesswoman.
+
+What scholars say about marriage and work:
+- Her earnings are hers. A husband is responsible for maintaining the household, and a wife is not required to spend her own money on it, although she may if she wishes.
+- Scholars differ on whether a husband may stop his wife from working. Many say he may ask her to stay home if the work harms the home or the marriage, or if it was not agreed. Many also say that if she worked when they married and he agreed, he cannot take it away without her consent.
+- Both are told to consult each other ({QR 42:38}). The best result is a plan you both agree to, for the children, the home and the money.
+
+If a decision is being forced on you, or you are afraid, you can talk to a trusted imam or a counsellor for help. This is general information, not a fatwa.
+""",
+  review='Scholars differ on a husband\'s right; general guidance with one Qur\'an reference. A scholar should check.')
+
+E('prayer-clothing',
+  m=[r'\b(?:pray|prayer|salah|salat|praying)\b.*\b(?:jeans|t ?shirt|shorts|trousers|pants|skirt|hoodie|pyjamas|pajamas|sweatpants|clothes|clothing|dress)\b', r'\b(?:jeans|t ?shirt|shorts|trousers|pants|skirt|hoodie|pyjamas|pajamas|sweatpants)\b.*\b(?:pray|prayer|salah|praying)\b', r'\bwhat (?:should|do) i wear (?:to|for|in) (?:pray|prayer|salah)\b', r'\bawrah\b.*\b(?:prayer|salah)\b'],
+  topic='clothes for prayer',
+  text="""
+Ordinary clothes are fine for prayer if they meet these conditions:
+- They cover the awrah. For a man, from the navel to the knees at the least. For a woman, the whole body except the face and hands.
+- They stay covering in every position. Check that a shirt does not ride up and show your back when you bow or prostrate, and that trousers do not slip down.
+- They are clean, and not see-through.
+- They are not tight enough to show the shape of the awrah. Many scholars say this is disliked, and some say it makes the prayer invalid if the skin or the shape is clear.
+
+A man in jeans and a T-shirt can pray, if the shirt is long enough to cover his back in prostration. Covering the shoulders is recommended for men. A woman prays in a loose long garment or a headscarf and a long top with trousers or a skirt, so that the whole body is covered.
+
+If you have no covering clothes at hand, pray in what you have rather than miss the time, and make up what you can.
+""",
+  review='General guidance on the conditions of covering. A scholar should check.')
+
+E('touch-private-part-wudu',
+  m=[r'\b(?:touch|touched|touching|touches)\b.*\b(?:private part|private parts|genitals?|penis|vagina|awrah|my private)\b', r'\b(?:private part|private parts|genitals?|penis|vagina)\b.*\b(?:wudu|prayer|break|breaks|invalidate)\b'],
+  topic='touching the private part and wudu',
+  text="""
+Scholars differ on whether touching your private part breaks wudu.
+
+- The Maliki, Shafi'i and Hanbali schools say that touching the front private part directly with the palm of the hand breaks wudu.
+- The Hanafi school says it does not break wudu.
+- Touching over clothing does not break it in any school.
+
+If it happened in prayer and you follow a school that says it breaks wudu, you leave the prayer, make wudu again, and start the prayer again. It is not a sin if it was a slip. If you follow the Hanafi view, you carry on.
+
+If you often doubt whether you touched it, treat it as not having happened, since doubt does not cancel wudu. Ask a scholar of your school.
+""",
+  review='Schools differ; general guidance. A scholar should check.')
+
+E('partner-cheated-business',
+  m=[r'\b(?:business )?partner\b.*\b(?:cheat\w*|defraud\w*|stole|stolen|scam\w*|lied|took my money|swindl\w*)\b', r'\b(?:cheated|defrauded|scammed|swindled|robbed) (?:me|us)\b.*\b(?:business|money|deal|partner|contract)\b', r'\bsomeone (?:cheated|scammed|stole from) me\b'],
+  topic='being cheated in business',
+  text="""
+Being cheated hurts, and you have a right to your money. The Qur'an forbids taking one another's wealth wrongfully ({QR 4:29}), so what was taken wrongly remains yours to claim.
+
+Steps scholars suggest:
+- Gather proof: contracts, messages, bank records and witnesses.
+- Speak to him first, calmly, in writing. Many disputes end here.
+- If that fails, use a trusted mediator or a Muslim arbitrator. Courts of the country are also a valid way to recover what is owed, and many scholars say you should use them when the matter is real.
+- Do not cheat back. Wrong is not answered with wrong; you may only take what is yours.
+- Forgiving brings a reward with Allah, but you are not asked to give up your money if it would harm you. The Qur'an allows a fair repayment for a wrong, and says forgiving and making things right has a reward with Allah ({QR 42:40}).
+
+Make du'a for fairness, and ask a scholar or a lawyer for your case.
+""",
+  review='General guidance with two Qur\'an references; not legal advice. A scholar and a lawyer should check.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
