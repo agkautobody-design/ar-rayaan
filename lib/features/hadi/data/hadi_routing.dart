@@ -843,6 +843,10 @@ abstract final class HadiRouting {
     r'poor|hunger|pain|cancer|punish\w*|hell|kill\w*|abandon\w*)\b',
   );
 
+  static final RegExp _practiceWhy = RegExp(
+    r'\b(?:pray\w*|salah|salat|namaz|fast\w*|zakat|hajj|umrah|wudu|worship|muslims?|islam\w*|halal|haram|hijab)\b',
+  );
+
   /// A curious why-question about the sky, sea or animals ("why did Allah
   /// make the sky blue?"). The library holds no verified reason, so it says
   /// so, and shows where the Qur'an points to these as signs.
@@ -850,6 +854,7 @@ abstract final class HadiRouting {
     final String n = _norm(question);
     return n.split(' ').length <= 16 &&
         _natureWhy.hasMatch(n) &&
+        !_practiceWhy.hasMatch(n) &&
         !_natureHeavy.hasMatch(n);
   }
 
