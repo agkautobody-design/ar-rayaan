@@ -280,6 +280,14 @@ void run6Tests() {
         contains('Qur\'an 17:109'));
     expect(await ask('how do i pay zakat al fitr'), contains('fitr'));
   });
+  test('a premise before "but" is not split off as its own question', () async {
+    final String a = await ask(
+        'i know eating pork is haram but what about using pig skin or pig hairs to brush my hair');
+    expect(a, contains('(najis)'));
+    expect(a, isNot(startsWith('**')));
+    expect(a, contains('hairbrush'));
+  });
+
   test('persona run 11 gaps', () async {
     expect(await ask('does islam allow slavery'), contains('Qur\'an 90:13'));
     expect(await ask('can i work at a bar that sells alcohol'), contains('Qur\'an 65:2'));

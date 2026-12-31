@@ -3,6 +3,13 @@ import 'package:ar_rayaan/features/hadi/data/hadi_multipart.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 
 void main() {
+  test('a premise ending in but is not its own part', () {
+    expect(
+        HadiMultiPart.split(
+            'I know eating pork is haram but what about using pig skin to brush my hair'),
+        isEmpty);
+  });
+
   test('splits the compound question from the audit', () {
     final List<String> p = HadiMultiPart.split(
         'I want to learn about Islam tell me about the battle of uhud tell me '

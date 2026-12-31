@@ -20,6 +20,8 @@ abstract final class HadiMultiPart {
   static final RegExp _modifier = RegExp(
       r'\b(?:sources?|references?|evidence|proof|cite|citation|dalil)\b',
       caseSensitive: false);
+  static final RegExp _premise =
+      RegExp(r'\b(?:but|however|though|although|yet)$', caseSensitive: false);
   static final RegExp _trail =
       RegExp(r'(?:\s+(?:and|also|then))+$', caseSensitive: false);
   static final RegExp _joiner =
@@ -31,6 +33,9 @@ abstract final class HadiMultiPart {
       String p = raw.trim().replaceAll(RegExp(r'[;?]+$'), '').trim();
       p = p.replaceFirst(_joiner, '').replaceFirst(_trail, '').trim();
       if (p.isEmpty || _lead.hasMatch(p)) continue;
+      // "I know X is haram, but" is the set-up for the next part, not a
+      // question of its own; the whole sentence is answered instead.
+      if (_premise.hasMatch(p)) continue;
       final int words = p.split(RegExp(r'\s+')).length;
       if (words < 3) continue;
       // "Give me the source" modifies the question before it; it is not a

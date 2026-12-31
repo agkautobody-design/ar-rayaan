@@ -714,6 +714,28 @@ The right choice depends on your child and where you live. A teacher or imam you
 """,
   review='General parenting guidance with one Qur\'an reference. A scholar should check.')
 
+E('pig-non-food-use',
+  m=[r'\b(?:pig|pigs|pork|swine|boar|hog|hogs)\b.*\b(?:brush|brushes|bristle|bristles|leather|wallet|belt|gloves?|cosmetics?|shampoo|makeup|soap|glue|paintbrush|shoes|jacket|medicines?|vaccines?|insulin|valve|valves|transplant|touch|touching|touched|handle|handling|wear|wearing|using|use|hairs?)\b', r'\b(?:brush|brushes|bristle|bristles|leather|wallet|belt|cosmetics?|shampoo|makeup|soap|glue|paintbrush|medicines?|vaccines?|insulin|valve|transplant)\b.*\b(?:pig|pigs|pork|swine|boar|hog|hogs)\b', r'\b(?:pig|pigs|boar|swine) (?:hairs?|bristles?|skin|leather|fat)\b', r'\b(?:touch|touched|touching|handle|handling|holding|held)\b.*\b(?:pork|pig|pigs|bacon|ham)\b'],
+  topic='using or touching pig products that are not food',
+  text="""
+Your question is about using a pig product, not eating it, so here is that answer. The Qur'an names the flesh of the pig as forbidden to eat ({QR 2:173}, {QR 5:3}). Scholars then ask a second question: is the pig, or part of it, impure (najis), and may you use or sell it?
+
+Pig hair and bristles (a hairbrush, a paintbrush):
+- Most scholars treat the pig as impure, including its hair, so they say not to buy, sell or use a brush made from it. Touching it dry does not spoil your wudu, but if the brush or your hair is wet, wash what it touched before you pray.
+- The Hanafi school had a view that pig bristles may be used for stitching shoes, because of need. Scholars apply that to a craftsman's need, not to a personal hairbrush.
+- You have easy choices: wood, plastic, synthetic bristles, or other animal hair that is halal. Check the label, because some natural-bristle brushes are boar.
+
+Pig skin and leather (wallets, belts, shoes, gloves):
+- Most scholars say tanning does not make pig skin pure, so they say not to use it. A smaller group of scholars say tanning purifies hides, and some apply that to pig skin too. Ask a scholar you trust, and check labels for "pigskin".
+
+Touching pork or a pig: you do not become impure by touching it dry, and the wudu stays. If something wet touched it, wash the place before prayer. Clothes with a small trace on them are washed.
+
+Medicine, vaccines, insulin, heart valves and cosmetics with pig ingredients: many scholars and fiqh councils allow treatment from a pig source when there is truly no other option, because need makes it allowed in the measure of the need. For gelatin and other changed ingredients, scholars differ on whether complete change makes the thing pure. See the answer on gelatin. Cosmetics are easier: choose one without it, since there are many.
+
+This is general information, not a fatwa. A scholar can apply it to your case.
+""",
+  review='Differences between the schools stated in general terms, with Qur\'an references only. A scholar should check, especially the tanning and bristle points.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
