@@ -3,6 +3,7 @@ import '../application/hadi_provider.dart';
 import '../grounding/ruling_gate.dart';
 import 'hadi_core.dart';
 import 'hadi_decline.dart';
+import 'hadi_play_surah.dart';
 import 'hadi_explain.dart';
 import 'hadi_finder.dart';
 import 'hadi_game_ask.dart';
@@ -1100,6 +1101,10 @@ class OfflineHadiProvider implements HadiProvider {
     // the game's own fields.
     final String? gameAsk = HadiGameAsk.answer(question);
     if (gameAsk != null) return gameAsk;
+
+    // "Play surah Baqarah with English translation": open it and start it.
+    final String? playSurah = HadiPlaySurah.reply(question);
+    if (playSurah != null) return playSurah;
 
     final String? grief = griefReply(question);
     if (grief != null) return grief;

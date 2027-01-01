@@ -1548,6 +1548,7 @@ GoRouter buildRouter({String initialLocation = '/'}) {
               number: number,
               // "?ayah=255" opens at that ayah (the Ayat al-Kursi shortcut).
               startAyah: int.tryParse(s.uri.queryParameters['ayah'] ?? ''),
+              autoPlay: s.uri.queryParameters['play'] == '1',
             ),
             pill: false,
           );
