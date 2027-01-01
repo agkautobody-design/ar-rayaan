@@ -231,7 +231,8 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
                   // Icon only: a "Repeat" word here was cut off ("Rep...") on
                   // narrow phones and made the row taller. The tooltip and
                   // the screen-reader label still say what it does.
-                  IconButton(
+                  if (MediaQuery.sizeOf(context).width >= 300)
+                    IconButton(
                     tooltip: ref.watch(translationVoiceProvider)
                         ? 'English voice on'
                         : 'English voice off',
