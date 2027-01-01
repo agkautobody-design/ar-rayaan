@@ -199,7 +199,7 @@ class RecitationPlayerNotifier
   Future<void> pause() async {
     _stopped = true;
     await _audio.stop();
-    await _silenceTranslation();
+    if (_stopTranslation != null) await _silenceTranslation();
     state = state.copyWith(playing: false, paused: true);
   }
 
@@ -208,7 +208,7 @@ class RecitationPlayerNotifier
   Future<void> stop() async {
     _stopped = true;
     await _audio.stop();
-    await _silenceTranslation();
+    if (_stopTranslation != null) await _silenceTranslation();
     state = state.copyWith(
       playing: false,
       finished: false,
