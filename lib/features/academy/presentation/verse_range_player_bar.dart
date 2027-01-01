@@ -30,6 +30,7 @@ class VerseRangePlayerBar extends ConsumerStatefulWidget {
     required this.ayahCount,
     this.initialStartAyah = 1,
     int? initialEndAyah,
+    this.autoPlay = false,
   }) : initialEndAyah = initialEndAyah ?? ayahCount;
 
   /// Surah whose ayat this bar ranges over (reader passes its current surah).
@@ -39,6 +40,9 @@ class VerseRangePlayerBar extends ConsumerStatefulWidget {
   /// Selection set by the reader's two-tap ayah pick.
   final int initialStartAyah;
   final int initialEndAyah;
+
+  /// Start playing as soon as the bar is built (Hadi: "play surah …").
+  final bool autoPlay;
 
   @override
   ConsumerState<VerseRangePlayerBar> createState() =>
@@ -85,6 +89,11 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
     super.initState();
     _startAyah = widget.initialStartAyah.clamp(1, widget.ayahCount);
     _endAyah = widget.initialEndAyah.clamp(_startAyah, widget.ayahCount);
+    if (widget.autoPlay) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_togglePlay());
+      });
+    }
   }
 
   List<PlaybackEvent> _buildPlan() {

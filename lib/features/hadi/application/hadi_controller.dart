@@ -294,7 +294,8 @@ const Map<String, String> kHadiGuideNames = <String, String>{
 /// without a controller.
 abstract final class HadiTokens {
   static final RegExp _go =
-      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?(?:id|q)=[a-z0-9\-]+)?)\]');
+      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?(?:(?:id|q)=[a-z0-9\-]+|play=1))?)\]');
+  static final RegExp _playSurah = RegExp(r'^/quran/(\d{1,3})\?play=1$');
   static final RegExp _playerSearch = RegExp(r'^/player\?q=[a-z0-9\-]{1,60}$');
   static final RegExp _guideRoute = RegExp(r'^/huda/guide\?id=([a-z0-9\-]+)$');
 
@@ -307,6 +308,11 @@ abstract final class HadiTokens {
     if (kHadiNavWhitelist.contains(route)) return true;
     if (_storyRoute.hasMatch(route)) return true;
     if (_playerSearch.hasMatch(route)) return true;
+    final RegExpMatch? ps = _playSurah.firstMatch(route);
+    if (ps != null) {
+      final int n = int.parse(ps.group(1)!);
+      return n >= 1 && n <= 114;
+    }
     final RegExpMatch? g = _guideRoute.firstMatch(route);
     return g != null && kHadiGuideNames.containsKey(g.group(1));
   }
@@ -366,6 +372,10 @@ abstract final class HadiTokens {
     required bool plain,
   }) {
     if (!plain || routes.isEmpty) return null;
+    // A request to hear a surah goes straight to it and starts playing.
+    if (_playSurah.hasMatch(routes.first) && isAllowed(routes.first)) {
+      return routes.first;
+    }
     if (!_howTo.hasMatch(question.toLowerCase())) return null;
     // Explaining, talking about or coping with something is advice, not a
     // place to go: the person reads the answer first.
@@ -382,6 +392,7 @@ abstract final class HadiTokens {
       return 'Open ${kHadiGuideNames[g.group(1)] ?? 'this guide'}';
     }
     if (_storyRoute.hasMatch(route)) return 'Open the full story';
+    if (_playSurah.hasMatch(route)) return 'Play this surah';
     return 'Open ${kHadiRouteNames[route] ?? 'this screen'}';
   }
 

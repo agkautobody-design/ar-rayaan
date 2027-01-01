@@ -64,13 +64,21 @@ const double kReadingPanelAlpha = 0.9;
 /// Surah reader — Arabic (Amiri) with gold ayah medallions + translation.
 /// Tapping an ayah saves the Continue-Reading position.
 class SurahReaderScreen extends ConsumerStatefulWidget {
-  const SurahReaderScreen({required this.number, this.startAyah, super.key});
+  const SurahReaderScreen({
+    required this.number,
+    this.startAyah,
+    this.autoPlay = false,
+    super.key,
+  });
 
   final int number;
 
   /// Open at this ayah instead of the saved place (from "?ayah=" links such
   /// as the Ayat al-Kursi shortcut). Out-of-range values are clamped.
   final int? startAyah;
+
+  /// Start the recitation on open (from Hadi's "play surah …").
+  final bool autoPlay;
 
   static const List<String> _arabicIndic = <String>[
     '٠',
@@ -223,6 +231,7 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                   return VerseRangePlayerBar(
                     surah: widget.number,
                     ayahCount: ayahCount,
+                    autoPlay: widget.autoPlay,
                   );
                 },
               ),
