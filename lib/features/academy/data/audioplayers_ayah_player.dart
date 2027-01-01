@@ -40,6 +40,12 @@ class AudioplayersAyahPlayer implements AyahAudioPlayer {
         ? ap.UrlSource(pathOrUrl)
         : ap.DeviceFileSource(pathOrUrl);
     try {
+      // Clear the finished ayah first. Without this the browser can replay
+      // the tail of the previous file for an instant before the next one
+      // loads (the blip heard between ayat).
+      try {
+        await _player.stop();
+      } catch (_) {}
       await _player.play(source);
     } catch (_) {
       // Could not start (404, CORS, decode...). Surface it so the plan

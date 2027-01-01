@@ -15,7 +15,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/core/providers.dart';
+import '../../../app/core/sound/sound_services.dart' show speechServiceProvider;
 import '../../../app/core/sound/voice_claim.dart';
+import '../../quran/application/quran_providers.dart' show surahProvider;
+import '../../quran/domain/quran_models.dart' show Ayah, Surah;
 import '../../downloads/application/audio_store_provider.dart';
 
 import '../data/audioplayers_ayah_player.dart';
@@ -96,7 +99,11 @@ class RecitationPlayerNotifier
     required Future<String> Function(PlaybackEvent event) sourceResolver,
     Sleeper? sleeper,
     Future<void> Function(double speed)? speedSetter,
+    Future<void> Function(AyahRef ref)? translationSpeaker,
+    Future<void> Function()? translationStopper,
   })  : _audio = audio,
+        _speakTranslation = translationSpeaker,
+        _stopTranslation = translationStopper,
         _speedSetter = speedSetter,
         _resolve = sourceResolver,
         _sleep = sleeper ?? ((int ms) => Future<void>.delayed(Duration(milliseconds: ms))),
@@ -106,6 +113,10 @@ class RecitationPlayerNotifier
   final Future<String> Function(PlaybackEvent event) _resolve;
   final Sleeper _sleep;
   final Future<void> Function(double speed)? _speedSetter;
+
+  /// Reads the English translation of an ayah aloud (null = no English voice).
+  final Future<void> Function(AyahRef ref)? _speakTranslation;
+  final Future<void> Function()? _stopTranslation;
   double _speed = 1.0;
   bool _stopped = true;
 
@@ -164,6 +175,15 @@ class RecitationPlayerNotifier
           return;
         }
         if (_stopped || token != _run) return;
+        // After the last time an ayah is recited, its English is read.
+        if (u == event.repeats - 1 && _speakTranslation != null) {
+          try {
+            await _speakTranslation(event.ref);
+          } catch (_) {
+            // The English voice is best-effort; the recitation goes on.
+          }
+          if (_stopped || token != _run) return;
+        }
         if (event.gapAfterMs > 0) {
           await _sleep(event.gapAfterMs);
           if (_stopped || token != _run) return;
@@ -179,6 +199,7 @@ class RecitationPlayerNotifier
   Future<void> pause() async {
     _stopped = true;
     await _audio.stop();
+    if (_stopTranslation != null) await _silenceTranslation();
     state = state.copyWith(playing: false, paused: true);
   }
 
@@ -187,6 +208,7 @@ class RecitationPlayerNotifier
   Future<void> stop() async {
     _stopped = true;
     await _audio.stop();
+    if (_stopTranslation != null) await _silenceTranslation();
     state = state.copyWith(
       playing: false,
       finished: false,
@@ -194,6 +216,12 @@ class RecitationPlayerNotifier
       utteranceInEvent: 0,
       paused: false,
     );
+  }
+
+  Future<void> _silenceTranslation() async {
+    try {
+      await _stopTranslation?.call();
+    } catch (_) {}
   }
 
   /// Continue after [pause] from the current event/utterance.
@@ -240,6 +268,11 @@ class ReciterController extends Notifier<ReciterPack> {
 final NotifierProvider<ReciterController, ReciterPack> selectedReciterProvider =
     NotifierProvider<ReciterController, ReciterPack>(ReciterController.new);
 
+/// Whether the English translation is read aloud after each ayah. Off by
+/// default; "Play surah … with English translation" turns it on.
+final StateProvider<bool> translationVoiceProvider =
+    StateProvider<bool>((Ref ref) => false);
+
 /// On-device cache directory for one reciter's ayah files. Created on first
 /// use. Al-Husary keeps its original folder so cached files stay valid.
 final FutureProviderFamily<Directory, String> audioCacheDirProvider =
@@ -263,6 +296,17 @@ final recitationPlayerProvider =
   final notifier = RecitationPlayerNotifier(
     audio: audio,
     speedSetter: audio.setSpeed,
+    translationSpeaker: (AyahRef r) async {
+      if (!ref.read(translationVoiceProvider)) return;
+      final Surah s = await ref.read(surahProvider(r.surah).future);
+      for (final Ayah a in s.ayahs) {
+        if (a.number == r.ayah) {
+          await ref.read(speechServiceProvider).speak(a.english);
+          return;
+        }
+      }
+    },
+    translationStopper: () => ref.read(speechServiceProvider).stop(),
     sourceResolver: (PlaybackEvent event) async {
       final ReciterPack pack = ref.read(selectedReciterProvider);
       // Web has no file system: use a copy saved in the browser (Settings >

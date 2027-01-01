@@ -31,6 +31,7 @@ class VerseRangePlayerBar extends ConsumerStatefulWidget {
     this.initialStartAyah = 1,
     int? initialEndAyah,
     this.autoPlay = false,
+    this.withTranslationVoice = false,
   }) : initialEndAyah = initialEndAyah ?? ayahCount;
 
   /// Surah whose ayat this bar ranges over (reader passes its current surah).
@@ -43,6 +44,7 @@ class VerseRangePlayerBar extends ConsumerStatefulWidget {
 
   /// Start playing as soon as the bar is built (Hadi: "play surah …").
   final bool autoPlay;
+  final bool withTranslationVoice;
 
   @override
   ConsumerState<VerseRangePlayerBar> createState() =>
@@ -91,7 +93,11 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
     _endAyah = widget.initialEndAyah.clamp(_startAyah, widget.ayahCount);
     if (widget.autoPlay) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_togglePlay());
+        if (!mounted) return;
+        if (widget.withTranslationVoice) {
+          ref.read(translationVoiceProvider.notifier).state = true;
+        }
+        unawaited(_togglePlay());
       });
     }
   }
@@ -225,6 +231,21 @@ class _VerseRangePlayerBarState extends ConsumerState<VerseRangePlayerBar> {
                   // Icon only: a "Repeat" word here was cut off ("Rep...") on
                   // narrow phones and made the row taller. The tooltip and
                   // the screen-reader label still say what it does.
+                  if (MediaQuery.sizeOf(context).width >= 300)
+                    IconButton(
+                    tooltip: ref.watch(translationVoiceProvider)
+                        ? 'English voice on'
+                        : 'English voice off',
+                    color: AppColors.gold,
+                    icon: Icon(
+                      ref.watch(translationVoiceProvider)
+                          ? Icons.translate
+                          : Icons.g_translate_outlined,
+                    ),
+                    onPressed: () => ref
+                        .read(translationVoiceProvider.notifier)
+                        .state = !ref.read(translationVoiceProvider),
+                  ),
                   IconButton(
                     tooltip: _expanded ? 'Hide controls' : 'Show controls',
                     constraints: const BoxConstraints(

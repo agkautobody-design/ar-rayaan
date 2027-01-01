@@ -294,8 +294,8 @@ const Map<String, String> kHadiGuideNames = <String, String>{
 /// without a controller.
 abstract final class HadiTokens {
   static final RegExp _go =
-      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?(?:(?:id|q)=[a-z0-9\-]+|play=1))?)\]');
-  static final RegExp _playSurah = RegExp(r'^/quran/(\d{1,3})\?play=1$');
+      RegExp(r'\[GO:(/[a-z0-9\-/:]+(?:\?(?:(?:id|q)=[a-z0-9\-]+|play=[12]))?)\]');
+  static final RegExp _playSurah = RegExp(r'^/quran/(\d{1,3})\?play=[12]$');
   static final RegExp _playerSearch = RegExp(r'^/player\?q=[a-z0-9\-]{1,60}$');
   static final RegExp _guideRoute = RegExp(r'^/huda/guide\?id=([a-z0-9\-]+)$');
 

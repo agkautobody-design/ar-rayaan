@@ -23,7 +23,7 @@ void main() {
       test('"$q" opens surah $n', () {
         final String? r = HadiPlaySurah.reply(q);
         expect(r, isNotNull);
-        expect(r, contains('[GO:/quran/$n?play=1]'));
+        expect(r, matches(RegExp('\\[GO:/quran/$n\\?play=[12]\\]')));
       });
     });
 
@@ -45,8 +45,15 @@ void main() {
       });
     }
 
+    test('asking for the English translation turns on its voice', () {
+      expect(HadiPlaySurah.reply('play surah baqarah with english translation'),
+          contains('?play=2]'));
+      expect(HadiPlaySurah.reply('play surah baqarah'), contains('?play=1]'));
+    });
+
     test('route is allowed and labelled', () {
       expect(HadiTokens.isAllowed('/quran/2?play=1'), isTrue);
+      expect(HadiTokens.isAllowed('/quran/2?play=2'), isTrue);
       expect(HadiTokens.isAllowed('/quran/115?play=1'), isFalse);
       expect(HadiTokens.labelFor('/quran/2?play=1'), 'Play this surah');
       expect(
