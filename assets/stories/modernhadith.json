@@ -715,27 +715,5 @@
       }
     ],
     "familyQuestion": "Who in our neighborhood or community might be hurting in silence, and what is one small way we can reach out?"
-  },
-  {
-    "id": "mh-daily-2027-01-02-3",
-    "collection": "modernhadith",
-    "title": "Daily Hadith — Brotherhood",
-    "kicker": "HADITHS FOR OUR TIMES · BROTHERHOOD",
-    "subtitle": "A reflection on brotherhood for January 02, 2027",
-    "sourceLabel": "Established",
-    "sources": [
-      "Bukhari & Muslim"
-    ],
-    "chapters": [
-      {
-        "heading": "",
-        "body": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ\n\nNone of you truly believes until they love for their brother what they love for themselves.\n\n— Bukhari & Muslim"
-      }
-    ],
-    "familyQuestion": "How can you practice brotherhood in your life today?",
-    "date": "2027-01-02",
-    "published_at": "2027-01-01T22:30:33.756379+00:00",
-    "bank_id": 3,
-    "theme": "Brotherhood"
   }
 ]
