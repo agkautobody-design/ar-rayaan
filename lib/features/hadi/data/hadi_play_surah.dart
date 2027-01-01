@@ -431,8 +431,8 @@ abstract final class HadiPlaySurah {
     final String name = nameOf(n)!;
     final bool tr = _wantsTranslation.hasMatch(question.toLowerCase());
     return 'Playing Surah $name. '
-        '${tr ? 'The English translation shows under each ayah. ' : 'The translation shows under each ayah. '}'
+        '${tr ? 'After each ayah I read the English translation aloud, and it shows on screen too. ' : 'The translation shows under each ayah. '}'
         'Use the bar at the bottom to pause, choose a reciter, set a sleep '
-        'timer, or pick where to start.\n[GO:/quran/$n?play=1]';
+        'timer, or pick where to start.\n[GO:/quran/$n?play=${tr ? 2 : 1}]';
   }
 }

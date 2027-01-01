@@ -68,6 +68,7 @@ class SurahReaderScreen extends ConsumerStatefulWidget {
     required this.number,
     this.startAyah,
     this.autoPlay = false,
+    this.withTranslationVoice = false,
     super.key,
   });
 
@@ -79,6 +80,9 @@ class SurahReaderScreen extends ConsumerStatefulWidget {
 
   /// Start the recitation on open (from Hadi's "play surah …").
   final bool autoPlay;
+
+  /// Also read the English translation aloud after each ayah.
+  final bool withTranslationVoice;
 
   static const List<String> _arabicIndic = <String>[
     '٠',
@@ -232,6 +236,7 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                     surah: widget.number,
                     ayahCount: ayahCount,
                     autoPlay: widget.autoPlay,
+                    withTranslationVoice: widget.withTranslationVoice,
                   );
                 },
               ),

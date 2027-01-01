@@ -153,6 +153,19 @@ void main() {
       expect(played, <String>['src:1', 'src:1', 'src:2']);
     });
 
+    test('English voice speaks after each ayah, once per ayah', () async {
+      final List<String> log = <String>[];
+      final audio = _FakeAudio(log);
+      final notifier = RecitationPlayerNotifier(
+        audio: audio,
+        sourceResolver: (e) async => 'src:${e.ref.ayah}',
+        sleeper: (ms) async {},
+        translationSpeaker: (AyahRef r) async => log.add('en:${r.ayah}'),
+      );
+      await notifier.playPlan(<PlaybackEvent>[ev(1, repeats: 2), ev(2)]);
+      expect(log, <String>['src:1', 'src:1', 'en:1', 'src:2', 'en:2']);
+    });
+
     test('gap sleeps only when gapMs > 0', () async {
       final notifier = makeNotifier();
       await notifier.playPlan(<PlaybackEvent>[
