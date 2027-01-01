@@ -1406,9 +1406,10 @@ class HadiController extends Notifier<HadiState> {
   /// it (the normal case) or a configured package limit is reached (the
   /// library's own reply is then shown, with no message about it).
   Future<HadiProvider?> _hostedFor(String q, List<HadiMessage> history) async {
-    // Nothing goes to the AI service until the person has allowed it.
-    if (ref.read(sharedPreferencesProvider).getBool(kHadiAiConsentPref) !=
-        true) {
+    // Live answers are on by default, so Hādi just answers. Only a person who
+    // switched them off in Settings is kept on the built-in library.
+    if (ref.read(sharedPreferencesProvider).getBool(kHadiAiConsentPref) ==
+        false) {
       return null;
     }
     try {

@@ -258,6 +258,17 @@ void main() {
           'prophet-isa');
     });
 
+    test('a question about the other faith itself is not a comparison', () {
+      expect(
+          HadiRouting.faithGuidesFor(
+              'I have met a few Jewish people before some of them are very radical some dont even believe in what the news say are their different sects of jews'),
+          isEmpty);
+      expect(HadiRouting.faithGuidesFor('what are the different types of christians'),
+          isEmpty);
+      expect(HadiRouting.faithGuidesFor('what do Hindus believe and how is it different from Islam'),
+          <String>['huda-islam-hinduism']);
+    });
+
     test('compatibility questions reach the faith guide', () {
       expect(HadiRouting.faithGuidesFor('Is Buddhism compatible with Islam?'),
           contains('huda-islam-buddhism'));
