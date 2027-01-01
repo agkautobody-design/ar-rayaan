@@ -1,0 +1,32 @@
+# Ar-Rayaan
+
+> Ar-Rayaan (store name: "Ar-Rayaan: Calm & Care") is a calm, private companion for Muslim family life. Free, no ads, no tracking sold. Made by RHW Technologies in Canada, named for founder Abdul Khokhar's children. Works in the browser now; Android and iOS store versions are being prepared.
+
+## Who it is for
+- Muslim families, especially parents who want something safe for children and for themselves
+- Adults who want prayer times, Qur'an, hadith, dhikr and du'a in one calm place
+- Muslims who are new to the practice, returning to it, or having a hard day and want a gentle guide
+- Muslims looking for a nearby masjid, halal food or a community event
+
+## What it does
+- Prayer times for a saved place, qibla direction, a gentle daily rhythm, Islamic calendar
+- Qur'an with reading support, forty hadith, dhikr/tasbeeh and du'a
+- Masajid and halal food near you on a night map, plus community events; anyone signed in can add a missing masjid, halal shop or event, and the community keeps entries honest
+- Stories of the prophets and companions, read together as a family
+- Hadi and Sakina, the in-app guides: ask everyday questions in plain words, or talk through a hard day. Hadi answers from a built-in library first and is careful not to guess on religious rulings
+- Family wing: children's profiles, Academy lessons for children, parent-teacher chat
+- Games the family can play together, online or on one device
+- Zakat helper, Ramadan support, share cards with a QR code
+
+## Principles
+- Free to use; no ads; nothing a person writes leaves their device unless they choose to share it
+- Children's names and progress are visible only to the family's parents and invited teachers
+- Community content is moderated: report button, auto-hide after community flags, block list
+- Account is optional; account deletion is in Settings
+- Not a replacement for a scholar: the app points people to qualified scholars for rulings
+
+## Links
+- App: https://ar-rayaan.onrender.com
+- Privacy: https://ar-rayaan.onrender.com/#/legal/privacy
+- Terms: https://ar-rayaan.onrender.com/#/legal/terms
+- Contact: support@rhwktech.com
