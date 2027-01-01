@@ -256,7 +256,7 @@ class _VoiceSettingsCardState extends ConsumerState<VoiceSettingsCard> {
                 value: ref
                         .watch(sharedPreferencesProvider)
                         .getBool(kHadiAiConsentPref) ??
-                    false,
+                    true,
                 onChanged: (bool on) async {
                   await ref
                       .read(sharedPreferencesProvider)

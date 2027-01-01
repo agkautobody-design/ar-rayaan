@@ -1071,6 +1071,18 @@ abstract final class HadiRouting {
     r'teach\w*|relat\w*|between|common|true|right|correct|learn\s+about|'
     r'compatib\w*|conflict\w*|agree\w*|reconcil\w*|worship\w*|is\s+it\s+ok)\b',
   );
+  static final RegExp _faithAboutThem = RegExp(
+    r'\b(?:sects?|denominations?|branches|groups?|kinds?\s+of|types?\s+of|'
+    r'movements?|radical|extremis\w*|orthodox|reform|conservative|secular|'
+    r'history|origins?|holidays?|customs?|traditions?|people|friends?|neighbou?rs?|coworkers?|colleagues?)\b',
+  );
+  static final RegExp _faithVersusIslam = RegExp(
+    r'\b(?:islam\w*|muslims?|qur\s?an|quran|allah|muhammad|prophet)\b',
+  );
+  static final RegExp _faithStrongCompare = RegExp(
+    r'\b(?:differ\w*|difference\w*|compar\w*|vs|versus|similar\w*|common|'
+    r'between|compatib\w*|conflict\w*|reconcil\w*|which\s+is\s+(?:true|right))\b',
+  );
   /// Questions of law (marrying, food, festivals) are not comparisons.
   static final RegExp _faithLaw = RegExp(
     r'\b(?:marry|marrying|marriage|wed\w*|eat|eating|food|meat|christmas|'
@@ -1102,6 +1114,16 @@ abstract final class HadiRouting {
     final bool all = _faithAll.hasMatch(n);
     if (!all && named.isEmpty) return const <String>[];
     if (!all && !_compareAsk.hasMatch(n)) return const <String>[];
+    // A question about the other faith ITSELF (its sects, its groups, what a
+    // friend of that faith is like) is not "how does it compare with Islam":
+    // the canned comparison would answer something nobody asked. It goes on
+    // to the live answer instead.
+    if (!all && _faithAboutThem.hasMatch(n) && !_faithVersusIslam.hasMatch(n)) {
+      return const <String>[];
+    }
+    if (!all && !_faithVersusIslam.hasMatch(n) && !_faithStrongCompare.hasMatch(n)) {
+      return const <String>[];
+    }
     if (all || named.length > 1) {
       return <String>['huda-islam-other-faiths', ...named];
     }
