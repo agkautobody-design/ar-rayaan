@@ -77,6 +77,7 @@ The hadith adds details: he was carried on the Buraq, led the prophets in prayer
 
 This is why the five daily prayers are called a gift from the Mi'raj. Scholars differ on the exact date of the night, and the Prophet ﷺ did not set a day for celebrating it, so there is no authentic date to mark.
 """,
+  go=['/stories/read?id=seerah-07'],
   review='The date of the Isra and Mi\'raj is described as disputed; no authentic day is given. Flagged for scholar review.')
 
 E('four-caliphs',

@@ -2,6 +2,7 @@ import '../../sakina/domain/crisis_detector.dart';
 import '../application/hadi_provider.dart';
 import 'hadi_game_ask.dart';
 import 'hadi_prophets.dart';
+import 'hadi_stories.dart';
 
 /// What a short "yes" refers to: either a question to answer in its place or
 /// a finished reply.
@@ -1456,6 +1457,7 @@ abstract final class HadiRouting {
     if (answer.contains(_moreOpener)) return true;
     if (HadiGameAsk.isReply(answer)) return true;
     if (HadiProphets.isReply(answer)) return true;
+    if (HadiStories.isReply(answer)) return true;
     if (isFaithCompareReply(answer)) return true;
     return fixedReplies.any(answer.contains);
   }

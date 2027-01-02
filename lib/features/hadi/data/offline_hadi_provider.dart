@@ -13,6 +13,7 @@ import 'hadi_multipart.dart';
 import 'hadi_naat.dart';
 import 'hadi_script_bridge.dart';
 import 'hadi_prophets.dart';
+import 'hadi_stories.dart';
 import 'hadi_routing.dart';
 
 /// Curated knowledge for offline use — always available, no key, no
@@ -1197,6 +1198,11 @@ class OfflineHadiProvider implements HadiProvider {
     if (!heavy) {
       final String? story = await HadiProphets.reply(asked);
       if (story != null) return story;
+    }
+    // Any other story or khutbah in the library, told from the library.
+    if (!heavy) {
+      final String? libraryStory = await HadiStories.reply(asked);
+      if (libraryStory != null) return libraryStory;
     }
     // A new Muslim with a family against it, a beginner in their own words,
     // and someone who wants to learn Arabic: each has its own reply, ahead
