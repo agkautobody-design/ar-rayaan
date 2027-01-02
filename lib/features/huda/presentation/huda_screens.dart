@@ -12,6 +12,7 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/core/content/content_sync.dart';
+import '../../../app/core/storage/safe_prefs.dart';
 import '../../downloads/presentation/pack_save_row.dart';
 import '../../share/application/share_service.dart';
 import '../../share/presentation/share_actions.dart';
@@ -394,6 +395,10 @@ class GuideScreen extends StatelessWidget {
               ]),
             ),
           ],
+          if (guide.art.any((GuideArt g) => _artAudienceOf(g).isNotEmpty)) ...[
+            const SizedBox(height: 14),
+            const _AudienceSwitch(),
+          ],
           const SizedBox(height: 18),
           for (var i = 0; i < guide.steps.length; i++) ...[
             Row(
@@ -430,8 +435,19 @@ class GuideScreen extends StatelessWidget {
               ],
             ),
             if (guide.art.any((GuideArt g) => g.step == i))
-              _ArtStrip(
-                art: guide.art.where((GuideArt g) => g.step == i).toList(),
+              ValueListenableBuilder<String>(
+                valueListenable: _artAudience,
+                builder: (BuildContext c, String who, Widget? _) {
+                  final List<GuideArt> shown = guide.art
+                      .where((GuideArt g) =>
+                          g.step == i &&
+                          (_artAudienceOf(g).isEmpty ||
+                              _artAudienceOf(g) == who))
+                      .toList();
+                  return shown.isEmpty
+                      ? const SizedBox.shrink()
+                      : _ArtStrip(art: shown);
+                },
               ),
             if (i < guide.steps.length - 1)
               Padding(
@@ -697,4 +713,98 @@ void _showArtLarge(BuildContext context, GuideArt a) {
       ),
     ),
   );
+}
+
+/// Which set of prayer photos is showing: 'man' or 'woman'. Remembered.
+final ValueNotifier<String> _artAudience = ValueNotifier<String>('man');
+const String _artAudienceKey = 'huda.art.audience';
+
+/// 'man' or 'woman' for a photo made for one of them (from its file name),
+/// '' for a photo everyone sees.
+String _artAudienceOf(GuideArt a) {
+  if (a.file.startsWith('prayer-man-')) return 'man';
+  if (a.file.startsWith('prayer-woman-')) return 'woman';
+  return '';
+}
+
+/// Men / Women switch above the steps, so only one set of photos shows.
+class _AudienceSwitch extends StatefulWidget {
+  const _AudienceSwitch();
+
+  @override
+  State<_AudienceSwitch> createState() => _AudienceSwitchState();
+}
+
+class _AudienceSwitchState extends State<_AudienceSwitch> {
+  @override
+  void initState() {
+    super.initState();
+    SafePrefs.open().then((p) {
+      final String? v = p.getString(_artAudienceKey);
+      if (v != null && (v == 'man' || v == 'woman')) _artAudience.value = v;
+    });
+  }
+
+  Future<void> _pick(String who) async {
+    _artAudience.value = who;
+    try {
+      final p = await SafePrefs.open();
+      await p.setString(_artAudienceKey, who);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<String>(
+      valueListenable: _artAudience,
+      builder: (BuildContext c, String who, Widget? _) {
+        Widget chip(String id, String label) {
+          final bool on = who == id;
+          return Expanded(
+            child: Semantics(
+              button: true,
+              selected: on,
+              label: 'Show photos for $label',
+              excludeSemantics: true,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _pick(id),
+                child: Container(
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: on ? AppColors.gold.withValues(alpha: 0.18) : null,
+                    border: Border.all(
+                      color: AppColors.gold.withValues(alpha: on ? 0.8 : 0.3),
+                    ),
+                  ),
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: on ? AppColors.goldLight : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('PHOTOS FOR', style: AppText.eyebrow),
+            const SizedBox(height: 6),
+            Row(children: <Widget>[
+              chip('man', 'Men'),
+              const SizedBox(width: 10),
+              chip('woman', 'Women'),
+            ]),
+          ],
+        );
+      },
+    );
+  }
 }
