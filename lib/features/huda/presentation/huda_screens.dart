@@ -66,12 +66,22 @@ class GuideArt {
   /// Short words under the photo; also read aloud by screen readers.
   final String caption;
 
-  const GuideArt({required this.step, required this.file, required this.caption});
+  /// Two or three words under the small photo ("Man, takbir"). Empty: the
+  /// caption is shown instead.
+  final String label;
+
+  const GuideArt({
+    required this.step,
+    required this.file,
+    required this.caption,
+    this.label = '',
+  });
 
   factory GuideArt.fromJson(Map<String, dynamic> j) => GuideArt(
         step: j['step'] as int,
         file: j['file'] as String,
         caption: j['caption'] as String,
+        label: j['label'] as String? ?? '',
       );
 
   String get asset => 'assets/guides/art/$file';
@@ -419,31 +429,9 @@ class GuideScreen extends StatelessWidget {
                 ),
               ],
             ),
-            for (final GuideArt a in guide.art.where((GuideArt g) => g.step == i))
-              Padding(
-                padding: const EdgeInsets.only(left: 32, top: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Image.asset(
-                            a.asset,
-                            fit: BoxFit.cover,
-                            semanticLabel: a.caption,
-                            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(a.caption, style: AppText.bodyMuted.copyWith(fontSize: 12)),
-                  ],
-                ),
+            if (guide.art.any((GuideArt g) => g.step == i))
+              _ArtStrip(
+                art: guide.art.where((GuideArt g) => g.step == i).toList(),
               ),
             if (i < guide.steps.length - 1)
               Padding(
@@ -605,4 +593,108 @@ class _Pos extends StatelessWidget {
           style: const TextStyle(fontSize: 12, color: AppColors.sand)),
     ]);
   }
+}
+
+
+/// Small photos in one swipeable row under a guide step. Tap one to see it
+/// large with its full caption.
+class _ArtStrip extends StatelessWidget {
+  final List<GuideArt> art;
+  const _ArtStrip({required this.art});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 32, top: 10),
+      child: SizedBox(
+        height: 186,
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            dragDevices: <PointerDeviceKind>{
+              PointerDeviceKind.touch,
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.trackpad,
+            },
+          ),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: art.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (BuildContext c, int n) {
+              final GuideArt a = art[n];
+              return Semantics(
+                button: true,
+                label: '${a.caption}. Tap to enlarge.',
+                excludeSemantics: true,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => _showArtLarge(c, a),
+                  child: SizedBox(
+                    width: 140,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: SizedBox(
+                            width: 140,
+                            height: 140,
+                            child: Image.asset(
+                              a.asset,
+                              fit: BoxFit.cover,
+                              cacheWidth: 420,
+                              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          a.label.isNotEmpty ? a.label : a.caption,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.bodyMuted.copyWith(fontSize: 11.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+void _showArtLarge(BuildContext context, GuideArt a) {
+  showDialog<void>(
+    context: context,
+    builder: (BuildContext c) => Dialog(
+      backgroundColor: Colors.black,
+      insetPadding: const EdgeInsets.all(12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Flexible(
+            child: InteractiveViewer(
+              child: Image.asset(a.asset, fit: BoxFit.contain),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Text(
+              a.caption,
+              textAlign: TextAlign.center,
+              style: AppText.body.copyWith(fontSize: 13.5, height: 1.4),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    ),
+  );
 }

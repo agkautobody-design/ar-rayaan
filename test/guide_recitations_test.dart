@@ -108,6 +108,13 @@ void main() {
         expect(a['step'] as int, inInclusiveRange(0, steps.length - 1),
             reason: where);
         expect((a['caption'] as String).trim(), isNotEmpty, reason: where);
+        if (a.containsKey('label')) {
+          expect((a['label'] as String).trim(), isNotEmpty, reason: where);
+          expect((a['label'] as String).length, lessThanOrEqualTo(24), reason: where);
+        }
+        if ((a['file'] as String).startsWith('prayer-')) {
+          expect(a.containsKey('label'), isTrue, reason: where);
+        }
       }
     }
     expect(photos, greaterThanOrEqualTo(10));
