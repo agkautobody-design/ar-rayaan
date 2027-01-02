@@ -996,6 +996,95 @@ This is general information, not a fatwa. A scholar can advise on your case.
 """,
   review='General guidance with no references and no hadith numbers; scholars should check the makruh point.')
 
+E('debt-pay-off-islamic',
+  m=[r'^(?!.*\b(?:hajj|umrah|zakat)\b).*\b(?:pay|paying|repay|repaying|clear|clearing|get out of|deal with|manage)\b.*\b(?:debt|debts|loan|loans|credit cards?|overdraft)\b.*\b(?:islam\w*|halal|muslim|sharia|shariah)\b', r'^(?!.*\b(?:hajj|umrah|zakat)\b).*\b(?:islam\w*|halal|muslim)\b.*\b(?:pay|repay|clear|get out of)\w*\b.*\b(?:debt|debts|loan|loans|credit cards?)\b', r'^(?!.*\b(?:hajj|umrah|zakat)\b).*\bhow (?:do|can|should) i (?:pay|repay|clear|get out of)\w*\b.*\b(?:debt|debts|credit cards?|loans?)\b', r'\bwhat does (?:islam|the quran)\b.*\b(?:debt|debts|borrowing|lending|loans?)\b', r'\bquran\b.*\b(?:say|says|about)\b.*\b(?:debt|debts|loan|loans|borrowing)\b'],
+  topic='paying off debt',
+  text="""
+Paying what you owe is a serious duty in Islam, and it is also a kindness to yourself to make a plan. Here is a calm way to approach it.
+
+- Intend to repay. The Prophet (peace be upon him) taught that a person who takes a debt meaning to repay it is helped by Allah. Make that intention firm, and tell the lender honestly where you stand.
+- Ask for time if you need it. The Qur'an tells lenders to give a debtor in hardship more time, and says that to forgive the debt is better ({QR 2:280}). Writing to the lender and agreeing a payment plan is not a shame.
+- Credit cards usually charge interest (riba), which is forbidden ({QR 2:275}). Pay back what you borrowed first. Ask whether the interest and fees can be waived, and avoid adding new interest-bearing debt. Many scholars say that when you are in real difficulty you repay the principal and stop the interest as soon as you are able.
+- Practical order: keep essentials (food, rent, your family) safe, then clear the debts with the highest interest, and keep small regular payments going rather than none.
+- Charity funds may help: those in debt are among the people who can receive zakat ({QR 9:60}). A trusted imam or local zakat committee can tell you whether you qualify.
+- Make dua for relief from debt, and ask for a halal, steady income.
+
+If the debt feels heavy on you, say so. I can stay with that too. This is general information, not a fatwa; a scholar can guide you on your exact loan.
+""",
+  go=['/zakat'],
+  review='General guidance with Qur\'an references only; scholar should check the interest and zakat-for-debtors points.')
+
+E('pray-in-work-uniform',
+  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:uniform|scrubs?|work clothes|work clothing|lab coat|apron|overalls|hi vis|high vis|suit)\b', r'\b(?:uniform|scrubs?|work clothes|work clothing|lab coat|apron|overalls)\b.*\b(?:pray|prayer|salah|salat|namaz)\b'],
+  topic='praying in work clothes',
+  text="""
+Yes, you can usually pray in your work uniform. What matters is that your clothes are clean (free of visible impurity such as blood or urine) and that they cover what must be covered.
+
+- Scrubs, a uniform or a work suit are fine if they are loose enough and not see-through. Women cover all but the face and hands; men cover at least from the navel to the knees, and many also cover the shoulders.
+- If you are not sure whether something on your clothes is impure, most scholars say you may rely on what you know: doubt alone does not spoil the prayer. If you can see blood or another impurity, change or clean that part if you can.
+- If you work where clothes are often soiled, keep a clean top or a clean cover for prayer.
+- You may shorten the wait by praying at the start of the time, and ask your manager for a few minutes at the times that fall in your shift.
+
+This is general information, not a fatwa.
+""",
+  go=['/prayer'],
+  review='General guidance with no references; scholars should check the doubt-about-impurity point.')
+
+E('learn-to-pray-beginner',
+  m=[r'\b(?:never|didn t|did not|don t|do not|dont)\b.*\b(?:learn\w*|know how)\b.*\bpray\w*\b', r'\b(?:where|how) (?:do|should|can|would) (?:i|we) (?:start|begin)\b.*\b(?:pray\w*|salah|salat|namaz)\b', r'\b(?:start|starting|begin|beginning|restart|restarting)\b.*\bpray(?:ing|ers?)?\b.*\b(?:again|first time|late in life|old age|years|never)\b', r'\btoo (?:late|old)\b.*\b(?:learn|start|begin)\b.*\bpray\w*\b'],
+  topic='starting to pray as a beginner',
+  text="""
+It is never too late. Allah welcomes anyone who comes back to Him, at any age. Start small, and build.
+
+1. Learn wudu first (the washing before prayer). The Wudu guide shows it step by step.
+2. Learn the five prayers by name and time: Fajr, Dhuhr, Asr, Maghrib and Isha. Prayer Times in the app shows today's times where you are.
+3. Learn Surat al-Fatiha and one or two short surahs by heart. Listening to a reciter, a few times a day, is the easiest way. You may say the prayer's words in your own language until you know the Arabic, and learn a little each week.
+4. Begin with the prayers you can manage, for example one, then two, then all five. Do not wait until everything is perfect.
+5. If you cannot stand, you may pray sitting, and lying down if you cannot sit. Allah does not burden you beyond what you can do.
+6. Do not worry about the missed years. Turning back with sincere regret is the beginning. A scholar can advise you about making up past prayers in your school.
+
+The How to Pray guide walks through each step with the words.
+
+This is general information, not a fatwa.
+""",
+  go=['/huda/guide?id=huda-prayer','/prayer'],
+  review='General beginner guidance with no references or rulings given; the make-up prayers point is handed to a scholar.')
+
+E('non-alcoholic-beer',
+  m=[r'\b(?:non|zero|no|free|less)[ \-]?alcohol\w*\b.*\b(?:beer|wine|lager|cider|champagne|spirits?|drink|drinks|beverage)\b', r'\b(?:alcohol|alcohol free)\b[ \-]?free\b.*\b(?:beer|wine|lager|cider|champagne|drink|drinks)\b', r'\b0\.?0 ?%?\b.*\b(?:beer|wine|lager|cider)\b', r'\b(?:beer|wine|lager|cider)\b.*\b(?:0\.0|0 0|zero)\b', r'\bhalal (?:beer|wine|lager|cider|champagne)\b', r'\bmalt (?:beverage|drink)\b', r'\bkombucha\b'],
+  topic='non-alcoholic beer and wine',
+  text="""
+Scholars differ on this, and a scholar should guide you on your own case.
+
+- Truly alcohol-free drinks (a label of 0.0% or under) contain no intoxicant, so some scholars permit them.
+- Many scholars advise staying away from drinks sold as beer or wine, even at low strength. They look and taste like what is forbidden, they are often served where alcohol is served, and they can draw a person back towards it. This is a way of protecting yourself, and it is especially wise if you are trying to leave alcohol.
+- Drinks at 0.5% or more alcohol by volume, or any that is brewed and not fully de-alcoholised, are treated by most scholars as not allowed. Read the label: "non-alcoholic" in some countries still means up to 0.5%.
+- Kombucha and some malt drinks contain small traces of alcohol from fermentation. Scholars differ on the amount; many say to avoid it if it is measurable or if it could make someone intoxicated.
+
+If you are unsure, a drink with no beer or wine name and no alcohol (juice, a soft drink, sparkling water) is clearly fine.
+
+This is general information, not a fatwa.
+""",
+  review='Neutral description of the scholars\' differences; thresholds are as stated by scholars and should be checked.')
+
+E('convert-christmas-tree-family',
+  m=[r'\b(?:christmas|xmas) trees?\b', r'\b(?:decorat\w*|lights|put up|putting up)\b.*\b(?:christmas|xmas)\b', r'\b(?:christmas|xmas)\b.*\b(?:new muslim|convert|reverted|revert|my (?:family|parents|mum|mom|dad|kids|children))\b.*\b(?:keep|put up|decorat\w*|tree|gifts?|dinner|presents?)\b'],
+  topic='Christmas tree and non-Muslim family',
+  text="""
+This is a common question for new Muslims, and a loving way through it is possible.
+
+- Scholars generally advise Muslims not to put up a Christmas tree or decorate for Christmas themselves, because it is a religious festival of another faith, and Islam asks us not to take part in another faith's rites.
+- At the same time, Islam tells us to stay kind and fair to family who are not Muslim, and to treat parents well ({QR 31:15}; {QR 60:8}). Being respectful, visiting, and sharing a meal is not the same as joining a religious act.
+- You can tell your family warmly that you are not doing the religious parts, and that you love them and still want to see them. Many new Muslims find that gentle and clear words keep the peace.
+- If the tree is in a family home that is not yours, or your children are with non-Muslim relatives, ask a scholar about the details. Bring your family gifts, cards and visits on other days if you like; your imam can help.
+
+You do not have to work this out alone. The Huda guides on Islam and Christianity and on becoming Muslim may help.
+
+This is general information, not a fatwa.
+""",
+  go=['/huda/guide?id=huda-islam-christianity'],
+  review='General guidance with two Qur\'an references; a scholar should check the rulings on taking part in other faiths\' festivals.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
