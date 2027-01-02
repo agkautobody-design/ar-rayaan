@@ -302,7 +302,7 @@ abstract final class HadiTokens {
   /// True when [route] is a whitelisted screen, or a Huda guide on
   /// [kHadiGuideNames].
   static final RegExp _storyRoute =
-      RegExp(r'^/stories/read\?id=((?:prophet|woman|seerah|comp|ghayb|sign|tale|kh|mh)-[a-z0-9_\-]+)$');
+      RegExp(r'^/stories/read\?id=((?:prophet|woman|seerah|comp|ghayb|sign|tale|kh|mh|dua|newmuslim)-[a-z0-9_\-]+)$');
 
   static bool isAllowed(String route) {
     if (kHadiNavWhitelist.contains(route)) return true;
