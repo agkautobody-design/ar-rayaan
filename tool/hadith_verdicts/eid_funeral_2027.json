@@ -1,0 +1,16 @@
+{
+ "bukhari:964": {
+  "verdict": "ok",
+  "grade": "",
+  "grader": "",
+  "checked": "2027-01-01",
+  "note": "Number and wording read against the full hadith text in the hadith-api corpus: the Prophet prayed two rak'ahs on Eid al-Fitr and did not pray before or after it (Ibn Abbas)."
+ },
+ "muslim:878": {
+  "verdict": "ok",
+  "grade": "Sahih",
+  "grader": "Sahih al-Muslim (compiler's criteria; sunnah.com shows no separate grade)",
+  "checked": "2027-01-01",
+  "note": "Abd al-Baqi number 878 (arabicnumber 878.01) read against the full text in the hadith-api corpus: an-Nu'man ibn Bashir, the Prophet recited al-A'la and al-Ghashiyah in the two Eids and the Friday prayer."
+ }
+}
