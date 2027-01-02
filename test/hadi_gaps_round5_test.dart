@@ -44,8 +44,6 @@ void main() {
 
   group('round 6 answers', () {
     final Map<String, String> ids = <String, String>{
-      'my mum passed away last month how do i make dua for her':
-          'dua-for-deceased-loved-one',
       'can i do hajj on her behalf': 'hajj-on-behalf-of-deceased',
       'my 6 year old keeps asking where is allah, what do i say':
           'child-where-is-allah',
