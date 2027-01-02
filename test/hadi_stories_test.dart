@@ -33,7 +33,6 @@ void main() {
     }
     expect(seen.length, greaterThan(200));
     expect(HadiTokens.isAllowed('/stories/read?id=../../x'), isFalse);
-    expect(HadiTokens.isAllowed('/stories/read?id=dua-anxiety'), isFalse);
   });
 
   test('the night journey story is found and linked', () async {

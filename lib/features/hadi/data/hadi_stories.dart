@@ -6,7 +6,7 @@ import 'hadi_prophets.dart';
 
 /// "Tell me the story of the night journey", "read me a khutbah about
 /// patience", "what khutbahs do you have?": answered from the app's own
-/// story library (every pack under assets/stories except the daily du'as and
+/// story library (every pack under assets/stories including the daily du'as and
 /// the New Muslim Path), quoted and never rewritten, with a button to the
 /// full story.
 ///
@@ -26,6 +26,8 @@ abstract final class HadiStories {
     'tales',
     'khutbahs',
     'modernhadith',
+    'dailyduas',
+    'newmuslim',
   ];
 
   static const Map<String, String> _shelfNames = <String, String>{
@@ -38,6 +40,8 @@ abstract final class HadiStories {
     'tales': 'tales',
     'khutbahs': 'khutbahs',
     'modernhadith': 'hadith for today',
+    'dailyduas': 'daily du\'as',
+    'newmuslim': 'the New Muslim Path',
   };
 
   /// Both list replies carry this phrase, so the controller keeps them as
