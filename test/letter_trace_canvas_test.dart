@@ -165,4 +165,14 @@ void main() {
     await tester.pump();
     expect(find.text(_alif.isolated), findsOneWidget);
   });
+
+  testWidgets('a whole word from the Qur\u2019an can be traced',
+      (WidgetTester tester) async {
+    final LetterEntry baa = kHijaiLetters[1];
+    await tester.pumpWidget(
+        _host(LetterTraceCanvas(letter: baa, onDone: () {})));
+    await tester.tap(find.byKey(const Key('letter-form-4')));
+    await tester.pump();
+    expect(find.text(baa.example), findsOneWidget);
+  });
 }
