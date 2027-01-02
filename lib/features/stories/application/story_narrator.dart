@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/core/providers.dart' show sharedPreferencesProvider;
 import '../../../app/core/sound/voice_book.dart';
+import '../../../app/core/sound/sound_services.dart' show SpeechService, speechServiceProvider;
 import '../../../app/core/sound/voice_claim.dart';
 import '../../../app/core/sound/voice_picker.dart';
 
@@ -71,7 +72,12 @@ abstract class TtsEngine {
 /// speech synthesis). Every call is guarded: a missing plugin or voice makes
 /// speak() return false.
 class FlutterTtsEngine implements TtsEngine {
-  FlutterTtsEngine([this._book]);
+  FlutterTtsEngine([this._book, this._speech]);
+
+  /// The natural-voice service. Story text is fixed library text, so at the
+  /// normal pace it is read by Wasia's natural voice when that is on; the slow
+  /// pace and any failure to have a natural voice use the device voice.
+  final SpeechService? _speech;
 
   /// The person's voice choices; stories are read in Wasia's voice.
   final VoiceBook? _book;
@@ -87,6 +93,11 @@ class FlutterTtsEngine implements TtsEngine {
   @override
   Future<bool> speak(String text, {required double rate}) async {
     try {
+      final SpeechService? sp = _speech;
+      if (sp != null && sp.naturalAvailable && rate >= kNarratorNormalRate) {
+        await sp.speak(text, profile: VoiceProfile.wasia);
+        return true;
+      }
       final FlutterTts tts = _tts ??= FlutterTts();
       if (!_wired) {
         _wired = true;
@@ -115,6 +126,9 @@ class FlutterTtsEngine implements TtsEngine {
   @override
   Future<void> stop() async {
     try {
+      await _speech?.stop();
+    } catch (_) {}
+    try {
       await _tts?.stop();
     } catch (_) {
       // Nothing to stop.
@@ -132,7 +146,13 @@ final Provider<TtsEngine> storyTtsEngineProvider = Provider<TtsEngine>(
     } catch (_) {
       prefs = null; // built without preferences (tests): defaults
     }
-    return FlutterTtsEngine(VoiceBook(prefs));
+    SpeechService? speech;
+    try {
+      speech = ref.read(speechServiceProvider);
+    } catch (_) {
+      speech = null;
+    }
+    return FlutterTtsEngine(VoiceBook(prefs), speech);
   },
 );
 
