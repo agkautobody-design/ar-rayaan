@@ -81,6 +81,7 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
     'Start',
     'Middle',
     'End',
+    'A word',
   ];
 
   /// Six letters never join to the letter after them, so they have no start
@@ -93,6 +94,7 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
   /// The letter in the chosen position. A zero-width joiner on the side that
   /// joins makes the font draw the joined shape.
   String get _shape {
+    if (_form == 4) return widget.letter.example;
     final String c = widget.letter.isolated;
     final bool joins = _joins;
     switch (_form) {
@@ -152,7 +154,7 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
           runSpacing: 4,
           children: <Widget>[
             for (int i = 0; i < _formNames.length; i++)
-              if (_joins || i == 0 || i == 3)
+              if (_joins || i == 0 || i == 3 || i == 4)
                 ChoiceChip(
                   key: Key('letter-form-$i'),
                   label: Text(i == 3 && !_joins
@@ -208,7 +210,7 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
                               textScaler: TextScaler.noScaling,
                               style: TextStyle(
                                 fontFamily: 'Amiri',
-                                fontSize: 180,
+                                fontSize: _form == 4 ? 84 : 180,
                                 height: 1.2,
                                 color: const Color(0xFFEAD9A8)
                                     .withValues(alpha: 0.2),
