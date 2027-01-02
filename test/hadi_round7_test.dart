@@ -78,7 +78,6 @@ void main() {
       });
     });
   });
-}
 
   group('round 7 live-test gaps route to their entries', () {
     final Map<String, String> ids = <String, String>{
