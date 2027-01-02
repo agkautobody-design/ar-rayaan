@@ -93,4 +93,27 @@ void main() {
           reason: id);
     }
   });
+
+  test('the funeral and Eid guides give every recitation in order', () {
+    final Map<String, Map<String, dynamic>> byId = <String, Map<String, dynamic>>{
+      for (final Map<String, dynamic> g in raw) g['id'] as String: g,
+    };
+    List<String> whens(String id) => <String>[
+          for (final dynamic r in byId[id]!['recitations'] as List<dynamic>)
+            (r as Map<String, dynamic>)['when'] as String,
+        ];
+    final List<String> funeral = whens('huda-janazah-prayer');
+    expect(funeral.length, 4);
+    expect(funeral.first, 'After the first takbir');
+    expect(funeral[1], 'After the second takbir');
+    final List<String> eid = whens('huda-eid');
+    expect(eid.any((String w) => w.startsWith('The takbir of Eid')), isTrue);
+    final Map<String, dynamic> takbir =
+        (byId['huda-eid']!['recitations'] as List<dynamic>)
+            .cast<Map<String, dynamic>>()
+            .firstWhere((Map<String, dynamic> r) =>
+                (r['when'] as String).startsWith('The takbir of Eid'));
+    expect(takbir['status'], 'verified');
+    expect(takbir['arabic'], isNotEmpty);
+  });
 }
