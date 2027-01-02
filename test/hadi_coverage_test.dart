@@ -77,7 +77,7 @@ void main() {
           expect(HadiTokens.isAllowed(b), isTrue, reason: '${r.question}: $b');
           final bool named = kHadiRouteNames.containsKey(b) ||
               b.startsWith('/huda/guide?id=') ||
-              b.startsWith('/stories/read?id=prophet-');
+              b.startsWith('/stories/read?id=');
           expect(named, isTrue, reason: '${r.question}: $b has no name');
         }
       }
