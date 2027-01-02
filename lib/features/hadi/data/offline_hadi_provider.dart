@@ -13,6 +13,7 @@ import 'hadi_multipart.dart';
 import 'hadi_naat.dart';
 import 'hadi_script_bridge.dart';
 import 'hadi_prophets.dart';
+import 'hadi_screens.dart';
 import 'hadi_stories.dart';
 import 'hadi_routing.dart';
 
@@ -1298,6 +1299,9 @@ class OfflineHadiProvider implements HadiProvider {
     if (HadiFinder.asksHowToUseApp(asked)) return HadiFinder.howToUseReply;
     final String? pointer = HadiFinder.pointerReply(asked);
     if (pointer != null) return pointer;
+    // "Open the maze", "take me to my playlists": any screen, by name.
+    final String? screen = HadiScreens.reply(asked);
+    if (screen != null) return screen;
     // Answers built only from lines the app already shows (the guides, the
     // New Muslim path, the sources page), and honest pointers where it holds
     // no verified text.
