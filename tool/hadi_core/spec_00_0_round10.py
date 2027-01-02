@@ -1,3 +1,355 @@
+E('child-love-prayer',
+  m=[r'\b(?:child|children|kid|kids|son|daughter|toddler|\d+ ?(?:year|yr)s? ?old)\b.*\b(?:love|like|enjoy|hate|refuses?|refusing|wont|will not|resists?|bored|interested)\b.*\b(?:prayer|salah|salat|pray\w*)\b',
+     r'\b(?:make|help|get|encourage|inspire)\b.*\b(?:child|children|kid|kids|son|daughter|toddler|\d+ ?(?:year|yr)s? ?old)\b.*\b(?:love|like|enjoy|want)\b.*\b(?:prayer|salah|salat|pray\w*)\b'],
+  topic='helping a child love prayer',
+  text="""
+Love comes before rules. A child who feels that prayer is warm and theirs will ask for it; a child who is nagged and scolded learns to hide.
+
+- Let them see you pray, and let them stand beside you long before they are expected to do it properly. Children copy what they watch.
+- Start small: one prayer they like, such as Maghrib when the family is already together. A few calm minutes are better than a long fight.
+- Give them something of their own: a small prayer mat, a prayer-time alarm they get to press, a favourite short surah they can recite.
+- Praise the effort, not the result. "I saw you try" builds more than "that was wrong".
+- Many scholars say to encourage children gently from about seven, and to be firmer but still kind as they approach ten and then puberty, when prayer becomes an obligation. The younger they are, the more it should feel like a game and a hug.
+- Make the room and the moment pleasant. Tell them why we pray in words they understand: we are talking to Allah, who loves them.
+
+The Academy has short lessons for children. This is general parenting information, not a fatwa.
+""",
+  go=['/kids'],
+  review='General parenting advice; age-seven/ten is the widely stated scholarly position, stated without citing; scholar should check.')
+
+E('prayer-forgot-rakats-doubt',
+  m=[r'\b(?:forg(?:ot|et)|lost count|not sure|unsure|doubt\w*|cant remember|dont remember|confused)\b.*\b(?:rak ?ahs?|rak ?ats?|rakaat|rak ?aat|units?)\b',
+     r'\blost count\b.*\b(?:prayer|salah|rak\w*)\b',
+     r'\bhow many (?:rak ?ahs?|rak ?ats?|rakaat)\b.*\b(?:i|have i|did i)\b.*\b(?:prayed|done|completed|made|offered)\b'],
+  topic='doubt about the number of rak\'ahs',
+  text="""
+This happens to nearly everyone. The usual teaching is simple:
+
+- If you are in the middle of the prayer and cannot tell whether you have prayed, say, two or three, take the smaller number, the one you are sure of, and build on it. Then finish the prayer.
+- Before the final salam, make two prostrations of forgetfulness (sujud as-sahw), then give the salam. The Hanafi, Shafi'i and Hanbali schools place it in slightly different spots, so follow your school. Many scholars also say that if you lean clearly to one number, you may act on that.
+- If the doubt only comes after you have finished, most scholars say to ignore it as a passing doubt unless you are certain you prayed less.
+- If you are certain you left out a whole rak'ah, you pray it, then make the prostrations.
+- If this happens all the time, or turns into constant worry, take it to someone who knows you: a scholar or imam. Being anxious about prayer is common and can be helped.
+
+This is general information, not a fatwa.
+""",
+  review='Standard doubt-in-prayer ruling (build on the lesser certain number, sujud as-sahw); no hadith numbers cited; scholar should check.')
+
+E('period-quran-phone-app',
+  m=[r'\b(?:period|menstruat\w*|haid|my cycle|postnatal|nifas|bleeding)\b.*\b(?:quran|qur an|koran|mushaf)\b.*\b(?:app|phone|screen|tablet|device|touch|read|reading|recite|reciting|listen\w*)\b',
+     r'\b(?:quran|qur an|koran)\b.*\b(?:app|phone|screen)\b.*\b(?:period|menstruat\w*|haid|without wudu|no wudu|unclean|janabah)\b'],
+  topic='Qur\'an on a phone while on a period',
+  text="""
+Scholars differ here, so here is the range.
+
+- Listening to the Qur'an, and reading a translation or commentary, is fine for everyone, in every school.
+- Touching the printed Arabic mushaf without purity: the majority of scholars say no. Some scholars who disagree say the ban is not firmly proved.
+- A phone or tablet screen: many contemporary scholars say a screen showing the Qur'an is not a mushaf in the strict sense, so it is allowed to touch it and scroll. Others prefer caution. Many people listen, or use a translation view, or tap the screen with a clean cloth or the back of a finger.
+- Reciting from memory while on a period: the majority of the schools say to refrain from reciting. The Maliki school and a number of contemporary scholars allow it, especially for students, teachers, and a woman who fears losing what she memorised. Dhikr, dua, and saying bismillah are always fine.
+
+Please ask a scholar you trust for your own situation and school. This is general information, not a fatwa.
+""",
+  go=['/academy/womens'],
+  review='Summarises the scholarly range (mushaf vs screen; recitation in menses); no single fatwa given; scholar should check.')
+
+E('memorize-named-surah',
+  m=[r'\b(?:memori[sz]\w*|learn\w*|hifz|by heart|learning)\b.*\b(?:surah?|chapter)\b.*\b(?:yasin|yaseen|ya sin|mulk|kahf|baqarah|rahman|waqiah|sajdah|naba|ikhlas|fatiha|fatihah|kausar|kawthar|asr|falaq|inshirah|duha|qadr|humazah|tariq|buruj|burooj|ghashiyah|fajr|balad|shams|layl|nas|kafirun|nasr|masad|lahab|quraysh|fil|maun)\b',
+     r'\b(?:surah?|chapter)\b.*\b(?:yasin|yaseen|ya sin|mulk|kahf|baqarah|rahman|waqiah|sajdah|naba|ikhlas|fatiha|fatihah|kausar|kawthar|asr|falaq|inshirah|duha|qadr|humazah|tariq|buruj|burooj|ghashiyah|fajr|balad|shams|layl|nas|kafirun|nasr|masad|lahab|quraysh|fil|maun)\b.*\b(?:memori[sz]\w*|learn\w*|by heart|hifz)\b'],
+  x=[r'\b(?:meaning|virtue|virtues|reward|benefits?|tafsir|story|revealed|why)\b'],
+  topic='how to memorise a particular surah',
+  text="""
+The method is the same for any surah, and it works best slowly.
+
+1. Listen to one reciter, a few times, before you try to say anything.
+2. Break the surah into small pieces, one to three ayat. Read each piece with the meaning beside it, then say it aloud until it flows.
+3. Learn a little new each day: about three ayat is a fair start. A surah of thirty ayat, such as Al-Mulk, takes about ten days plus review. Yasin (83 ayat) and Al-Kahf (110 ayat) take weeks, and that is normal.
+4. Review every day before you add new lines. Review is what keeps it. Say it in your prayers, which is the best test.
+5. If you can, recite it to a teacher who can correct your sounds.
+
+The Hifz Planner in Wasia Academy lets you pick a surah and a daily pace, and keeps track of what you have memorised. This is general information, not a fatwa.
+""",
+  go=['/academy/hifz'],
+  review='Generic memorisation method; ayah counts (Mulk 30, Yasin 83, Kahf 110) are standard; scholar should check.')
+
+E('feel-far-from-allah',
+  m=[r'\b(?:feel|feeling|am|im|been)\b.*\bfar (?:from|away from) (?:allah|god|faith|islam|the deen|deen)\b'],
+  x=[r'\b(?:die|dying|kill\w*|suicid\w*|end it|end my life|hurt myself|harm myself|no point|hopeless|worthless|give up on life|dont want to live)\b'],
+  topic='feeling far from Allah and losing focus in prayer',
+  text="""
+Many people feel this, including people who pray every day. Feeling distant is not the same as being distant, and the fact that it bothers you is a sign that your heart still cares.
+
+Allah says He is near to those who call on Him ({QR 2:186}). He does not ask you to feel something first. Come as you are.
+
+Small things that help:
+- Keep the prayers, even when they feel empty. Keep them short and on time if that is all you can do. Showing up is the act.
+- Slow down. Take one breath in standing, in bowing, and in prostration. Most of the focus we lose is lost in the rush.
+- Learn what you say. Pick one surah, such as Al-Fatiha, and read its meaning. It is much easier to be present when you know what you are saying.
+- In sujud, say anything in your own language. It is the closest place to Allah.
+- Sit with a dua or two each day, and a few ayat. Quiet, steady things work better than big resolutions.
+- Look at what takes your heart: sleep, screens, a habit, a grudge. Fix one thing.
+- Tell someone you trust. Feeling alone in it makes it heavier.
+
+If you are also feeling low or hopeless beyond this, tell me, and I will listen. This is general information, not a fatwa.
+""",
+  go=['/academy/hisn'],
+  review='Spiritual-dryness advice; only Qur\'an 2:186 referenced (no quote); scholar should check.')
+
+E('lost-job-worry',
+  m=[r'\b(?:lost|lose|losing|laid off|got fired|fired|let go|no)\b.*\b(?:job|work|income|paycheck)\b.*\b(?:scared|afraid|worried|anxious|stress\w*|panic\w*|rent|bills|mortgage|provide|feed)\b',
+     r'\b(?:scared|afraid|worried|anxious|stress\w*)\b.*\b(?:rent|bills|mortgage|money|debt)\b.*\b(?:job|work|income)\b'],
+  x=[r'\b(?:die|dying|kill\w*|suicid\w*|end it|end my life|hurt myself|harm myself|no point|hopeless|worthless|give up on life|dont want to live)\b'],
+  topic='losing a job and worrying about rent',
+  text="""
+I am sorry. Losing work shakes a person in every way: money, routine, and the feeling of being useful. Feeling scared is a normal response to a real problem.
+
+The Qur'an says that whoever keeps their duty to Allah will be given a way out, and provision from where they do not expect ({QR 65:2}, {QR 65:3}). That is not a reason to sit and wait; it is a reason you are allowed to breathe while you do the practical things.
+
+A plan for this week:
+1. Tell your landlord early, in writing, before the rent is late. Most will work something out with someone who has been honest.
+2. Find out what help is owed to you: employment insurance or unemployment benefits, a severance or final pay, and any emergency aid. In Canada and the US you can dial 211 for community services and food banks.
+3. Write your monthly must-pay list: rent, food, utilities, phone. Everything else can wait.
+4. Tell one trusted person. Isolation makes this heavier. If a relative or the mosque community can help, let them. Zakat funds can help a person in need.
+5. Send out job applications daily, even small ones, for a fixed time each day. A routine keeps you steady.
+
+Keep your prayers, and ask Allah for ease in plain words. If it starts to feel like too much to carry, tell me, and we will talk about how you are doing. This is general information, not financial or legal advice.
+""",
+  review='Practical support and Qur\'an 65:2-3 reference; general advice; scholar/financial adviser should check.')
+
+E('teen-bored-islam',
+  m=[r'\b(?:teen\w*|my (?:son|daughter|kid|child)s?|youth|young people|my \d+ year old)\b.*\b(?:bored|boring|hates?|doesnt (?:care|want|like)|lost interest|leaving|left|abandon\w*|not interested|thinks? islam)\b.*\b(?:islam|religion|deen|prayer|mosque|quran|masjid)\b',
+     r'\b(?:islam|religion|deen|mosque|masjid)\b.*\bis (?:boring|pointless|outdated)\b'],
+  topic='a teenager who finds Islam boring',
+  text="""
+This is very common, and it is better to have the conversation than to not have it. A teenager who says it out loud is still talking to you.
+
+- Listen first. Ask what is boring: the Arabic they cannot follow, the lectures, the rules, or the feeling that nobody answers their questions. You cannot fix what you have not heard.
+- Do not argue them into belief. Tone matters more than the point you win. A calm "that is a fair question, let us find out" works better than a lecture.
+- Give meaning before rules. Teens respond to why: purpose, justice, mercy, and stories of the Prophet ﷺ and the Companions, who were young people too.
+- Let them ask hard questions, and say "I do not know, let us look it up" when you do not. That builds trust.
+- Show what you believe in the way you live. They read you more than they read your words.
+- Give them belonging: a good friend group, a youth circle, or a mentor they like. Many teens stay because of a person, not an argument.
+- Do not turn every disagreement into a fight about faith. Keep the door open.
+
+There is a youth section in the app with topics made for their age. This is general parenting information, not a fatwa.
+""",
+  go=['/academy/youth'],
+  review='General parenting guidance; no scholarly rulings; scholar should check.')
+
+E('arabic-hard-letters',
+  m=[r'\b(?:pronounc\w*|say|sound|sounds|difference between|tell apart|confus\w*|different from|versus|vs)\b.*\b(?:daad|dhaad|dhad|ayn|ghayn|ghain|khaa|qaaf|qaf|taa|thaa|saad|seen|zaa|thaal|dhaal|haa)\b',
+     r'\b(?:letter|letters)\b.*\b(?:daad|dhaad|dhad|ayn|ghayn|ghain|khaa|qaaf|qaf|thaa|saad|thaal|dhaal)\b'],
+  x=[r'\balif\b', r'\bhamz\w*\b'],
+  topic='pronouncing the harder Arabic letters',
+  text="""
+A few Arabic sounds do not exist in English, so here are the ones that trip people up. A teacher who can hear you is still the best fix.
+
+- ث (thaa): like "th" in think. ذ (thaal): like "th" in this. ظ (dhaa): a heavy version of ذ, with the mouth rounded.
+- س (seen): a plain "s". ص (saad): a heavy "s", with the back of the tongue raised and the lips rounded.
+- ت (taa): a plain "t". ط (taa, heavy): a heavy "t", deeper and fuller.
+- د (daal): a plain "d". ض (daad): a heavy "d" made with the side of the tongue pressing the upper side teeth; it is the letter Arabic is named for.
+- ح (haa): a breathy "h" from the middle of the throat, like fogging a mirror. خ (khaa): a rough "h", like the "ch" in Scottish loch.
+- ع (ayn): a squeeze in the throat with a voiced sound; there is no English letter for it. غ (ghayn): like gargling softly, a bit like the French "r".
+- ق (qaaf): a "k" made further back in the throat. ك (kaaf): the ordinary "k".
+
+The "heavy" letters (ص ض ط ظ ق خ غ) make the vowels next to them deeper. In the School of Letters, each letter has its sound, and the lessons let you hear it again.
+""",
+  go=['/academy/letters'],
+  review='Plain-English description of Arabic letter sounds; approximate by nature; a qualified teacher should check.')
+
+E('arabic-everyday-phrases',
+  m=[r'\bhow (?:do|can|would) (?:i|you|we) say\b.*\b(?:in arabic)\b',
+     r'\b(?:thank you|thanks|hello|goodbye|welcome|sorry|please|good morning|good night|how are you|excuse me|congratulations)\b.*\b(?:in arabic|arabic word|arabic phrase)\b',
+     r'\barabic (?:word|words|phrase|phrases) for\b'],
+  x=[r'\b(?:dua|prayer|salah|shahada\w*|adhan|iqama|quran|surah|ayah|bismillah|allahu akbar)\b'],
+  topic='everyday Arabic phrases',
+  text="""
+A few everyday Arabic words. The accent and the phrases change a little from country to country.
+
+- Peace be upon you: as-salamu alaykum. The reply: wa alaykum as-salam.
+- Hello: marhaba. Welcome: ahlan wa sahlan.
+- Thank you: shukran. A fuller thanks, between Muslims: jazak Allahu khayran (may Allah reward you with good).
+- You are welcome: afwan.
+- Please: min fadlak (to a man), min fadlik (to a woman).
+- Sorry: ana asif (man), ana asifa (woman).
+- How are you: kayfa haluk (to a man), kayfa haluki (to a woman). Reply: alhamdulillah, bikhayr.
+- Good morning: sabah al-khayr. Reply: sabah an-nur.
+- Goodbye: ma'a as-salama.
+- If Allah wills: insha Allah. What Allah has willed: masha Allah.
+
+The Arabic Language school in Wasia Academy builds more phrases, a few words at a time.
+""",
+  go=['/academy/arabic-language'],
+  review='Common standard Arabic phrases; dialect varies; a qualified teacher should check.')
+
+E('quran-read-faster',
+  m=[r'\b(?:read\w*|recit\w*)\b.*\b(?:quran|qur an|koran|arabic)\b.*\b(?:slow\w*|faster|fluen\w*|fluent|speed\w*|improve|smoother)\b',
+     r'\b(?:slow\w*|faster|fluen\w*)\b.*\b(?:read\w*|recit\w*)\b.*\b(?:quran|qur an|koran|arabic)\b',
+     r'\b(?:improve|better)\b.*\b(?:my )?(?:quran )?(?:reading|recitation)\b'],
+  topic='reading the Qur\'an faster and more smoothly',
+  text="""
+Speed comes from steady repetition, not from trying to go fast. Here is what works:
+
+- Read a little every day. Ten to fifteen minutes each day beats an hour once a week.
+- Repeat the same page for a few days. Your eye and mouth learn the patterns, and the second and third reading feel much smoother.
+- Listen, then read along. Follow the same reciter, ayah by ayah, at a steady pace, then try without the audio.
+- Accuracy first, then speed. Fast reading that is wrong sets wrong habits. Slow down on the letters you mix up.
+- Know the patterns. Once you learn the short and long vowels, the joining rules, and the madd, most words stop being new.
+- Use your finger or a line guide to keep your place.
+- Learn the common words of the Qur'an. You will recognise them quickly, which speeds up reading.
+- Recite to a teacher now and then, who will spot what you cannot hear yourself.
+
+The Recitation course in the Academy explains the tajweed rules in short cards. This is general information, not a fatwa.
+""",
+  go=['/academy/recitation'],
+  review='General reading-fluency advice; no rulings; a qualified teacher should check.')
+
+E('recitation-check-correct',
+  m=[r'\b(?:how|can)\b.*\b(?:know|check|sure|tell|confirm)\b.*\b(?:my )?(?:recitation|reading|tajweed|pronunciation)\b.*\b(?:correct|right|proper|good|mistake\w*|wrong)\b',
+     r'\b(?:is|are)\b.*\bmy (?:recitation|reading|tajweed|pronunciation)\b.*\b(?:correct|right|good|proper)\b',
+     r'\b(?:correct|check|fix)\b.*\bmy (?:recitation|tajweed|pronunciation)\b'],
+  topic='checking whether your recitation is correct',
+  text="""
+The honest answer is that an app cannot hear you, and a screen cannot tell you. The best check is a person:
+
+- Recite to a qualified teacher, in person or online. This is how the Qur'an has been passed on for centuries, and a teacher hears things you cannot.
+- If you cannot find a teacher right away, record yourself and play it next to a good reciter reading the same ayah. Compare the length of the vowels, the heavy and light letters, and the places where you stop.
+- Learn the tajweed rules one by one, and check each rule in what you read.
+- Common slips to listen for: a light letter made heavy, a short vowel made long, a letter swallowed at the end of a word.
+- Stay patient. Learning to recite is not a test you pass once.
+
+The Academy has short tajweed cards. Ask your local mosque for a teacher if you can. This is general information, not a fatwa.
+""",
+  go=['/academy/recitation'],
+  review='Advice to recite to a teacher; no rulings; a qualified teacher should check.')
+
+E('app-blind-read-aloud',
+  m=[r'\b(?:blind|visually impaired|low vision|vision (?:problems?|impairment|loss)|screen reader|talkback|voiceover)\b',
+     r'\b(?:app|hadi|wasia)\b.*\bread\w* (?:it )?(?:aloud|out loud|to me)\b',
+     r'\bcan(?:t| not)? (?:you|it|the app) read\b.*\bto me\b'],
+  topic='using the app without reading the screen',
+  text="""
+Yes, a lot of it can be heard. Here is what the app can do today:
+
+- Hadi's answers have a listen button.
+- Wasia reads her lessons aloud, and the letter lessons play each sound.
+- The Qur'an screen plays recitation audio for each ayah, and you can download a reciter to listen without a connection.
+- Some screens, such as the Ramadan fasting log, also describe what is on them in words for a screen reader.
+
+I cannot promise that every screen works well with a screen reader yet. If one does not, please tell us with the Report button, so it can be fixed. Text size is in Settings too.
+""",
+  go=['/settings'],
+  review='States current accessibility features plainly and flags the limits; no religious claims.')
+
+E('app-text-size',
+  m=[r'\b(?:text|font|writing|print)\b.*\b(?:too small|tiny|smaller than|bigger|larger|hard to read|cant read|increase|enlarge)\b',
+     r'\b(?:make|increase|enlarge)\b.*\b(?:text|font|writing)\b.*\b(?:bigger|larger|size)\b',
+     r'\b(?:cant|hard to|difficult to) (?:see|read)\b.*\b(?:text|screen|words|small)\b'],
+  topic='making the text bigger',
+  text="""
+You can make the text bigger in Settings: open Language and Voice, and use the text-size option. It applies across the app.
+
+If the screen still feels too busy, there is also an Elder home, which is a simpler layout. You can switch to it from Settings.
+""",
+  go=['/settings'],
+  review='App help; no religious claims.')
+
+E('quran-nonmuslims-read',
+  m=[r'\b(?:non muslims?|nonmuslims?|non believers?|someone who is not (?:a )?muslim|christian|jewish|atheist|my (?:non muslim )?(?:friend|colleague|neighbou?r))\b.*\b(?:read|touch|hold|recit\w*|listen|study|learn)\b.*\b(?:quran|qur an|koran)\b',
+     r'\b(?:can|may|allowed|should)\b.*\bnon muslims?\b.*\b(?:quran|qur an|koran)\b'],
+  topic='non-Muslims reading the Qur\'an',
+  text="""
+Yes. The Qur'an calls itself guidance for all people ({QR 2:185}), and Muslims have shared it with anyone who wants to understand it.
+
+- Reading a translation, listening to recitation, and studying the Qur'an are welcome.
+- Scholars differ on a non-Muslim touching the printed Arabic mushaf. Many ask that it be handled with respect, and some prefer that it be given as a translation. The respect matters more than the wording.
+- If you are sharing it with a friend, a translation with a good introduction is a gentler start than the Arabic alone.
+
+The Qur'an reader in this app shows each ayah with an English translation, so anyone can begin there. This is general information, not a fatwa.
+""",
+  go=['/quran'],
+  review='Qur\'an 2:185 reference (no quote); touching the mushaf is a difference of scholarly opinion, stated as such; scholar should check.')
+
+E('prayer-delay-habit',
+  m=[r'\b(?:keep|always|often|constantly|usually)\b.*\b(?:delay\w*|postpon\w*|putting off|put off|miss\w*|late)\b.*\b(?:prayers?|salah|salat|fajr)\b',
+     r'\bprocrastinat\w*\b.*\b(?:prayer|salah|salat)\b',
+     r'\bcant (?:pray|keep up) (?:on time|consistently|regularly)\b',
+     r'\b(?:struggl\w*|hard)\b.*\bpray\w* on time\b'],
+  x=[r'\bfajr\b'],
+  topic='praying on time after a habit of delaying',
+  text="""
+This is one of the most common struggles, and the fix is usually a small system, not more guilt.
+
+- Start with one prayer, not five. Pick the one that is easiest, and pray it at the start of its time for two weeks before you add another.
+- Tie it to something that already happens. Pray right after you wake, before lunch, or when you get home.
+- Do wudu the moment the adhan sounds. Once you are in wudu, the prayer is half done.
+- Use the prayer-times alerts, and set them a few minutes before the time ends, not only at the start.
+- Keep the prayer short and simple on hard days. A short prayer on time is better than a perfect one that never happens.
+- Find a prayer partner, a friend or family member you text when you have prayed.
+- If you miss one, pray it as soon as you remember, then carry on. Do not let one miss turn into a week.
+
+Allah is kind to the person who keeps trying, and the door to begin again is always open. This is general information, not a fatwa.
+""",
+  review='Habit advice; missed prayers are made up when remembered (standard); scholar should check.')
+
+E('wasia-first-steps',
+  m=[r'\b(?:what|where)\b.*\b(?:do|start|begin|go)\b.*\b(?:first|begin)\b.*\b(?:wasia|academy)\b',
+     r'\bwasia academy\b.*\b(?:start|begin|first|where to|how to use)\b',
+     r'\b(?:new|first time)\b.*\b(?:wasia|academy)\b'],
+  topic='where to start in Wasia Academy',
+  text="""
+Here is a gentle order, which works for children and adults.
+
+1. The School of Letters: start with Lesson 1, Alif, and go a few minutes at a time. Wasia says each sound, and the Trace it page lets you write the letter.
+2. The From zero to the Qur'an road shows every step, from letters to reading, to short surahs, to the whole Qur'an, and marks where you are.
+3. Short surahs: the Hifz Planner and the Juz Amma track help you learn the last part of the Qur'an a little each day.
+4. Tajweed: the Recitation course explains how to make each sound properly.
+5. Meaning: the Quranic Arabic word deck and the Arabic Language school help you understand what you recite.
+
+Go slowly, a few minutes daily. A parent or a teacher beside you makes it better.
+""",
+  go=['/academy/road'],
+  review='App orientation; no religious claims.')
+
+E('arabic-grammar-start',
+  m=[r'\b(?:learn\w*|study\w*|start\w*|begin\w*)\b.*\barabic\b.*\bgrammar\b',
+     r'\b(?:learn\w*|study\w*|start\w*)\b.*\bgrammar\b.*\barabic\b',
+     r'\b(?:nahw|sarf|nahu|sarfs?)\b'],
+  topic='starting Arabic grammar',
+  text="""
+Grammar is easier when you already read and know some words, so the order helps:
+
+1. Read the letters and vowels comfortably first (the School of Letters).
+2. Learn the most common words of the Qur'an. A small set of words appears again and again, and knowing them makes sentences start to make sense. The Quranic Arabic deck in the Academy is built for this.
+3. Then begin grammar in small steps: the noun and the verb, the simple sentence, what the endings tell you, and how words join.
+4. Read and listen to short, familiar passages, and notice each rule in real text.
+5. If you can, follow a course with a teacher. Grammar is where a guide saves the most time.
+
+The Arabic Language school in the Academy has short lessons to begin with. This is general learning advice.
+""",
+  go=['/academy/arabic-language'],
+  review='Learning-path advice; no rulings; a qualified teacher should check.')
+
+E('teach-toddler-allah',
+  m=[r'\b(?:teach\w*|tell\w*|explain\w*|show\w*)\b.*\b(?:toddler|[2-5] ?(?:year|yr)s? ?old|young child|small child|preschool\w*|little one)\b.*\b(?:allah|god|islam|quran|dua|faith)\b',
+     r'\b(?:toddler|[2-5] ?(?:year|yr)s? ?old)\b.*\b(?:allah|god)\b'],
+  topic='teaching a very young child about Allah',
+  text="""
+At two to five, a child learns Allah through warmth, words and habits, not through explanations. Keep it simple and loving.
+
+- Say "Allah made..." about what they see: the tree, the rain, the animals, their own hands.
+- Let them hear that Allah loves them and is always with them.
+- Make a few short words part of daily life: bismillah before eating, alhamdulillah after, and "thank you, Allah" at bedtime.
+- Teach one very short dua at a time, and let them copy you.
+- Play them the Qur'an softly, and short surahs, even before they can say them.
+- Tell stories of the prophets and kind animals, in a few sentences, with a happy ending.
+- Let them stand next to you in prayer.
+- Skip hard topics like the Hereafter's fears for now. Their heart should feel safe first.
+
+The Kids section has short stories, songs, and lessons for this age. This is general parenting advice.
+""",
+  go=['/kids'],
+  review='Age-appropriate parenting advice; no rulings; scholar should check.')
+
 E('noorani-qaida-what',
   m=[r'\b(?:noorani|nurani|nooraniyah|noorani|nuraniyah|madani|yassarnal|iqra)\b.*\b(?:qaida|qaidah|qaeda|qa ida|book|primer|method)\b', r'\bwhat (?:is|are) (?:the )?(?:noorani|nurani|qaida|qaidah)\b', r'\b(?:qaida|qaidah|qaeda)\b'],
   topic='Noorani Qaida',
