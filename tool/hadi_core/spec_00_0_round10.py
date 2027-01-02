@@ -146,7 +146,7 @@ E('waswas-about-allah',
   m=[r'\b(?:overthink\w*|intrusive thoughts?|bad thoughts?|blasphem\w* thoughts?|whisper\w*|waswas|waswasa|doubts?)\b.*\b(?:allah|god|faith|islam|imaan|iman)\b', r'\b(?:allah|god)\b.*\b(?:intrusive thoughts?|bad thoughts?|blasphem\w* thoughts?|whisper\w*|waswas|waswasa)\b', r'\bwho created allah\b', r'\bhow do i stop (?:thinking|overthinking) about (?:allah|god)\b'],
   topic='intrusive doubts about Allah',
   text="""
-Having a disturbing thought about Allah does not mean you have lost faith. The Prophet (peace be upon him) was asked by companions about such whispers, and he said that their hatred of those thoughts is a clear sign of faith (Sahih Muslim).
+Having a disturbing thought about Allah does not mean you have lost faith. The Prophet (peace be upon him) was asked by companions about such whispers, and he said that their hatred of those thoughts is a clear sign of faith (Sahih Muslim 132).
 
 What he taught to do:
 - Seek refuge in Allah ("A'udhu billahi minash-shaytanir-rajim") and stop following the thought (Sahih al-Bukhari and Muslim).
@@ -163,6 +163,7 @@ This is general information, not a fatwa.
 
 E('anxiety-medication-prayer',
   m=[r'\b(?:anxiety|panic|depress\w*|adhd|ocd|bipolar|mental health)\b.*\b(?:medicat\w*|meds?|pills?|tablets?|antidepress\w*|therap\w*|counsel\w*|treatment)\b.*\b(?:haram|halal|allowed|permitted|sin|islam\w*|weak|faith|tawakkul|trust)\b', r'\b(?:medicat\w*|antidepress\w*|therapy|counsel\w*)\b.*\b(?:haram|halal|allowed|permitted)\b.*\b(?:anxiety|panic|depress\w*|mental)\b', r'\b(?:panic attacks?|anxiety)\b.*\b(?:before|during|in) (?:prayer|salah|salat|namaz|the mosque)\b'],
+  x=[r'\b(?:doctor|prescri\w*)\b'],
   topic='mental health treatment and worship',
   text="""
 Taking medication or going to therapy for anxiety, panic or depression is allowed, and it does not mean weak faith. The Prophet (peace be upon him) said Allah did not send down a disease without sending down a cure, so seek treatment (Sahih al-Bukhari). Trusting Allah goes together with taking the means: he told the man who asked about tying his camel to tie it and then trust Allah (Sunan al-Tirmidhi).
@@ -529,7 +530,7 @@ What you can do:
 - Read a translation of the Qur'an with an open mind, slowly, starting with a short surah.
 - Ask questions, including hard ones. Doubts are not sins; what matters is that you seek the answer.
 - Speak to a scholar or a knowledgeable Muslim, and read good books.
-- Ask the One who made you for guidance: "Ya Allah, if Islam is the truth, guide me to it and make it easy for me."
+- Ask the One who made you for guidance, in your own words, asking Him to guide you to the truth and make it easy for you.
 
 This is general information, not a fatwa.
 """,
@@ -587,7 +588,7 @@ If it feels out of your control, a doctor or counsellor can help, and that is no
   review='Repentance (39:53) and lowering the gaze (24:30) plus practical steps. The advice for the unmarried to fast is stated without a hadith number; a scholar should check the wording.')
 
 E('pray-in-vehicle',
-  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:car|van|truck|bus|train|plane|airplane|aeroplane|flight|ship|boat|ferry|road ?trip|driving|travelling|traveling)\b', r'\b(?:car|van|bus|train|plane|airplane|flight|boat|road ?trip|driving)\b.*\b(?:pray|prayer|salah|salat|namaz)\b', r'\bprayer times? (?:on|during) (?:a )?(?:flight|trip|journey)\b'],
+  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:car|van|truck|bus|train|plane|airplane|aeroplane|flight|ship|boat|ferry|road ?trip|driving)\b', r'\b(?:car|van|bus|train|plane|airplane|flight|boat|road ?trip|driving)\b.*\b(?:pray|prayer|salah|salat|namaz)\b', r'\bprayer times? (?:on|during) (?:a )?(?:flight|trip|journey)\b'],
   topic='praying in a car, train or plane',
   text="""
 Prayer is still required on a journey, but Allah makes it easier, and the Qur'an says to fear Allah as much as you are able ({QR 64:16}).

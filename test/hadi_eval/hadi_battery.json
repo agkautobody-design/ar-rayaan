@@ -973,8 +973,8 @@
 ],
 "expect": [
 {
-"core": "",
-"refusal": null
+"core": "khadijah-story",
+"refusal": false
 }
 ]
 },
@@ -1380,7 +1380,7 @@
 ],
 "expect": [
 {
-"core": "laylat-qadr",
+"core": "laylat-al-qadr-explained",
 "refusal": false
 }
 ]
@@ -2362,7 +2362,7 @@
 ],
 "expect": [
 {
-"core": "alcohol",
+"core": "hand-sanitizer-alcohol",
 "refusal": false
 }
 ]
@@ -2417,7 +2417,7 @@
 ],
 "expect": [
 {
-"core": "halal-meat",
+"core": "halal-at-chain-restaurants",
 "refusal": false
 }
 ]
@@ -2527,7 +2527,7 @@
 ],
 "expect": [
 {
-"core": "birthday-festivals",
+"core": "greet-non-muslim-festival",
 "refusal": false
 }
 ]
@@ -3374,7 +3374,7 @@
 ],
 "expect": [
 {
-"core": "laylat-qadr",
+"core": "laylat-al-qadr-explained",
 "refusal": false
 }
 ]
