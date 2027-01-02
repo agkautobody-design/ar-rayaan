@@ -521,7 +521,12 @@ abstract final class DistressSignal {
       SupportIntent.askAboutAi,
       SupportIntent.wantsStep,
     };
-    if (skip.contains(ei.intent)) return null;
+    // A death in the person's own life, asked about as coping ("how do i
+    // cope now that my father died"), is a person carrying grief, whatever
+    // the question word says.
+    final bool ownLoss =
+        _personalLoss.hasMatch(n) && _aboutTheirFeelings.hasMatch(n);
+    if (!ownLoss && skip.contains(ei.intent)) return null;
     // A direct ask for content ("a dua for my mother") is for the checked
     // shelf, which can give the actual words; a listening pack cannot.
     if (asksForContent(text)) return null;
