@@ -125,4 +125,44 @@ void main() {
     expect(find.byKey(const Key('letter-trace-canvas')), findsNothing);
     expect(find.byKey(const Key('letter-trace-open')), findsOneWidget);
   });
+
+  testWidgets('a joining letter can be traced at the start, middle and end',
+      (WidgetTester tester) async {
+    final LetterEntry baa = kHijaiLetters[1];
+    await tester.pumpWidget(
+        _host(LetterTraceCanvas(letter: baa, onDone: () {})));
+    expect(find.text(baa.isolated), findsOneWidget);
+    await tester.tap(find.byKey(const Key('letter-form-1')));
+    await tester.pump();
+    expect(find.text('${baa.isolated}\u200D'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('letter-form-2')));
+    await tester.pump();
+    expect(find.text('\u200D${baa.isolated}\u200D'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('letter-form-3')));
+    await tester.pump();
+    expect(find.text('\u200D${baa.isolated}'), findsOneWidget);
+  });
+
+  testWidgets('a letter that does not join offers alone and end only',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+        _host(LetterTraceCanvas(letter: _alif, onDone: () {})));
+    expect(find.byKey(const Key('letter-form-0')), findsOneWidget);
+    expect(find.byKey(const Key('letter-form-1')), findsNothing);
+    expect(find.byKey(const Key('letter-form-2')), findsNothing);
+    expect(find.byKey(const Key('letter-form-3')), findsOneWidget);
+  });
+
+  testWidgets('write from memory hides the guide letter',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+        _host(LetterTraceCanvas(letter: _alif, onDone: () {})));
+    expect(find.text(_alif.isolated), findsOneWidget);
+    await tester.tap(find.byKey(const Key('letter-trace-guide')));
+    await tester.pump();
+    expect(find.text(_alif.isolated), findsNothing);
+    await tester.tap(find.byKey(const Key('letter-trace-guide')));
+    await tester.pump();
+    expect(find.text(_alif.isolated), findsOneWidget);
+  });
 }

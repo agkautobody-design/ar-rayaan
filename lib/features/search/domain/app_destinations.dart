@@ -311,6 +311,13 @@ const List<AppDestination> kAppDestinations = <AppDestination>[
     ],
   ),
   AppDestination(
+    id: 'academy-road',
+    title: 'From zero to the Qur’an',
+    subtitle: 'Ten steps in order: letters, writing, tajweed, reading, memorising',
+    route: '/academy/road',
+    keywords: <String>['road', 'roadmap', 'path', 'learn quran', 'learn arabic', 'beginner', 'from zero', 'start'],
+  ),
+  AppDestination(
     id: 'tajweed',
     title: 'Tajweed Rule Cards',
     subtitle: 'Recitation rules with examples (pending scholar review)',

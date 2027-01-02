@@ -70,6 +70,43 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
   final List<List<Offset>> _strokes = <List<Offset>>[];
   int? _pointer;
 
+  /// 0 alone, 1 start of a word, 2 middle, 3 end.
+  int _form = 0;
+
+  /// False hides the faint guide letter: writing from memory.
+  bool _guide = true;
+
+  static const List<String> _formNames = <String>[
+    'Alone',
+    'Start',
+    'Middle',
+    'End',
+  ];
+
+  /// Six letters never join to the letter after them, so they have no start
+  /// or middle shape: at the start they look as they do alone, in the middle
+  /// as they do at the end.
+  static const String _nonJoining = '\u0627\u062F\u0630\u0631\u0632\u0648';
+
+  bool get _joins => !_nonJoining.contains(widget.letter.isolated);
+
+  /// The letter in the chosen position. A zero-width joiner on the side that
+  /// joins makes the font draw the joined shape.
+  String get _shape {
+    final String c = widget.letter.isolated;
+    final bool joins = _joins;
+    switch (_form) {
+      case 1:
+        return joins ? '$c\u200D' : c;
+      case 2:
+        return joins ? '\u200D$c\u200D' : '\u200D$c';
+      case 3:
+        return '\u200D$c';
+      default:
+        return c;
+    }
+  }
+
   void _down(PointerDownEvent e) {
     if (_pointer != null) return; // one finger draws; extra fingers are ignored
     _pointer = e.pointer;
@@ -90,6 +127,12 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
         _pointer = null;
       });
 
+  void _pickForm(int i) => setState(() {
+        _form = i;
+        _strokes.clear();
+        _pointer = null;
+      });
+
   @override
   Widget build(BuildContext context) {
     final LetterEntry l = widget.letter;
@@ -98,9 +141,27 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(
-          'Trace the letter with your finger or mouse. This is optional practice. Nothing is saved.',
+          'Trace the letter with your finger or mouse. A letter changes shape inside a word, so try each one. Then hide the guide and write it from memory. This is optional practice. Nothing is saved.',
           textAlign: TextAlign.center,
           style: AppText.bodyMuted.copyWith(fontSize: 12, height: 1.5),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
+          children: <Widget>[
+            for (int i = 0; i < _formNames.length; i++)
+              if (_joins || i == 0 || i == 3)
+                ChoiceChip(
+                  key: Key('letter-form-$i'),
+                  label: Text(i == 3 && !_joins
+                      ? 'Middle and end'
+                      : _formNames[i]),
+                  selected: _form == i,
+                  onSelected: (bool _) => _pickForm(i),
+                ),
+          ],
         ),
         const SizedBox(height: 8),
         Semantics(
@@ -139,9 +200,10 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
                       child: Stack(
                         fit: StackFit.expand,
                         children: <Widget>[
+                          if (_guide)
                           Center(
                             child: Text(
-                              l.isolated,
+                              _shape,
                               textDirection: TextDirection.rtl,
                               textScaler: TextScaler.noScaling,
                               style: TextStyle(
@@ -184,6 +246,20 @@ class _LetterTraceCanvasState extends State<LetterTraceCanvas> {
                 side: BorderSide(color: AppColors.gold.withValues(alpha: 0.5)),
               ),
               child: const Text('Clear'),
+            ),
+            OutlinedButton(
+              key: const Key('letter-trace-guide'),
+              onPressed: () => setState(() {
+                _guide = !_guide;
+                _strokes.clear();
+                _pointer = null;
+              }),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                foregroundColor: AppColors.gold,
+                side: BorderSide(color: AppColors.gold.withValues(alpha: 0.5)),
+              ),
+              child: Text(_guide ? 'Write from memory' : 'Show the guide'),
             ),
             OutlinedButton(
               key: const Key('letter-trace-done'),

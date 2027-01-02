@@ -443,6 +443,35 @@ class _AcademyHomeScreenState
                 const StartHereCard(),
               ],
               const SizedBox(height: 12),
+              GlassCard(
+                key: const Key('academy-road-card'),
+                onTap: () => context.go('/academy/road'),
+                child: Row(
+                  children: <Widget>[
+                    const Icon(Icons.alt_route,
+                        color: AppColors.gold, size: 28),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text('From zero to the Qur\u2019an',
+                              style: AppText.titleMedium),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Letters, writing, tajweed, reading, memorising and meaning, in order.',
+                            style: AppText.bodyMuted,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, color: AppColors.gold),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
               const WeeklyRhythmCard(),
               const DailyGoalCard(),
               const SizedBox(height: 16),

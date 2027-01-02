@@ -28,6 +28,7 @@ import '../features/academy/presentation/naat_words_screen.dart';
 import '../features/academy/presentation/free_downloads_screen.dart';
 import '../features/academy/presentation/wasia_lessons.dart';
 import '../features/academy/presentation/letters_placement_screen.dart';
+import '../features/academy/presentation/road_screen.dart';
 import '../features/academy/presentation/academy_family.dart';
 import '../features/academy/presentation/player_screen.dart';
 import '../features/academy/presentation/playlists_screen.dart';
@@ -1731,6 +1732,10 @@ GoRouter buildRouter({String initialLocation = '/'}) {
         path: '/academy/exam/:id',
         pageBuilder: (context, state) =>
             _fade(ExamScreen(examId: state.pathParameters['id']!), pill: false),
+      ),
+      GoRoute(
+        path: '/academy/road',
+        pageBuilder: (context, state) => _fade(const RoadScreen()),
       ),
       GoRoute(
         path: '/academy/recitation',
