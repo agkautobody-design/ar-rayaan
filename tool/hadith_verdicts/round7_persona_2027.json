@@ -1,0 +1,16 @@
+{
+ "bukhari:1950": {
+  "verdict": "ok",
+  "grade": "",
+  "grader": "",
+  "checked": "2027-01-02",
+  "note": "Number and wording read against the full hadith text in the hadith-api corpus: Aisha said she sometimes missed days of Ramadan and could not make them up except in Shaban."
+ },
+ "bukhari:5304": {
+  "verdict": "ok",
+  "grade": "",
+  "grader": "",
+  "checked": "2027-01-02",
+  "note": "Number and wording read against the full hadith text in the hadith-api corpus: Sahl, the Prophet said he and the one who looks after an orphan will be like this in Paradise, showing his middle and index fingers."
+ }
+}

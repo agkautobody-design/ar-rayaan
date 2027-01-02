@@ -1,3 +1,783 @@
+E('pray-sitting-chair-knees',
+  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:chair|sitting|sit down|seated)\b.*\b(?:knees?|back|pain|hip|injur\w*|old|age|weak|ill|surgery|cant stand)\b', r'\b(?:chair|sitting|sit)\b.*\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:knees?|back|pain|hip|injur\w*|old|age|weak|ill|surgery|cant stand)\b', r'\b(?:knees?|back|hip) (?:pain|hurts?|problem\w*)\b.*\b(?:pray|prayer|salah|salat|namaz)\b', r'\bcant (?:stand|bend|kneel|sit on the floor)\b.*\b(?:pray|prayer|salah|salat|namaz)\b'],
+  topic='praying sitting or on a chair',
+  text="""
+Yes. Islam does not ask you to do more than you can. If standing, bowing or sitting on the floor is hard because of your knees, back, age or illness, you pray in the way you are able.
+
+- If you cannot stand, pray seated, on the floor or on a chair. The Prophet (peace be upon him) told a companion to pray standing, and if he could not, sitting, and if he could not, lying on his side (Sahih al-Bukhari).
+- If you can stand for part of the prayer, stand for that part (for example the recitation), then sit for the rest.
+- If you pray on a chair, bow by leaning forward a little, and make your prostration by leaning further forward. Some people place a small table or pillow to help. Your prostration should be lower than your bowing.
+- Keep the prayer calm and unhurried, and pray at its proper time.
+
+Allah does not charge a soul beyond its capacity ({QR 2:286}). A scholar or imam can advise you about your exact condition. This is general information, not a fatwa.
+""",
+  review='Hadith on praying by ability; chair details differ slightly by school.')
+
+E('attend-church-wedding',
+  m=[r'\b(?:go|going|attend|attending|come|invited|invite)\b.*\b(?:church|christian|jewish|synagogue|hindu|temple|non muslim)\b.*\b(?:wedding|funeral|baptism|service|ceremony)\b', r'\b(?:wedding|funeral|baptism|ceremony)\b.*\b(?:church|synagogue|temple)\b', r'\bcan i (?:go|attend) (?:my|a) (?:sisters?|brothers?|friends?|coworkers?|cousins?) (?:church )?(?:wedding|funeral)\b'],
+  topic='attending a non-Muslim wedding or ceremony',
+  text="""
+Scholars differ on this, and the answer depends on what you are attending.
+
+- Attending a family or friend's wedding or funeral out of kindness is permitted by many scholars, especially with relatives and when you are not joining the religious act. The Qur'an does not forbid being kind and fair to those who do not fight you over your faith ({QR 60:8}).
+- What to avoid: taking part in worship (praying, making the sign of the cross, taking communion, saying their liturgy), and anything haram that is there (alcohol you join in, free mixing you are not comfortable with).
+- If you do go, you can sit quietly during the religious parts, say your own short dua, greet people warmly, and leave before things you cannot take part in.
+- If it is a religious service itself, some scholars advise staying away; others allow presence for family reasons. Ask a scholar you trust about your exact case.
+
+Being warm and respectful to family is itself part of good character. This is general information, not a fatwa.
+""",
+  review='Scholars differ; flags avoid taking part in worship; scholar should check.')
+
+E('nurse-touch-opposite-sex',
+  m=[r'\b(?:nurse|doctor|physician|paramedic|carer|caregiver|care worker|healthcare|medical|hospital|midwife|therapist|physio\w*)\b.*\b(?:touch\w*|examin\w*|treat\w*|handshake|shake hands|bath\w*|wash\w*|see)\b.*\b(?:opposite sex|men|male|women|female|patients?)\b', r'\b(?:touch|treat|examine|nurse)\b.*\b(?:opposite sex|male patients?|female patients?|patients? of the opposite)\b'],
+  topic='treating patients of the opposite sex',
+  text="""
+Scholars allow medical work with patients of the opposite sex when it is needed, because healing people is a noble duty and necessity has its own rules. Most give these guidelines:
+
+- Where a same-sex clinician is available and can do the task, that is preferred, especially for the private parts of the body.
+- Touch and looking are limited to what the treatment needs, with a serious reason and no pleasure or lingering.
+- Use gloves or a barrier when you can, keep the door open or have a chaperone or colleague, and speak professionally.
+- Lower your gaze and avoid casual or unnecessary contact such as handshakes with colleagues, and explain kindly that you are keeping a religious practice.
+- Do the work with excellence and honesty, because helping the sick is rewarded. The Prophet (peace be upon him) said Allah has sent a cure for every disease (Sahih al-Bukhari).
+
+If you are a student choosing a speciality, a scholar can advise you on your options. This is general information, not a fatwa.
+""",
+  review='Necessity guidelines for healthcare workers; scholar should check.')
+
+E('jummah-work-conflict',
+  m=[r'\b(?:work|job|shift|boss|manager|employer|class|school|exam|meeting)\b.*\b(?:jummah|jumuah|jumma|friday prayer|friday)\b', r'\b(?:jummah|jumuah|jumma|friday prayer)\b.*\b(?:work|job|shift|boss|manager|employer|class|school|exam|meeting)\b', r'\bwork(?:ing)? on fridays?\b'],
+  topic='Friday prayer and work',
+  text="""
+Friday (Jumu'ah) prayer is a duty on Muslim men who are resident and able. The Qur'an says that when the call is made on Friday, you hasten to the remembrance of Allah and leave trade ({QR 62:9}). So it is worth making every effort to attend.
+
+What people do in practice:
+- Ask your employer. Many allow a longer lunch, a shifted break or an early start so you can attend. The whole thing takes 45 to 60 minutes. Put it in writing politely, and offer to make up the time.
+- Find the nearest mosque or a short Jumu'ah service (many workplaces and campuses run one).
+- If you truly cannot attend after real effort, pray Dhuhr (4 rakats) at its time instead. Do not let it become a habit: keep asking, and if you can, look for work that lets you attend.
+- Women and travellers are not required to attend Jumu'ah, but they may; women pray Dhuhr if they do not.
+
+Some countries protect religious accommodation at work, so it is worth knowing your rights. This is general information, not a fatwa.
+""",
+  review='Jumu\'ah obligation and Dhuhr fallback; scholar should confirm the employment-hardship wording.')
+
+E('scrubs-uniform-modesty',
+  m=[r'\b(?:scrubs?|uniform|work clothes|lab coat|short sleeves?|sleeveless|sleeves)\b.*\b(?:hijab|modest\w*|cover\w*|awrah|haram|allowed|halal|islamic)\b', r'\bwear\w* (?:scrubs?|a uniform|short sleeves?|sleeveless)\b.*\b(?:modest\w*|hijab|muslim|islam)\b'],
+  topic='modesty in a work uniform',
+  text="""
+For a Muslim woman in front of men who are not close relatives, the teaching is to cover the body except the face and hands, with clothing that is loose and not see-through ({QR 24:31}). For a man, the covered area is at least from the navel to the knees.
+
+If your uniform has short sleeves, people commonly:
+- wear a long-sleeved top or undershirt beneath (skin-coloured sleeves are not ideal; a matching one is better),
+- ask the employer for a long-sleeve or modest version, which many workplaces have, in writing if needed,
+- wear loose trousers or a long tunic over fitted ones, and a hijab if you wear one.
+
+Around only women, the limit is lighter (scholars say between the navel and knees at minimum, while keeping modesty), but be careful with cameras and open spaces. If your job forces you to break this, keep asking for a change and make dua for an easier way. Allah does not burden a soul beyond its capacity ({QR 2:286}).
+
+This is general information, not a fatwa.
+""",
+  review='Modesty rules for uniforms; scholar should check the women-only gathering wording.')
+
+E('quran-while-breastfeeding',
+  m=[r'\b(?:breastfeed\w*|nursing|lactat\w*|feeding (?:my )?(?:baby|child))\b.*\b(?:quran|recite|read|pray|prayer|fast|fasting|touch)\b', r'\b(?:quran|recite|read|pray|prayer|fast|fasting)\b.*\b(?:breastfeed\w*|nursing|lactating)\b'],
+  topic='breastfeeding and worship',
+  text="""
+Breastfeeding does not make you impure or stop your worship. Milk is not an impurity that breaks wudu.
+
+- You can read and touch the Qur'an, pray and make dua while breastfeeding. What stops prayer and touching the Qur'an for a mother is her post-birth bleeding (nifas), not breastfeeding.
+- Prayer: you may pray with a baby in the room. Keep your clothes free of visible impurity. If a little milk leaks on your clothes, it is not najis, so your prayer is valid.
+- Fasting: a nursing mother may postpone her fast if she fears harm to herself or her baby, and make it up later (or pay fidya in some cases). The Prophet (peace be upon him) gave this allowance (Sunan Abi Dawud, Tirmidhi). Scholars differ on whether making up is needed; ask yours.
+- Make wudu as normal, and keep the Qur'an on a high stand if you feed near it.
+
+This is general information, not a fatwa.
+""",
+  review='Milk not najis; nifas separate; scholar should confirm fasting fidya views.')
+
+E('newborn-baby-dua-aqiqah',
+  m=[r'\b(?:newborn|new born|baby|infant)\b.*\b(?:dua|duas|supplicat\w*|adhan|azan|name|aqiqah|aqeeqah|what to (?:do|say|read)|sunnah)\b', r'\b(?:dua|duas|adhan|azan|aqiqah|aqeeqah)\b.*\b(?:newborn|new born|baby|infant)\b', r'\bwhat (?:to|should i) (?:do|read|say)\b.*\b(?:after|when) (?:my )?(?:baby|child) is born\b', r'\baqiqah\b|\baqeeqah\b'],
+  topic='what to do when a baby is born',
+  text="""
+Congratulations, and may Allah bless your child. The customs taught for a newborn are:
+
+- Thank Allah and make dua for the baby. The Prophet (peace be upon him) used to seek Allah's protection for children with words like "U'idhuka bi kalimatillahit-tammati min kulli shaytanin wa hammah..." (I seek refuge for you in the perfect words of Allah from every devil and harmful thing) (Sahih al-Bukhari).
+- Say the adhan softly in the baby's right ear. Many scholars recommend it; the reports on it are weak, so some scholars call it a custom rather than a certain sunnah.
+- Tahnik: rub a little softened date on the baby's palate, if the baby is healthy and a date is available (Sahih al-Bukhari and Muslim).
+- Give a good name, ideally on the seventh day.
+- Aqiqah: on the seventh day, a sacrifice of two sheep for a boy and one for a girl, shared with family and those in need. Scholars say it is a strongly recommended sunnah; if it is missed, many allow it later.
+- Shave the baby's head and give the weight in silver as charity, if able.
+- Circumcision for boys is commonly done early.
+
+Rest and recover, and be patient with yourself. This is general information, not a fatwa.
+""",
+  review='Newborn customs; adhan report is weak; scholar should check.')
+
+E('dua-easy-delivery',
+  m=[r'\b(?:dua|duas|supplicat\w*|pray\w*)\b.*\b(?:easy|safe|smooth|painless|healthy)\b.*\b(?:delivery|birth|labou?r|childbirth)\b', r'\b(?:delivery|birth|labou?r|childbirth|giving birth)\b.*\b(?:dua|duas|supplicat\w*)\b', r'\bwhat (?:dua|should i (?:say|read)) (?:for|during|before) (?:labou?r|childbirth|birth|delivery)\b', r'\b(?:dua|pray) for (?:a )?(?:safe )?pregnancy\b'],
+  topic='dua for pregnancy and childbirth',
+  text="""
+May Allah make it easy for you and your baby. Here is an honest answer: I do not know of a single authentic fixed supplication for labour that the Prophet (peace be upon him) taught, and I will not invent one. What is taught is to ask Allah in your own words, and any authentic general dua works.
+
+- Ask Allah in plain language, with firm hope: "O Allah, make this easy for me, keep my baby and me safe, and grant us health."
+- General duas that scholars often recommend for ease: "Hasbunallahu wa ni'mal wakeel" (Allah is enough for us, and the best protector), and "Rabbi inni lima anzalta ilayya min khayrin faqeer" (O my Lord, I am in need of whatever good You send down to me, {QR 28:24}).
+- Dua is answered at the last third of the night, between the adhan and iqamah, and in prostration. The Prophet (peace be upon him) also said the dua of someone in hardship is answered.
+- You can also ask loved ones to pray for you.
+- Stay calm and take medical advice seriously. Seeking treatment and a skilled midwife or doctor is itself part of trusting Allah.
+
+This is general information, not a fatwa.
+""",
+  review='States honestly there is no fixed authentic labour dua; scholar should confirm.')
+
+E('ultrasound-medical-tests',
+  m=[r'\b(?:ultra ?sound|scan|scans|sonogram|blood test|prenatal test\w*|genetic test\w*|mri|x ?rays?)\b.*\b(?:haram|halal|allowed|permitted|islam\w*|okay|ok|sin)\b', r'\b(?:haram|halal|allowed|permitted|islamic)\b.*\b(?:ultra ?sound|sonogram|prenatal test\w*)\b', r'\bis it (?:okay|ok|allowed) to (?:have|get|do) (?:an? )?(?:ultra ?sound|scan|sonogram)\b'],
+  topic='ultrasounds and medical tests',
+  text="""
+Yes. Medical tests such as ultrasounds, blood tests and scans are allowed, because seeking treatment and knowing your health is encouraged in Islam. The Prophet (peace be upon him) said Allah has sent a cure for every disease, so seek treatment (Sunan Abi Dawud, Tirmidhi).
+
+Some points scholars mention:
+- It should be done for a real need (checking the baby's health, safety of the pregnancy), not for idle curiosity or bragging.
+- The body is only exposed as much as the test needs. If a same-sex clinician is available, that is preferred; if not, necessity allows it with modesty.
+- Finding out the baby's sex by scan is permitted; what is not allowed is claiming to know the unseen future.
+- If a test shows a concern, stay calm, talk with your doctor, and a scholar can guide you on any hard decision. Abortion questions are a separate matter and are not decided by a scan alone.
+
+This is general information, not a fatwa.
+""",
+  review='General permissibility of medical tests; scholar should check.')
+
+E('waswas-about-allah',
+  m=[r'\b(?:overthink\w*|intrusive thoughts?|bad thoughts?|blasphem\w* thoughts?|whisper\w*|waswas|waswasa|doubts?)\b.*\b(?:allah|god|faith|islam|imaan|iman)\b', r'\b(?:allah|god)\b.*\b(?:intrusive thoughts?|bad thoughts?|blasphem\w* thoughts?|whisper\w*|waswas|waswasa)\b', r'\bwho created allah\b', r'\bhow do i stop (?:thinking|overthinking) about (?:allah|god)\b'],
+  topic='intrusive doubts about Allah',
+  text="""
+Having a disturbing thought about Allah does not mean you have lost faith. The Prophet (peace be upon him) was asked by companions about such whispers, and he said that their hatred of those thoughts is a clear sign of faith (Sahih Muslim).
+
+What he taught to do:
+- Seek refuge in Allah ("A'udhu billahi minash-shaytanir-rajim") and stop following the thought (Sahih al-Bukhari and Muslim).
+- Say "Amantu billahi wa rusulih" (I believe in Allah and His messengers) (Sahih Muslim).
+- Do not argue with the thought or try to answer it fully. Engaging with it makes it louder. Turn to something else: wudu, a walk, dhikr, talking to someone.
+- Remember the verse: there is nothing like Him ({QR 42:11}), and He is the Creator of everything; the question "who created Allah" assumes that Allah is a created thing, which He is not.
+
+If the thoughts are frequent, take over your day or cause distress, they may be a form of anxiety or OCD. A doctor or therapist who respects your faith can help, and seeking treatment is encouraged. If you feel you cannot cope, please speak to someone you trust or a crisis line today.
+
+This is general information, not a fatwa.
+""",
+  go=[],
+  review='Hadith on whispers; OCD note; scholar should check.')
+
+E('anxiety-medication-prayer',
+  m=[r'\b(?:anxiety|panic|depress\w*|adhd|ocd|bipolar|mental health)\b.*\b(?:medicat\w*|meds?|pills?|tablets?|antidepress\w*|therap\w*|counsel\w*|treatment)\b.*\b(?:haram|halal|allowed|permitted|sin|islam\w*|weak|faith|tawakkul|trust)\b', r'\b(?:medicat\w*|antidepress\w*|therapy|counsel\w*)\b.*\b(?:haram|halal|allowed|permitted)\b.*\b(?:anxiety|panic|depress\w*|mental)\b', r'\b(?:panic attacks?|anxiety)\b.*\b(?:before|during|in) (?:prayer|salah|salat|namaz|the mosque)\b'],
+  topic='mental health treatment and worship',
+  text="""
+Taking medication or going to therapy for anxiety, panic or depression is allowed, and it does not mean weak faith. The Prophet (peace be upon him) said Allah did not send down a disease without sending down a cure, so seek treatment (Sahih al-Bukhari). Trusting Allah goes together with taking the means: he told the man who asked about tying his camel to tie it and then trust Allah (Sunan al-Tirmidhi).
+
+- Medicine: anything that a qualified doctor prescribes for a real need is fine. Do not stop or change a dose on your own; speak to your doctor.
+- Therapy and counselling are fine too. A therapist who respects your faith can make it easier.
+- Panic before or during prayer is common. You can pray sitting, slow your breathing, pray at home, or keep the prayer short until it settles. Allah does not burden a soul beyond its capacity ({QR 2:286}).
+- Dua, dhikr and Qur'an can sit beside treatment, not replace it.
+
+If the fear feels unbearable or you have thoughts of harming yourself, please contact a crisis line or someone you trust today.
+
+This is general information, not medical advice or a fatwa.
+""",
+  review='Mental-health treatment is permitted; includes crisis-care pointer; scholar and clinician should check.')
+
+E('waswas-handwashing-repeating',
+  m=[r'\b(?:wash\w*|repeat\w*|redo\w*|keep (?:doing|making))\b.*\b(?:ten times|again and again|over and over|many times|repeatedly|constantly|keep)\b.*\b(?:wudu|hands?|prayer|salah|salat|namaz|ghusl)\b', r'\bhow (?:do|can) i stop (?:repeating|redoing) (?:my )?(?:prayers?|wudu|salah|salat|ghusl)\b', r'\b(?:repeat\w*|redo\w*)\b.*\b(?:prayers?|wudu|salah|salat|ghusl)\b.*\b(?:waswas|whisper\w*|doubt\w*|ocd|never sure|not sure)\b', r'\bis (?:that|this|it) waswas\b', r'\bwaswas\b.*\b(?:wudu|prayer|najis|clean|pure|washing|ghusl)\b'],
+  topic='waswas in cleanliness and prayer',
+  text="""
+Repeating washing or prayer again and again because you are never sure is a form of waswas (whispers of doubt), and Islam gives clear relief from it.
+
+- The rule of certainty: what you are sure of stays until you are sure of the opposite. The Prophet (peace be upon him) said that if someone feels something in their stomach and doubts whether they broke wudu, they should not leave the prayer unless they hear a sound or smell something (Sahih Muslim). Doubt alone does not break wudu or invalidate a prayer.
+- Do it once, correctly, and move on. Do not repeat a wash or a prayer because it "did not feel right".
+- If you doubt the number of rakats, build on the lower number you are sure of, and make the two prostrations of forgetfulness at the end. Scholars differ on the details; ask yours.
+- Do not argue with the thought. Say "A'udhu billahi minash-shaytanir-rajim", continue, and tell yourself "I did it."
+- If it takes up hours or distresses you, it can be OCD. A doctor or therapist can help, and a scholar can give you a set plan. Seeking treatment is encouraged.
+
+Allah wants ease for you, not hardship ({QR 2:185}). This is general information, not a fatwa.
+""",
+  review='Certainty rule and OCD pointer; scholar should check.')
+
+E('derivatives-short-options',
+  m=[r'\b(?:short ?sell\w*|shorting|options? (?:trading|contracts?)|call options?|put options?|futures? (?:trading|contracts?)|derivatives?|margin trading|leverage(?:d)? trading|forex)\b', r'\bcan i short\b', r'\bwhat about (?:options|futures|margin|forex|cfds?)\b'],
+  topic='options, futures, short selling and margin',
+  text="""
+Scholars are more strict on these than on ordinary shares.
+
+- Short selling (selling shares you do not own, or have borrowed, hoping to buy back cheaper): most contemporary scholars and fiqh councils say it is not allowed. The Prophet (peace be upon him) told Hakim ibn Hizam not to sell what he does not have (Sunan al-Tirmidhi).
+- Options (calls and puts), and most futures and CFDs: many scholars and councils say they are not allowed, because you trade a right or a contract rather than an owned asset, and they carry gharar (uncertainty) and close to gambling. Some scholars allow certain forms, but the common view is to avoid.
+- Margin trading and leveraged positions usually involve interest (riba) on the borrowed money, so they are not allowed in the usual form.
+- Forex: allowed by many scholars only when it is spot, immediate exchange of currencies, with no interest or overnight rollover.
+- Investing in real shares of halal businesses that you own outright is the usual safe option (see the stocks answer).
+
+Because views differ and this involves your own money, please ask a qualified Islamic finance scholar. This is general information, not financial advice or a fatwa.
+""",
+  review='Mainstream fiqh-council positions; scholar should check.')
+
+E('gym-awrah-locker-room',
+  m=[r'\b(?:gym|swimming|swim|pool|locker room|changing room|sauna|sports?)\b.*\b(?:awrah|cover\w*|arms?|legs?|shorts|shoulders?|naked|change|changing|haram|modest\w*|pray\w*|wudu)\b', r'\b(?:pray\w*|salah|salat|namaz)\b.*\b(?:gym|locker room|changing room)\b', r'\b(?:show\w*|wear\w*)\b.*\b(?:arms?|legs?|shorts|tank top)\b.*\b(?:gym|swim|pool|sports?)\b'],
+  topic='gym, swimming and changing rooms',
+  text="""
+The basics first:
+- A man's awrah (the part that must be covered) is from the navel to the knees in front of others. Many scholars advise also covering the shoulders if possible in public, and wearing shorts that reach the knee.
+- A woman's awrah in front of men who are not close family is everything except the face and hands. In a women-only space it is less strict (at minimum the navel to the knees), but she should still be modest and careful about cameras.
+
+In practice:
+- Choose a gym with separate times or spaces, or women-only sessions, if you can. Wear modest sportswear and change in a cubicle, not in the open.
+- Avoid nudity and looking at others. Use a towel or a stall.
+- Praying at the gym: pray in a quiet clean corner or a spare room, not in a toilet or a changing area where people are undressed. Ask management for a few minutes in a free room. Many gyms agree. If you cannot, pray shortly after you leave, within the prayer time.
+- Swimming: wear modest swimwear (a full-body suit or a knee-length for men).
+
+This is general information, not a fatwa.
+""",
+  review='Awrah and gym practice; scholar should check.')
+
+E('prepare-for-death-grave',
+  m=[r'\b(?:prepar\w*|ready)\b.*\b(?:for death|for dying|to die|for the afterlife|for akhirah|for akhira|to meet allah)\b', r'\bwhat happens (?:in|inside|when i am in) (?:the )?(?:grave|qabr)\b', r'\b(?:grave|qabr|barzakh)\b.*\b(?:question\w*|punish\w*|torment|munkar|nakir)\b', r'\b(?:munkar|nakir)\b'],
+  topic='death, the grave and preparing for it',
+  text="""
+A fear of death is natural, and Islam answers it with preparation and hope, not dread.
+
+What the texts teach:
+- Every soul will taste death ({QR 3:185}). The Prophet (peace be upon him) said to remember often the destroyer of pleasures, meaning death (Sunan al-Tirmidhi).
+- In the grave, a person is asked three things: who is your Lord, what is your religion, and who is your prophet. The believer is helped to answer, and the grave becomes a garden of Paradise (Sunan Abi Dawud, Sahih al-Bukhari on the questioning). This is part of the unseen, so we believe it as told without guessing details.
+- The Prophet (peace be upon him) said that Allah is as His servant thinks of Him: so think well of Him, especially near the end (Sahih Muslim).
+
+How to prepare:
+- Keep the five prayers, and repent quickly when you slip.
+- Pay what you owe and write a will (Sahih al-Bukhari and Muslim: a Muslim should not let two nights pass without his will written if he has something to leave).
+- Ongoing charity (sadaqah jariyah), knowledge that helps others, and a child who prays for you keep benefiting you after death (Sahih Muslim).
+- Mend relationships, forgive, and ask forgiveness.
+- Say the shahada often, and try to end words with "La ilaha illa Allah".
+
+If the fear is heavy, talk to someone you trust. This is general information, not a fatwa.
+""",
+  review='Death and grave texts; scholar should check.')
+
+E('bnpl-buy-now-pay-later',
+  m=[r'\b(?:buy now pay later|bnpl|afterpay|klarna|affirm|paypal pay in (?:4|four)|pay in (?:4|four|installments?|instalments?)|layaway|installment plan|instalment plan|pay over time|financing)\b.*\b(?:haram|halal|allowed|permitted|riba|interest|islam\w*)\b', r'\b(?:is it|are) (?:ok|okay|allowed|halal|haram)\b.*\b(?:buy now pay later|bnpl|afterpay|klarna|installments?|instalments?)\b', r'\b(?:buy now pay later|bnpl|afterpay|klarna)\b'],
+  topic='buy now pay later',
+  text="""
+The ruling depends on the terms, so check them before you use it.
+
+- A plain instalment sale (you buy now at a fixed price, pay in parts, with no interest and no penalty for paying late) is permitted by most scholars. Paying a fixed higher price for deferred payment is allowed when the price is agreed at the time of sale.
+- It becomes a problem if there is interest (riba), or late fees that grow with time. Late fees that the company keeps as profit turn the deal into a lending-with-interest arrangement, which is forbidden ({QR 2:275}).
+- Many BNPL services charge late fees or have a hidden credit-card-like structure, so read the small print. If there is a late fee, some scholars allow it only if it goes to charity and only if you are sure to pay on time; others say to avoid it.
+- Do not use it for something you cannot afford. Spending beyond your means leads to debt, and the Prophet (peace be upon him) sought refuge from the burden of debt (Sahih al-Bukhari).
+
+Safer options: save first, ask for an interest-free plan from the seller directly, or use an Islamic (halal) finance provider. This is general information, not financial advice or a fatwa.
+""",
+  review='Instalment sale vs interest and late fees; scholar should check.')
+
+E('hijab-struggle-stares-work',
+  m=[r'\b(?:hijab|headscarf|scarf|niqab|abaya|modest dress)\b.*\b(?:take (?:it )?off|remove|stop wearing|struggl\w*|hard|stares?|staring|judg\w*|embarrass\w*|ashamed|scared|afraid|work|school|uni\w*|discriminat\w*|comments?|harass\w*)\b', r'\b(?:stares?|staring|comments?|discriminat\w*|judg\w*)\b.*\b(?:hijab|headscarf|niqab|muslim)\b', r'\bwhat if i take (?:it|my hijab|the hijab) off\b'],
+  topic='struggling with hijab or being stared at',
+  text="""
+This is hard, and many sisters feel it. Some gentle points:
+
+- If you are struggling to keep hijab, that does not erase the good you do. Allah knows your effort, and He wants ease for you ({QR 2:185}). Do not let one struggle make you give up your prayers and other worship. Take small steps: keep what you can, and build up from there.
+- If you take it off at times, it is a sin only in the sense of missing a command; repent, try again, and do not despair of His mercy ({QR 39:53}). Try not to make it a private secret that eats at you. A trusted sister or a female teacher can be a good support.
+- Stares and comments at work: stay calm and polite. You can respond with a smile and a short, friendly answer, and have a line ready ("It is part of my faith, thank you for asking."). If it turns into harassment or unfair treatment, write it down and tell HR or a manager; many places have laws that protect religious dress.
+- Find community: a mosque circle, a group of other hijabis, a friend at work. The Prophet (peace be upon him) said a person follows the way of their close friend.
+- Dua: "Ya Muqallibal-qulub, thabbit qalbi ala deenik" (O Turner of hearts, keep my heart firm on Your religion) (Sunan al-Tirmidhi).
+
+If you feel low or unsafe, please speak to someone you trust. This is general information, not a fatwa.
+""",
+  review='Gentle support wording; scholar should check.')
+
+E('new-home-dua-blessing',
+  m=[r'\b(?:new|moving|move|moved)\b.*\b(?:house|home|apartment|flat|place)\b.*\b(?:dua|duas|bless\w*|pray|sunnah|recite|special|do|say)\b', r'\b(?:dua|duas|bless\w*)\b.*\b(?:new|moving into|entering)\b.*\b(?:house|home|apartment|flat)\b', r'\bhow do i bless (?:my )?(?:house|home)\b', r'\b(?:bless|protect|cleanse|purify)\b.*\b(?:house|home)\b', r'\bentering (?:a |the |my )?(?:new )?(?:house|home)\b'],
+  topic='entering and blessing a new home',
+  text="""
+Congratulations on the new home. Here is what the sunnah teaches:
+
+- Enter with the name of Allah and say salam, even if nobody is inside. The Prophet (peace be upon him) said that when a man enters his home and mentions Allah, the devil says there is no lodging or dinner here (Sahih Muslim). The dua is "Bismillahi walajna, wa bismillahi kharajna, wa ala Rabbina tawakkalna" (Sunan Abi Dawud).
+- Pray two rakats to thank Allah for the home, if you wish. Many people do this as a way of beginning well; it is a custom, not a fixed sunnah for moving house.
+- Recite Surat al-Baqarah. The Prophet (peace be upon him) said the devil flees from a house in which Al-Baqarah is recited (Sahih Muslim). You can play it or read it slowly, in parts.
+- Keep the house alive with Qur'an, dhikr and voluntary prayers at home. He also said not to make your homes like graves (Sahih al-Bukhari and Muslim).
+- Clean it well and make dua for barakah, love and peace for everyone who lives there.
+- Things to avoid: hanging amulets or reciting special charms or sacrificing at the door. Those are not from the sunnah.
+
+This is general information, not a fatwa.
+""",
+  review='Entering-home dua and Al-Baqarah; scholar should check.')
+
+E('borrow-without-writing-delay-repay',
+  m=[r'\b(?:borrow\w*|lend\w*|loan\w*|lent)\b.*\b(?:without (?:writing|a contract|paper|proof|witness\w*)|no (?:paper|contract|proof|witness\w*)|write it down|in writing|witness)\b', r'\b(?:delay\w*|late|postpone|put off|behind on)\b.*\b(?:repay\w*|pay(?:ing)? back|loan|debt|debts)\b', r'\b(?:cannot|cant|unable to|struggle to|hard to) (?:repay|pay back)\b', r'\bwhat if i (?:cannot|cant|am unable to|can not) (?:repay|pay)\b'],
+  topic='borrowing, repaying and delaying',
+  text="""
+- Writing it down: the Qur'an advises writing down a loan with a set term and having witnesses, even among friends and family, because it prevents disputes and forgetting ({QR 2:282}). It is recommended for larger amounts, and for small ones between trusted people many scholars allow it without. A short written note or a message is enough.
+- Delaying repayment: if you can pay and you delay, that is a wrong. The Prophet (peace be upon him) said that the delay of a person who can pay is an injustice (Sahih al-Bukhari and Muslim). Pay as soon as you are able, and keep the lender informed.
+- If you cannot repay: tell the lender honestly and early, and ask for more time or a payment plan. The Qur'an says that if the debtor is in hardship, give him time until it is easy, and that to forgive the debt is better ({QR 2:280}). Have a firm intention to pay it. The Prophet (peace be upon him) said Allah helps one who takes a debt intending to repay it (Sahih al-Bukhari).
+- If you are the lender, being gentle with a struggling debtor is rewarded.
+- Dua for debt: "Allahumma-kfini bihalalika an haramik, wa aghnini bifadlika amman siwak" (Sunan al-Tirmidhi).
+
+This is general information, not a fatwa.
+""",
+  review='Loan writing, delay and hardship; scholar should check.')
+
+E('restaurant-fish-and-chips-cross-contact',
+  m=[r'\b(?:restaurant|takeaway|cafe|diner|chippy|food truck|caterer)\b.*\b(?:fish|seafood|veg\w*|salad|only|pork|bacon|alcohol|wine|same (?:grill|fryer|pan|oil))\b.*\b(?:halal|eat|okay|ok|allowed|haram|safe|cross|contaminat\w*)\b', r'\b(?:fish and chips|fish n chips|fish chips|fryer|same fryer|same grill|same oil|shared fryer)\b', r'\bcross[- ]?contact\b|\bcross contamination\b'],
+  topic='eating at non-halal restaurants',
+  text="""
+Fish and vegetables are halal in themselves. The question is what else they touch.
+
+- Seafood and plant food are permitted, and the Qur'an forbids pork, blood and what is dedicated to other than Allah ({QR 2:173}).
+- Shared fryers and grills: scholars differ. Many say that if you eat seafood or vegetarian food cooked on a shared surface, and the restaurant is not a pork or alcohol place, a little trace is permissible when you cannot help it. Others advise avoiding food cooked in oil or on a grill used for pork, because the fat can mix.
+- Practical steps: ask if they have a separate fryer or a clean pan, choose food that is baked or boiled, or order cold salad, fruit or sealed items. Avoid alcohol in sauces and dressings (wine vinegar varies; ask).
+- If you honestly cannot tell and have no better choice, most scholars say you may eat what looks permissible, without digging into every detail, but you should avoid doubtful food when you have an easy alternative. The Prophet (peace be upon him) said to leave what makes you doubt for what does not (Sunan al-Tirmidhi).
+- Better choices: a halal restaurant, a shop you trust, or bringing your own food.
+
+This is general information, not a fatwa.
+""",
+  review='Shared-fryer views differ; scholar should check.')
+
+E('swim-train-fast-ramadan',
+  m=[r'\b(?:swim\w*|pool|bathe|shower|diving)\b.*\b(?:ramadan|fast\w*|siyam)\b', r'\b(?:train\w*|marathon|workout|exercise|gym|sports?|run\w*|football|soccer|athlet\w*)\b.*\b(?:ramadan|fast\w*|siyam)\b', r'\b(?:ramadan|fast\w*)\b.*\b(?:train\w*|marathon|workout|exercise|swim\w*|athlet\w*)\b'],
+  topic='swimming and sport while fasting',
+  text="""
+Yes, you can swim and train while fasting, with care.
+
+- Swimming: it does not break the fast, if no water is swallowed on purpose. Getting wet, showering and diving are fine. Most scholars say that a little water going down by accident does not break it, but be careful, and avoid swallowing water. Many people swim later in the day for comfort, or after iftar.
+- Exercise: fasting stays obligatory even for athletes. Train at the easier times: light training before iftar or after it, and your main session after breaking the fast or before suhoor. Drink plenty at night, and eat a balanced suhoor with slow-release food.
+- If you become dizzy, faint or unwell, you may break the fast to protect your health and make it up later. Harm to yourself is not required. If your sport is your job and heavy exertion makes fasting truly impossible, ask a scholar. Scholars differ on whether work alone excuses a fast.
+- Sweating, a shower, smelling, and brushing teeth carefully do not break the fast.
+
+May Allah accept your fast. This is general information, not a fatwa.
+""",
+  review='Swimming, sport and fasting; scholar should check the athlete-work view.')
+
+E('bribe-lawyer-work-ethics',
+  m=[r'\b(?:bribe\w*|bribery|kickbacks?|under the table|hush money|cut corners)\b', r'\b(?:lawyer|attorney|barrister|solicitor|advocate|paralegal|judge|police\w*|officer)\b.*\b(?:criminals?|guilty|defend\w*|represent\w*|haram|halal|allowed|permitted|islam\w*)\b', r'\b(?:honest\w*|integrity|lie|lying|cheating|fraud)\b.*\b(?:work|job|boss|business|office|client\w*|career)\b', r'\b(?:work|job|boss|business|office|career)\b.*\b(?:lie|lying|cheating|dishonest\w*|everyone does it)\b'],
+  topic='honesty, bribes and the legal profession',
+  text="""
+- Bribery: giving or taking a bribe to get something you are not entitled to is forbidden. The Prophet (peace be upon him) cursed the one who gives a bribe and the one who takes it (Sunan Abi Dawud, Sunan al-Tirmidhi). "Everyone does it" does not make it permitted. If you are forced to pay to avoid a real injustice (for example, to claim something that is already your right) some scholars allow the payer in necessity while the taker is still guilty. Try every lawful way first.
+- Honesty at work: the Prophet (peace be upon him) said, "Whoever cheats us is not one of us" (Sahih Muslim). Keep accurate records, give honest quotes and reports, and do not overstate or hide faults. If you are pressed to lie, decline politely and document it.
+- Working as a lawyer: the profession is permitted, and defending people is a service. You may represent a client and argue the law, but you must not knowingly help them lie, hide evidence, or take what is not theirs. The Qur'an says do not be an advocate for the deceitful ({QR 4:105}). Many scholars say that where you know your client is guilty, you may ensure a fair trial, but not argue falsehood.
+- Income: keep it clean, and leave work that requires you to break the law or lie.
+
+Take the honest path and trust Allah with your provision ({QR 65:2-3}). This is general information, not a fatwa.
+""",
+  review='Bribery hadith and lawyer guidance; scholar should check.')
+
+E('environment-water-trees',
+  m=[r'\b(?:environment\w*|climate|nature|pollution|recycl\w*|global warming|plastic|litter\w*|green)\b.*\b(?:islam\w*|quran|muslims?|prophet|sunnah|allowed|haram)\b', r'\b(?:islam\w*|quran)\b.*\b(?:environment\w*|climate|nature|pollution|recycl\w*)\b', r'\b(?:wast\w*|waste)\b.*\b(?:water|food|electricity|energy|resources)\b', r'\bplant\w* (?:a )?(?:tree|trees|garden)\b.*\b(?:sadaqah|charity|reward)\b'],
+  topic='the environment, waste and trees',
+  text="""
+Islam teaches that the earth is a trust, and we are its stewards.
+
+- Do not waste. The Qur'an says eat and drink, but do not be excessive ({QR 7:31}), and that the wasteful are brothers of the devils ({QR 17:27}). The Prophet (peace be upon him) told Sa'd not to waste water even when making wudu, even if beside a flowing river (Sunan Ibn Majah). So turn off taps, use only what you need, and do not throw food away.
+- Do not spoil the earth after it has been set right ({QR 7:56}). Pollution, littering and destroying life without need is included in this.
+- Plant trees. The Prophet (peace be upon him) said that any Muslim who plants a tree or sows a crop, and a bird, person or animal eats from it, it counts as charity for him (Sahih al-Bukhari and Muslim). He also said that if the Final Hour comes while you hold a seedling, plant it if you can (reported in the Musnad of Ahmad; the number and grade were not checked here).
+- Treat animals kindly. Reduce, reuse and recycle are in line with not wasting.
+- A tree, a well, a clean-up day or a water filter in someone's name is an ongoing charity (sadaqah jariyah).
+
+This is general information, not a fatwa.
+""",
+  review='Waste, stewardship and trees; scholar should check the Ibn Majah grading.')
+
+E('sufism-tawassul-basic',
+  m=[r'\bwhat (?:is|are) (?:sufism|sufis?|tasawwuf|tariqa|tarika)\b', r'\b(?:sufism|tasawwuf|sufis?)\b.*\b(?:haram|halal|allowed|permitted|bidah|innovation|true|correct|islam\w*)\b', r'\b(?:meaning of|what (?:is|does)) tawassul\b', r'\btawassul\b.*\b(?:allowed|permitted|haram|shirk|halal)\b'],
+  topic='Sufism and tawassul',
+  text="""
+Sufism (tasawwuf) is the path of purifying the heart. At its best it means sincerity, remembrance of Allah, good character and humility. Scholars from many schools wrote on it, and nobody disputes that purifying the self is part of Islam ({QR 91:9}).
+
+Where scholars differ: some Sufi practices and beliefs, such as certain rituals, attributing special powers to saints, seeking help from the dead, or some gatherings. Many scholars accept the spirit of tasawwuf but reject practices that have no basis in the Qur'an and Sunnah. Others defend more of the traditional orders. A good test is whether a practice fits the Qur'an and authentic Sunnah.
+
+Tawassul means seeking nearness to Allah through a means, and scholars agree that these forms are fine: asking by Allah's beautiful names, by your own good deeds (as in the hadith of the three men in the cave, Sahih al-Bukhari and Muslim), and asking a living righteous person to make dua for you. Scholars differ about asking through the status or person of a prophet or saint, and most agree that calling on the dead to answer you, instead of Allah, is not allowed.
+
+If you are unsure what a group practises, ask a qualified scholar. This is general information, not a fatwa.
+""",
+  review='Scholars differ; neutral summary of tawassul forms; scholar should check.')
+
+E('tajweed-ghunnah-qaf-idgham',
+  m=[r'\b(?:what is|meaning of|explain|how do i|how to)\b.*\b(?:ghunnah|ghunna|idgham|idghaam|ikhfa|iqlab|qalqalah|qalqala|madd|tajweed rule\w*)\b', r'\b(?:ghunnah|ghunna|idgham|idghaam|ikhfa|iqlab|qalqalah)\b', r'\b(?:pronounce|say|makhraj|makharij)\b.*\b(?:letter )?(?:qaf|qaaf|ghain|ghayn|ayn|haa|ha|dhad|daad|dad|thaa|tha|kha|khaa|sad|saad)\b'],
+  topic='basic tajweed rules',
+  text="""
+Here are the basics, in simple words. A teacher listening to you is best for any of these.
+
+- Ghunnah: a soft nasal sound, held about two counts, on a noon or meem that has a shaddah (a doubled noon or meem), and in some merging rules.
+- Idgham: merging a noon sakinah or tanween into the next letter when that letter is one of the six letters ي ر م ل و ن (yarmaloon). With ي ن م و the merge keeps the ghunnah; with ل and ر it merges without it.
+- Ikhfa: hiding the noon sound with a light ghunnah before 15 letters.
+- Iqlab: a noon or tanween before ب becomes a meem sound with ghunnah.
+- Qalqalah: a light echo on the letters ق ط ب ج د when they have sukoon.
+- The letter ق (qaf): it comes from the very back of the tongue touching the soft palate, and it is heavy and deep. It is different from ك (kaf), which is lighter and more forward.
+
+Practise slowly, record yourself, and compare to a reciter. The Prophet (peace be upon him) said that the one who recites the Qur'an skilfully is with the noble angels, and the one who struggles to recite it has a double reward (Sahih al-Bukhari and Muslim). So do not be discouraged.
+
+The Academy has tajweed cards you can practise with.
+""",
+  review='Basic tajweed rules; a qualified reciter should check.')
+
+E('hajj-cost-how-much',
+  m=[r'\bhow much (?:does|is|do)\b.*\b(?:hajj|umrah|umra)\b', r'\b(?:hajj|umrah|umra)\b.*\b(?:cost|price|prices|costs|expensive|afford\w*|budget|how much|package|save|saving)\b', r'\bcost of (?:hajj|umrah|umra)\b'],
+  topic='the cost of Hajj and Umrah',
+  text="""
+I cannot give you a reliable number, because the price changes each year and depends on the country you go from, the package, how close your hotel is, and the length of stay. Official quotas and fees also change.
+
+What to do:
+- Check the official Hajj authority or the Ministry of Hajj and Umrah (the Nusuk platform) and your own country's official Hajj committee, if it has one. They publish approved packages and fees.
+- Compare licensed travel agents, and ask what is included: flights, visa, hotel, food, transport in Makkah, Mina and Arafat, and guidance.
+- Beware of unlicensed agents and prices that look too good; Hajj fraud is common.
+- Hajj is a duty only on someone who can afford it, after meeting their basic needs and paying debts ({QR 3:97}). If you cannot afford it yet, you do not sin. You can save gradually with the intention of going, and make dua.
+- Umrah is a recommended act you can perform any time of the year and costs less than Hajj.
+
+This is general information, not a fatwa.
+""",
+  review='No invented prices; points to official sources; scholar should check the istita\'ah wording.')
+
+E('find-halal-food-small-town',
+  m=[r'\b(?:find\w*|get|buy\w*|where)\b.*\b(?:halal|zabiha|zabihah|kosher)\b.*\b(?:small town|rural|village|no halal|nowhere|limited|far|remote|nearby|near me|travel\w*|abroad)\b', r'\b(?:halal)\b.*\b(?:small town|rural|village|no muslims?|remote|travel\w*|abroad|vacation|holiday)\b', r'\bno halal (?:meat|food|shops?|restaurants?)\b'],
+  topic='finding halal food where there is little',
+  text="""
+Some options that help:
+- Vegetarian, vegan and seafood options are halal in themselves, and the easiest safe choice. Check sauces, cheese (rennet), gelatin and anything with alcohol.
+- Meat: buy from a halal butcher if you can, or order online from a trusted halal supplier, which often delivers frozen. Many scholars allow meat of the People of the Book slaughtered in the proper way (the Qur'an says their food is lawful for you, {QR 5:5}), though they differ on supermarket meat, so many Muslims prefer halal-certified meat.
+- If none is available and you have no other food, scholars say to eat what is necessary, and the Qur'an permits it in real necessity ({QR 2:173}). Otherwise choose fish or vegetarian.
+- Apps and websites list halal restaurants and shops; check recent reviews and certification.
+- Ask a local mosque or Muslim students' group, and look at ethnic grocers that sell halal meat.
+- Read labels: E-numbers, alcohol, pork fat, and gelatin matter.
+
+This is general information, not a fatwa.
+""",
+  review='Halal food in areas with little access; scholars differ on supermarket meat.')
+
+E('online-matchmaking-marriage-apps',
+  m=[r'\b(?:online|app|apps|website|websites|matrimon\w*|matchmak\w*|muzz|minder|dating app)\b.*\b(?:marriage|spouse|husband|wife|match\w*|proposal|nikah)\b.*\b(?:haram|halal|allowed|permitted|okay|ok|islam\w*)\b', r'\bis (?:online )?(?:matchmaking|matrimonial|muzz|minder)\b', r'\bhow (?:do|can|should) i find (?:a )?(?:spouse|husband|wife|partner)\b.*\b(?:halal|islamic|right way)\b', r'\bhalal (?:way|ways) to (?:find|meet)\b.*\b(?:spouse|husband|wife|partner)\b'],
+  topic='finding a spouse and marriage apps',
+  text="""
+Looking for a spouse with a serious intention of marriage is encouraged, and there is no harm in using proper means.
+
+- Marriage apps and matrimonial sites are allowed by many scholars if the purpose is marriage, you are honest, and you keep to Islamic limits. Treat them as a way to be introduced, not as dating.
+- Involve your family or a trusted person (a wali for a woman). The Prophet (peace be upon him) said there is no marriage without a guardian (Sunan Abi Dawud, Sunan al-Tirmidhi); a woman's consent is always required.
+- Meet in a public or family setting. The Prophet (peace be upon him) said that when a man and a woman are alone, the devil is the third (Sunan al-Tirmidhi), so avoid private meetings.
+- Speaking to get to know someone is allowed within limits: keep it purposeful, respectful, with family aware, and ask the questions that matter (religion, character, finances, children, goals). Avoid flirting and long private chats.
+- Ask around, check references, pray istikhara, and do not rush or take someone for their looks alone. The Prophet (peace be upon him) said to choose the one with religion and character.
+- Other ways: a mosque, community events, friends and family, and matchmakers.
+
+This is general information, not a fatwa.
+""",
+  review='Marriage-seeking etiquette; scholar should check the communication wording.')
+
+E('what-to-say-in-prayer-basic',
+  m=[r'\bwhat (?:do|should) i (?:say|recite|read) (?:in|during|when) (?:my |the )?(?:prayer|salah|salat|namaz)\b', r'\bwhat (?:is|are) (?:said|recited|read) (?:in|during) (?:the )?(?:prayer|salah|salat|namaz)\b', r'\bwords (?:of|in|for) (?:the )?(?:prayer|salah|salat|namaz)\b', r'\bwhat (?:do|should) i (?:say|recite|read) when i (?:pray|make salah|do salah)\b'],
+  topic='what is said in the prayer',
+  text="""
+Here is the outline, in the order of a rakat. A teacher or the Prayer guide can show you the Arabic.
+
+1. Intention in your heart, then "Allahu akbar" to begin.
+2. Standing: open with a short opening dua if you know it, then Surat al-Fatihah (required in every rakat), then another short surah in the first two rakats (for example Al-Ikhlas).
+3. Bowing (ruku): "Allahu akbar", then "Subhana Rabbiyal-Azeem" (Glory to my Lord, the Mighty), three times.
+4. Standing up: "Sami'allahu liman hamidah", then "Rabbana lakal hamd".
+5. Prostration (sujud): "Allahu akbar", then "Subhana Rabbiyal-A'la" (Glory to my Lord, the Most High), three times. Sit briefly, saying "Rabbigh-firli" (my Lord, forgive me), then a second prostration.
+6. After two rakats, sit and recite the Tashahhud ("At-tahiyyatu lillahi..."). In the last sitting add the Salawat (Ibrahimiyyah) on the Prophet (peace be upon him).
+7. End by turning your head right then left, saying "As-salamu alaykum wa rahmatullah".
+
+If you do not know the Arabic yet, learn it a little at a time, and meanwhile say "Subhanallah" and "Allahu akbar" in your own words. A scholar's or teacher's help is best.
+
+This is general information, not a fatwa.
+""",
+  review='Outline of the words of the prayer; scholar should check.')
+
+E('will-allah-accept-my-prayers',
+  m=[r'\b(?:will|does|would|is)\b.*\b(?:allah|god)\b.*\b(?:accept|accepts|accepted|hear|answer)\b.*\b(?:my )?(?:prayers?|salah|salat|dua|duas|fasts?|worship)\b', r'\b(?:are|is) my (?:prayers?|salah|duas?|fasts?)\b.*\b(?:accepted|valid|counted|worth|enough|good enough)\b', r'\bhow (?:do|can) i know if (?:allah|god) (?:accepts?|accepted|hears?|heard)\b'],
+  topic='whether Allah accepts my worship',
+  text="""
+Acceptance is in Allah's hands, and it is not for us to measure. What we are taught is to do our part with sincerity and then hope in His generosity.
+
+- Allah is the Most Merciful, and He says that He does not waste the reward of those who do good ({QR 3:195}). He also says that He accepts from the righteous ({QR 5:27}), which is why the prophets and the best of people feared that their deeds might not be accepted and kept asking.
+- What helps prayers be accepted: sincerity (for Allah alone), following the Sunnah, halal earnings, presence of heart, and humility.
+- If your prayer is imperfect (you were distracted, or made a mistake), that is normal. The Prophet (peace be upon him) said that one may get only a part of the prayer's reward, and that voluntary prayers make up for shortfalls in the obligatory ones (Sunan Abi Dawud, Sunan al-Tirmidhi). So keep going.
+- Dua is always worth making. Allah invites us to call on Him and promises to respond ({QR 40:60}).
+- Do not let worry of acceptance become despair or waswas. Hope and fear go together, and the stronger of them should be hope in His mercy.
+
+A dua to make is the one Ibrahim and Isma'il made while raising the Ka'bah, asking Allah to accept their deed: Rabbana taqabbal minna, innaka antas-Samee'ul-Aleem ({QR 2:127}).
+
+This is general information, not a fatwa.
+""",
+  review='Acceptance of worship; scholar should check.')
+
+E('explain-aisha-marriage-age',
+  m=[r'\baisha\b.*\b(?:age|aged|years? old|six|nine|6|9|young|child|marriage|married|nikah|consummat\w*)\b', r'\b(?:prophet|muhammad)\b.*\b(?:married|marriage)\b.*\b(?:aisha|young girl|child)\b', r'\bexplain\b.*\b(?:prophet|muhammad)\b.*\b(?:marriage|married)\b.*\b(?:aisha)\b'],
+  topic='the Prophet\'s marriage to Aisha',
+  text="""
+This is one of the most asked questions, and it deserves a calm, honest answer.
+
+What the sources say: reports in Sahih al-Bukhari and Sahih Muslim say that Aisha (may Allah be pleased with her) was engaged at about six and the marriage was consummated at about nine, after she had reached an age her family and community considered ready. Some modern scholars question the ages, pointing to other reports about her age. It is a matter of scholarly discussion, and they differ.
+
+How scholars explain it:
+- Historical context: in many societies at that time, including Arabia and the Roman and Persian worlds, marriage soon after puberty was normal. No one at the time, including his bitterest enemies who attacked him on many things, objected to it.
+- She was a full person in her own right: one of the most knowledgeable scholars of her generation, narrating thousands of hadiths, teaching men and women, and advising leaders.
+- It is not a model for today: Islamic law requires consent and maturity in marriage, and modern law in many countries sets a minimum age that Muslims are bound to obey. Where a country sets an age of marriage, scholars say to follow it.
+
+When you talk with someone: stay calm, explain the context, be honest about what you know, and do not get defensive. If they want more, point them to a scholar's lecture or a trusted book.
+
+This is general information, not a fatwa.
+""",
+  review='Sensitive topic; scholar must review wording and sourcing before launch.')
+
+E('how-do-i-know-islam-true',
+  m=[r'\bhow (?:do|can) i know (?:that )?(?:islam|the quran|muhammad|allah|god)\b.*\b(?:true|real|right|correct|the truth)\b', r'\b(?:is|prove)\b.*\b(?:islam|the quran)\b.*\b(?:true|real|the truth|the right religion)\b', r'\bwhy (?:islam|is islam)\b.*\b(?:true|right|correct|best)\b', r'\b(?:proof|evidence|reasons?)\b.*\b(?:islam|allah|god)\b.*\b(?:true|exists?|real)\b'],
+  topic='how do I know Islam is true',
+  text="""
+It is a sincere question, and Islam invites it. The Qur'an asks people to think, reflect and look for evidence ({QR 2:164}, {QR 3:190}), and says that there is no compulsion in religion ({QR 2:256}).
+
+Reasons people give for finding Islam convincing:
+- The Qur'an: its language and depth, and its challenge to produce a chapter like it ({QR 2:23}). It has also been preserved word for word for fourteen centuries, in recitation and in writing.
+- A clear idea of God: one God, merciful and just, with no partner and nothing like Him ({QR 112:1-4}). It answers why we are here and what happens next.
+- The Prophet: his honesty, even among those who opposed him (he was called "the Trustworthy" before prophethood), the speed of the message's spread, and the character of the people it changed.
+- The human nature (fitrah): the sense of a Creator, purpose and conscience.
+- Harmony of faith, reason and a way of life.
+
+What you can do:
+- Read a translation of the Qur'an with an open mind, slowly, starting with a short surah.
+- Ask questions, including hard ones. Doubts are not sins; what matters is that you seek the answer.
+- Speak to a scholar or a knowledgeable Muslim, and read good books.
+- Ask the One who made you for guidance: "Ya Allah, if Islam is the truth, guide me to it and make it easy for me."
+
+This is general information, not a fatwa.
+""",
+  review='Invitation-style answer; scholar should check.')
+
+E('give-eidi-kids-gifts',
+  m=[r'\b(?:eidi|eidy|eid money|eid gifts?|eid presents?|gifts? (?:on|for) eid|give\w* (?:money|gifts?) (?:on|for|at) eid)\b'],
+  topic='Eidi and Eid gifts',
+  text="""
+Yes, giving Eidi (money or gifts) to children on Eid is permitted and a lovely custom. It is not an obligation, but it spreads joy on a day Islam calls a day of celebration.
+
+- The Prophet (peace be upon him) encouraged giving gifts, saying that giving gifts to one another increases love (Al-Adab Al-Mufrad). Eid itself is a day of happiness, food and generosity.
+- Give with a good intention and a kind word. A small gift given with love is enough; avoid showing off or making children compete.
+- Do not make a child feel left out. Include orphans and children of families with less, if you can.
+- Zakat al-Fitr is a separate duty and is paid before the Eid prayer, and Eidi does not replace it.
+- Children can be taught to share or give part of their Eidi to charity.
+
+Eid Mubarak. This is general information, not a fatwa.
+""",
+  review='Eidi custom; the Adab al-Mufrad grading should be checked.')
+
+E('adoption-and-kafala',
+  m=[r'\badopt(?:ion|ing|ed|s)?\b', r'\bkafala\b', r'\bfoster(?:ing)? (?:a |an )?(?:child|children|kid|kids|care)\b', r'\btake in an orphan\b'],
+  topic='adopting a child',
+  text="""
+Caring for a child who has no parents is one of the most rewarded deeds in Islam, and it is encouraged. What Islam does not allow is treating the child as if he were your own by blood.
+
+- Bring the child up, feed, teach and love him as your own. The Prophet (peace be upon him) said that he and the one who looks after an orphan will be as close as two fingers in Paradise ({H bukhari:5304|The Prophet said he and the person who looks after an orphan will be like this in Paradise, showing his index and middle fingers together}).
+- Keep the child's own family name. The Qur'an tells the believers to call adopted children by their fathers' names, and if the father is not known, they are your brothers in faith ({QR 33:5}).
+- An adopted child is not treated as a blood child for inheritance: he does not receive a son's share. You can leave him a gift or a bequest of up to a third of your estate.
+- Marriage and covering rules stay as for any unrelated person: an adopted girl and a foster father, or an adopted boy and a foster mother, are not mahram to each other once the child grows up. Scholars say the way to make them mahram is for the child, as a baby, to be breastfed by the mother under the rules of nursing.
+- The child should know who his real family is, when it is known. Hiding it is not good for him.
+
+The Islamic word for this kind of care is kafala (sponsorship). Many countries have legal forms of guardianship that match it. A scholar can help with the details of your case. This is general information, not a fatwa.
+""",
+  review='Adoption versus kafala: keep the family name (33:5), no inheritance as a son, bequest up to a third, mahram rules; the nursing route to mahram status needs a scholar to confirm the wording.')
+
+E('stop-watching-haram',
+  m=[r'\b(?:stop|quit|break|leave|give up|overcome|beat|control)\b.*\b(?:watching|viewing|looking at)\b.*\b(?:haram|porn\w*|explicit|nude|naked|dirty)\b', r'\b(?:haram|porn\w*|explicit|dirty)\b.*\b(?:videos?|habit|addict\w*|clips?|sites?|websites?|content)\b.*\b(?:stop|quit|break|leave|give up|overcome|struggl\w*)\b', r'\b(?:habit|addict\w*|struggl\w*|problem)\b.*\b(?:watching|viewing)\b.*\b(?:haram|porn\w*)\b', r'\bporn\w*\b'],
+  topic='leaving a habit of watching haram videos',
+  text="""
+This is a struggle many believers have, and it is never too late to leave it. Allah tells those who have wronged themselves not to lose hope of His mercy, and that He forgives all sins for the one who turns back ({QR 39:53}).
+
+What helps, from the Qur'an and the Sunnah and from what people who overcame it say:
+
+- Lower the gaze, as the Qur'an teaches, because it is purer for the heart ({QR 24:30}). Seeing it once and stopping is very different from staying.
+- Make it hard to do. Put a filter on every device, remove the apps and accounts, keep the phone out of the bedroom and bathroom at night, and do not be alone with a screen when you are low, tired or bored.
+- When the urge comes, get up, make wudu, pray two rakats and leave the room. Go for a walk or call someone. The urge passes in minutes if you do not feed it.
+- Fast. The Prophet advised young men who cannot yet marry to fast as a protection. If you are able to marry, that is the lawful way.
+- Tell one trusted person, an imam or a counsellor who works with this. Secrecy feeds it.
+- If you slip, repent at once, do not say it is over, and start again the same day. Giving up because you fell is what the shaytan wants.
+
+If it feels out of your control, a doctor or counsellor can help, and that is not a sign of weak faith. This is general information, not a fatwa.
+""",
+  review='Repentance (39:53) and lowering the gaze (24:30) plus practical steps. The advice for the unmarried to fast is stated without a hadith number; a scholar should check the wording.')
+
+E('pray-in-vehicle',
+  m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:car|van|truck|bus|train|plane|airplane|aeroplane|flight|ship|boat|ferry|road ?trip|driving|travelling|traveling)\b', r'\b(?:car|van|bus|train|plane|airplane|flight|boat|road ?trip|driving)\b.*\b(?:pray|prayer|salah|salat|namaz)\b', r'\bprayer times? (?:on|during) (?:a )?(?:flight|trip|journey)\b'],
+  topic='praying in a car, train or plane',
+  text="""
+Prayer is still required on a journey, but Allah makes it easier, and the Qur'an says to fear Allah as much as you are able ({QR 64:16}).
+
+- If you can stop, stop and pray on the ground at the right time. A rest stop, a prayer room or a clean corner of a station or airport will do. This is best.
+- If you cannot stop and the time is about to end, pray where you are. Face the qibla as well as you can at the start. Stand if you can; if not, pray seated. Bow and prostrate by leaning, with the prostration lower than the bowing. Most scholars allow this only when you cannot get off, so try the first option first.
+- The Prophet (peace be upon him) prayed voluntary prayers on his mount, facing wherever it went. For the obligatory prayer he got down and faced the qibla ({H bukhari:1099|The Prophet prayed on his riding animal facing whichever way it went, but when he wanted to pray the obligatory prayer he got down and faced the qibla}).
+- A traveller shortens the four-rakat prayers (Dhuhr, Asr, Isha) to two. In the Hanafi school this applies from about 77 km of travel, and the prayers are not combined except at Arafah and Muzdalifah in Hajj. Other schools allow combining; ask a scholar if you need it.
+- If you are a passenger, ask the driver to stop for a few minutes. It is a normal request.
+
+If the time for a prayer is nearly over, pray it the best way you can rather than miss it. This is general information, not a fatwa.
+""",
+  review='Vehicle prayer: stop if possible; seated with a lean and a lower prostration when not; traveller shortening and the Hanafi rule on combining. The Hadith number is verified against the corpus; the wording of the Hanafi distance and the seated concession should be confirmed by a scholar.')
+
+E('khadijah-story',
+  m=[r'\bkhadij(?:a|ah|eh)\b', r'\bkhadeeja\b', r'\bfirst wife of (?:the )?prophet\b', r'\bmother of (?:the )?believers?\b.*\b(?:first|richest|businesswoman)\b'],
+  topic='Khadijah, the first wife of the Prophet',
+  text="""
+Khadijah bint Khuwaylid (may Allah be pleased with her) was the first wife of the Prophet (peace be upon him), the first person to believe in him, and one of the greatest women in the history of Islam.
+
+- She was a respected and wealthy businesswoman of Makkah, known for her character. Historians record that she hired the young Muhammad to trade for her, was impressed by his honesty, and later they married. Accounts of the exact ages differ. She was older than he was, and he did not marry another wife while she lived.
+- When the first revelation came in the cave of Hira, he returned to her trembling. She comforted him, reminded him of his good character, and took him to her cousin Waraqa ibn Nawfal ({H bukhari:3|Aisha described how the first revelation came in the cave of Hira, how the Prophet came back afraid to Khadijah, and how she took him to Waraqa}).
+- She supported the message with her wealth and her care, and stood by him through the years of hardship in Makkah, including the boycott of the Muslims.
+- She was the mother of his children, including Fatimah. She died in Makkah about three years before the Hijrah, in the year Muslims remember as the year of sorrow.
+- Jibril asked the Prophet to give her greetings from her Lord and the glad tidings of a house in Paradise ({H bukhari:3820|Gabriel told the Prophet to greet Khadijah on behalf of her Lord and give her the glad tidings of a house in Paradise}).
+- Years after her death, he still spoke of her often and sent gifts to her friends. Aisha said she was never as jealous of any wife as of Khadijah, because he mentioned her so often ({H bukhari:3818|Aisha said she did not feel as jealous of any of the Prophet's wives as she did of Khadijah, because he mentioned her so often and sent parts of a slaughtered sheep to her friends}).
+
+Her life shows honesty, loyalty and faith at the very start of Islam. I can tell you about the other mothers of the believers too.
+""",
+  review='Short life of Khadijah: the parts taken from Bukhari 3, 3820 and 3818 are cited by number; the ages, marriage details and the year of death are marked as varying and should be confirmed by a scholar of seerah.')
+
+E('laylat-al-qadr-explained',
+  m=[r'\blayl(?:a|at|atul|atu|atal|atol)?[ -]?(?:al[ -]?|ul[ -]?|ol[ -]?)?qadr\b', r'\blaylatul ?qadr\b', r'\blailat(?:ul|ol)?[ -]?(?:al[ -]?)?qadr\b', r'\bnight of (?:power|decree|destiny|qadr)\b', r'\blaylat al-?kadr\b'],
+  topic='Laylat al-Qadr, the Night of Power',
+  text="""
+Laylat al-Qadr is the night in Ramadan on which the Qur'an began to be revealed. Allah says it is better than a thousand months, that the angels and the Spirit descend in it by their Lord's permission, and that it is peace until the break of dawn ({QR 97:1-5}).
+
+When is it? The Prophet (peace be upon him) said to look for it in the odd nights of the last ten days of Ramadan ({H bukhari:2017|The Prophet said to search for the Night of Qadr in the odd nights of the last ten days of Ramadan}). Many people look hardest on the 27th, but no one knows for sure, and that is part of the wisdom.
+
+How to seek it:
+- Pray at night, especially the last ten nights, Tarawih and Tahajjud, and stay for the whole prayer with the imam.
+- Recite and reflect on the Qur'an, make dua, and ask for forgiveness.
+- Do I'tikaf, staying in the mosque for worship, if you are able.
+- Give charity and leave off what is forbidden.
+- The dua reported from Aisha is: Allahumma innaka afuwwun tuhibbul afwa fa'fu anni, which means O Allah, You are the Pardoner and You love to pardon, so pardon me. It is in Jami' at-Tirmidhi and Sunan Ibn Majah.
+
+Women on their period can still make dua, remember Allah and give charity; they only rest from prayer and fasting. This is general information, not a fatwa.
+""",
+  review='Laylat al-Qadr from Surah al-Qadr and Bukhari 2017, with the dua reported from Aisha named without a number; the 27th-night note and the period note should be confirmed by a scholar.')
+
+E('make-up-missed-fasts',
+  m=[r'\b(?:make up|makeup|making up|qada|qadha|owe|owing|missed|catch up|repay)\b.*\b(?:fasts?|fasting|ramadan|ramadhan|days)\b', r'\b(?:fasts?|ramadan)\b.*\b(?:make up|makeup|qada|qadha|missed|owe|catch up|repay)\b', r'\b(?:missed|skipped|broke)\b.*\bfasts?\b.*\b(?:pregnan\w*|breastfeed\w*|nursing|period|menstruat\w*|sick|ill|travel\w*)\b'],
+  topic='making up missed fasts',
+  text="""
+If you missed fasts of Ramadan for a valid reason, such as illness, travel, pregnancy, nursing or your period, you make up the same number of days after Ramadan. The Qur'an says: the same number of other days ({QR 2:184}).
+
+- There is no need to fast them on consecutive days, and you can do it at any time before the next Ramadan comes. Aisha said she sometimes could not make up her days until the month before the next Ramadan ({H bukhari:1950|Aisha said she owed fasts from Ramadan and could not make them up until the month of Shaban}).
+- Pregnant or nursing: many scholars say you make up the days later, and some also advise a small fidyah (feeding a poor person for each day) if the fast would harm the baby. In the Hanafi school, make up the days later and there is no fidyah. A scholar can advise on your case.
+- Fidyah in place of fasting is for someone who can never fast again, such as a person who is old or has a lasting illness, not for someone who will be able to later.
+- If you broke a fast without a valid reason, repent, make it up, and ask a scholar whether anything more is due, because a deliberate breaking by intercourse carries an expiation.
+- Start the intention the night before for each make-up day, and it is a fine idea to begin soon, to avoid leaving it until the last moment.
+
+You can use the fasting log in the Ramadan screen to track days still owed. This is general information, not a fatwa.
+""",
+  go=['/ramadan'],
+  review='Qada rules from 2:184 and Bukhari 1950; the fidyah and Hanafi position for pregnancy and nursing differ by school and should be confirmed by a scholar.')
+
+E('hand-sanitizer-alcohol',
+  m=[r'\b(?:hand )?sanitiz\w*\b', r'\b(?:alcohol|ethanol|spirits?)\b.*\b(?:perfume|cologne|deodorant|aftershave|mouth ?wash|hand gel|cleaner|medicine|cough syrup|vanilla|extract|skin|lotion|cream|wipes?)\b', r'\b(?:perfume|cologne|deodorant|aftershave|mouth ?wash|hand gel)\b.*\balcohol\b'],
+  topic='alcohol in sanitizer, perfume and other products',
+  text="""
+The prohibition is on drinking intoxicants, and on the things that lead to drinking. The Qur'an names intoxicants as an abomination of the shaytan's work that we must avoid ({QR 5:90}). Using alcohol on the skin is a different question, and scholars give these views:
+
+- Many contemporary scholars allow hand sanitizer, perfume and cleaning products that contain alcohol for use on the outside of the body, because it is used as a solvent, it is not drunk, and there is a real need for it. Some Hanafi scholars say alcohol that is not made from grapes is not impure in the sense that matters for prayer.
+- Some scholars prefer caution and say to wash it off before you pray if you can, or to choose an alcohol-free product when one is easily found.
+- Do not swallow any of it, and do not use mouthwash or cough syrup with alcohol as a drink. Medicine that has a small amount of alcohol because no other form exists is treated under the rules of necessity.
+
+If you want to be sure, choose products that say alcohol-free. This is general information, not a fatwa.
+""",
+  review='External alcohol use: 5:90 and the views that allow it as a solvent or as a need; the Hanafi remark on non-grape alcohol needs a scholar to confirm.')
+
+E('greet-non-muslim-festival',
+  m=[r'\b(?:merry|happy)\b.*\b(?:christmas|xmas|easter|diwali|hanukkah|chanukah|thanksgiving|new years?|holidays?|halloween|vesak|vaisakhi)\b', r'\b(?:say|wish|wishing|greet\w*|congratulat\w*)\b.*\b(?:christmas|xmas|easter|diwali|hanukkah|chanukah|halloween|new year)\b', r'\b(?:christmas|easter|diwali|hanukkah)\b.*\b(?:greet\w*|wish\w*|say)\b'],
+  topic='greeting non-Muslims on their festivals',
+  text="""
+Scholars are divided, and the difference is real. Here are the main views.
+
+- Some scholars, following Ibn Taymiyyah and Ibn al-Qayyim, say not to congratulate people on their religious festivals, because the festival is built on a belief Muslims do not share, and they see the greeting as approval of it.
+- Other scholars, among them many contemporary councils, allow a kind, general greeting to neighbours, colleagues or relatives as good manners, as long as you do not share in the religious rite and you do not mean approval of the belief. They point to the verse that Allah does not forbid you to be kind and fair to those who do not fight you over your faith ({QR 60:8}), and to the teaching to answer a greeting with a better one or return it ({QR 4:86}).
+- Many Muslims use a general greeting such as Happy holidays, Enjoy your time with your family or I hope you have a lovely break, which wishes people well without repeating the words of the festival.
+
+What all agree on is not taking part in the worship, not joining in the prayers, and not copying what belongs to the other faith. If you can, be warm and respectful. Ask a scholar you trust for the view you will follow. This is general information, not a fatwa.
+""",
+  review='Greeting non-Muslims on their festivals: the two positions and the middle way, with 60:8 and 4:86; attribution to Ibn Taymiyyah and Ibn al-Qayyim and to contemporary councils should be confirmed by a scholar.')
+
+E('dhikr-after-prayer',
+  m=[r'\b(?:tasbih|tasbeeh|tasbeeh|dhikr|zikr|adhkar|azkar)\b.*\b(?:after|post)\b.*\b(?:prayer|salah|salat|namaz)\b', r'\b(?:after|post)\b.*\b(?:prayer|salah|salat|namaz)\b.*\b(?:tasbih|tasbeeh|dhikr|zikr|adhkar|azkar|say|recite)\b', r'\b33\b.*\b(?:subhanallah|subhan allah|alhamdulillah|allahu akbar)\b', r'\bhow (?:many|much) (?:times )?(?:subhanallah|alhamdulillah|allahu akbar)\b'],
+  topic='remembrance after the prayer',
+  text="""
+After the obligatory prayer, the Prophet (peace be upon him) taught these:
+
+- Say astaghfirullah (I ask Allah's forgiveness) three times, then: Allahumma antas-salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram.
+- Then SubhanAllah 33 times, Alhamdulillah 33 times and Allahu Akbar 34 times, which makes 100. The Prophet said those who say them after every prescribed prayer will not be disappointed ({H muslim:1349|The Prophet said there are words, which if a person says them after every prescribed prayer, he will not be disappointed: SubhanAllah 33 times, Alhamdulillah 33 times and Allahu Akbar 34 times}).
+- Another way reported is to say each 33 times and complete the hundred with La ilaha illallah wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ala kulli shay'in qadir.
+- Many also recite Ayat al-Kursi, then the last three surahs, Al-Ikhlas, Al-Falaq and An-Nas, after the prayer.
+
+Count on your fingers or on a tasbih. Keep it calm and regular, even if you keep it short, because the best deeds are the regular ones. This is general information, not a fatwa.
+""",
+  review='Post-prayer dhikr from Sahih Muslim 1349; the istighfar and the recitation of Ayat al-Kursi and the last three surahs are stated without hadith numbers and should be confirmed by a scholar.')
+
+E('tahajjud-cant-wake',
+  m=[r'\b(?:tahajjud|qiyam|qiyaam|night prayer|qiyam al layl|witr)\b.*\b(?:wake|waking|never|cant|cannot|alarm|sleep|asleep|too tired|miss|missed|hard)\b', r'\b(?:wake|waking|wake up|alarm)\b.*\b(?:tahajjud|qiyam|qiyaam|night prayer)\b', r'\bhow (?:do|can|to) (?:i )?(?:perform|pray|do|start)\b.*\btahajjud\b.*\b(?:wake|sleep|never)\b'],
+  topic='tahajjud when you struggle to wake up',
+  text="""
+Tahajjud is a voluntary night prayer, and it is not a sin to miss it. If you want it and cannot wake up, these are the ways people manage:
+
+- Pray witr last. The Prophet (peace be upon him) said to make witr your last prayer of the night ({H bukhari:998|The Prophet said to make witr the last prayer at night}). If you fear you will not wake up, pray your witr after Isha before sleeping, and keep whatever tahajjud you are able to on other nights.
+- Start small. Two short rakats at any time in the second half of the night are a start. The Qur'an praises those who rise at night ({QR 17:79}), and consistency matters more than length.
+- Sleep earlier, avoid heavy food and screens late at night, and make the intention to wake for Allah before you sleep.
+- Put the alarm across the room or ask someone in your family to wake you, and keep water and a prayer mat ready.
+- If you only wake up for Fajr, make Fajr your night prayer, and make dua in the last hour before dawn.
+- If you miss the night prayer because sleep overpowered you, Allah may still record it for you if you had the intention and the habit. Many scholars say you can make up missed habitual night prayer by day.
+
+Do not let this become a burden. Do your obligatory prayers well first. This is general information, not a fatwa.
+""",
+  review='Tahajjud for someone who cannot wake: witr before sleep (Bukhari 998) and small steps; the comment that Allah may record it and that it can be made up by day should be checked by a scholar.')
+
+E('dua-for-non-muslim',
+  m=[r'\b(?:pray|prayer|dua|duaa|supplicate|make dua)\b.*\b(?:for|over)\b.*\b(?:non ?muslims?|christians?|jews?|jewish|hindus?|atheists?|unbelievers?|kafir|my (?:christian|jewish|hindu|atheist) (?:friend|neighbour|neighbor|coworker|colleague|mother|father|parents?))\b', r'\b(?:non ?muslims?|christians?|atheists?)\b.*\b(?:dua|pray for|make dua)\b'],
+  topic='making dua for a non-Muslim',
+  text="""
+You may make dua for a non-Muslim who is alive: for their guidance, their health, their family and their wellbeing in this life. It is a kindness, and many of the Prophet's prayers were like this.
+
+- When the tribe of Daus refused Islam, the people asked him to curse them. He said instead, O Allah, guide Daus and bring them ({H bukhari:2937|When the companions asked the Prophet to invoke Allah against the tribe of Daus, he said, O Allah, give guidance to the people of Daus and bring them to us}).
+- The best dua is for them to be guided to the truth.
+- What is not allowed is to ask forgiveness for someone who died while not believing. The Qur'an says it is not for the Prophet or the believers to do this ({QR 9:113}).
+
+Allah also tells us to be kind and fair to those who do not fight us over our faith ({QR 60:8}). This is general information, not a fatwa.
+""",
+  review='Dua for a living non-Muslim: the Bukhari 2937 example and 9:113 for the one who died; the wording should be confirmed by a scholar.')
+
+E('hijab-age-daughter',
+  m=[r'\b(?:daughter|girl|my girl|little girl|child|kids?)\b.*\b(?:start|begin|when|age|old enough|too young|should)\b.*\b(?:hijab|scarf|head ?cover\w*|cover\w*|abaya|niqab)\b', r'\bwhat age\b.*\b(?:hijab|scarf|cover)\b', r'\b(?:hijab|scarf)\b.*\b(?:what age|how old|which age|at what age|puberty|before puberty)\b'],
+  topic='when a girl starts wearing hijab',
+  text="""
+The obligation to cover begins when a girl reaches puberty (bulugh). Before that, it is not required, and a child is not sinful for not wearing it. Most families make it a gentle habit over a few years so it feels natural when it becomes a duty. The Qur'an gives the instruction for covering to believing women ({QR 24:31}).
+
+What many parents do:
+- Explain what hijab means and why, with love, not with pressure or shaming.
+- Let her see the women she looks up to wearing it happily. Let her choose scarves, colours and styles, and try them at home, on Eid, at the mosque and in prayer.
+- Begin before puberty in small steps, for instance at prayer time, at Qur'an class and at the mosque, and then on outings.
+- Speak to her school if she feels shy, and support her if she is teased.
+- Puberty can come at different ages, often between 9 and 15. When signs appear, tell her kindly that hijab and prayer are now her own responsibility and that you are there to help.
+
+A forced hijab can turn a girl against it, and a loved one can become a lifelong habit. This is general information, not a fatwa.
+""",
+  review='Hijab begins at puberty (24:31); the parenting advice is practical and not a fatwa; the age range for puberty should be checked by a scholar.')
+
+E('halal-at-chain-restaurants',
+  m=[r'\b(?:halal|haram|permissible|allowed|ok(?:ay)?)\b.*\b(?:tim hortons?|timmies|mcdonald\w*|mcdonalds|kfc|subway|starbucks|burger king|wendy\w*|popeyes|a and w|a&w|dominos|domino s|pizza hut|harvey\w*|swiss chalet|chick fil a|chains?|fast food)\b', r'\b(?:tim hortons?|timmies|mcdonald\w*|kfc|subway|starbucks|burger king|wendy\w*|popeyes|dominos|pizza hut|harvey\w*|swiss chalet)\b.*\b(?:halal|haram|permissible|allowed)\b'],
+  topic='fast-food chains and halal',
+  text="""
+I cannot check a particular restaurant from here, and halal status differs by country, by branch and over time, so please do not treat this as a ruling on any one chain. Here is how people work it out:
+
+- The meat is the main question. In most North American chains the chicken and beef are not halal-slaughtered unless the outlet says so on its sign or its website. If the meat is not halal, many scholars say avoid it, and some allow food from the People of the Book in certain cases, so ask a scholar you trust about your situation.
+- Foods with no meat, such as plain coffee, tea, fries cooked in clean oil, fruit, salads and most vegetarian dishes, are generally fine, but look at the ingredients.
+- Ask about gelatin, lard, alcohol-based flavours, bacon and the oil that is shared with pork.
+- Fish and vegetarian options at a restaurant are the simple choice when you are in doubt.
+- The Prophet (peace be upon him) said to leave what makes you doubt for what does not make you doubt ({H tirmidhi:2518|The Prophet said to leave what makes you doubt for what does not make you doubt}).
+
+If you want to find places near you that call themselves halal, use the halal food finder in the app, and check with the restaurant directly. This is general information, not a fatwa.
+""",
+  go=['/masajid'],
+  review='General guidance on chain restaurants with the doubt hadith; no claims about any named chain; the stance on food of the People of the Book needs a scholar.')
+
+E('tattoo-before-islam',
+  m=[r'\b(?:tattoo\w*|tatoo\w*|ink|inked)\b.*\b(?:before|convert\w*|revert\w*|became muslim|embrac\w*|old|past|already|remove\w*)\b', r'\b(?:convert\w*|revert\w*|became muslim)\b.*\b(?:tattoo\w*|tatoo\w*)\b', r'\b(?:had|got|have|has)\b.*\btattoo\w*\b.*\b(?:before|convert\w*|revert\w*)\b'],
+  topic='a tattoo from before Islam',
+  text="""
+Becoming Muslim wipes out what came before. The Prophet (peace be upon him) taught that Islam erases what was before it. So a tattoo you got before you became Muslim is not a sin on your record.
+
+- Wudu and ghusl are valid. Ink lies under the skin, and it does not stop water from reaching the skin.
+- You do not have to remove it. If it can be removed safely and without pain, some scholars prefer it, but you are not required to harm yourself or spend money you do not have. If you can remove it later, that is a good thing.
+- If it contains something against your faith, such as an image that you do not want to keep, you may cover it with clothing.
+- Getting a new tattoo after Islam is not allowed according to most scholars, because it changes the body and it is not permanent like a birthmark, but what is behind you is forgiven.
+
+Your prayer and your fasting are valid, and you are as much a Muslim as anyone else. If you have a worry about a certain symbol, ask a scholar. This is general information, not a fatwa.
+""",
+  review='Tattoo before conversion: past is forgiven, wudu valid, removal not required; the wording on new tattoos and on covering symbols should be confirmed by a scholar. No hadith number is cited.')
+
 # Round 10 fixes (fix pass A). These entries come FIRST in the order, so every pattern here is narrow.
 # Each one answers a question the round-10 testers asked and Hadi got wrong (a neighbouring answer, a
 # decline, or a pack blurb). Where scholars differ the text says so, and every entry that needs a
