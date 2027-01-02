@@ -1085,6 +1085,41 @@ This is general information, not a fatwa.
   go=['/huda/guide?id=huda-islam-christianity'],
   review='General guidance with two Qur\'an references; a scholar should check the rulings on taking part in other faiths\' festivals.')
 
+E('hajj-on-behalf-of-deceased',
+  m=[r'\b(?:hajj|umrah|umra)\b.*\b(?:on (?:her|his|their|my (?:mum|mom|mother|father|dad|parents?)|behalf of)|for (?:her|him|them|my (?:mum|mom|mother|father|dad|parents?|late)))\b', r'\b(?:on behalf of|for)\b.*\b(?:mum|mom|mother|father|dad|parents?|deceased|someone who (?:died|passed))\b.*\b(?:hajj|umrah|umra)\b', r'\bhajj badal\b', r'\bproxy hajj\b'],
+  topic='hajj or umrah on behalf of someone',
+  text="""
+Yes, in many cases you can. Most scholars allow Hajj or Umrah to be done on behalf of someone who has died, or who is too old or too ill to ever travel, if they did not perform it.
+
+- The usual condition: you have already performed your own Hajj first. Scholars who allow this point to a hadith in Sahih al-Bukhari where a woman asked the Prophet (peace be upon him) about Hajj for her elderly father and he told her to perform it for him.
+- Make the intention for that person at the start (the talbiyah is said for them), and do all the rites as normal.
+- The person should have had the means to go. For someone who could not afford it and never had the means, many scholars say it was not obligatory on them, though doing it for them is still a kindness.
+- It is not for someone who is alive and healthy; they must go themselves.
+- If you cannot travel, some trustworthy organisations arrange this for a fee. Choose one that is known and accountable.
+- Alongside this, keep making dua for her and giving charity in her name.
+
+Schools differ on some details, so please check the exact case (her means, your own Hajj) with a scholar. This is general information, not a fatwa.
+""",
+  review='Hajj badal: condition that the doer performed own Hajj first; scholar should check school differences.')
+
+E('child-where-is-allah',
+  m=[r'\b(?:kid|kids|child|children|son|daughter|toddler|\d+ ?(?:year|yr)s? old|little one)\b.*\b(?:asks?|asking|keeps asking|wants to know)\b.*\bwhere (?:is|does) (?:allah|god)\b', r'\bwhere is allah\b.*\b(?:child|kid|son|daughter|my \d+|what do i say|how (?:do|to) (?:i )?(?:answer|explain|tell))\b', r'\bhow (?:do|can|should) i (?:explain|answer|tell|teach)\b.*\b(?:child|kids?|son|daughter)\b.*\b(?:where (?:is|does) (?:allah|god)|what (?:does|is) allah (?:look|like))\b', r'\bwhere (?:is|does) allah live\b', r'\bwhat does allah look like\b'],
+  topic='answering a child asking where Allah is',
+  text="""
+Children ask this early, and a short, warm answer is best. Here are simple things you can say, in your own words:
+
+- Tell them that Allah made everything, the sky, the trees, you and me, and that He is not like anything He made, so we cannot picture Him. (The Qur'an says nothing is like Him, {QR 42:11}.)
+- Tell them that Allah is close to us, that He hears us and sees us, and that when we make dua, He hears. (The Qur'an says He is near and answers the one who calls on Him, {QR 2:186}.)
+- Tell them we cannot see Allah in this life, but we can feel how kind He is: the food, the rain, our family.
+
+What to avoid: do not describe Allah like a person or give Him a body, and do not frighten a child with Him watching. Keep it loving: He is the Kind, the Generous, the one who loves them.
+
+If the child keeps asking, that is a good sign. Say "That is a great question, let us learn together" and read a short surah like Al-Ikhlas (112) with them. Scholars differ slightly on how to word Allah's being above His creation; for a young child the simple answers above are safe and enough.
+
+This is general information, not a fatwa.
+""",
+  review='Parent guide for a young child; scholar should check the creed wording.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
