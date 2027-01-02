@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart' hide Text;
 import '../../../app/theme/widgets/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import '../../../app/theme/app_typography.dart';
 import '../../../app/theme/widgets/glass_card.dart';
 import '../../../app/theme/widgets/screen_header.dart';
 import '../../../app/core/content/content_sync.dart';
+import '../../../app/core/storage/safe_prefs.dart';
 import '../../downloads/presentation/pack_save_row.dart';
 import '../../share/application/share_service.dart';
 import '../../share/presentation/share_actions.dart';
@@ -66,12 +68,22 @@ class GuideArt {
   /// Short words under the photo; also read aloud by screen readers.
   final String caption;
 
-  const GuideArt({required this.step, required this.file, required this.caption});
+  /// Two or three words under the small photo ("Man, takbir"). Empty: the
+  /// caption is shown instead.
+  final String label;
+
+  const GuideArt({
+    required this.step,
+    required this.file,
+    required this.caption,
+    this.label = '',
+  });
 
   factory GuideArt.fromJson(Map<String, dynamic> j) => GuideArt(
         step: j['step'] as int,
         file: j['file'] as String,
         caption: j['caption'] as String,
+        label: j['label'] as String? ?? '',
       );
 
   String get asset => 'assets/guides/art/$file';
@@ -384,6 +396,10 @@ class GuideScreen extends StatelessWidget {
               ]),
             ),
           ],
+          if (guide.art.any((GuideArt g) => _artAudienceOf(g).isNotEmpty)) ...[
+            const SizedBox(height: 14),
+            const _AudienceSwitch(),
+          ],
           const SizedBox(height: 18),
           for (var i = 0; i < guide.steps.length; i++) ...[
             Row(
@@ -419,31 +435,20 @@ class GuideScreen extends StatelessWidget {
                 ),
               ],
             ),
-            for (final GuideArt a in guide.art.where((GuideArt g) => g.step == i))
-              Padding(
-                padding: const EdgeInsets.only(left: 32, top: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Image.asset(
-                            a.asset,
-                            fit: BoxFit.cover,
-                            semanticLabel: a.caption,
-                            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(a.caption, style: AppText.bodyMuted.copyWith(fontSize: 12)),
-                  ],
-                ),
+            if (guide.art.any((GuideArt g) => g.step == i))
+              ValueListenableBuilder<String>(
+                valueListenable: _artAudience,
+                builder: (BuildContext c, String who, Widget? _) {
+                  final List<GuideArt> shown = guide.art
+                      .where((GuideArt g) =>
+                          g.step == i &&
+                          (_artAudienceOf(g).isEmpty ||
+                              _artAudienceOf(g) == who))
+                      .toList();
+                  return shown.isEmpty
+                      ? const SizedBox.shrink()
+                      : _ArtStrip(art: shown);
+                },
               ),
             if (i < guide.steps.length - 1)
               Padding(
@@ -604,5 +609,203 @@ class _Pos extends StatelessWidget {
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 12, color: AppColors.sand)),
     ]);
+  }
+}
+
+
+/// Small photos in one swipeable row under a guide step. Tap one to see it
+/// large with its full caption.
+class _ArtStrip extends StatelessWidget {
+  final List<GuideArt> art;
+  const _ArtStrip({required this.art});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 32, top: 10),
+      child: SizedBox(
+        height: 186,
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            dragDevices: <PointerDeviceKind>{
+              PointerDeviceKind.touch,
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.trackpad,
+            },
+          ),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: art.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (BuildContext c, int n) {
+              final GuideArt a = art[n];
+              return Semantics(
+                button: true,
+                label: '${a.caption}. Tap to enlarge.',
+                excludeSemantics: true,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => _showArtLarge(c, a),
+                  child: SizedBox(
+                    width: 140,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: SizedBox(
+                            width: 140,
+                            height: 140,
+                            child: Image.asset(
+                              a.asset,
+                              fit: BoxFit.cover,
+                              cacheWidth: 420,
+                              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          a.label.isNotEmpty ? a.label : a.caption,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.bodyMuted,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+void _showArtLarge(BuildContext context, GuideArt a) {
+  showDialog<void>(
+    context: context,
+    builder: (BuildContext c) => Dialog(
+      backgroundColor: Colors.black,
+      insetPadding: const EdgeInsets.all(12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Flexible(
+            child: InteractiveViewer(
+              child: Image.asset(a.asset, fit: BoxFit.contain),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Text(
+              a.caption,
+              textAlign: TextAlign.center,
+              style: AppText.body.copyWith(fontSize: 13.5, height: 1.4),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(c).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Which set of prayer photos is showing: 'man' or 'woman'. Remembered.
+final ValueNotifier<String> _artAudience = ValueNotifier<String>('man');
+const String _artAudienceKey = 'huda.art.audience';
+
+/// 'man' or 'woman' for a photo made for one of them (from its file name),
+/// '' for a photo everyone sees.
+String _artAudienceOf(GuideArt a) {
+  if (a.file.startsWith('prayer-man-')) return 'man';
+  if (a.file.startsWith('prayer-woman-')) return 'woman';
+  return '';
+}
+
+/// Men / Women switch above the steps, so only one set of photos shows.
+class _AudienceSwitch extends StatefulWidget {
+  const _AudienceSwitch();
+
+  @override
+  State<_AudienceSwitch> createState() => _AudienceSwitchState();
+}
+
+class _AudienceSwitchState extends State<_AudienceSwitch> {
+  @override
+  void initState() {
+    super.initState();
+    SafePrefs.open().then((p) {
+      final String? v = p.getString(_artAudienceKey);
+      if (v != null && (v == 'man' || v == 'woman')) _artAudience.value = v;
+    });
+  }
+
+  Future<void> _pick(String who) async {
+    _artAudience.value = who;
+    try {
+      final p = await SafePrefs.open();
+      await p.setString(_artAudienceKey, who);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<String>(
+      valueListenable: _artAudience,
+      builder: (BuildContext c, String who, Widget? _) {
+        Widget chip(String id, String label) {
+          final bool on = who == id;
+          return Expanded(
+            child: Semantics(
+              button: true,
+              selected: on,
+              label: 'Show photos for $label',
+              excludeSemantics: true,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _pick(id),
+                child: Container(
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: on ? AppColors.gold.withValues(alpha: 0.18) : null,
+                    border: Border.all(
+                      color: AppColors.gold.withValues(alpha: on ? 0.8 : 0.3),
+                    ),
+                  ),
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: on ? AppColors.goldLight : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('PHOTOS FOR', style: AppText.eyebrow),
+            const SizedBox(height: 6),
+            Row(children: <Widget>[
+              chip('man', 'Men'),
+              const SizedBox(width: 10),
+              chip('woman', 'Women'),
+            ]),
+          ],
+        );
+      },
+    );
   }
 }
