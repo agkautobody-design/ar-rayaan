@@ -26,6 +26,7 @@ import '../../sakina/domain/crisis_latch.dart';
 import '../data/api_key_vault.dart';
 import '../data/groq_hadi_provider.dart';
 import '../data/hadi_core.dart';
+import '../data/hadi_screens.dart';
 import '../data/hadi_game_ask.dart';
 import '../data/hadi_explain.dart';
 import '../data/hadi_finder.dart';
@@ -104,6 +105,7 @@ const Set<String> kHadiNavWhitelist = <String>{
   '/tasbeeh', '/settings/language', '/quran/bookmarks',
   '/kids', '/games/history', '/games/memory', '/games/ludo',
   '/games/shatranj', '/support/listening-to-your-child', '/support',
+  ...kHadiScreenRoutes,
 };
 
 /// go- tags on a knowledge snippet → the screen it offers as a button.
@@ -216,6 +218,7 @@ const Map<String, String> kHadiRouteNames = <String, String>{
   '/games/memory': 'Memory Match',
   '/games/ludo': 'Ludo',
   '/games/shatranj': 'Shatranj (chess)',
+  ...kHadiScreenNames,
 };
 
 /// The Huda guides Hādi may open directly, as `/huda/guide?id=<id>`, with the
@@ -302,7 +305,7 @@ abstract final class HadiTokens {
   /// True when [route] is a whitelisted screen, or a Huda guide on
   /// [kHadiGuideNames].
   static final RegExp _storyRoute =
-      RegExp(r'^/stories/read\?id=((?:prophet|woman|seerah|comp|ghayb|sign|tale|kh|mh)-[a-z0-9_\-]+)$');
+      RegExp(r'^/stories/read\?id=((?:prophet|woman|seerah|comp|ghayb|sign|tale|kh|mh|dua|newmuslim)-[a-z0-9_\-]+)$');
 
   static bool isAllowed(String route) {
     if (kHadiNavWhitelist.contains(route)) return true;

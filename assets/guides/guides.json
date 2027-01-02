@@ -621,18 +621,21 @@
    "The two Eids are the Muslims' days of celebration. Fasting on either day is forbidden: Umar said the Prophet ﷺ forbade fasting on the day you break your fast and the day you eat from your sacrifices (Bukhari 1990). The days of Tashriq (11th-13th Dhul-Hijjah) are days of eating and drinking (Muslim 1141).",
    "Wash, wear your best clothes and go to the prayer ground (musalla). On Eid al-Fitr the Prophet ﷺ did not go out until he had eaten some dates, an odd number (Bukhari 953). On Eid al-Adha the schools say to delay eating until after the prayer, so that the first food is from the sacrifice.",
    "The prayer is two rak'ahs, with no adhan and no iqamah, and the khutbah comes after the prayer (Muslim 885, 886; Bukhari 960; Ibn Majah 1064, sahih per al-Albani and Zubair Ali Zai).",
+   "How the two rak'ahs go: stand for the prayer, say the opening takbir, then the extra takbirs (the number differs by school, see the note), then recite al-Fatihah and a surah, and bow and prostrate as in any prayer. Rise for the second rak'ah with the takbir, make the extra takbirs again, recite al-Fatihah and a surah, then bow, prostrate, sit for the tashahhud and the blessings on the Prophet ﷺ, and give the salam. The bowing, prostrating and sitting are exactly as in the guide How to Pray. The Prophet ﷺ prayed these two rak'ahs and prayed nothing before or after them at the prayer ground (Bukhari 964, Ibn Abbas).",
    "The takbirs: Aisha reported that the Prophet ﷺ would say the takbir seven times in the first rak'ah and five times in the second on the day of Fitr and the day of Adha (Abu Dawud 1149, sahih per al-Albani, hasan per Zubair Ali Zai). The schools differ on the number; see the note.",
-   "What he recited: Surah Qaf in one rak'ah and Surah al-Qamar (54) in the other (Muslim 891).",
+   "What he recited: after al-Fatihah, Surah Qaf in one rak'ah and Surah al-Qamar (54) in the other (Muslim 891). He also recited al-A'la (87) in the first and al-Ghashiyah (88) in the second (Muslim 878, from an-Nu'man ibn Bashir).",
    "The khutbah follows; the people sit and listen (Bukhari 956). The Prophet ﷺ went to the women afterwards and exhorted them (Muslim 885).",
+   "Coming back: Jabir reported that on Eid the Prophet ﷺ would return by a different road from the one he went by (Bukhari 986).",
    "Everyone comes out, including women: Umm Atiyyah said they were ordered to bring out the girls in seclusion and the menstruating women, who stay behind the men and say the takbir and make dua, and the menstruating women keep away from the prayer place (Bukhari 971, 974).",
-   "The takbir of Eid: Allah says: 'to complete the period and to glorify Allah for that to which He has guided you' (Qur'an 2:185), and for Adha, 'remember Allah during [specific] numbered days' (Qur'an 2:203). The wording most Muslims use is Allahu akbar, Allahu akbar, la ilaha illallah, wallahu akbar, Allahu akbar wa lillahil-hamd; the Prophet ﷺ is not reported with a single fixed wording in the reports read for this guide, and the Arabic is not added here until it has been checked against a source.",
+   "The takbir of Eid: Allah says: 'to complete the period and to glorify Allah for that to which He has guided you' (Qur'an 2:185), and for Adha, 'remember Allah during [specific] numbered days' (Qur'an 2:203). It is said aloud on the way to the prayer ground and until the imam comes, as Ibn Umar did (Bayhaqi, al-Sunan al-Kubra 3/279, hasan). No wording is established from the Prophet ﷺ himself; the wording below is reported from the Companions (Umar, Ali and Ibn Mas'ud) in the Musannaf of Ibn Abi Shaybah, and other Companions said slightly different words, so it is a practice of the Companions, not a command with one fixed text.",
    "The greeting 'Taqabbal Allahu minna wa minkum' (may Allah accept it from us and from you) is reported from the Companions; this app has not checked the number or the chain of that report, so treat it as a custom, not a command.",
    "Zakat al-Fitr must be paid before the prayer (see the Zakat al-Fitr guide). Eid al-Adha: the sacrifice follows the prayer (see the Udhiyah guide)."
   ],
   "sources": [
    "Qur'an 2:185; 2:203",
-   "Sahih al-Bukhari 953, 956, 960, 971, 974, 1990",
-   "Sahih Muslim 885, 886, 891, 1141",
+   "Sahih al-Bukhari 953, 956, 960, 971, 974, 1990, 986 (route), 964 (no prayer before or after), 756",
+   "Sahih Muslim 885, 886, 891, 1141, 878",
+   "Musannaf Ibn Abi Shaybah, chapter on the takbir in the two Eids (Companions' reports); al-Bayhaqi, al-Sunan al-Kubra 3/279",
    "Sunan Abi Dawud 1149 (sahih per al-Albani; Zubair Ali Zai: hasan)",
    "Sunan Ibn Majah 1064 (sahih per al-Albani and Zubair Ali Zai)",
    "The differences between the schools stated in the madhhab note are the standard positions of each school; they have not yet been reviewed by a named scholar."
@@ -645,12 +648,31 @@
   },
   "recitations": [
    {
-    "when": "The takbir of Eid",
+    "when": "In each rak'ah of the Eid prayer, after the takbirs",
+    "kind": "quran",
+    "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\nٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ\nٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\nمَٰلِكِ يَوۡمِ ٱلدِّينِ\nإِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ\nٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ\nصِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+    "translit": "Bismillaahir-Rahmaanir-Raheem Al-hamdu lillaahi Rabbil-'aalameen Ar-Rahmaanir-Raheem Maaliki Yawmid-Deen Iyyaaka na'budu wa iyyaaka nasta'een Ihdinas-siraatal-mustaqeem Siraatal-lazeena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-daalleen",
+    "meaning": "In the name of Allah, the Entirely Merciful, the Especially Merciful. [All] praise is [due] to Allah, Lord of the worlds - The Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path - The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+    "sources": [
+     "Qur'an 1:1-7 (Al-Fatihah)",
+     "Bukhari 756"
+    ],
+    "status": "verified",
+    "ref": "1:1-7",
+    "needsScholarReview": true
+   },
+   {
+    "when": "The takbir of Eid, on the way to the prayer and after it",
     "kind": "hadith",
-    "status": "unverified",
-    "meaning": "The takbir is said in the days of Eid; the Prophet’s own words for it are not given here.",
-    "note": "The exact wording and its chain were not verified against a primary text in this audit, so no Arabic is shown. Ask your imam for the wording of your school.",
-    "sources": []
+    "arabic": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+    "translit": "Allaahu akbar, Allaahu akbar, laa ilaaha illallaah, wallaahu akbar, Allaahu akbar, wa lillaahil-hamd.",
+    "meaning": "Allah is the Greatest, Allah is the Greatest. There is no god but Allah. Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.",
+    "sources": [
+     "Musannaf Ibn Abi Shaybah, the chapter on the takbir in the two Eids (a report from Umar, Ali and Ibn Mas'ud; their saying, not a hadith of the Prophet ﷺ)"
+    ],
+    "status": "verified",
+    "note": "This is the Companions' wording; other Companions said other words, such as repeating Allahu akbar three times at the start. The hadith number is not given here because editions number the Musannaf differently; a scholar should add it.",
+    "needsScholarReview": true
    },
    {
     "when": "The Eid greeting (for example “Taqabbal Allahu minna wa minkum”)",
@@ -885,6 +907,7 @@
   "steps": [
    "The ruling: the funeral prayer is a collective duty (fard kifayah) for the Muslims who are present. The Prophet ﷺ announced the death of the Negus (an-Najashi), took the people out to the prayer ground and prayed over him with four takbirs (Bukhari 1245; Muslim 951).",
    "Stand in rows facing the qiblah. The Prophet ﷺ stood at the middle of the body of a woman who had died in childbirth (Bukhari 1331). The schools differ on where the imam stands for a man; see the note.",
+   "How it is prayed: make the intention in your heart. The whole prayer is said standing: there is no adhan or iqamah, and no bowing or prostration. It is four takbirs with a recitation or supplication after each of the first three, and then the salam (Bukhari 1245 and Muslim 951 for the four takbirs; the recitations are shown below). If you do not yet know the Arabic, ask your imam what you may say.",
    "First takbir, then al-Fatihah: Ibn Abbas recited it in a funeral prayer and said it is the sunnah (Bukhari 1335). The schools differ here, see the note.",
    "Second takbir, then blessings on the Prophet ﷺ (the same salawat as in the tashahhud).",
    "Third takbir, then the supplication for the dead. Two reports: Awf ibn Malik reported that the Prophet ﷺ prayed over a dead person: O Allah, forgive him, have mercy on him, give him peace and absolve him; receive him with honour and make his grave spacious; wash him with water, snow and hail... (Muslim 963). And Abu Hurayrah reported the prayer: O Allah, forgive those of us who are living and those who are dead, those present and those absent, our young and our old, our male and our female... (Abu Dawud 3201, sahih per al-Albani; Zubair Ali Zai: isnad hasan; Tirmidhi 1024, sahih per al-Albani and Zubair Ali Zai).",
@@ -893,7 +916,8 @@
    "If the body is not present (a prayer in absentia, as for the Negus): see the note."
   ],
   "sources": [
-   "Sahih al-Bukhari 1245, 1325, 1331, 1335",
+   "Sahih al-Bukhari 1245, 1325, 1331, 1335; Bukhari 3370 (salawat)",
+   "Sahih Muslim 406 (salawat, another wording)",
    "Sahih Muslim 948, 951, 957, 963",
    "Sunan Abi Dawud 3201 (sahih per al-Albani)",
    "Jami' al-Tirmidhi 1024 (sahih per al-Albani and Zubair Ali Zai)",
@@ -907,6 +931,33 @@
   },
   "recitations": [
    {
+    "when": "After the first takbir",
+    "kind": "quran",
+    "arabic": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\nٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ\nٱلرَّحۡمَٰنِ ٱلرَّحِيمِ\nمَٰلِكِ يَوۡمِ ٱلدِّينِ\nإِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ\nٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ\nصِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+    "translit": "Bismillaahir-Rahmaanir-Raheem Al-hamdu lillaahi Rabbil-'aalameen Ar-Rahmaanir-Raheem Maaliki Yawmid-Deen Iyyaaka na'budu wa iyyaaka nasta'een Ihdinas-siraatal-mustaqeem Siraatal-lazeena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-daalleen",
+    "meaning": "In the name of Allah, the Entirely Merciful, the Especially Merciful. [All] praise is [due] to Allah, Lord of the worlds - The Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path - The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+    "sources": [
+     "Qur'an 1:1-7 (Al-Fatihah)",
+     "Bukhari 1335 (Ibn Abbas recited it in the funeral prayer and said it is the sunnah)"
+    ],
+    "status": "verified",
+    "ref": "1:1-7",
+    "needsScholarReview": true
+   },
+   {
+    "when": "After the second takbir",
+    "kind": "hadith",
+    "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    "translit": "Allaahumma salli 'alaa Muhammadin wa 'alaa aali Muhammad, kamaa sallayta 'alaa Ibraaheema wa 'alaa aali Ibraaheem, innaka Hameedun Majeed. Allaahumma baarik 'alaa Muhammadin wa 'alaa aali Muhammad, kamaa baarakta 'alaa Ibraaheema wa 'alaa aali Ibraaheem, innaka Hameedun Majeed.",
+    "meaning": "O Allah, send prayers upon Muhammad and upon the family of Muhammad, as You sent prayers upon Ibrahim and upon the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.",
+    "sources": [
+     "Bukhari 3370",
+     "Muslim 406 (another wording of the same teaching)"
+    ],
+    "status": "verified",
+    "needsScholarReview": true
+   },
+   {
     "when": "The dua for the deceased, after the third takbir",
     "kind": "hadith",
     "arabic": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ",
@@ -917,6 +968,20 @@
     ],
     "status": "verified",
     "note": "For a woman or a group, the pronouns change (for example \"laha\", \"lahum\"); ask your imam.",
+    "needsScholarReview": true
+   },
+   {
+    "when": "The dua for the living and the dead, after the third takbir (the second report)",
+    "kind": "hadith",
+    "arabic": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الإِسْلاَمِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الإِيمَانِ",
+    "translit": "Allaahum-maghfir li-hayyinaa wa mayyitinaa, wa shaahidinaa wa ghaa'ibinaa, wa saghiirinaa wa kabiirinaa, wa dhakarinaa wa unthaanaa. Allaahumma man ahyaytahu minnaa fa-ahyihi 'alal-Islaam, wa man tawaffaytahu minnaa fa-tawaffahu 'alal-iimaan.",
+    "meaning": "O Allah, forgive those of us who are alive and those who are dead, those present and those absent, our young and our old, our males and our females. O Allah, whoever You keep alive among us, keep him alive in Islam, and whoever You take from us, take him in faith.",
+    "sources": [
+     "Abu Dawud 3201 (sahih per al-Albani; Zubair Ali Zai: isnad hasan)",
+     "Tirmidhi 1024 (sahih per al-Albani and Zubair Ali Zai)"
+    ],
+    "status": "verified",
+    "note": "Some versions add further words after this; either supplication may be used. Ask your imam which your school follows.",
     "needsScholarReview": true
    }
   ]
