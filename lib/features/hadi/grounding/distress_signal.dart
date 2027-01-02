@@ -335,7 +335,8 @@ abstract final class DistressSignal {
 
   /// True when the message states a feeling in words, not only a loose
   /// word like "alone". Used to tell a feeling from a plain question.
-  static bool _statesFeeling(String padded, EmotionIntent ei) {
+  static bool _statesFeeling(String padded, EmotionIntent ei,
+      {bool situations = true}) {
     if (ei.emotions.any((String e) => const <String>{
           'shame', 'despair', 'guilt', 'grief', 'exhaustion',
         }.contains(e))) {
@@ -343,8 +344,13 @@ abstract final class DistressSignal {
     }
     for (final List<String> l in <List<String>>[
       _griefPhrases, _sadness, _anxiety, _panic, _waswas, _anger, _lowMood,
-      _lonely, _farFromAllah, _exhaustion, _comparison, _heard, _home,
-      _marriage, _money, _illness, _familyStrain, _selfWorth, _doubts,
+      _lonely, _farFromAllah, _exhaustion, _comparison, _heard, _selfWorth,
+      _doubts,
+      // A situation word ("hospital", "debt") names a circumstance, not a
+      // feeling. In a plain question it is a topic for the library.
+      if (situations) ...<List<String>>[
+        _home, _marriage, _money, _illness, _familyStrain,
+      ],
     ]) {
       if (_has(padded, l)) return true;
     }
@@ -485,7 +491,10 @@ abstract final class DistressSignal {
     // A plain factual question ("can a woman travel alone for work") is for
     // the library. One word such as "alone" is not a feeling; only a stated
     // feeling keeps it here.
-    if (asksFreshQuestion(n) && !_statesFeeling(padded, ei)) return null;
+    if (asksFreshQuestion(n) &&
+        !_statesFeeling(padded, ei, situations: false)) {
+      return null;
+    }
 
     // The message must be about the speaker, or carry one of the feelings
     // that are almost always first-person ("i hate myself", "hopeless",
