@@ -449,6 +449,56 @@ abstract final class DistressSignal {
     r'\b(?:scared|afraid|terrified|frightened|fearful|anxious|worried|fear|fears|fearing)\b (?:of |about )?(?:dying|death|my death|passing away)\b',
   );
 
+  // Reading the whole message, not one word of it. A word like "funeral",
+  // "anger" or "debt" names a topic; what decides whether the person needs
+  // listening or an answer is the sentence around it.
+  static final RegExp _ritualTopic = RegExp(
+    r'\b(?:funeral|janaza|janazah|burial|buried|grave|ghusl|kafan|shroud)\b',
+  );
+  static final RegExp _personalLoss = RegExp(
+    r'\b(?:my|our)\b.*\b(?:died|dead|death|passed|lost|gone|loss|miss|missing)\b'
+    r'|\b(?:died|passed away|death of|miscarriage|miscarried|stillborn|widowed)\b'
+    r'|\blost (?:my|our|the|a) \w+',
+  );
+  static final RegExp _angerHowTo = RegExp(
+    r'^(?:how|what) (?:do|can|should|to)(?: i| we| you| one| muslims)? '
+    r'(?:deal with|control|handle|manage|overcome|stop|calm|reduce|get rid of|cure)\b'
+    r'(?: my| the| your)? (?:anger|temper|rage|being angry|getting angry)\b',
+  );
+  static final RegExp _firstPersonWord = RegExp(r'\b(?:i|me|my|we|our)\b');
+  static final RegExp _embeddedAsk = RegExp(
+    r'\b(?:can|could|may|should|must|do|does|is|are|will) (?:i|we|it|my|a|the) \w+',
+  );
+  static final RegExp _asksWhatToDo = RegExp(
+    r'\bwhat (?:should|can|do|could) (?:i|we) do\b|\bhelp me\b',
+  );
+
+  /// "How do I perform the funeral prayer" asks how a rite is done. It is not
+  /// a death in the person's life, unless the same message also says so.
+  static bool _isRitualQuestion(String n, EmotionIntent ei) {
+    if (!_ritualTopic.hasMatch(n) || !_questionFrame.hasMatch(n)) return false;
+    if (_personalLoss.hasMatch(n)) return false;
+    final String rest = n.replaceAll(_ritualTopic, ' ');
+    return !_statesFeeling(' $rest ', EmotionIntentDetector.detect(rest),
+        situations: false);
+  }
+
+  /// "How do I deal with anger" with nothing about the person in it is a
+  /// request for guidance, which the library answers.
+  static bool _isGeneralAngerHowTo(String n) {
+    final RegExpMatch? m = _angerHowTo.firstMatch(n);
+    if (m == null) return false;
+    return !_firstPersonWord.hasMatch(n.substring(m.end));
+  }
+
+  /// A circumstance ("i am in debt") followed by a question about a rule
+  /// ("can i still pay zakat") is the question, with its background.
+  static bool _asksInsideTheMessage(String n) {
+    if (n.split(' ').length < 6) return false;
+    if (_asksWhatToDo.hasMatch(n)) return false;
+    return _embeddedAsk.hasMatch(n);
+  }
+
   /// The pack that should answer [text], or null when this is not a person
   /// carrying something heavy. `grief_loss` for a death, `shame_despair`
   /// when the words carry shame or despair, otherwise `being_heard`.
@@ -471,7 +521,12 @@ abstract final class DistressSignal {
       SupportIntent.askAboutAi,
       SupportIntent.wantsStep,
     };
-    if (skip.contains(ei.intent)) return null;
+    // A death in the person's own life, asked about as coping ("how do i
+    // cope now that my father died"), is a person carrying grief, whatever
+    // the question word says.
+    final bool ownLoss =
+        _personalLoss.hasMatch(n) && _aboutTheirFeelings.hasMatch(n);
+    if (!ownLoss && skip.contains(ei.intent)) return null;
     // A direct ask for content ("a dua for my mother") is for the checked
     // shelf, which can give the actual words; a listening pack cannot.
     if (asksForContent(text)) return null;
@@ -492,6 +547,17 @@ abstract final class DistressSignal {
     // the library. One word such as "alone" is not a feeling; only a stated
     // feeling keeps it here.
     if (asksFreshQuestion(n) &&
+        !_personalLoss.hasMatch(n) &&
+        !_statesFeeling(padded, ei, situations: false)) {
+      return null;
+    }
+
+    // The whole message decides, not a single word in it.
+    if (_isRitualQuestion(n, ei)) return null;
+    if (_isGeneralAngerHowTo(n)) return null;
+    if (_asksInsideTheMessage(n) &&
+        !_personalLoss.hasMatch(n) &&
+        !_aboutTheirFeelings.hasMatch(n) &&
         !_statesFeeling(padded, ei, situations: false)) {
       return null;
     }
