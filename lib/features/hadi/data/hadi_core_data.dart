@@ -38,7 +38,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   ),
   CoreEntry(
     id: 'feel-far-from-allah',
-    patterns: <String>[r'\b(?:feel|feeling|am|im|been)\b.*\bfar (?:from|away from) (?:allah|god|faith|islam|the deen|deen)\b', r'\b(?:cant|cannot|struggl\w*|trouble|hard|difficult|unable)\b.*\b(?:focus|concentrat\w*|khushu|khushoo)\b.*\b(?:prayer|salah|salat|pray\w*)\b', r'\b(?:my )?(?:prayer|salah|salat)\b.*\b(?:feels? (?:empty|dry|cold|hollow|like a chore|mechanical)|has no (?:feeling|meaning|khushu))\b'],
+    patterns: <String>[r'\b(?:feel|feeling|am|im|been)\b.*\bfar (?:from|away from) (?:allah|god|faith|islam|the deen|deen)\b'],
     avoid: <String>[r'\b(?:die|dying|kill\w*|suicid\w*|end it|end my life|hurt myself|harm myself|no point|hopeless|worthless|give up on life|dont want to live)\b'],
     answer: 'Many people feel this, including people who pray every day. Feeling distant is not the same as being distant, and the fact that it bothers you is a sign that your heart still cares.\n\nAllah says He is near to those who call on Him (Qur\'an 2:186). He does not ask you to feel something first. Come as you are.\n\nSmall things that help:\n- Keep the prayers, even when they feel empty. Keep them short and on time if that is all you can do. Showing up is the act.\n- Slow down. Take one breath in standing, in bowing, and in prostration. Most of the focus we lose is lost in the rush.\n- Learn what you say. Pick one surah, such as Al-Fatiha, and read its meaning. It is much easier to be present when you know what you are saying.\n- In sujud, say anything in your own language. It is the closest place to Allah.\n- Sit with a dua or two each day, and a few ayat. Quiet, steady things work better than big resolutions.\n- Look at what takes your heart: sleep, screens, a habit, a grudge. Fix one thing.\n- Tell someone you trust. Feeling alone in it makes it heavier.\n\nIf you are also feeling low or hopeless beyond this, tell me, and I will listen. This is general information, not a fatwa.\n\nQur\'an 2:186\n[GO:/academy/hisn]',
     topic: 'feeling far from Allah and losing focus in prayer',
@@ -123,6 +123,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   CoreEntry(
     id: 'prayer-delay-habit',
     patterns: <String>[r'\b(?:keep|always|often|constantly|usually)\b.*\b(?:delay\w*|postpon\w*|putting off|put off|miss\w*|late)\b.*\b(?:prayers?|salah|salat|fajr)\b', r'\bprocrastinat\w*\b.*\b(?:prayer|salah|salat)\b', r'\bcant (?:pray|keep up) (?:on time|consistently|regularly)\b', r'\b(?:struggl\w*|hard)\b.*\bpray\w* on time\b'],
+    avoid: <String>[r'\bfajr\b'],
     answer: 'This is one of the most common struggles, and the fix is usually a small system, not more guilt.\n\n- Start with one prayer, not five. Pick the one that is easiest, and pray it at the start of its time for two weeks before you add another.\n- Tie it to something that already happens. Pray right after you wake, before lunch, or when you get home.\n- Do wudu the moment the adhan sounds. Once you are in wudu, the prayer is half done.\n- Use the prayer-times alerts, and set them a few minutes before the time ends, not only at the start.\n- Keep the prayer short and simple on hard days. A short prayer on time is better than a perfect one that never happens.\n- Find a prayer partner, a friend or family member you text when you have prayed.\n- If you miss one, pray it as soon as you remember, then carry on. Do not let one miss turn into a week.\n\nAllah is kind to the person who keeps trying, and the door to begin again is always open. This is general information, not a fatwa.',
     topic: 'praying on time after a habit of delaying',
     beforeGate: true,
@@ -151,15 +152,6 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
     topic: 'teaching a very young child about Allah',
     beforeGate: true,
     reviewNote: 'Age-appropriate parenting advice; no rulings; scholar should check.',
-  ),
-  CoreEntry(
-    id: 'dua-for-deceased-parent',
-    patterns: <String>[r'\b(?:dua|make dua|supplicat\w*|what (?:can|should|do) i (?:say|recite|read|ask))\b.*\b(?:for|to)\b.*\b(?:my|the)\b.*\b(?:mother|mom|mum|father|dad|parents?|deceased|dead|late|passed|grandm\w*|grandf\w*|husband|wife|brother|sister)\b', r'\b(?:passed away|passed on|died|dead|deceased|late)\b.*\b(?:dua|supplicat\w*|pray for|recite for)\b'],
-    avoid: <String>[r'\b(?:funeral|janazah|janaza|burial|wash\w*|shroud)\b'],
-    answer: 'I am sorry for your loss. May Allah have mercy on her and on you.\n\nYou can make dua for the one who has died at any time, in any words. Ask Allah to forgive them, to have mercy on them, to make their grave wide and full of light, and to give them the highest place in Jannah. The Prophet ﷺ taught this kind of dua in the funeral prayer.\n\nFor your parents, the Qur\'an teaches a dua: Qur\'an 17:24. It is for the living and the dead.\n\nOther ways to help them:\n- Sadaqah on their behalf, such as feeding someone, giving to a well or a school. Many scholars say the reward reaches them.\n- Continue any good they left: a charity they supported, a child you raise well, knowledge you share.\n- Recite and give the reward to them if you wish. Scholars differ on whether the reward for recitation reaches them, and many allow it.\n- Keep their friends and relatives close.\n\nAnd let yourself grieve. If you want to talk about her, I am here to listen. This is general information, not a fatwa.\n\nQur\'an 17:24\n[GO:/academy/hisn]',
-    topic: 'a dua for someone who has died',
-    beforeGate: true,
-    reviewNote: 'Standard duas for the deceased and parents; the reward of recitation is a difference of opinion, stated as such; scholar should check.',
   ),
   CoreEntry(
     id: 'noorani-qaida-what',

@@ -72,9 +72,7 @@ The Hifz Planner in Wasia Academy lets you pick a surah and a daily pace, and ke
   review='Generic memorisation method; ayah counts (Mulk 30, Yasin 83, Kahf 110) are standard; scholar should check.')
 
 E('feel-far-from-allah',
-  m=[r'\b(?:feel|feeling|am|im|been)\b.*\bfar (?:from|away from) (?:allah|god|faith|islam|the deen|deen)\b',
-     r'\b(?:cant|cannot|struggl\w*|trouble|hard|difficult|unable)\b.*\b(?:focus|concentrat\w*|khushu|khushoo)\b.*\b(?:prayer|salah|salat|pray\w*)\b',
-     r'\b(?:my )?(?:prayer|salah|salat)\b.*\b(?:feels? (?:empty|dry|cold|hollow|like a chore|mechanical)|has no (?:feeling|meaning|khushu))\b'],
+  m=[r'\b(?:feel|feeling|am|im|been)\b.*\bfar (?:from|away from) (?:allah|god|faith|islam|the deen|deen)\b'],
   x=[r'\b(?:die|dying|kill\w*|suicid\w*|end it|end my life|hurt myself|harm myself|no point|hopeless|worthless|give up on life|dont want to live)\b'],
   topic='feeling far from Allah and losing focus in prayer',
   text="""
@@ -276,6 +274,7 @@ E('prayer-delay-habit',
      r'\bprocrastinat\w*\b.*\b(?:prayer|salah|salat)\b',
      r'\bcant (?:pray|keep up) (?:on time|consistently|regularly)\b',
      r'\b(?:struggl\w*|hard)\b.*\bpray\w* on time\b'],
+  x=[r'\bfajr\b'],
   topic='praying on time after a habit of delaying',
   text="""
 This is one of the most common struggles, and the fix is usually a small system, not more guilt.
@@ -350,29 +349,6 @@ The Kids section has short stories, songs, and lessons for this age. This is gen
 """,
   go=['/kids'],
   review='Age-appropriate parenting advice; no rulings; scholar should check.')
-
-E('dua-for-deceased-parent',
-  m=[r'\b(?:dua|make dua|supplicat\w*|what (?:can|should|do) i (?:say|recite|read|ask))\b.*\b(?:for|to)\b.*\b(?:my|the)\b.*\b(?:mother|mom|mum|father|dad|parents?|deceased|dead|late|passed|grandm\w*|grandf\w*|husband|wife|brother|sister)\b',
-     r'\b(?:passed away|passed on|died|dead|deceased|late)\b.*\b(?:dua|supplicat\w*|pray for|recite for)\b'],
-  x=[r'\b(?:funeral|janazah|janaza|burial|wash\w*|shroud)\b'],
-  topic='a dua for someone who has died',
-  text="""
-I am sorry for your loss. May Allah have mercy on her and on you.
-
-You can make dua for the one who has died at any time, in any words. Ask Allah to forgive them, to have mercy on them, to make their grave wide and full of light, and to give them the highest place in Jannah. The Prophet ﷺ taught this kind of dua in the funeral prayer.
-
-For your parents, the Qur'an teaches a dua: {QR 17:24}. It is for the living and the dead.
-
-Other ways to help them:
-- Sadaqah on their behalf, such as feeding someone, giving to a well or a school. Many scholars say the reward reaches them.
-- Continue any good they left: a charity they supported, a child you raise well, knowledge you share.
-- Recite and give the reward to them if you wish. Scholars differ on whether the reward for recitation reaches them, and many allow it.
-- Keep their friends and relatives close.
-
-And let yourself grieve. If you want to talk about her, I am here to listen. This is general information, not a fatwa.
-""",
-  go=['/academy/hisn'],
-  review='Standard duas for the deceased and parents; the reward of recitation is a difference of opinion, stated as such; scholar should check.')
 
 E('noorani-qaida-what',
   m=[r'\b(?:noorani|nurani|nooraniyah|noorani|nuraniyah|madani|yassarnal|iqra)\b.*\b(?:qaida|qaidah|qaeda|qa ida|book|primer|method)\b', r'\bwhat (?:is|are) (?:the )?(?:noorani|nurani|qaida|qaidah)\b', r'\b(?:qaida|qaidah|qaeda)\b'],

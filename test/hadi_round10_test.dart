@@ -24,8 +24,6 @@ void main() {
     'what should i do first in wasia academy': 'wasia-first-steps',
     'how do i learn arabic grammar from scratch': 'arabic-grammar-start',
     'what should i teach my 3 year old about allah': 'teach-toddler-allah',
-    'my mother passed away what dua can i make for her':
-        'dua-for-deceased-parent',
   };
 
   asks.forEach((String q, String id) {
