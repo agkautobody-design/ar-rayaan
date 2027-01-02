@@ -352,6 +352,11 @@ abstract final class HadiTokens {
   static final RegExp _adviceVerb = RegExp(
       r'\b(?:explain|tell|talk|speak|cope|deal|handle|comfort|console|help)\b');
 
+  /// Talk of money owed is a question to read an answer to, not a request to
+  /// open the Zakat calculator the answer happens to mention.
+  static final RegExp _debtTalk = RegExp(
+      r'\b(?:debt|debts|loan|loans|owe|owing|owed|credit cards?|overdraft)\b');
+
   /// Places that are never opened on their own: support and comfort screens
   /// are the person's choice.
   static const Set<String> _neverAuto = <String>{
@@ -380,6 +385,7 @@ abstract final class HadiTokens {
     // Explaining, talking about or coping with something is advice, not a
     // place to go: the person reads the answer first.
     if (_adviceVerb.hasMatch(question.toLowerCase())) return null;
+    if (_debtTalk.hasMatch(question.toLowerCase())) return null;
     final String route = routes.first;
     if (_neverAuto.contains(route) || !isAllowed(route)) return null;
     return route;

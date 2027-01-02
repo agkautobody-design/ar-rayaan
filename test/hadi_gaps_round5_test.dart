@@ -1,3 +1,4 @@
+import 'package:ar_rayaan/features/hadi/application/hadi_controller.dart';
 import 'package:ar_rayaan/features/hadi/data/hadi_core.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 import 'package:ar_rayaan/features/hadi/grounding/distress_signal.dart';
@@ -62,6 +63,24 @@ void main() {
       final String a = await hadi.ask(
           'my 6 year old keeps asking where is allah, what do i say', const []);
       expect(a, contains('Allah is close to us'));
+    });
+  });
+
+  group('debt answers do not navigate away', () {
+    test('how do i pay off debt does not auto-open Zakat', () {
+      expect(
+          HadiTokens.autoOpenFor(
+              'how do i pay off debt islamically, i owe 20k on credit cards',
+              const <String>['/zakat'],
+              plain: true),
+          isNull);
+    });
+    test('how do i calculate zakat still opens the calculator', () {
+      expect(
+          HadiTokens.autoOpenFor('how do i calculate zakat',
+              const <String>['/zakat'],
+              plain: true),
+          '/zakat');
     });
   });
 }
