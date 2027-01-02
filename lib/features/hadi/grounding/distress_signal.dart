@@ -499,6 +499,13 @@ abstract final class DistressSignal {
     return _embeddedAsk.hasMatch(n);
   }
 
+  static final RegExp _lateToLearn = RegExp(
+    r'\b(?:too late|too old|at my age|i am \d{2}|im \d{2})\b',
+  );
+  static final RegExp _learningTopic = RegExp(
+    r'\b(?:arabic|quran|qur an|koran|tajweed|hifz|memori[sz]e|read arabic)\b',
+  );
+
   /// The pack that should answer [text], or null when this is not a person
   /// carrying something heavy. `grief_loss` for a death, `shame_despair`
   /// when the words carry shame or despair, otherwise `being_heard`.
@@ -521,6 +528,13 @@ abstract final class DistressSignal {
       SupportIntent.askAboutAi,
       SupportIntent.wantsStep,
     };
+    // "I am 55 and cannot read Arabic, is it too late" asks about learning,
+    // and the library answers it. "Too late" is not despair here.
+    if (_lateToLearn.hasMatch(n) &&
+        _learningTopic.hasMatch(n) &&
+        !_ownPain.hasMatch(n)) {
+      return null;
+    }
     // A death in the person's own life, asked about as coping ("how do i
     // cope now that my father died"), is a person carrying grief, whatever
     // the question word says.
