@@ -26,7 +26,7 @@
    "Sunan Abi Dawud 61 (hasan sahih per al-Albani), 832 (hasan per al-Albani), 874 (sahih per al-Albani), 996 (sahih per al-Albani); Sunan Ibn Majah 888 (sahih per al-Albani)",
    "The differences between the schools stated below are the standard positions of each school; they have not yet been reviewed by a named scholar."
   ],
-  "madhhabNote": "Fatihah: a pillar (rukn) in the Maliki, Shafi'i and Hanbali schools. In the Hanafi school it is wajib (obligatory but not a pillar): the prayer is valid without it but sinful, and it is repeated.\nBehind an imam: Hanafi — the follower stays silent, the imam's recitation counts for him. Shafi'i — the follower recites al-Fatihah in every rak'ah. Maliki and Hanbali — the follower is silent in the loud prayers and recites in the silent ones.\nRaising the hands: Shafi'i and Hanbali — at the opening takbir, before and after bowing, and when standing for the third rak'ah. Hanafi and (in the relied-upon view) Maliki — at the opening takbir only.\nAmin: Shafi'i and Hanbali — aloud in the loud prayers. Hanafi — quietly. Maliki — the imam does not say it aloud; the follower says it after the imam finishes al-Fatihah.\nSpeaking the intention: required in no school. Shafi'i scholars recommend saying it silently with the takbir; Hanbali scholars discourage it.\nWhere to put the hands is a separate difference, set out in the Four Schools guide. Follow one school's fiqh for your own practice, or ask a teacher of your school.",
+  "madhhabNote": "Fatihah: a pillar (rukn) in the Maliki, Shafi'i and Hanbali schools. In the Hanafi school it is wajib (obligatory but not a pillar): the prayer is valid without it but sinful, and it is repeated.\nBehind an imam: Hanafi — the follower stays silent, the imam's recitation counts for him. Shafi'i — the follower recites al-Fatihah in every rak'ah. Maliki and Hanbali — the follower is silent in the loud prayers and recites in the silent ones.\nRaising the hands: Shafi'i and Hanbali — at the opening takbir, before and after bowing, and when standing for the third rak'ah. Hanafi and (in the relied-upon view) Maliki — at the opening takbir only.\nAmin: Shafi'i and Hanbali — aloud in the loud prayers. Hanafi — quietly. Maliki — the imam does not say it aloud; the follower says it after the imam finishes al-Fatihah.\nSpeaking the intention: required in no school. Shafi'i scholars recommend saying it silently with the takbir; Hanbali scholars discourage it.\nWhere to put the hands is a separate difference, set out in the Four Schools guide. Follow one school's fiqh for your own practice, or ask a teacher of your school.\nThe photos in this guide show the Hanafi way, for men and for women. The other schools differ in some details: see the Four Schools guide.",
   "showPositions": true,
   "goDeeper": {
    "why": "Prayer is a meeting, not a performance: each position carries a meaning — standing in awe, bowing in humility, prostration in nearness (Muslim 482: the nearest a servant comes to his Lord is when he is prostrating, so make much supplication).",
@@ -167,6 +167,93 @@
     "phraseId": "salam",
     "needsScholarReview": true
    }
+  ],
+  "art": [
+   {
+    "step": 1,
+    "file": "prayer-man-02-takbir.jpg",
+    "caption": "Takbir, Hanafi: a man raises his hands to the ears, palms toward the qiblah"
+   },
+   {
+    "step": 1,
+    "file": "prayer-man-01-standing.jpg",
+    "caption": "Standing, Hanafi: a man folds the right hand over the left below the navel, gripping the left wrist"
+   },
+   {
+    "step": 1,
+    "file": "prayer-woman-02-takbir.jpg",
+    "caption": "Takbir, Hanafi: a woman raises her hands only to the shoulders"
+   },
+   {
+    "step": 1,
+    "file": "prayer-woman-01-standing.jpg",
+    "caption": "Standing, Hanafi: a woman folds her hands on the chest, right over left"
+   },
+   {
+    "step": 4,
+    "file": "prayer-man-03-ruku.jpg",
+    "caption": "Ruku, Hanafi: a man bows with a level back and straight legs, hands gripping the knees"
+   },
+   {
+    "step": 4,
+    "file": "prayer-woman-03-ruku.jpg",
+    "caption": "Ruku, Hanafi: a woman bows only slightly, hands on the knees"
+   },
+   {
+    "step": 5,
+    "file": "prayer-man-04-qawmah.jpg",
+    "caption": "Standing up from ruku: the arms hang at the sides"
+   },
+   {
+    "step": 5,
+    "file": "prayer-woman-04-qawmah.jpg",
+    "caption": "Standing up from ruku: the arms hang at the sides"
+   },
+   {
+    "step": 6,
+    "file": "prayer-man-05-sujud.jpg",
+    "caption": "Sujud, Hanafi: forehead and nose down, hands beside the head, elbows off the floor, toes bent toward the qiblah"
+   },
+   {
+    "step": 6,
+    "file": "prayer-man-06-sitting.jpg",
+    "caption": "Sitting between the two prostrations, Hanafi: a man sits on the left foot with the right foot upright, hands on the thighs"
+   },
+   {
+    "step": 6,
+    "file": "prayer-woman-05-sujud.jpg",
+    "caption": "Sujud, Hanafi: a woman keeps her body compact, belly on the thighs, forearms on the floor"
+   },
+   {
+    "step": 6,
+    "file": "prayer-woman-06-sitting.jpg",
+    "caption": "Sitting, Hanafi: a woman sits on her left hip with both feet out to the right, hands on the thighs"
+   },
+   {
+    "step": 8,
+    "file": "prayer-man-07-finger.jpg",
+    "caption": "The last sitting, Hanafi: the index finger is raised at the testimony of faith and lowered after it"
+   },
+   {
+    "step": 9,
+    "file": "prayer-man-08-salam-right.jpg",
+    "caption": "The salaam to the right: the head turns level, the eyes are not on the floor"
+   },
+   {
+    "step": 9,
+    "file": "prayer-man-09-salam-left.jpg",
+    "caption": "The salaam to the left"
+   },
+   {
+    "step": 9,
+    "file": "prayer-woman-07-salam-right.jpg",
+    "caption": "The salaam to the right, a woman"
+   },
+   {
+    "step": 9,
+    "file": "prayer-woman-08-salam-left.jpg",
+    "caption": "The salaam to the left, a woman"
+   }
   ]
  },
  {
@@ -224,7 +311,29 @@
    "why": "The congregation is the visible form of the Muslim community: shoulder to shoulder before Allah.",
    "evidence": "Bukhari 645 and Muslim 650 give the reward; Bukhari 636 gives the manner of joining.",
    "commonMistakes": "Running to the prayer; leaving gaps in the row; standing alone behind the row; going ahead of the imam in movements."
-  }
+  },
+  "art": [
+   {
+    "step": 2,
+    "file": "prayer-row-01-standing.jpg",
+    "caption": "A men's row: shoulders together, heels in one line"
+   },
+   {
+    "step": 2,
+    "file": "prayer-row-02-ruku.jpg",
+    "caption": "Bowing together in one line"
+   },
+   {
+    "step": 2,
+    "file": "prayer-row-03-sujud.jpg",
+    "caption": "Prostrating together"
+   },
+   {
+    "step": 2,
+    "file": "prayer-row-04-sitting.jpg",
+    "caption": "Sitting together"
+   }
+  ]
  },
  {
   "id": "huda-sujud-sahw",
@@ -281,7 +390,29 @@
    "why": "Travel, illness and fear do not release you from the prayer; they change its form.",
    "evidence": "Muslim 686 gives the charity; Bukhari 1117 gives the stages when ill.",
    "commonMistakes": "Praying Maghrib as two; combining without a reason; waiting to arrive when a prayer's time is passing."
-  }
+  },
+  "art": [
+   {
+    "step": 5,
+    "file": "prayer-chair-01-sitting.jpg",
+    "caption": "On a chair, for one who cannot stand: sit upright, hands folded"
+   },
+   {
+    "step": 5,
+    "file": "prayer-chair-02-ruku.jpg",
+    "caption": "Ruku on a chair: bow forward from the waist, hands on the knees"
+   },
+   {
+    "step": 5,
+    "file": "prayer-chair-03-sujud.jpg",
+    "caption": "Sujud on a chair: bow lower than for ruku"
+   },
+   {
+    "step": 5,
+    "file": "prayer-chair-04-tashahhud.jpg",
+    "caption": "Tashahhud on a chair: the index finger raised"
+   }
+  ]
  },
  {
   "id": "huda-wudu",
