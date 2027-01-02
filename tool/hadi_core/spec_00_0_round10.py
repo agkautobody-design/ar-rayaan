@@ -1,3 +1,229 @@
+E('dua-before-eating',
+  m=[r'\b(?:dua|du a|supplication|what (?:do|should) i say)\b.*\b(?:before|when|while|after)\b.*\b(?:eat\w*|meal|food|drink\w*)\b', r'\b(?:before|when|while) (?:i )?(?:eat\w*|start\w* (?:to )?eat|having (?:a )?meal)\b.*\b(?:say|dua|bismillah)\b', r'\bbismillah\b.*\b(?:eat\w*|food|meal)\b'],
+  x=[r'\bafter (?:i )?(?:eat|eating|finish)'],
+  topic='dua before eating',
+  text="""
+Before you eat, say Bismillah ("In the name of Allah"). If you forget at the start, say Bismillah fi awwalihi wa akhirihi ("In the name of Allah at its beginning and its end") when you remember.
+
+The Prophet (peace be upon him) taught a young boy the manners of eating: mention the name of Allah, eat with your right hand, and eat from what is in front of you ({H bukhari:5376|The Prophet told a boy to mention Allah's name, eat with his right hand and eat from what is nearest to him}).
+
+After eating it is a sunnah to praise Allah, for example by saying Alhamdulillah. The Dhikr and Du'a section of the app has the wording for eating, drinking and other everyday moments. This is general information, not a fatwa.
+""",
+  go=['/adhkar'],
+  review='Bismillah before eating; Abu Dawud wording for forgetting not cited; scholar should check.')
+
+E('sunnah-sleep',
+  m=[r'\b(?:sunnah|sunna|islamic|prophets?|prophet muhammad)\b.*\b(?:way|manners?|etiquette|routine|adab)\b.*\b(?:sleep\w*|bed|night)\b', r'\b(?:sleep\w*|bedtime|going to bed)\b.*\b(?:sunnah|sunna|etiquette|adab|what (?:do|should) i (?:say|do)|dua)\b', r'\b(?:dua|supplication|what to say)\b.*\b(?:before|when)\b.*\b(?:sleep\w*|bed)\b'],
+  topic='sunnah manners of sleeping',
+  text="""
+The Prophet (peace be upon him) taught a simple routine for going to bed:
+
+- Make wudu as you would for prayer, then lie on your right side, and say the dua of submission to Allah that he taught ({H bukhari:247|The Prophet told Al-Bara to make wudu as for prayer, lie on his right side and say a dua handing his affairs over to Allah}).
+- The short words many Muslims say are "Bismika Allahumma amutu wa ahya" (In Your name, O Allah, I die and I live), and on waking "Alhamdu lillahi alladhi ahyana ba'da ma amatana wa ilayhin-nushur" (Praise be to Allah who gave us life after causing us to die, and to Him is the resurrection).
+- Recite Ayat al-Kursi and the last verses of Surah al-Baqarah, and Surahs al-Ikhlas, al-Falaq and an-Nas, as many Muslims do, from the well-known reports.
+- Keep your last words a remembrance of Allah.
+
+You can find the wording, Arabic and meaning of the before-sleep dua in Dhikr and Du'a. This is general information, not a fatwa.
+""",
+  go=['/adhkar'],
+  review='Wudu, right side and dua from Bukhari 247; other sleep adhkar are noted as well-known reports; scholar should check.')
+
+E('how-funeral-prayer',
+  m=[r'\b(?:how|steps?|way)\b.*\b(?:perform|pray|do|offer|make|read)\b.*\b(?:funeral|janazah|janaza|janazeh|jenazah)\b.*\b(?:prayer|salah|salat)?\b', r'\b(?:funeral|janazah|janaza|jenazah)\b.*\b(?:prayer|salah|salat)\b.*\b(?:how|steps?|perform|pray|do)\b', r'\bhow (?:do|to|can i|should i) (?:pray|perform|offer|do) (?:the |a )?(?:funeral|janazah|janaza)\b'],
+  x=[r'\b(?:janazah|janaza|janazeh|jenazah|child|baby)\b'],
+  topic='how to pray the funeral prayer',
+  text="""
+The funeral prayer (salat al-janazah) is a prayer for the one who has died. It is prayed standing, with no bowing or prostration, and usually in congregation after the Dhuhr or other prayer.
+
+The usual way, with four takbirs:
+1. Make the intention, and say the first takbir (Allahu akbar). Many recite Surah al-Fatihah.
+2. Second takbir, then send blessings on the Prophet (the salawat, as in the tashahhud).
+3. Third takbir, then make dua for the deceased and for all the Muslims.
+4. Fourth takbir, wait a moment, then give the salam to the right (and the left in many schools).
+
+The Prophet (peace be upon him) prayed for An-Najashi when he died, and said four takbirs ({H bukhari:1245|The Prophet informed people of the death of An-Najashi, lined them up and said four takbirs}).
+
+Schools differ on small points, such as reciting al-Fatihah aloud or quietly and the exact dua. The Funeral Prayer guide in the app has the steps and the words, and a scholar can advise on your school. This is general information, not a fatwa.
+""",
+  go=['/huda/guide?id=huda-janazah-prayer'],
+  review='Four takbirs from Bukhari 1245; details differ by school; scholar should check.')
+
+E('how-deal-anger',
+  m=[r'\bhow (?:do|can|should|to) (?:i )?(?:deal with|control|stop|handle|manage|overcome|calm|get over)\b.*\b(?:anger|angry|temper|rage)\b', r'\b(?:anger|temper)\b.*\b(?:islam\w*|sunnah|advice|tips|control|controlling)\b', r'\bi (?:get|am|always get|become|keep getting) (?:so |too |very )?(?:angry|mad|furious)\b.*\b(?:what|how)\b'],
+  topic='dealing with anger',
+  text="""
+Anger is a human feeling, and Islam teaches ways to handle it without harm.
+
+- The Prophet (peace be upon him) said the strong person is not the one who beats others, but the one who controls himself in anger ({H bukhari:6114|The Prophet said the strong one is the person who controls himself while angry}).
+- Say "A'udhu billahi minash-shaytanir-rajim" (I seek refuge in Allah from the accursed devil), as he taught.
+- Stay silent or walk away when you feel you may say something you will regret. Many scholars add: if you are standing, sit; if sitting, lie down; and make wudu, since water cools the heat of anger.
+- Remember that Allah praises those who swallow their anger and forgive people ({QR 3:134}).
+- Later, when you are calm, talk about what made you angry, and say sorry to anyone you hurt.
+
+If anger is often out of control or leads to hurting someone, speak to a counsellor as well as a trusted elder; that is a sign of strength. This is general information, not a fatwa.
+""",
+  review='Bukhari 6114; sit/lie down and wudu are from weaker reports, so stated as what many scholars add; scholar should check.')
+
+E('khushu-focus-prayer',
+  m=[r'\b(?:concentrat\w*|focus\w*|distract\w*|mind wander\w*|khushu|khushoo|attention)\b.*\b(?:prayer|salah|salat|namaz)\b', r'\b(?:prayer|salah|salat|namaz)\b.*\b(?:concentrat\w*|focus\w*|distract\w*|mind wander\w*|khushu|khushoo)\b', r'\bhow (?:do|can|to) i (?:focus|concentrate|be present)\b.*\b(?:prayer|salah|salat)\b'],
+  x=[r'\b(?:anxiety|panic|panic attacks?|doubt\w*)\b'],
+  topic='focus and khushu in prayer',
+  text="""
+A wandering mind in prayer happens to nearly everyone. Allah praises the believers who are humble in their prayer ({QR 23:1-2}), and you can train toward it step by step:
+
+- Prepare: make wudu calmly, go early, put your phone away, and pray somewhere quiet and clean. Do not pray while you badly need the toilet or when food is ready and you are hungry.
+- Know what you are saying: learn the meaning of al-Fatihah and the short surahs you recite, and say them slowly.
+- Pray as if it is your last prayer, and remember you are standing before Allah.
+- Vary the surahs you recite so the words stay fresh.
+- When your mind drifts, gently bring it back without anger; the effort itself is rewarded.
+- Keep a short dua after the prayer, and slow down the movements.
+
+Praying well is a lifetime skill. If the worries are heavy or constant, it can also help to talk to someone you trust. This is general information, not a fatwa.
+""",
+  review='Tips for khushu, Qur\'an 23:1-2; scholar should check.')
+
+E('woman-pray-no-hijab-home',
+  m=[r'\b(?:woman|women|girl|female|she|i)\b.*\b(?:pray\w*|prayer|salah|salat)\b.*\b(?:without|no|not wearing|take off|remove)\b.*\b(?:hijab|scarf|headscarf|head cover\w*|khimar|covering)\b.*\b(?:home|alone|inside|house|room|private)\b', r'\b(?:pray\w*|prayer|salah)\b.*\b(?:home|alone|house|room)\b.*\b(?:without|no)\b.*\b(?:hijab|scarf|headscarf|khimar|covering)\b', r'\bdo i (?:need|have) to (?:wear|cover|put on)\b.*\b(?:hijab|scarf|headscarf|khimar)\b.*\b(?:pray\w*|prayer|salah|salat)\b'],
+  topic='praying without a headscarf at home',
+  text="""
+This is about the covering needed in prayer itself, which is different from the hijab worn in front of men outside the family.
+
+- Most scholars say a woman's covering in prayer applies even when she is alone at home, because it is a condition of the prayer, between her and Allah. Covering her hair and body (everything except her face and hands, and in the Hanafi view also her feet) is required for the prayer to be valid.
+- Some scholars are more lenient about small uncovered parts, such as a little hair by accident or the feet, and a few allow a woman to pray without a scarf if nothing else is available, but the majority position is to cover.
+- If you find you prayed with your hair uncovered, ask a scholar about whether to repeat it; many say to repeat if you knew and the time is still there, and do not worry if you did not know.
+
+Hijab outside prayer is a separate question. Ask a scholar you trust about your school's position. This is general information, not a fatwa.
+""",
+  review='Covering in prayer; schools differ; scholar should check.')
+
+E('makeup-and-prayer',
+  m=[r'\b(?:makeup|make-up|cosmetics?|foundation|lipstick|mascara|eyeliner|kohl|lip ?gloss)\b.*\b(?:wudu|prayer|pray\w*|salah|salat|ablution)\b', r'\b(?:wudu|prayer|pray\w*|salah|salat|ablution)\b.*\b(?:makeup|make-up|cosmetics?|foundation|lipstick|mascara)\b'],
+  topic='makeup and nail polish with wudu and prayer',
+  text="""
+Makeup does not break your prayer, but it can affect your wudu.
+
+- Wudu needs water to reach the skin of the face, hands and arms. Anything that forms a waterproof layer on the skin, such as thick foundation, waterproof makeup or nail polish, stops the water and makes the wudu invalid, so remove it or avoid it when you want to pray.
+- Makeup that lets water through (most powder, and products that wash off with water) does not block wudu. If you are not sure, wipe the area with a wet cloth and check that the water reaches the skin.
+- Lipstick and lip balm: rinse the mouth, and if a thick layer sits on the lips many scholars advise removing it.
+- Some women make wudu first and then put makeup on, as long as they keep their wudu. Others choose to pray first and apply makeup after.
+- Nail polish is the most discussed example: most scholars say it must be removed for wudu to be valid, while breathable "halal" nail products are sold for this reason. Some scholars treat the issue differently for women during their period.
+
+A scholar can help with your exact products. This is general information, not a fatwa.
+""",
+  review='Barrier rule for wudu; schools differ on details; scholar should check.')
+
+E('plastic-surgery-ruling',
+  m=[r'\b(?:plastic surgery|cosmetic surgery|nose job|rhinoplasty|botox|fillers?|lip fillers?|breast (?:implant|augmentation|reduction)|face ?lift|liposuction|tummy tuck|cosmetic procedure)\b'],
+  topic='plastic and cosmetic surgery',
+  text="""
+Scholars divide this into two kinds of surgery.
+
+- Corrective and medical surgery is allowed: repairing an injury, a burn, a birth defect or something that causes real harm or pain, restoring normal function, or removing something that is a genuine deformity. The Prophet (peace be upon him) encouraged treatment, and said Allah has made a cure for every disease ({H bukhari:5678|The Prophet said Allah has created a treatment for every disease He created}).
+- Purely cosmetic surgery to change your natural looks is where scholars differ. Many say it is not allowed when it only chases beauty standards, because it changes what Allah created ({QR 4:119}) and carries surgical risk; they point to the warning against altering the body for beauty, such as the tattooing and the spacing of teeth mentioned in the reports ({H bukhari:5931|Allah cursed women who tattoo, who remove their face hair, and who create a gap between their teeth to look beautiful}). Some scholars allow light procedures with a real psychological need and a safe doctor.
+- Risk matters: you are trusted with your body, so unnecessary risk is a problem in itself.
+
+Because the answer depends on the procedure and your reason, ask a trusted scholar and a doctor. This is general information, not a fatwa.
+""",
+  review='Corrective vs cosmetic; scholars differ; Bukhari 5678 and 5931; scholar should check.')
+
+E('how-to-thank-allah',
+  m=[r'\bhow (?:do|can|should|to) (?:i )?(?:thank|show gratitude|be grateful|show thanks|express gratitude)\b.*\b(?:allah|god|lord)\b', r'\bhow (?:do|can) (?:i|we) (?:be|become|show) (?:more )?(?:grateful|thankful)\b', r'\b(?:ways?|ways to|how to)\b.*\b(?:shukr|gratitude|thankful|thanking allah)\b'],
+  topic='how to thank Allah',
+  text="""
+Thankfulness (shukr) to Allah has three parts: the heart, the tongue and the body.
+
+- The heart: recognise that every blessing, big or small, is from Allah.
+- The tongue: say Alhamdulillah, and speak of Allah's favours with humility. The Prophet (peace be upon him) used to say Alhamdulillah in good times and bad.
+- The body: use your blessings in ways Allah loves, such as prayer, helping others, giving charity, and staying away from what He forbids.
+
+Allah promises that He will increase those who are grateful ({QR 14:7}), and tells us to remember Him and be grateful to Him ({QR 2:152}).
+
+A practical habit: at the end of each day name three blessings you had. A sujud of thanks (sujud ash-shukr) on hearing good news is also a sunnah, according to many scholars. This is general information, not a fatwa.
+""",
+  review='Gratitude; Qur\'an 14:7 and 2:152; scholar should check.')
+
+E('islam-mental-health',
+  m=[r'\b(?:islam\w*|muslims?|quran|qur an|religion)\b.*\b(?:say|view|think|teach\w*|position|stance|stand)\b.*\b(?:mental health|depression|anxiety|therapy|psycholog\w*|mental illness|counsell?ing)\b', r'\b(?:mental health|mental illness|depression|therapy)\b.*\b(?:islam\w*|muslim|quran|qur an)\b', r'\b(?:is|are)\b.*\b(?:depression|anxiety|mental illness)\b.*\b(?:lack of faith|weak faith|a sin|punishment)\b'],
+  x=[r'\b(?:medicat\w*|meds?|pills?|tablets?|antidepress\w*)\b'],
+  topic='Islam and mental health',
+  text="""
+Islam takes the mind and heart seriously, and it does not treat mental illness as a lack of faith or as a sin.
+
+- The Prophet (peace be upon him) said Allah created a treatment for every disease ({H bukhari:5678|The Prophet said Allah has created a treatment for every disease He created}). Seeing a doctor, a therapist or a counsellor, and taking treatment, is allowed and encouraged.
+- Remembrance of Allah brings calm to hearts ({QR 13:28}), and Allah does not burden a soul beyond what it can bear ({QR 2:286}). Prayer, dua and trust in Allah are a support beside treatment, not a replacement for it.
+- The Prophet and the prophets felt grief, and Allah comforted them. Feeling sad, anxious or low is not a weakness of faith.
+- Look after the basics: sleep, food, movement, time with people who care, and asking for help early.
+
+If you or someone you love is struggling, speak to a doctor or a counsellor. If you ever feel you might hurt yourself, contact a crisis line or emergency services right away. This is general information, not a fatwa.
+""",
+  review='Mental-health treatment is permitted; Bukhari 5678; includes crisis-care pointer; scholar and clinician should check.')
+
+E('man-must-pray-in-mosque',
+  m=[r'\b(?:must|have to|need to|should|obligat\w*|required|compulsory|wajib|fard|do men)\b.*\b(?:men|man|male|brothers?|i)\b.*\b(?:pray|prayer)\b.*\b(?:in (?:the )?(?:mosque|masjid|congregation)|with the congregation)\b', r'\b(?:is|are)\b.*\b(?:congregation|jamaat|jama ah|jamaah|praying in the mosque|praying at the mosque)\b.*\b(?:obligat\w*|required|compulsory|wajib|fard|mandatory|necessary|sunnah)\b', r'\b(?:pray|prayer)\b.*\b(?:at home|alone)\b.*\b(?:instead of|rather than)\b.*\b(?:mosque|masjid)\b'],
+  topic='must a man pray in the mosque',
+  text="""
+Scholars differ on how strong the duty is, but all agree that praying in congregation is greatly encouraged for men.
+
+- Many scholars, including the Hanbali school, say congregation in the mosque is obligatory for men who are able, and that one who prays alone without an excuse is sinful, though the prayer counts.
+- The Hanafi and Maliki schools say it is a strongly emphasised sunnah, and the Shafi'i school mostly says it is a communal duty (fard kifayah), so that the community as a whole must keep it alive.
+- The reward is large: the Prophet (peace be upon him) said that prayer in congregation is twenty-seven times better than prayer alone ({H bukhari:645|The Prophet said prayer in congregation is twenty-seven times better than praying alone}).
+- Excuses are accepted: illness, fear, heavy rain or very bad weather, travel, or work that cannot be left. A person in those cases can pray at home.
+
+If you struggle to get to the mosque, start with the prayers that are easiest for you, such as Fajr or Maghrib, and build from there. This is general information, not a fatwa.
+""",
+  review='Schools differ on ruling; reward from Bukhari 645; scholar should check.')
+
+E('importance-of-fajr',
+  m=[r'\b(?:why|importance|important|virtue|virtues|benefits?|reward|special|value|blessing)\b.*\b(?:fajr|dawn prayer|morning prayer|subh)\b', r'\b(?:fajr|dawn prayer|subh)\b.*\b(?:importance|important|virtue|virtues|benefits?|reward|special|so hard|so difficult)\b'],
+  x=[r'\b(?:time|times|rakat|rakah|rakats|raka at|how many|sunnah|missed|qada|wake|waking|alarm)\b'],
+  topic='why Fajr prayer is important',
+  text="""
+Fajr is the prayer at the start of the day, and the Prophet (peace be upon him) gave it special weight.
+
+- He said that whoever prays the two cool prayers (Fajr and Asr) will enter Paradise ({H bukhari:574|The Prophet said whoever prays the two cool prayers, Asr and Fajr, will go to Paradise}).
+- The two rak'ahs before the Fajr obligatory prayer (the sunnah of Fajr) are held by many scholars to be the most emphasised sunnah prayer.
+- Fajr is the prayer many people find hardest, because it is when sleep is deepest. Staying with it is a sign of sincerity and starts the day with Allah's remembrance and His protection.
+- Allah mentions the recitation at dawn as one that is witnessed ({QR 17:78}).
+
+Tips: sleep early, make the intention before bed, put the alarm across the room, and ask someone at home to wake you. This is general information, not a fatwa.
+""",
+  review='Bukhari 574; Qur\'an 17:78; scholar should check.')
+
+E('how-to-make-tawbah',
+  m=[r'\bhow (?:do|can|should|to) (?:i )?(?:make|do|seek|ask for|perform|offer|begin)\b.*\b(?:tawbah|tawba|repentance|repent|forgiveness)\b', r'\b(?:steps?|conditions?|way|method)\b.*\b(?:tawbah|tawba|repentance|repent)\b', r'\bhow (?:do|can|to) i (?:repent|turn back to allah|return to allah|ask allah for forgiveness|get forgiven)\b', r'\b(?:will|can|does) allah (?:forgive|accept)\b.*\b(?:me|my (?:sins?|tawbah)|after)\b'],
+  topic='how to repent (tawbah)',
+  text="""
+Tawbah means turning back to Allah, and the door is open as long as you are alive. Allah tells those who have wronged themselves not to despair of His mercy ({QR 39:53}).
+
+The scholars' conditions for a sincere tawbah:
+1. Stop the sin now.
+2. Feel real regret for it.
+3. Make a firm intention not to return to it.
+4. If the sin wronged another person (money, reputation, trust), put it right and ask their forgiveness if possible.
+
+Then ask Allah for forgiveness. The Prophet (peace be upon him) said he himself asked Allah for forgiveness and turned to Him more than seventy times a day ({H bukhari:6307|The Prophet said he asked Allah for forgiveness and turned to Him in repentance more than seventy times a day}). The best form, known as Sayyid al-Istighfar, is a supplication he taught ({H bukhari:6323|The Prophet taught the most superior way of asking for forgiveness, beginning Allahumma anta Rabbi}).
+
+You can also pray two rak'ahs of repentance, give charity, and do good deeds, which help wipe out the past. If you slip again, repent again; do not give up. The Tawbah guide and the Dhikr and Du'a section in the app have the wording. This is general information, not a fatwa.
+""",
+  go=['/huda/guide?id=huda-tawba'],
+  review='Tawbah conditions; Bukhari 6307 and 6323; Qur\'an 39:53; scholar should check.')
+
+E('oath-by-allah-casual',
+  m=[r'\b(?:swear\w*|oath|oaths|wallahi|wallah|billahi|promise by allah|take an oath)\b.*\b(?:allah|god|casual\w*|lightly|often|always|every time)\b', r'\b(?:is it|can i|am i|do i)\b.*\b(?:swear|say wallahi|say wallah)\b', r'\b(?:kaffarah|kaffara|expiation)\b.*\b(?:oath|swear\w*|promise|vow)\b'],
+  topic='swearing by Allah and oaths',
+  text="""
+Swearing by Allah is a serious matter, and Islam asks us to keep it for true and needed moments.
+
+- Oaths are made only by Allah or one of His names. Swearing by anything else, such as the Prophet, the Ka'bah or your parents, is discouraged or forbidden.
+- Allah does not hold you to careless, unintended oaths that just slip out ("no, by Allah" or "yes, by Allah" in normal speech), but He holds you to oaths you mean ({QR 5:89}).
+- If you swear to do something and then break it, you must make expiation (kaffarah): feed ten poor people or clothe them, or free a slave, and if you cannot, fast three days ({QR 5:89}).
+- Do not turn Allah's name into something you say to sell goods or to be believed. Guard your tongue, and let your plain yes and no be enough.
+
+If you are in the habit of saying wallahi often, try to replace it with a calm statement, and remember that a true word needs no oath. A scholar can help with a specific oath you made. This is general information, not a fatwa.
+""",
+  review='Oaths; Qur\'an 5:89; scholar should check.')
+
+
 E('pray-sitting-chair-knees',
   m=[r'\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:chair|sitting|sit down|seated)\b.*\b(?:knees?|back|pain|hip|injur\w*|old|age|weak|ill|surgery|cant stand)\b', r'\b(?:chair|sitting|sit)\b.*\b(?:pray|prayer|salah|salat|namaz)\b.*\b(?:knees?|back|pain|hip|injur\w*|old|age|weak|ill|surgery|cant stand)\b', r'\b(?:knees?|back|hip) (?:pain|hurts?|problem\w*)\b.*\b(?:pray|prayer|salah|salat|namaz)\b', r'\bcant (?:stand|bend|kneel|sit on the floor)\b.*\b(?:pray|prayer|salah|salat|namaz)\b'],
   topic='praying sitting or on a chair',
