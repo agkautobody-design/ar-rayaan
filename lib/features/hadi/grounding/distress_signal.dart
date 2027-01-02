@@ -542,6 +542,7 @@ abstract final class DistressSignal {
     // the library. One word such as "alone" is not a feeling; only a stated
     // feeling keeps it here.
     if (asksFreshQuestion(n) &&
+        !_personalLoss.hasMatch(n) &&
         !_statesFeeling(padded, ei, situations: false)) {
       return null;
     }
