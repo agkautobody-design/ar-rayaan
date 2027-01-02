@@ -102,13 +102,14 @@ class VoiceBook {
     }
   }
 
-  /// Natural (online) voices for Hādi and Wasia, when they are built in. Off by
-  /// default; the person turns them on in Settings, since text leaves the device.
+  /// Natural (online) voices for Hādi and Wasia, when they are built in. On by
+  /// default (the device voices sound robotic); the switch in Settings turns
+  /// them off, and the Qur'an, Arabic and a child's words never use them.
   bool get naturalVoice {
     try {
-      return _prefs?.getBool(_naturalKey) ?? false;
+      return _prefs?.getBool(_naturalKey) ?? true;
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
