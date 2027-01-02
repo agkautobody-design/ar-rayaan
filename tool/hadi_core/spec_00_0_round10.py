@@ -25,7 +25,7 @@ The Prophet (peace be upon him) taught a simple routine for going to bed:
 
 You can find the wording, Arabic and meaning of the before-sleep dua in Dhikr and Du'a. This is general information, not a fatwa.
 """,
-  go=['/adhkar'],
+  go=['/academy/hisn'],
   review='Wudu, right side and dua from Bukhari 247; other sleep adhkar are noted as well-known reports; scholar should check.')
 
 E('how-funeral-prayer',
