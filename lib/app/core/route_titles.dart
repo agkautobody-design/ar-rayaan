@@ -185,6 +185,7 @@ abstract final class RouteTitles {
     '/academy/letters/placement': 'Where Shall We Start',
     '/academy/family': 'Family Wing',
     '/academy/recitation': 'Recitation Cards',
+    '/academy/road': 'From zero to the Qur\u2019an',
     '/academy/quranic-arabic': 'Quranic Arabic Words',
     '/academy/understanding': 'Understanding School',
     '/legal/terms': 'Terms of Service',

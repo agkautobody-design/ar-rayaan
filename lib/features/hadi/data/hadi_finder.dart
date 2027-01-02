@@ -18,7 +18,7 @@ const Set<String> kHadiFinderRoutes = <String>{
   '/qibla', '/prayer', '/huda', '/tasbeeh', '/adhkar', '/games/names99',
   '/calendar', '/masajid', '/family-tree', '/academy/letters',
   '/academy/arabic-language', '/games/trivia', '/games', '/academy/hifz',
-  '/academy/recitation', '/zakat', '/ramadan', '/quran', '/quran/bookmarks',
+  '/academy/recitation', '/academy/road', '/zakat', '/ramadan', '/quran', '/quran/bookmarks',
   '/hadith', '/stories', '/academy/seerah', '/new-muslim',
   '/academy/family-life', '/academy/hajj-umrah-pack', '/sakina', '/feelings',
   '/share', '/player', '/notes', '/settings/language',
