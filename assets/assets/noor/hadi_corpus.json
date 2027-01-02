@@ -12588,6 +12588,134 @@
    "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
    "textKind": "summary",
    "verifiedOn": "2026-11-21"
+  },
+  {
+   "id": "h:bukhari-1099",
+   "collection": "Sahih al-Bukhari",
+   "number": "1099",
+   "english": "The Prophet prayed on his riding animal facing whichever way it went, but when he wanted to pray the obligatory prayer he got down and faced the qibla",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "prayed",
+    "riding",
+    "animal",
+    "facing",
+    "whichever",
+    "went",
+    "wanted",
+    "pray"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:1099",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-1950",
+   "collection": "Sahih al-Bukhari",
+   "number": "1950",
+   "english": "Aisha said she owed fasts from Ramadan and could not make them up until the month of Shaban",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "aisha",
+    "owed",
+    "fasts",
+    "ramadan",
+    "could",
+    "make",
+    "until",
+    "month"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:1950",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-2937",
+   "collection": "Sahih al-Bukhari",
+   "number": "2937",
+   "english": "When the companions asked the Prophet to invoke Allah against the tribe of Daus, he said, O Allah, give guidance to the people of Daus and bring them to us",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "companions",
+    "asked",
+    "invoke",
+    "against",
+    "tribe",
+    "daus",
+    "give",
+    "guidance"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:2937",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-3818",
+   "collection": "Sahih al-Bukhari",
+   "number": "3818",
+   "english": "Aisha said she did not feel as jealous of any of the Prophet's wives as she did of Khadijah, because he mentioned her so often and sent parts of a slaughtered sheep to her friends",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "aisha",
+    "feel",
+    "jealous",
+    "prophet's",
+    "wives",
+    "khadijah",
+    "because",
+    "mentioned"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:3818",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-5304",
+   "collection": "Sahih al-Bukhari",
+   "number": "5304",
+   "english": "The Prophet said he and the person who looks after an orphan will be like this in Paradise, showing his index and middle fingers together",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "person",
+    "looks",
+    "after",
+    "orphan",
+    "like",
+    "paradise",
+    "showing",
+    "index"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:5304",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:tirmidhi-2518",
+   "collection": "Jamiʿ at-Tirmidhi",
+   "number": "2518",
+   "english": "The Prophet said to leave what makes you doubt for what does not make you doubt",
+   "grade": "Sahih",
+   "grader": "al-Albani",
+   "topics": [
+    "leave",
+    "makes",
+    "doubt",
+    "make"
+   ],
+   "verifiedAt": "https://sunnah.com/tirmidhi:2518",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
   }
  ]
 }
