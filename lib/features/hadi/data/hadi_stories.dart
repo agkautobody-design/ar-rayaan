@@ -80,6 +80,8 @@ abstract final class HadiStories {
     'do', 'have', 'there', 'your', 'our', 'be', 'by', 'as', 'when', 'how',
     'new', 'more', 'eid', 'friday', 'jumuah', 'jummah', 'next', 'good',
     'short', 'long', 'nice', 'first', 'pbuh', 'saw', 'ra', 'upon', 'peace',
+    'time', 'times', 'kid', 'kids', 'child', 'children', 'little', 'bedtime',
+    'bed', 'say', 'said', 'want', 'need', 'know',
   };
 
   static const Map<String, String> _fold = <String, String>{

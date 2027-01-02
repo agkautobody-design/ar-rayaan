@@ -89,6 +89,10 @@ void main() {
     expect(await HadiStories.reply('is it haram to tell a story about a jinn'),
         isNull);
     expect(await HadiStories.reply('tell me a story'), isNull);
+    expect(await HadiStories.reply('story time'), isNull);
+    expect(await HadiStories.reply('I want a bedtime story'), isNull);
+    expect(await HadiStories.reply('can you tell me a short story for kids'),
+        isNull);
   });
 
   test('the provider answers a story request from the library', () async {
