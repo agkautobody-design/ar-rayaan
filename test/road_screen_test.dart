@@ -10,7 +10,7 @@ void main() {
       expect(ids.add(s.id), isTrue);
       expect(s.route.startsWith('/'), isTrue);
     }
-    expect(kRoadStages.length, 10);
+    expect(kRoadStages.length, 11);
   });
 
   testWidgets('shows the first stage as where you are and ticks it off',

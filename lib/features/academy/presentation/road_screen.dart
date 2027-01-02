@@ -85,14 +85,21 @@ const List<RoadStage> kRoadStages = <RoadStage>[
       '/academy/hifz',
       'Open the Hifz planner'),
   RoadStage(
+      'juzamma',
+      '9 · Juz Amma, surah by surah',
+      'The short surahs at the end of the Qur\u2019an in a gentle order, '
+          'from Al-Fatihah and the shortest outward. Tick each one you know.',
+      '/academy/juz-amma',
+      'Open Juz Amma'),
+  RoadStage(
       'arabic',
-      '9 · Arabic, the language',
+      '10 · Arabic, the language',
       'Words, sentences and grammar taught from Qur\u2019anic examples.',
       '/academy/arabic-language',
       'Open Arabic Language School'),
   RoadStage(
       'khatmah',
-      '10 · Finishing the Qur\u2019an',
+      '11 · Finishing the Qur\u2019an',
       'Read it through, a little each day, and keep your place. '
           'Then read it again with the meaning.',
       '/academy/understanding',
