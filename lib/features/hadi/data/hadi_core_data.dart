@@ -53,7 +53,7 @@ const List<CoreEntry> kHadiCoreEntries = <CoreEntry>[
   ),
   CoreEntry(
     id: 'surahs-to-memorize-first',
-    patterns: <String>[r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?|verses?)\b.*\b(?:first|start|begin|beginner|easiest|short)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b', r'\b(?:memori[sz]\w*|hifz|learn\w*)\b.*\b(?:which|what)\b.*\b(?:surahs?|suras?)\b.*\b(?:first|start|begin|easiest)\b', r'\b(?:where|how)\b.*\b(?:start|begin)\b.*\b(?:memori[sz]\w*|hifz)\b'],
+    patterns: <String>[r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?|verses?)\b.*\b(?:first|start|begin|beginner|easiest|short)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b', r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b.*\b(?:first|start|begin|beginner|easiest)\b', r'\b(?:memori[sz]\w*|hifz|learn\w*)\b.*\b(?:which|what)\b.*\b(?:surahs?|suras?)\b.*\b(?:first|start|begin|easiest)\b', r'\b(?:where|how)\b.*\b(?:start|begin)\b.*\b(?:memori[sz]\w*|hifz)\b'],
     answer: 'A common order is to begin with what you already say in prayer and then the short surahs at the end of the Qur\'an (Juz Amma):\n\n- Al-Fatihah first, because it is in every unit of prayer.\n- Then Al-Ikhlas, Al-Falaq and An-Nas, which are short.\n- Then Al-Kawthar, Al-Asr, Al-Kafirun, An-Nasr and Quraysh.\n- Then keep going backwards through Juz Amma, from the short ones to the longer.\n\nGo a line at a time, say it aloud, and review yesterday\'s before adding a new line. The Hifz Planner in the Academy builds a small daily plan with review built in. Having a teacher hear you is the surest way to keep the sounds right. This is general information, not a fatwa.\n[GO:/academy/hifz]',
     topic: 'which surahs to memorise first',
     beforeGate: true,

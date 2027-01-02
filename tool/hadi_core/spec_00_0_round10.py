@@ -89,7 +89,7 @@ So you can think of alif as a letter of sound, and hamza as the catch in the thr
   review='Standard Arabic orthography; no source claims; scholar should check.')
 
 E('surahs-to-memorize-first',
-  m=[r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?|verses?)\b.*\b(?:first|start|begin|beginner|easiest|short)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b', r'\b(?:memori[sz]\w*|hifz|learn\w*)\b.*\b(?:which|what)\b.*\b(?:surahs?|suras?)\b.*\b(?:first|start|begin|easiest)\b', r'\b(?:where|how)\b.*\b(?:start|begin)\b.*\b(?:memori[sz]\w*|hifz)\b'],
+  m=[r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?|verses?)\b.*\b(?:first|start|begin|beginner|easiest|short)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b', r'\b(?:which|what)\b.*\b(?:surahs?|suras?|chapters?)\b.*\b(?:memori[sz]\w*|learn\w*|hifz)\b.*\b(?:first|start|begin|beginner|easiest)\b', r'\b(?:memori[sz]\w*|hifz|learn\w*)\b.*\b(?:which|what)\b.*\b(?:surahs?|suras?)\b.*\b(?:first|start|begin|easiest)\b', r'\b(?:where|how)\b.*\b(?:start|begin)\b.*\b(?:memori[sz]\w*|hifz)\b'],
   topic='which surahs to memorise first',
   text="""
 A common order is to begin with what you already say in prayer and then the short surahs at the end of the Qur'an (Juz Amma):
