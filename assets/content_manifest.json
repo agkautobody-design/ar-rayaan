@@ -26,8 +26,8 @@
    "version": 5
   },
   "guides/guides.json": {
-   "bytes": 257087,
-   "sha256": "c39c3d7f0394e0db54b9a71b11d2af292a8fa7ee08d84218d078d8e4dc5a785f",
+   "bytes": 258320,
+   "sha256": "bdbd79dd33a9eb11cff3ddab2b4a816eeb4ab5e8dabb796bfa12e34c5be96732",
    "version": 16
   },
   "qa/hadi_learned.json": {
