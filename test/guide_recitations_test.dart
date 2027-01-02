@@ -113,6 +113,28 @@ void main() {
     expect(photos, greaterThanOrEqualTo(10));
   });
 
+  test('the prayer photos are labelled Hanafi and none is left unused', () {
+    final Set<String> used = <String>{};
+    for (final Map<String, dynamic> g in raw) {
+      for (final Map<String, dynamic> a
+          in ((g['art'] as List<dynamic>?) ?? const <dynamic>[])
+              .cast<Map<String, dynamic>>()) {
+        used.add(a['file'] as String);
+      }
+    }
+    final Map<String, dynamic> prayer =
+        raw.firstWhere((Map<String, dynamic> g) => g['id'] == 'huda-prayer');
+    expect(
+      (prayer['art'] as List<dynamic>).length,
+      greaterThanOrEqualTo(15),
+    );
+    expect(prayer['madhhabNote'] as String, contains('Hanafi way'));
+    for (final FileSystemEntity f in Directory('assets/guides/art').listSync()) {
+      final String name = f.path.split('/').last;
+      expect(used.contains(name), isTrue, reason: 'unused photo: $name');
+    }
+  });
+
   test('the funeral and Eid guides give every recitation in order', () {
     final Map<String, Map<String, dynamic>> byId = <String, Map<String, dynamic>>{
       for (final Map<String, dynamic> g in raw) g['id'] as String: g,
