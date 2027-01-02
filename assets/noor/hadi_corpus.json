@@ -12716,6 +12716,68 @@
    "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
    "textKind": "summary",
    "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-5678",
+   "collection": "Sahih al-Bukhari",
+   "number": "5678",
+   "english": "The Prophet said Allah has created a treatment for every disease He created",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "created",
+    "treatment",
+    "every",
+    "disease"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:5678",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-5931",
+   "collection": "Sahih al-Bukhari",
+   "number": "5931",
+   "english": "Allah cursed women who tattoo, who remove their face hair, and who create a gap between their teeth to look beautiful",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "cursed",
+    "women",
+    "tattoo",
+    "remove",
+    "face",
+    "hair",
+    "create",
+    "between"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:5931",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
+  },
+  {
+   "id": "h:bukhari-6323",
+   "collection": "Sahih al-Bukhari",
+   "number": "6323",
+   "english": "The Prophet taught the most superior way of asking for forgiveness, beginning Allahumma anta Rabbi",
+   "grade": "In Sahih al-Bukhari",
+   "grader": "Included in Sahih al-Bukhari; the collection gives no separate grade",
+   "topics": [
+    "taught",
+    "most",
+    "superior",
+    "asking",
+    "forgiveness",
+    "beginning",
+    "allahumma",
+    "anta"
+   ],
+   "verifiedAt": "https://sunnah.com/bukhari:6323",
+   "checkedAgainst": "fawazahmed0/hadith-api (GitHub), English edition",
+   "textKind": "summary",
+   "verifiedOn": "2027-01-02"
   }
  ]
 }

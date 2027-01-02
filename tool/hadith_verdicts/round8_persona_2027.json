@@ -1,0 +1,16 @@
+{
+ "bukhari:5931": {
+  "verdict": "ok",
+  "grade": "",
+  "grader": "",
+  "checked": "2027-01-02",
+  "note": "Number resolves to the cited narration in the hadith-api English edition (fawazahmed0/hadith-api); the app summary was read against that text."
+ },
+ "bukhari:6323": {
+  "verdict": "ok",
+  "grade": "",
+  "grader": "",
+  "checked": "2027-01-02",
+  "note": "Number resolves to the cited narration in the hadith-api English edition (fawazahmed0/hadith-api); the app summary was read against that text."
+ }
+}
