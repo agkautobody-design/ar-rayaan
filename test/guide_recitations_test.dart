@@ -94,6 +94,25 @@ void main() {
     }
   });
 
+  test('every guide photo exists, sits under a real step and has a caption', () {
+    int photos = 0;
+    for (final Map<String, dynamic> g in raw) {
+      final List<dynamic> steps = g['steps'] as List<dynamic>;
+      for (final Map<String, dynamic> a
+          in ((g['art'] as List<dynamic>?) ?? const <dynamic>[])
+              .cast<Map<String, dynamic>>()) {
+        photos++;
+        final String where = '${g['id']}: ${a['file']}';
+        expect(File('assets/guides/art/${a['file']}').existsSync(), isTrue,
+            reason: where);
+        expect(a['step'] as int, inInclusiveRange(0, steps.length - 1),
+            reason: where);
+        expect((a['caption'] as String).trim(), isNotEmpty, reason: where);
+      }
+    }
+    expect(photos, greaterThanOrEqualTo(10));
+  });
+
   test('the funeral and Eid guides give every recitation in order', () {
     final Map<String, Map<String, dynamic>> byId = <String, Map<String, dynamic>>{
       for (final Map<String, dynamic> g in raw) g['id'] as String: g,

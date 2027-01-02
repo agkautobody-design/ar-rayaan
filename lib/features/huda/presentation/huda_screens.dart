@@ -57,6 +57,26 @@ class GuideRecitation {
       );
 }
 
+/// A photo that shows one step of a guide (assets/guides/art/<file>).
+class GuideArt {
+  /// Index into [Guide.steps] the photo sits under.
+  final int step;
+  final String file;
+
+  /// Short words under the photo; also read aloud by screen readers.
+  final String caption;
+
+  const GuideArt({required this.step, required this.file, required this.caption});
+
+  factory GuideArt.fromJson(Map<String, dynamic> j) => GuideArt(
+        step: j['step'] as int,
+        file: j['file'] as String,
+        caption: j['caption'] as String,
+      );
+
+  String get asset => 'assets/guides/art/$file';
+}
+
 class Guide {
   final String id;
   final String category;
@@ -77,6 +97,9 @@ class Guide {
   /// What the person says or recites in this guide (may be empty).
   final List<GuideRecitation> recitations;
 
+  /// Photos that show the steps (may be empty).
+  final List<GuideArt> art;
+
   const Guide({
     required this.id,
     required this.category,
@@ -88,6 +111,7 @@ class Guide {
     this.showPositions = false,
     this.goDeeper,
     this.recitations = const <GuideRecitation>[],
+    this.art = const <GuideArt>[],
   });
 
   factory Guide.fromJson(Map<String, dynamic> j) => Guide(
@@ -103,6 +127,9 @@ class Guide {
             ?.map((String k, dynamic v) => MapEntry<String, String>(k, '$v')),
         recitations: ((j['recitations'] as List<dynamic>?) ?? const <dynamic>[])
             .map((dynamic e) => GuideRecitation.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        art: ((j['art'] as List<dynamic>?) ?? const <dynamic>[])
+            .map((dynamic e) => GuideArt.fromJson(e as Map<String, dynamic>))
             .toList(),
       );
 }
@@ -392,6 +419,32 @@ class GuideScreen extends StatelessWidget {
                 ),
               ],
             ),
+            for (final GuideArt a in guide.art.where((GuideArt g) => g.step == i))
+              Padding(
+                padding: const EdgeInsets.only(left: 32, top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: Image.asset(
+                            a.asset,
+                            fit: BoxFit.cover,
+                            semanticLabel: a.caption,
+                            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(a.caption, style: AppText.bodyMuted.copyWith(fontSize: 12)),
+                  ],
+                ),
+              ),
             if (i < guide.steps.length - 1)
               Padding(
                 padding: const EdgeInsets.only(left: 10, top: 4, bottom: 8),

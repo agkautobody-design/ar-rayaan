@@ -342,6 +342,58 @@
     "phraseId": "wudu.dua",
     "needsScholarReview": true
    }
+  ],
+  "art": [
+   {
+    "step": 1,
+    "file": "wudu-01-hands.jpg",
+    "caption": "Wash both hands to the wrists"
+   },
+   {
+    "step": 2,
+    "file": "wudu-02-mouth.jpg",
+    "caption": "Rinse the mouth with the right hand"
+   },
+   {
+    "step": 2,
+    "file": "wudu-03-nose.jpg",
+    "caption": "Sniff water into the nose and blow it out with the left hand"
+   },
+   {
+    "step": 3,
+    "file": "wudu-04-face.jpg",
+    "caption": "Wash the whole face"
+   },
+   {
+    "step": 4,
+    "file": "wudu-05-right-arm.jpg",
+    "caption": "Wash the right arm up to and including the elbow"
+   },
+   {
+    "step": 4,
+    "file": "wudu-06-left-arm.jpg",
+    "caption": "Wash the left arm up to and including the elbow"
+   },
+   {
+    "step": 5,
+    "file": "wudu-07-head.jpg",
+    "caption": "Wipe the head once with wet hands"
+   },
+   {
+    "step": 5,
+    "file": "wudu-08-ears.jpg",
+    "caption": "Wipe the ears, inside and behind"
+   },
+   {
+    "step": 6,
+    "file": "wudu-09-right-foot.jpg",
+    "caption": "Wash the right foot up to and including the ankle, between the toes"
+   },
+   {
+    "step": 6,
+    "file": "wudu-10-left-foot.jpg",
+    "caption": "Wash the left foot up to and including the ankle, between the toes"
+   }
   ]
  },
  {
