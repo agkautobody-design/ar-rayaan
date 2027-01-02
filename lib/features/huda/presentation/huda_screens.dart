@@ -669,7 +669,7 @@ class _ArtStrip extends StatelessWidget {
                           a.label.isNotEmpty ? a.label : a.caption,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppText.bodyMuted.copyWith(fontSize: 11.5),
+                          style: AppText.bodyMuted,
                         ),
                       ],
                     ),
