@@ -1,3 +1,4 @@
+import 'package:ar_rayaan/features/hadi/data/hadi_core.dart';
 import 'package:ar_rayaan/features/hadi/data/offline_hadi_provider.dart';
 import 'package:ar_rayaan/features/hadi/grounding/distress_signal.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,6 +38,30 @@ void main() {
         expect(a.toLowerCase(), contains(word.toLowerCase()));
         expect(a, isNot(contains('I could not find a checked answer')));
       });
+    });
+  });
+
+  group('round 6 answers', () {
+    final Map<String, String> ids = <String, String>{
+      'my mum passed away last month how do i make dua for her':
+          'dua-for-deceased-loved-one',
+      'can i do hajj on her behalf': 'hajj-on-behalf-of-deceased',
+      'my 6 year old keeps asking where is allah, what do i say':
+          'child-where-is-allah',
+    };
+    ids.forEach((String q, String id) {
+      test('"$q" routes to $id', () {
+        expect(HadiCore.match(q)?.id, id);
+      });
+    });
+    test('hajj on behalf is answered with the own-hajj condition', () async {
+      final String a = await hadi.ask('can i do hajj on her behalf', const []);
+      expect(a.toLowerCase(), contains('own hajj'));
+    });
+    test('child question gets simple words, not a tawhid lecture', () async {
+      final String a = await hadi.ask(
+          'my 6 year old keeps asking where is allah, what do i say', const []);
+      expect(a, contains('Allah is close to us'));
     });
   });
 }

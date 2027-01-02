@@ -1085,6 +1085,59 @@ This is general information, not a fatwa.
   go=['/huda/guide?id=huda-islam-christianity'],
   review='General guidance with two Qur\'an references; a scholar should check the rulings on taking part in other faiths\' festivals.')
 
+E('dua-for-deceased-loved-one',
+  m=[r'\b(?:dua|duas|pray|prayer|supplicat\w*)\b.*\b(?:for|to help)\b.*\b(?:her|him|them|my (?:mum|mom|mother|father|dad|parents?|husband|wife|son|daughter|brother|sister|grandmother|grandfather|nan|nani|nana|dada|dadi))\b.*\b(?:passed|died|deceased|gone|death)\b', r'\b(?:my|our) (?:mum|mom|mother|father|dad|parents?|husband|wife|son|daughter|brother|sister|grandmother|grandfather|nan|nani|nana|dada|dadi|friend)\b.*\b(?:passed away|passed on|died|has died|is dead|just died)\b.*\b(?:dua|duas|pray|prayer|what can i do|how can i help)\b', r'\b(?:dua|duas)\b.*\b(?:for the dead|for the deceased|for someone who (?:died|passed)|for a loved one who (?:died|passed))\b', r'\bwhat can i do for (?:my (?:mum|mom|mother|father|dad|parents?|husband|wife|son|daughter|brother|sister)|someone) who (?:died|passed)\b'],
+  topic='dua and deeds for someone who has died',
+  text="""
+I am sorry for your loss. May Allah have mercy on her and make her grave wide and full of light. Grief this fresh is heavy, and it is fine to grieve.
+
+There is a lot you can still do for her, and it reaches her:
+- Make dua for her often. A short one: Allahumma ighfir laha warhamha wa 'afiha wa'fu 'anha (O Allah, forgive her, have mercy on her, keep her safe and pardon her). Use "lahu" and "warhamhu" for a man. The Prophet (peace be upon him) taught a dua like this in the funeral prayer (Sahih Muslim).
+- Ongoing charity (sadaqah jariyah) in her name: water for people, a tree, helping to feed someone, sponsoring a child's learning, a copy of the Qur'an. A hadith in Sahih Muslim says that when a person dies their deeds stop except three: ongoing charity, knowledge that benefits others, and a righteous child who prays for them.
+- Pay any debts she left, and keep any good promise she made, if you can.
+- Give sadaqah on her behalf. Scholars agree it reaches the one who has died.
+- Keep her good relations going: be kind to her friends and relatives.
+- The Qur'an says every soul will taste death, and that to Allah we return ({QR 3:185}). Your patience and your dua are rewarded.
+
+If a scholar or local imam can sit with you, that helps too. This is general information, not a fatwa.
+""",
+  review='Condolence plus dua and sadaqah jariyah; scholar should check the wording.')
+
+E('hajj-on-behalf-of-deceased',
+  m=[r'\b(?:hajj|umrah|umra)\b.*\b(?:on (?:her|his|their|my (?:mum|mom|mother|father|dad|parents?)|behalf of)|for (?:her|him|them|my (?:mum|mom|mother|father|dad|parents?|late)))\b', r'\b(?:on behalf of|for)\b.*\b(?:mum|mom|mother|father|dad|parents?|deceased|someone who (?:died|passed))\b.*\b(?:hajj|umrah|umra)\b', r'\bhajj badal\b', r'\bproxy hajj\b'],
+  topic='hajj or umrah on behalf of someone',
+  text="""
+Yes, in many cases you can. Most scholars allow Hajj or Umrah to be done on behalf of someone who has died, or who is too old or too ill to ever travel, if they did not perform it.
+
+- The usual condition: you have already performed your own Hajj first. Scholars who allow this point to a hadith in Sahih al-Bukhari where a woman asked the Prophet (peace be upon him) about Hajj for her elderly father and he told her to perform it for him.
+- Make the intention for that person at the start (the talbiyah is said for them), and do all the rites as normal.
+- The person should have had the means to go. For someone who could not afford it and never had the means, many scholars say it was not obligatory on them, though doing it for them is still a kindness.
+- It is not for someone who is alive and healthy; they must go themselves.
+- If you cannot travel, some trustworthy organisations arrange this for a fee. Choose one that is known and accountable.
+- Alongside this, keep making dua for her and giving charity in her name.
+
+Schools differ on some details, so please check the exact case (her means, your own Hajj) with a scholar. This is general information, not a fatwa.
+""",
+  review='Hajj badal: condition that the doer performed own Hajj first; scholar should check school differences.')
+
+E('child-where-is-allah',
+  m=[r'\b(?:kid|kids|child|children|son|daughter|toddler|\d+ ?(?:year|yr)s? old|little one)\b.*\b(?:asks?|asking|keeps asking|wants to know)\b.*\bwhere (?:is|does) (?:allah|god)\b', r'\bwhere is allah\b.*\b(?:child|kid|son|daughter|my \d+|what do i say|how (?:do|to) (?:i )?(?:answer|explain|tell))\b', r'\bhow (?:do|can|should) i (?:explain|answer|tell|teach)\b.*\b(?:child|kids?|son|daughter)\b.*\b(?:where (?:is|does) (?:allah|god)|what (?:does|is) allah (?:look|like))\b', r'\bwhere (?:is|does) allah live\b', r'\bwhat does allah look like\b'],
+  topic='answering a child asking where Allah is',
+  text="""
+Children ask this early, and a short, warm answer is best. Here are simple things you can say, in your own words:
+
+- "Allah made everything: the sky, the trees, you and me. He is not like anything He made, so we cannot picture Him." (The Qur'an says nothing is like Him, {QR 42:11}.)
+- "Allah is close to us. He hears us and sees us. When we make dua, He hears." (The Qur'an: "I am near, I answer the call of the one who calls", {QR 2:186}.)
+- "We cannot see Allah in this life, but we can feel how kind He is: the food, the rain, our family."
+
+What to avoid: do not describe Allah like a person or give Him a body, and do not frighten a child with Him watching. Keep it loving: He is the Kind, the Generous, the one who loves them.
+
+If the child keeps asking, that is a good sign. Say "That is a great question, let us learn together" and read a short surah like Al-Ikhlas (112) with them. Scholars differ slightly on how to word Allah's being above His creation; for a young child the simple answers above are safe and enough.
+
+This is general information, not a fatwa.
+""",
+  review='Parent guide for a young child; scholar should check the creed wording.')
+
 E('mother-in-law-hard',
   m=[r'\b(?:mother in law|father in law|in laws|sister in law|mil)\b.*\b(?:mean|rude|cruel|hates?|unkind|difficult|hard|toxic|disrespect\w*|insults?|controlling|interfer\w*|treats? me)\b', r'\bmy (?:mother in law|in laws) (?:is|are) (?:mean|rude|cruel|difficult|hard|toxic|controlling)\b'],
   topic='a difficult mother-in-law',
