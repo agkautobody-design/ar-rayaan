@@ -172,87 +172,104 @@
    {
     "step": 1,
     "file": "prayer-man-02-takbir.jpg",
-    "caption": "Takbir, Hanafi: a man raises his hands to the ears, palms toward the qiblah"
+    "caption": "Takbir, Hanafi: a man raises his hands to the ears, palms toward the qiblah",
+    "label": "Man, takbir"
    },
    {
     "step": 1,
     "file": "prayer-man-01-standing.jpg",
-    "caption": "Standing, Hanafi: a man folds the right hand over the left below the navel, gripping the left wrist"
+    "caption": "Standing, Hanafi: a man folds the right hand over the left below the navel, gripping the left wrist",
+    "label": "Man, standing"
    },
    {
     "step": 1,
     "file": "prayer-woman-02-takbir.jpg",
-    "caption": "Takbir, Hanafi: a woman raises her hands only to the shoulders"
+    "caption": "Takbir, Hanafi: a woman raises her hands only to the shoulders",
+    "label": "Woman, takbir"
    },
    {
     "step": 1,
     "file": "prayer-woman-01-standing.jpg",
-    "caption": "Standing, Hanafi: a woman folds her hands on the chest, right over left"
+    "caption": "Standing, Hanafi: a woman folds her hands on the chest, right over left",
+    "label": "Woman, standing"
    },
    {
     "step": 4,
     "file": "prayer-man-03-ruku.jpg",
-    "caption": "Ruku, Hanafi: a man bows with a level back and straight legs, hands gripping the knees"
+    "caption": "Ruku, Hanafi: a man bows with a level back and straight legs, hands gripping the knees",
+    "label": "Man"
    },
    {
     "step": 4,
     "file": "prayer-woman-03-ruku.jpg",
-    "caption": "Ruku, Hanafi: a woman bows only slightly, hands on the knees"
+    "caption": "Ruku, Hanafi: a woman bows only slightly, hands on the knees",
+    "label": "Woman"
    },
    {
     "step": 5,
     "file": "prayer-man-04-qawmah.jpg",
-    "caption": "Standing up from ruku: the arms hang at the sides"
+    "caption": "Standing up from ruku: the arms hang at the sides",
+    "label": "Man"
    },
    {
     "step": 5,
     "file": "prayer-woman-04-qawmah.jpg",
-    "caption": "Standing up from ruku: the arms hang at the sides"
+    "caption": "Standing up from ruku: the arms hang at the sides",
+    "label": "Woman"
    },
    {
     "step": 6,
     "file": "prayer-man-05-sujud.jpg",
-    "caption": "Sujud, Hanafi: forehead and nose down, hands beside the head, elbows off the floor, toes bent toward the qiblah"
+    "caption": "Sujud, Hanafi: forehead and nose down, hands beside the head, elbows off the floor, toes bent toward the qiblah",
+    "label": "Man, sujud"
    },
    {
     "step": 6,
     "file": "prayer-man-06-sitting.jpg",
-    "caption": "Sitting between the two prostrations, Hanafi: a man sits on the left foot with the right foot upright, hands on the thighs"
+    "caption": "Sitting between the two prostrations, Hanafi: a man sits on the left foot with the right foot upright, hands on the thighs",
+    "label": "Man, sitting"
    },
    {
     "step": 6,
     "file": "prayer-woman-05-sujud.jpg",
-    "caption": "Sujud, Hanafi: a woman keeps her body compact, belly on the thighs, forearms on the floor"
+    "caption": "Sujud, Hanafi: a woman keeps her body compact, belly on the thighs, forearms on the floor",
+    "label": "Woman, sujud"
    },
    {
     "step": 6,
     "file": "prayer-woman-06-sitting.jpg",
-    "caption": "Sitting, Hanafi: a woman sits on her left hip with both feet out to the right, hands on the thighs"
+    "caption": "Sitting, Hanafi: a woman sits on her left hip with both feet out to the right, hands on the thighs",
+    "label": "Woman, sitting"
    },
    {
     "step": 8,
     "file": "prayer-man-07-finger.jpg",
-    "caption": "The last sitting, Hanafi: the index finger is raised at the testimony of faith and lowered after it"
+    "caption": "The last sitting, Hanafi: the index finger is raised at the testimony of faith and lowered after it",
+    "label": "Man, finger raised"
    },
    {
     "step": 9,
     "file": "prayer-man-08-salam-right.jpg",
-    "caption": "The salaam to the right: the head turns level, the eyes are not on the floor"
+    "caption": "The salaam to the right: the head turns level, the eyes are not on the floor",
+    "label": "Man, right"
    },
    {
     "step": 9,
     "file": "prayer-man-09-salam-left.jpg",
-    "caption": "The salaam to the left"
+    "caption": "The salaam to the left",
+    "label": "Man, left"
    },
    {
     "step": 9,
     "file": "prayer-woman-07-salam-right.jpg",
-    "caption": "The salaam to the right, a woman"
+    "caption": "The salaam to the right, a woman",
+    "label": "Woman, right"
    },
    {
     "step": 9,
     "file": "prayer-woman-08-salam-left.jpg",
-    "caption": "The salaam to the left, a woman"
+    "caption": "The salaam to the left, a woman",
+    "label": "Woman, left"
    }
   ]
  },
@@ -316,22 +333,26 @@
    {
     "step": 2,
     "file": "prayer-row-01-standing.jpg",
-    "caption": "A men's row: shoulders together, heels in one line"
+    "caption": "A men's row: shoulders together, heels in one line",
+    "label": "Standing"
    },
    {
     "step": 2,
     "file": "prayer-row-02-ruku.jpg",
-    "caption": "Bowing together in one line"
+    "caption": "Bowing together in one line",
+    "label": "Bowing"
    },
    {
     "step": 2,
     "file": "prayer-row-03-sujud.jpg",
-    "caption": "Prostrating together"
+    "caption": "Prostrating together",
+    "label": "Prostrating"
    },
    {
     "step": 2,
     "file": "prayer-row-04-sitting.jpg",
-    "caption": "Sitting together"
+    "caption": "Sitting together",
+    "label": "Sitting"
    }
   ]
  },
@@ -395,22 +416,26 @@
    {
     "step": 5,
     "file": "prayer-chair-01-sitting.jpg",
-    "caption": "On a chair, for one who cannot stand: sit upright, hands folded"
+    "caption": "On a chair, for one who cannot stand: sit upright, hands folded",
+    "label": "Sitting"
    },
    {
     "step": 5,
     "file": "prayer-chair-02-ruku.jpg",
-    "caption": "Ruku on a chair: bow forward from the waist, hands on the knees"
+    "caption": "Ruku on a chair: bow forward from the waist, hands on the knees",
+    "label": "Ruku"
    },
    {
     "step": 5,
     "file": "prayer-chair-03-sujud.jpg",
-    "caption": "Sujud on a chair: bow lower than for ruku"
+    "caption": "Sujud on a chair: bow lower than for ruku",
+    "label": "Sujud"
    },
    {
     "step": 5,
     "file": "prayer-chair-04-tashahhud.jpg",
-    "caption": "Tashahhud on a chair: the index finger raised"
+    "caption": "Tashahhud on a chair: the index finger raised",
+    "label": "Tashahhud"
    }
   ]
  },
