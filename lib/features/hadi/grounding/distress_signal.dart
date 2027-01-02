@@ -479,7 +479,8 @@ abstract final class DistressSignal {
     if (!_ritualTopic.hasMatch(n) || !_questionFrame.hasMatch(n)) return false;
     if (_personalLoss.hasMatch(n)) return false;
     final String rest = n.replaceAll(_ritualTopic, ' ');
-    return !_statesFeeling(' $rest ', ei, situations: false);
+    return !_statesFeeling(' $rest ', EmotionIntentDetector.detect(rest),
+        situations: false);
   }
 
   /// "How do I deal with anger" with nothing about the person in it is a
@@ -549,6 +550,8 @@ abstract final class DistressSignal {
     if (_isRitualQuestion(n, ei)) return null;
     if (_isGeneralAngerHowTo(n)) return null;
     if (_asksInsideTheMessage(n) &&
+        !_personalLoss.hasMatch(n) &&
+        !_aboutTheirFeelings.hasMatch(n) &&
         !_statesFeeling(padded, ei, situations: false)) {
       return null;
     }
